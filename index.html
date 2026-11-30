@@ -245,6 +245,49 @@
       .chart-box .sub { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
       svg text { font-family: "Noto Sans SC", sans-serif; }
       .kbd-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+      /* ---------- smart layer ---------- */
+      .searchbox { position: relative; margin-left: auto; flex: 1 1 200px; max-width: 330px; min-width: 170px; }
+      .searchbox input {
+        width: 100%; padding: 8px 14px; border-radius: 999px; min-height: 38px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-size: 14px;
+      }
+      .searchbox input::placeholder { color: var(--ink-2); }
+      .sresults {
+        position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); overflow: hidden; display: none;
+      }
+      .sresults.open { display: block; }
+      .sresults button {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+        border-bottom: 1px solid var(--line); padding: 11px 14px; min-height: 44px;
+        font: inherit; font-size: 14.5px; color: var(--ink);
+      }
+      .sresults button:last-child { border-bottom: 0; }
+      .sresults button:hover, .sresults button:focus-visible { background: var(--surface-2); }
+      .sresults .where { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+      .sresults .none { padding: 12px 14px; color: var(--ink-2); font-size: 14px; }
+      .btn {
+        appearance: none; border: 1px solid var(--pine-deep); background: var(--pine-deep);
+        color: #f3efe2; border-radius: 999px; padding: 9px 22px; min-height: 42px;
+        font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+      }
+      .btn.ghost { background: transparent; color: var(--pine); border-color: var(--line); }
+      @media (prefers-color-scheme: dark) { .btn { background: var(--pine); border-color: var(--pine); color: #10231a; } .btn.ghost { background: transparent; color: var(--pine); } }
+      ul.remind { list-style: none; margin: 0; padding: 0; }
+      ul.remind li { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; flex-wrap: wrap; }
+      ul.remind li:last-child { border-bottom: 0; }
+      ul.remind .r-main { flex: 1 1 240px; }
+      ul.remind .r-main .note { color: var(--ink-2); font-size: 13.5px; }
+      ul.remind .r-when { margin-left: auto; text-align: right; white-space: nowrap; font-weight: 700; font-size: 13.5px; }
+      .meal { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      .meal:last-of-type { border-bottom: 0; }
+      .meal .mt { flex: none; width: 46px; font-weight: 700; color: var(--pine); font-family: "Noto Serif SC", serif; }
+      .meal .md small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+      .gen-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 4px; }
     </style>
   </head>
   <body>
@@ -264,7 +307,7 @@
             <div class="brand-sub">智能生活中心 · MOZI</div>
           </div>
         </div>
-        <div class="topbar-date"><b>2026年11月30日</b>星期一 · 洛杉矶</div>
+        <div class="topbar-date"><b>2026年11月30日</b>星期一 · 深圳</div>
       </div>
     </header>
 
@@ -278,6 +321,10 @@
         <button role="tab" data-view="family" aria-selected="false">家人亲友</button>
         <button role="tab" data-view="memory" aria-selected="false">时光回忆</button>
         <button role="tab" data-view="goals" aria-selected="false">目标习惯</button>
+        <div class="searchbox">
+          <input type="search" id="site-search" placeholder="搜全站：尿酸、菜单、生日、疫苗…" aria-label="全站搜索" autocomplete="off" />
+          <div class="sresults" id="search-results" role="listbox" aria-label="搜索结果"></div>
+        </div>
       </nav>
     </div>
 
@@ -328,12 +375,37 @@
           </div>
         </section>
 
+        <section class="block" id="smart-insights" aria-labelledby="h-insight">
+          <div class="sec-head"><h2 id="h-insight">智能健康洞察</h2><span class="en">Smart Insights</span>
+            <p id="diff-summary">正在根据两人历次检查结果计算与上次的差异……</p>
+          </div>
+          <div class="grid c3" id="insight-grid"></div>
+        </section>
+
+        <section class="block" id="smart-actions" aria-labelledby="h-act">
+          <div class="sec-head"><h2 id="h-act">智能行动清单</h2><span class="en">Action Plan</span>
+            <p>由复查到期日、生日与季节自动分级：逾期的进「立即处理」，两周内的进「本周安排」，其余进「本月跟进」。</p>
+          </div>
+          <div class="grid c3">
+            <div class="card"><h3>立即处理 <span class="tag bad">已逾期</span></h3><ul class="check" id="act-now"></ul></div>
+            <div class="card"><h3>本周安排 <span class="tag warn">14 天内</span></h3><ul class="check" id="act-week"></ul></div>
+            <div class="card"><h3>本月跟进 <span class="tag info">45 天内</span></h3><ul class="check" id="act-month"></ul></div>
+          </div>
+        </section>
+
+        <section class="block" id="smart-reminders" aria-labelledby="h-rem">
+          <div class="sec-head"><h2 id="h-rem">智能提醒</h2><span class="en">Reminders</span>
+            <p>复查、生日、疫苗筛查与日常习惯，按紧急程度从高到低排序，逾期的排最前。</p>
+          </div>
+          <div class="card"><ul class="remind" id="remind-list"></ul></div>
+        </section>
+
         <section class="block" aria-labelledby="h-mods">
           <div class="sec-head"><h2 id="h-mods">全部功能</h2><span class="en">Modules</span></div>
           <div class="tiles">
             <button class="tile" data-goto="health">
               <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>
-              <b>健康档案</b><span>两人体检全记录、每次检查自动对比、趋势图、中美指标对照、家庭药箱与过敏慢病档案。</span>
+              <b>健康档案</b><span>两人体检全记录、每次检查自动对比、趋势图、智能洞察、家庭药箱与过敏慢病档案。</span>
             </button>
             <button class="tile" data-goto="calendar">
               <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
@@ -359,9 +431,9 @@
               <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
               <b>目标习惯</b><span>从指标里长出来的目标：抗体继续降、尿酸回 420 以内、血脂回到参考线内。</span>
             </button>
-            <button class="tile" data-goto="food">
+            <button class="tile" data-goto="calendar">
               <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>
-              <b>健康科普</b><span>贴合两人指标的文章：桥本与碘、高尿酸管理、这个年纪体检该查什么。在「饮食锻炼」页下方。</span>
+              <b>健康科普</b><span>贴合两人指标的文章：桥本与碘、高尿酸管理、这个年纪体检该查什么。在「健康日历」页下方。</span>
             </button>
           </div>
         </section>
@@ -512,13 +584,13 @@
               </ul>
             </div>
             <div class="card">
-              <h3>中美指标对照（最近一次）</h3>
-              <ul class="plain">
-                <li>尿酸 460 µmol/L ≈ <b>7.7 mg/dL</b>（美国男参考 &lt;7.0）</li>
-                <li>甘油三酯 3.55 mmol/L ≈ <b>314 mg/dL</b>（美国参考 &lt;150）</li>
-                <li>总胆固醇 5.45 mmol/L ≈ <b>211 mg/dL</b>（美国参考 &lt;200）</li>
+              <h3>复查备忘 · 都在深圳办</h3>
+              <ul class="check">
+                <li><b>尿酸 + 肾功能 + 血脂四项</b> <span class="note">—— 一次抽血查全；上次还是 2025-04-04，按每 3–6 个月的节奏已经逾期</span></li>
+                <li><b>颈动脉超声</b> <span class="note">—— 每年随访狭窄变化，与血脂结果放在一起看</span></li>
+                <li><b>肠镜</b> <span class="note">—— 有息肉微创史，按上次手术医生给定的间隔复查，不拖</span></li>
               </ul>
-              <p>换算后结论一致：在哪边看，这三项都需要认真降下来。</p>
+              <p>检查单与结果都记回家庭健康工作簿，首页的智能洞察与提醒会跟着新数据重新计算。</p>
             </div>
           </div>
         </div>
@@ -585,7 +657,7 @@
             <div class="card">
               <h3>抗体高，就是桥本吗？</h3>
               <p>抗 TPO 抗体升高是桥本甲状腺炎的标志之一，但抗体数值本身不决定是否吃药——关键看 TSH 与 FT4。抗体从 &gt;1000 降到 230 是好趋势，保证睡眠、别极端忌碘也别海量补碘，半年复查一次即可。</p>
-              <p class="fineprint">参考口径：美国甲状腺协会（ATA）患者教育资料</p>
+              <p class="fineprint">参考口径：中华医学会内分泌学分会甲状腺疾病诊治相关指南</p>
             </div>
             <div class="card">
               <h3>尿酸 460，先别急着吃药</h3>
@@ -649,10 +721,43 @@
               <li><b>木子 · 力量入门</b> <span class="note">—— 每周 2 次弹力带或自重训练，护骨密度，为 40 岁打底</span></li>
               <li><b>老胡 · 低冲击优先</b> <span class="note">—— 脚骨裂恢复后先快走、骑行、游泳，不冲刺不跳跃</span></li>
               <li><b>老胡 · 强度红线</b> <span class="note">—— 尿酸高时避免突然剧烈无氧；运动后及时补水</span></li>
-              <li><b>两人一起</b> <span class="note">—— 晚饭后散步 30 分钟，哪怕隔着时差视频连线走，也算数</span></li>
+              <li><b>两人一起</b> <span class="note">—— 晚饭后散步 30 分钟；不在一起的日子，视频连线一起走，也算数</span></li>
             </ul>
           </div>
         </div>
+        <section class="block" id="smart-menu" aria-labelledby="h-menu">
+          <div class="sec-head"><h2 id="h-menu">智能一日菜单</h2><span class="en">Smart Daily Menu</span>
+            <p>按指标、过敏与中医体质现场搭配：给谁吃选谁，忌口自动避开——李红军避枇杷、碘不多不少、健脾祛湿；胡琨耀避海鲜牛肉、低嘌呤利水、少油少糖。点「换一份」重新搭配。</p>
+          </div>
+          <div class="switcher" role="tablist" aria-label="菜单给谁">
+            <button role="tab" data-mode="li" aria-selected="true">李红军</button>
+            <button role="tab" data-mode="hu" aria-selected="false">胡琨耀</button>
+            <button role="tab" data-mode="both" aria-selected="false">两人同桌</button>
+          </div>
+          <div class="card">
+            <div id="menu-out"></div>
+            <div class="gen-row">
+              <button class="btn" id="menu-gen" type="button">换一份菜单</button>
+              <span class="fineprint" id="menu-why"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="smart-plan" aria-labelledby="h-plan">
+          <div class="sec-head"><h2 id="h-plan">智能一周锻炼计划</h2><span class="en">Weekly Exercise Plan</span>
+            <p>按两人的身体情况排：木子凑满每周 150 分钟有氧 + 2 次力量；老胡全程低冲击（脚骨裂恢复后）、避开突然剧烈无氧，运动后及时补水。</p>
+          </div>
+          <div class="tablewrap">
+            <table class="stack-table">
+              <thead><tr><th>星期</th><th>李红军</th><th>胡琨耀</th><th>一起</th></tr></thead>
+              <tbody id="plan-body"></tbody>
+            </table>
+          </div>
+          <div class="gen-row">
+            <button class="btn ghost" id="plan-gen" type="button">换一周安排</button>
+            <span class="fineprint" id="plan-note"></span>
+          </div>
+        </section>
       </div>
 
       <!-- ======================= 工作日常 ======================= -->
@@ -871,6 +976,341 @@
         if (t1) t1.innerHTML = (d === 0 ? '就是今天' : '还有 ' + d + ' 天');
         var t2 = document.getElementById('bday-count-2');
         if (t2) t2.textContent = (d === 0 ? '就是今天 · 生日快乐' : '还有 ' + d + ' 天');
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        function $(id) { return document.getElementById(id); }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        function daysUntil(d) { return Math.round((d - today) / 86400000); }
+        function fmtDays(days) {
+          if (days < 0) return '已逾期 ' + (-days) + ' 天';
+          if (days === 0) return '就是今天';
+          if (days < 30) return '还有 ' + days + ' 天';
+          var m = Math.round(days / 30.44 * 10) / 10;
+          return '还有约 ' + m + ' 个月';
+        }
+
+        /* ================= 智能健康洞察 ================= */
+        // dir: -1 表示数值越低越好；limit 为参考上限
+        var METRICS = [
+          { who: '胡琨耀', name: '尿酸', unit: 'µmol/L', limit: 420, dir: -1,
+            vals: [['2024-08-14', 342], ['2024-11-12', 446], ['2025-04-04', 460]],
+            advice: '连续上升并已超标：戒酒、每天饮水 2000 mL 以上、低嘌呤饮食，并尽快复查尿酸与肾功能。' },
+          { who: '胡琨耀', name: '甘油三酯', unit: 'mmol/L', limit: 1.7, dir: -1,
+            vals: [['第一次', 3.85], ['第二次', 5.36], ['2025-04-04', 3.55]],
+            advice: '较峰值回落约 34%，方向对了；仍是参考上限的两倍多，少糖、少油炸、停夜宵继续坚持。' },
+          { who: '胡琨耀', name: '总胆固醇', unit: 'mmol/L', limit: 5.2, dir: -1,
+            vals: [['第一次', 5.03], ['第二次', 6.28], ['2025-04-04', 5.45]],
+            advice: '较峰值回落，仍略高于 5.2。它和颈动脉狭窄直接相关，是血脂管理的硬指标。' },
+          { who: '李红军', name: '抗 TPO 抗体', unit: 'IU/mL', limit: 34, dir: -1, disp: ['>1000', '230.05'],
+            vals: [['2025-02', 1000], ['2025-11-19', 230.05]],
+            advice: '大幅回落是好信号；仍高于常见参考上限，按桥本方向每半年复查甲功与抗体，不自行停药补碘。' },
+          { who: '李红军', name: '血沉', unit: 'mm/h', limit: 20, dir: -1,
+            vals: [['2018-09-29', 33]],
+            advice: '这是 2018 年的记录，此后未复查——不是确认正常了，是数据过期。下次抽血顺带复测。' }
+        ];
+        var NOTE_CARDS = [
+          { who: '李红军', name: '血脂', sev: 2, tag: ['数据待更新', 'warn'], big: '2018 年 · 略高',
+            body: '2018 年体检提示血脂略高，此后没有新的血脂记录。补一次空腹血脂四项作新基线，才能谈趋势。' },
+          { who: '胡琨耀', name: '血压（家庭记录）', sev: 0, tag: ['基本平稳', 'good'], big: '119 / 83',
+            body: '收缩压正常，舒张压略临界。每周测 2–3 次取平均，比单次数字更可信；颈动脉狭窄更要盯住血压。' },
+          { who: '李红军', name: '血压（2018 体检）', sev: 1, tag: ['偏低留意', 'info'], big: '偏低',
+            body: '2018 年记录血压偏低：起身放缓、三餐规律。多年未复测，下次体检一并更新。' }
+        ];
+        var worsen = [], improve = [], stillAbn = [];
+        var cards = [];
+        METRICS.forEach(function (m) {
+          var last = m.vals[m.vals.length - 1], prev = m.vals.length > 1 ? m.vals[m.vals.length - 2] : null;
+          var abn = m.dir < 0 ? last[1] > m.limit : last[1] < m.limit;
+          var sev = 0, tag = ['正常', 'good'], trendTxt = '';
+          if (prev) {
+            var diff = last[1] - prev[1];
+            var pct = Math.round(Math.abs(diff) / prev[1] * 100);
+            var better = (m.dir < 0 && diff < 0) || (m.dir > 0 && diff > 0);
+            var dispPrev = m.disp ? m.disp[0] : prev[1], dispLast = m.disp ? m.disp[1] : last[1];
+            if (diff === 0) { trendTxt = '与上次（' + prev[0] + '）持平。'; }
+            else if (better) {
+              trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff < 0 ? '下降' : '上升') + '约 ' + pct + '%，趋势向好。';
+              improve.push(m.who + '·' + m.name);
+            } else {
+              trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff > 0 ? '上升' : '下降') + ' ' + Math.abs(diff) + '（约 ' + pct + '%），趋势变差。';
+              worsen.push(m.who + '·' + m.name);
+            }
+            if (abn && better) { sev = 2; tag = ['仍超标 · 向好', 'warn']; }
+            else if (abn && !better) { sev = 3; tag = ['异常 · 变差', 'bad']; }
+            else if (!abn) { sev = 0; tag = ['已回参考内', 'good']; }
+          } else if (abn) {
+            sev = 2; tag = ['偏高 · 待复查', 'warn'];
+            trendTxt = '仅有 ' + last[0] + ' 一次记录，暂无对比。';
+            stillAbn.push(m.who + '·' + m.name);
+          }
+          cards.push({ sev: sev, who: m.who, name: m.name, tag: tag,
+            big: (m.disp ? m.disp[1] : last[1]) + ' <small>' + m.unit + '</small>',
+            body: trendTxt + m.advice });
+        });
+        NOTE_CARDS.forEach(function (n) { cards.push({ sev: n.sev, who: n.who, name: n.name, tag: n.tag, big: n.big, body: n.body }); });
+        cards.sort(function (a, b) { return b.sev - a.sev; });
+        var ig = $('insight-grid');
+        if (ig) {
+          ig.innerHTML = cards.map(function (c) {
+            return '<div class="card"><h3>' + esc(c.who) + ' · ' + esc(c.name) + ' <span class="tag ' + c.tag[1] + '">' + c.tag[0] + '</span></h3>' +
+              '<div class="bignum">' + c.big + '</div><p>' + esc(c.body) + '</p></div>';
+          }).join('');
+        }
+        var ds = $('diff-summary');
+        if (ds) {
+          var parts = [];
+          if (worsen.length) parts.push('变差：' + worsen.join('、'));
+          if (improve.length) parts.push('向好：' + improve.join('、'));
+          if (stillAbn.length) parts.push('单次记录待复查：' + stillAbn.join('、'));
+          ds.textContent = '与上次检查差异摘要 —— ' + parts.join('；') + '。异常项已自动置顶，新数据录入后会重新计算。';
+        }
+
+        /* ================= 智能提醒 + 行动清单 ================= */
+        var y = today.getFullYear(), mo = today.getMonth();
+        var bday = new Date(y, 11, 12); if (bday < today) bday = new Date(y + 1, 11, 12);
+        var fluDue = (mo <= 2) ? new Date(y, 2, 31) : new Date(y, 11, 31);
+        var monthEnd = new Date(y, mo + 1, 0);
+        var REMIND = [
+          { who: '胡琨耀', item: '尿酸 + 肾功能复查', due: new Date(2025, 9, 4), note: '上次 2025-04-04 · 节奏每 3–6 个月，尿酸已 460' },
+          { who: '胡琨耀', item: '血脂四项复查', due: new Date(2025, 9, 4), note: '与尿酸同次抽血 · 甘油三酯 3.55、总胆固醇 5.45 均未达标' },
+          { who: '李红军', item: '甲状腺功能 + 抗 TPO 抗体复查', due: new Date(2026, 4, 19), note: '上次 2025-11-19 · 半年随访间隔已到' },
+          { who: '李红军', item: '空腹血脂 + 血糖（补新基线）', due: null, note: '上次系统记录停留在 2018 年，血脂与血沉都待更新' },
+          { who: '胡琨耀', item: (bday.getFullYear() - 1978) + ' 岁生日', due: bday, note: '12 月 12 日 · 提前给深圳的木子留言或约家人视频' },
+          { who: '两人', item: '本季流感疫苗', due: fluDue, note: '初冬正是接种窗口，两人各一针' },
+          { who: '李红军', item: '乳腺超声年检', due: monthEnd, note: '有小叶增生史 · 每年一次，本月内安排即可' },
+          { who: '胡琨耀', item: '颈动脉超声年检', due: monthEnd, note: '随访狭窄变化 · 每年一次，本月内安排即可' },
+          { who: '李红军', item: '久坐提醒 · 每小时起身活动 2 分钟', due: null, routine: true, note: '工作日全天 · 配颈椎米字操与 20-20-20 护眼' },
+          { who: '胡琨耀', item: '家庭血压记录 · 每周 2–3 次', due: null, routine: true, note: '晨起与睡前各一次，记入家庭健康工作簿' }
+        ];
+        REMIND.forEach(function (r) {
+          r.days = r.routine ? null : (r.due ? daysUntil(r.due) : -99999);
+          r.sortKey = r.routine ? 999999 : r.days;
+        });
+        var sorted = REMIND.slice().sort(function (a, b) { return a.sortKey - b.sortKey; });
+        var rl = $('remind-list');
+        if (rl) {
+          rl.innerHTML = sorted.map(function (r) {
+            var tag, when;
+            if (r.routine) { tag = '<span class="tag info">日常</span>'; when = '每天 / 每周'; }
+            else if (!r.due) { tag = '<span class="tag bad">已逾期</span>'; when = '多年未复查'; }
+            else if (r.days < 0) { tag = '<span class="tag bad">已逾期</span>'; when = fmtDays(r.days); }
+            else if (r.days <= 14) { tag = '<span class="tag warn">临近</span>'; when = fmtDays(r.days); }
+            else { tag = '<span class="tag info">待办</span>'; when = fmtDays(r.days); }
+            return '<li>' + tag + '<span class="r-main"><b>' + esc(r.who) + ' · ' + esc(r.item) + '</b><br /><span class="note">' + esc(r.note) + '</span></span><span class="r-when">' + when + '</span></li>';
+          }).join('');
+        }
+        function actItem(r, extra) {
+          return '<li><b>' + esc(r.who) + ' · ' + esc(r.item) + '</b> <span class="note">—— ' + esc(extra) + '</span></li>';
+        }
+        var buckets = { now: [], week: [], month: [] };
+        REMIND.forEach(function (r) {
+          if (r.routine) { buckets.week.push(actItem(r, r.note)); return; }
+          if (!r.due || r.days < 0) buckets.now.push(actItem(r, r.due ? fmtDays(r.days) + '，' + r.note : r.note));
+          else if (r.days <= 14) buckets.week.push(actItem(r, fmtDays(r.days) + '，' + r.note));
+          else if (r.days <= 45) buckets.month.push(actItem(r, fmtDays(r.days) + '，' + r.note));
+        });
+        buckets.month.push('<li><b>全家 · 药箱季度盘点</b> <span class="note">—— 15 种常备药翻一遍，过期药单独收走处理</span></li>');
+        function fill(id, arr, empty) { var el = $(id); if (el) el.innerHTML = arr.length ? arr.join('') : '<li>' + empty + '</li>'; }
+        fill('act-now', buckets.now, '暂无逾期事项');
+        fill('act-week', buckets.week, '本周暂无安排');
+        fill('act-month', buckets.month, '本月暂无跟进项');
+
+        /* ================= 智能一日菜单 ================= */
+        var MENU = {
+          breakfast: [
+            { n: '小米山药粥 + 水煮蛋', t: [], s: '健脾养胃，开启一天' },
+            { n: '燕麦牛奶 + 水煮蛋 + 核桃', t: [], s: '优质蛋白与膳食纤维都够' },
+            { n: '红薯 + 玉米 + 豆浆', t: [], s: '粗粮组合，饱腹不升糖太快' },
+            { n: '茯苓薏米粥 + 鸡蛋', t: [], s: '健脾祛湿，适合易乏力的体质' },
+            { n: '青菜鸡蛋面（少油少盐）', t: [], s: '热乎暖胃，碳水别过量' },
+            { n: '全麦馒头 + 牛奶 + 水煮蛋', t: [], s: '简单扎实，蛋白达标' }
+          ],
+          lunchMain: [
+            { n: '香菇滑鸡', t: [], s: '优质蛋白，温和不燥' },
+            { n: '番茄炒蛋', t: [], s: '开胃下饭，番茄红素护血管' },
+            { n: '芹菜木耳炒鸡片', t: [], s: '清爽利水，木耳助血脂管理' },
+            { n: '青椒鸡丁', t: [], s: '下饭不油腻' },
+            { n: '清蒸鲈鱼', t: ['seafood'], s: '优质蛋白，护甲状腺也友好' },
+            { n: '白灼虾 + 蒜蓉时蔬', t: ['seafood'], s: '低脂高蛋白' },
+            { n: '洋葱炒牛肉', t: ['beef'], s: '补铁补蛋白' },
+            { n: '虾仁蒸蛋', t: ['seafood'], s: '嫩滑易消化' }
+          ],
+          lunchSide: [
+            { n: '蒜蓉西兰花', t: [], s: '十字花科焯熟吃，正常量没问题' },
+            { n: '清炒油麦菜', t: [], s: '补叶酸与纤维' },
+            { n: '凉拌木耳黄瓜', t: [], s: '爽口，帮肠道动起来' },
+            { n: '清炒菜心', t: [], s: '应季绿叶菜' },
+            { n: '蒸南瓜', t: [], s: '替代部分主食，稳血糖' }
+          ],
+          soup: [
+            { n: '冬瓜薏米汤', t: [], s: '利水清爽，帮尿酸往外走' },
+            { n: '山药排骨汤（撇浮油）', t: [], s: '健脾，喝汤也吃山药' },
+            { n: '丝瓜鸡蛋汤', t: [], s: '清淡润燥' },
+            { n: '海鲜豆腐汤', t: ['seafood'], s: '鲜美好喝' },
+            { n: '玉米胡萝卜鸡汤', t: [], s: '温和滋补，不油腻' }
+          ],
+          dinner: [
+            { n: '杂粮粥 + 清炒时蔬 + 卤鸡蛋', t: [], s: '晚餐七分饱，肠胃轻负担' },
+            { n: '丝瓜炒蛋 + 糙米饭小半碗', t: [], s: '清爽收尾' },
+            { n: '木耳炒白菜 + 小米粥', t: [], s: '纤维足，助眠也稳' },
+            { n: '清蒸鱼 + 蒜蓉生菜', t: ['seafood'], s: '低脂蛋白，睡前不积食' },
+            { n: '鸡丝凉拌荞麦面', t: [], s: '低 GI，夏天冬天都合适' },
+            { n: '番茄豆腐汤面', t: [], s: '一碗到底，暖和' }
+          ],
+          drink: [
+            { n: '枸杞菊花茶', t: [], s: '疏肝明目，久坐看屏适合' },
+            { n: '玫瑰花茶', t: [], s: '疏肝解郁，情绪紧绷时喝' },
+            { n: '玉米须茶', t: [], s: '利水，老胡的尿酸小帮手' },
+            { n: '陈皮山楂水', t: [], s: '消食，饭后一杯' }
+          ],
+          staple: ['糙米饭', '燕麦饭', '杂粮饭（二米饭）', '藜麦饭']
+        };
+        var MODES = {
+          li: { ban: ['loquat'], banText: '已避开：枇杷（含枇杷膏类制品）', why: '搭配逻辑：碘不多不少、优质蛋白足、健脾祛湿、疏肝养血——对着甲状腺与血脂略高来。' },
+          hu: { ban: ['seafood', 'beef', 'purine'], banText: '已避开：海鲜、牛肉、动物内脏、浓肉汤与酒', why: '搭配逻辑：低嘌呤、利水、少油少糖——对着尿酸 460 与甘油三酯 3.55 来；全天饮水记得 2000 mL 以上。' },
+          both: { ban: ['seafood', 'beef', 'purine', 'loquat'], banText: '已避开：海鲜、牛肉、枇杷、动物内脏、浓肉汤与酒', why: '搭配逻辑：取两人忌口的交集，一张桌子吃得安心；木子的蛋白从鸡、蛋、豆制品补足。' }
+        };
+        var menuMode = 'li';
+        function allowed(pool, mode) {
+          var ban = MODES[mode].ban;
+          return pool.filter(function (d) { return !d.t.some(function (t) { return ban.indexOf(t) >= 0; }); });
+        }
+        function renderMenu() {
+          var b = pick(allowed(MENU.breakfast, menuMode));
+          var lm = pick(allowed(MENU.lunchMain, menuMode));
+          var ls = pick(allowed(MENU.lunchSide, menuMode));
+          var sp = pick(allowed(MENU.soup, menuMode));
+          var dn = pick(allowed(MENU.dinner, menuMode));
+          var dr = pick(allowed(MENU.drink, menuMode));
+          var st = pick(MENU.staple);
+          $('menu-out').innerHTML =
+            '<div class="meal"><span class="mt">早餐</span><span class="md">' + esc(b.n) + '<small>' + esc(b.s) + '</small></span></div>' +
+            '<div class="meal"><span class="mt">午餐</span><span class="md">' + esc(lm.n) + ' + ' + esc(ls.n) + ' + ' + esc(sp.n) + '，主食 ' + esc(st) + '<small>' + esc(lm.s) + '；' + esc(sp.s) + '</small></span></div>' +
+            '<div class="meal"><span class="mt">晚餐</span><span class="md">' + esc(dn.n) + '<small>' + esc(dn.s) + '</small></span></div>' +
+            '<div class="meal"><span class="mt">茶饮</span><span class="md">' + esc(dr.n) + '<small>' + esc(dr.s) + '</small></span></div>';
+          $('menu-why').textContent = MODES[menuMode].why + MODES[menuMode].banText + '。';
+        }
+        var menuBtns = document.querySelectorAll('[data-mode]');
+        menuBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            menuMode = btn.getAttribute('data-mode');
+            menuBtns.forEach(function (x) { x.setAttribute('aria-selected', x === btn ? 'true' : 'false'); });
+            renderMenu();
+          });
+        });
+        var mg = $('menu-gen'); if (mg) mg.addEventListener('click', renderMenu);
+        if ($('menu-out')) renderMenu();
+
+        /* ================= 智能一周锻炼计划 ================= */
+        var PLAN = {
+          li: [
+            ['快走 40 分钟', '慢跑 + 快走交替 30 分钟'],
+            ['瑜伽 30 分钟', '八段锦 2 遍 + 拉伸'],
+            ['游泳 45 分钟', '快走 40 分钟'],
+            ['弹力带力量 25 分钟', '自重训练（深蹲、靠墙俯卧撑）20 分钟'],
+            ['快走 35 分钟', '骑行 40 分钟'],
+            ['公园散步 60 分钟', '游泳 40 分钟'],
+            ['休息 · 颈腰拉伸 10 分钟', '轻松散步 20 分钟']
+          ],
+          hu: [
+            ['快走 30 分钟（平路）', '骑行 30 分钟（低阻力）'],
+            ['饭后散步 30 分钟', '快走 25 分钟'],
+            ['游泳 30 分钟', '骑行 35 分钟'],
+            ['轻量自重 15 分钟（避跳跃）', '快走 30 分钟'],
+            ['快走 30 分钟', '游泳 30 分钟'],
+            ['户外慢走 45 分钟', '骑行 40 分钟'],
+            ['休息 · 踝泵与拉伸', '轻松散步 20 分钟']
+          ],
+          together: ['晚饭后一起散步 30 分钟', '视频连线一起走 30 分钟', '—', '晚饭后一起散步 30 分钟', '—', '一起去公园走一圈', '—']
+        };
+        var DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+        function renderPlan() {
+          var rows = DAYS.map(function (d, i) {
+            return '<tr><td class="head-cell">' + d + '</td><td data-k="李红军">' + esc(pick(PLAN.li[i])) + '</td><td data-k="胡琨耀">' + esc(pick(PLAN.hu[i])) + '</td><td data-k="一起">' + esc(PLAN.together[i]) + '</td></tr>';
+          }).join('');
+          $('plan-body').innerHTML = rows;
+          $('plan-note').textContent = '本周合计：李红军有氧约 150 分钟 + 力量 1–2 次；胡琨耀全程低冲击，尿酸高或脚踝不适的日子自动降为散步，运动后补水 300–500 mL。';
+        }
+        var pg = $('plan-gen'); if (pg) pg.addEventListener('click', renderPlan);
+        if ($('plan-body')) renderPlan();
+
+        /* ================= 全站搜索 ================= */
+        var INDEX = [
+          { t: '智能健康洞察', w: '首页', view: 'home', anchor: 'smart-insights', k: '洞察 异常 趋势 变差 变好 对比 智能 zhineng' },
+          { t: '智能行动清单', w: '首页', view: 'home', anchor: 'smart-actions', k: '行动 清单 逾期 立即 本周 本月 待办' },
+          { t: '智能提醒', w: '首页', view: 'home', anchor: 'smart-reminders', k: '提醒 复查 生日 疫苗 久坐 排序 紧急' },
+          { t: '今日智能简报', w: '首页', view: 'home', anchor: 'h-brief', k: '简报 今日 汇总' },
+          { t: '两人健康速览', w: '首页', view: 'home', anchor: 'h-snap', k: '速览 概览 bmi 体重' },
+          { t: '健康档案 · 李红军', w: '健康档案', view: 'health', person: 'li', k: '李红军 木子 甲状腺 抗体 tpo 血沉 乳腺 体检 报告' },
+          { t: '健康档案 · 胡琨耀', w: '健康档案', view: 'health', person: 'hu', k: '胡琨耀 老胡 尿酸 血脂 甘油三酯 胆固醇 颈动脉 肠镜 息肉 趋势图' },
+          { t: '家庭药箱与过敏总表', w: '健康档案', view: 'health', anchor: 'h-med', k: '药箱 过敏 枇杷 猫 海鲜 牛肉 常备药' },
+          { t: '年龄健康日历 · 筛查与疫苗', w: '健康日历', view: 'calendar', k: '日历 筛查 疫苗 体检 宫颈 hpv 乳腺 psa 流感 带状疱疹' },
+          { t: '为你们挑的健康文章', w: '健康日历', view: 'calendar', anchor: 'h-articles', k: '文章 科普 桥本 尿酸 甘油三酯 阅读' },
+          { t: '餐桌要点与中医食养', w: '饮食锻炼', view: 'food', k: '饮食 食养 中医 忌口 嘌呤 碘 餐桌 应季' },
+          { t: '智能一日菜单', w: '饮食锻炼', view: 'food', anchor: 'smart-menu', k: '菜单 三餐 生成 今天吃什么 早餐 午餐 晚餐' },
+          { t: '智能一周锻炼计划', w: '饮食锻炼', view: 'food', anchor: 'smart-plan', k: '锻炼 运动 计划 一周 快走 游泳 力量' },
+          { t: '工作日常 · 久坐护眼与睡眠', w: '工作日常', view: 'work', k: '工作 久坐 颈椎 护眼 睡眠 情绪 专注 节奏' },
+          { t: '家人亲友与生日提醒', w: '家人亲友', view: 'family', k: '生日 爸爸 妈妈 弟弟 弟媳 闺蜜 家人 亲友' },
+          { t: '时光回忆 · 爱情里程碑', w: '时光回忆', view: 'memory', k: '回忆 里程碑 2012 手抓饼 福永 长沙 故事 老李' },
+          { t: '照片墙', w: '时光回忆', view: 'memory', anchor: 'h-wall', k: '照片 相册 图片 墙' },
+          { t: '目标与习惯', w: '目标习惯', view: 'goals', k: '目标 习惯 减重 进度 尿酸 抗体' }
+        ];
+        var sInput = $('site-search'), sBox = $('search-results');
+        function goResult(r) {
+          var navBtn = document.querySelector('.nav [data-view="' + r.view + '"]');
+          if (navBtn) navBtn.click();
+          if (r.person) {
+            var pBtn = document.querySelector('.switcher [data-person="' + r.person + '"]');
+            if (pBtn) pBtn.click();
+          }
+          sBox.classList.remove('open');
+          sInput.value = '';
+          if (r.anchor) {
+            setTimeout(function () {
+              var el = $(r.anchor);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+          }
+        }
+        function renderSearch() {
+          var q = sInput.value.trim().toLowerCase();
+          if (!q) { sBox.classList.remove('open'); sBox.innerHTML = ''; return; }
+          var hits = INDEX.filter(function (r) {
+            return (r.t + ' ' + r.w + ' ' + r.k).toLowerCase().indexOf(q) >= 0;
+          }).slice(0, 8);
+          if (!hits.length) {
+            sBox.innerHTML = '<div class="none">没找到「' + esc(sInput.value.trim()) + '」，试试：尿酸、菜单、生日、疫苗</div>';
+          } else {
+            sBox.innerHTML = hits.map(function (r, i) {
+              return '<button type="button" role="option" data-hit="' + i + '"><span>' + esc(r.t) + '</span><span class="where">' + esc(r.w) + '</span></button>';
+            }).join('');
+            sBox.querySelectorAll('[data-hit]').forEach(function (b) {
+              b.addEventListener('click', function () { goResult(hits[Number(b.getAttribute('data-hit'))]); });
+            });
+          }
+          sBox.classList.add('open');
+        }
+        if (sInput && sBox) {
+          sInput.addEventListener('input', renderSearch);
+          sInput.addEventListener('focus', renderSearch);
+          sInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              var first = sBox.querySelector('[data-hit]');
+              if (first) first.click();
+            }
+            if (e.key === 'Escape') sBox.classList.remove('open');
+          });
+          document.addEventListener('click', function (e) {
+            if (!sBox.contains(e.target) && e.target !== sInput) sBox.classList.remove('open');
+          });
+        }
       })();
     </script>
   </body>
