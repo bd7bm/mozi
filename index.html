@@ -565,6 +565,33 @@
       .gate-form button:hover { background: var(--plum-deep); }
       .gate-err { color: var(--bad); background: var(--bad-tint); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 2px 0 0; }
       .gate-note { color: var(--ink-3); font-size: 12.5px; margin: 18px 0 0; }
+      /* face / fingerprint unlock (WebAuthn platform authenticator) */
+      .gate-face-btn {
+        width: 100%; display: flex; align-items: center; justify-content: center; gap: 11px;
+        font: inherit; font-size: 17.5px; font-weight: 700; letter-spacing: .06em;
+        padding: 14px 16px; min-height: 56px; border: none; border-radius: 12px;
+        background: var(--pine-deep); color: #f8f2e4; cursor: pointer;
+      }
+      .gate-face-btn:hover { filter: brightness(1.1); }
+      .gate-face-btn:disabled { opacity: .6; cursor: wait; }
+      .gate-face-btn svg { width: 27px; height: 27px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      @media (prefers-color-scheme: dark) { .gate-face-btn { background: var(--pine); color: #12241a; } }
+      .gate-face-hint { color: var(--ink-2); font-size: 13.5px; margin: 9px 0 0; line-height: 1.55; }
+      .gate-or { display: flex; align-items: center; gap: 12px; margin: 20px 0 18px; color: var(--ink-3); font-size: 13px; }
+      .gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .gate-bind { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 18px; }
+      .gate-bind-btn {
+        width: 100%; font: inherit; font-size: 15.5px; font-weight: 700;
+        padding: 12px 14px; min-height: 50px; border-radius: 10px; cursor: pointer;
+        background: var(--surface); color: var(--pine-text); border: 1.5px solid var(--pine);
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+      }
+      .gate-bind-btn:hover { background: var(--pine-tint); }
+      .gate-bind-btn:disabled { opacity: .6; cursor: wait; }
+      .gate-bind-btn svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .gate-bind-hint { color: var(--ink-2); font-size: 13.5px; margin: 9px 0 0; line-height: 1.55; }
+      .gate-unbind { appearance: none; background: none; border: none; font: inherit; font-size: 13px; color: var(--ink-3); text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 32px; margin-top: 8px; }
+      .gate-face-note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.6; }
       .fam dl { margin: 0; }
       .fam .frow { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; line-height: 1.6; }
       .fam .frow:last-child { border-bottom: 0; }
@@ -644,14 +671,33 @@
           </g>
         </svg>
         <h1 class="serif" id="gate-title">木子时光</h1>
-        <p class="gate-sub">这里收着木子的日子，只给自己人看。<br />请输入密码打开。</p>
+        <p class="gate-sub">这里收着木子的日子，只给自己人看。<br />用人脸，或者输入密码打开。</p>
+        <div id="gate-face" hidden>
+          <button type="button" class="gate-face-btn" id="gate-face-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10.2v1.3M15 10.2v1.3M12 9.8v3l-1 1.2M9.8 16.2c.7.5 1.4.7 2.2.7s1.5-.2 2.2-.7"/></svg>
+            用人脸解锁
+          </button>
+          <p class="gate-face-hint">看一眼手机就能进，不用输密码。</p>
+          <div class="gate-or" aria-hidden="true"><span>或用密码</span></div>
+        </div>
         <form class="gate-form" id="gate-form" autocomplete="off">
           <label for="gate-pw">密码</label>
           <input type="password" id="gate-pw" name="gate-pw" autocomplete="current-password" placeholder="请输入密码" />
           <p class="gate-err" id="gate-err" hidden></p>
           <button type="submit">打 开</button>
         </form>
-        <p class="gate-note">验证通过后，本次打开期间不用再输。</p>
+        <div class="gate-bind" id="gate-bind" hidden>
+          <button type="button" class="gate-bind-btn" id="gate-bind-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10.2v1.3M15 10.2v1.3M12 9.8v3l-1 1.2M9.8 16.2c.7.5 1.4.7 2.2.7s1.5-.2 2.2-.7"/></svg>
+            绑定本机人脸解锁
+          </button>
+          <p class="gate-bind-hint">先在上面输入密码，再点这里绑定这台手机；以后打开网站，刷脸就能进。</p>
+        </div>
+        <div id="gate-bound" hidden>
+          <button type="button" class="gate-unbind" id="gate-unbind-btn">这台手机已绑定人脸 · 取消绑定</button>
+        </div>
+        <p class="gate-face-note" id="gate-face-unsupported" hidden>这台设备不支持人脸解锁，用密码打开就好。</p>
+        <p class="gate-note">验证通过后，本次打开期间不用再输。人脸信息只存在这台手机里，不会上传；换手机后重新绑定即可，密码一直能用。</p>
       </div>
     </div>
     <script>
@@ -671,37 +717,177 @@
         var err = document.getElementById('gate-err');
         function showErr(msg) {
           if (err) { err.textContent = msg; err.hidden = false; }
-          if (input) { input.value = ''; input.focus(); }
+        }
+        function hideErr() { if (err) { err.hidden = true; } }
+        function hexToBytes(h) {
+          var a = new Uint8Array(h.length / 2);
+          for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
+          return a;
+        }
+        function verifyPassword(val) {
+          if (!(window.crypto && crypto.subtle && crypto.subtle.importKey && crypto.subtle.deriveBits && window.TextEncoder)) {
+            return Promise.reject(new Error('unsupported'));
+          }
+          return crypto.subtle.importKey('raw', new TextEncoder().encode(val), 'PBKDF2', false, ['deriveBits']).then(function (key) {
+            return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(SALT), iterations: ITER, hash: 'SHA-256' }, key, 256);
+          }).then(function (bits) {
+            var h = Array.prototype.map.call(new Uint8Array(bits), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+            return h === VERIFIER;
+          });
+        }
+        function openSite() {
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          unlock();
         }
         if (input) input.focus();
         if (form) form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           var val = input ? input.value : '';
-          if (!val) { showErr('先输入密码，再点打开。'); return; }
-          if (!(window.crypto && crypto.subtle && crypto.subtle.importKey && crypto.subtle.deriveBits && window.TextEncoder)) {
-            showErr('当前浏览器不支持安全校验，请换个浏览器打开。');
-            return;
-          }
-          var btn = form.querySelector('button');
+          if (!val) { showErr('先输入密码，再点打开。'); if (input) input.focus(); return; }
+          var btn = form.querySelector('button[type="submit"]');
           if (btn) { btn.disabled = true; btn.textContent = '验证中…'; }
           function done() { if (btn) { btn.disabled = false; btn.textContent = '打 开'; } }
-          function hexToBytes(h) {
-            var a = new Uint8Array(h.length / 2);
-            for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
-            return a;
-          }
-          crypto.subtle.importKey('raw', new TextEncoder().encode(val), 'PBKDF2', false, ['deriveBits']).then(function (key) {
-            return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(SALT), iterations: ITER, hash: 'SHA-256' }, key, 256);
-          }).then(function (bits) {
-            var h = Array.prototype.map.call(new Uint8Array(bits), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+          verifyPassword(val).then(function (ok) {
             done();
-            if (h === VERIFIER) {
-              try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-              unlock();
-            } else {
-              showErr('密码不对，请再试一次。');
-            }
+            if (ok) { hideErr(); openSite(); }
+            else { showErr('密码不对，请再试一次。'); if (input) { input.value = ''; input.focus(); } }
           }, function () { done(); showErr('校验时出了点问题，请再试一次。'); });
+        });
+
+        /* ---------- face / fingerprint unlock: WebAuthn platform authenticator ---------- */
+        var FACE_KEY = 'mozi-face-cred';
+        var faceBox = document.getElementById('gate-face');
+        var faceBtn = document.getElementById('gate-face-btn');
+        var bindBox = document.getElementById('gate-bind');
+        var bindBtn = document.getElementById('gate-bind-btn');
+        var boundBox = document.getElementById('gate-bound');
+        var unbindBtn = document.getElementById('gate-unbind-btn');
+        var unsupNote = document.getElementById('gate-face-unsupported');
+        function b64urlEncode(buf) {
+          var bytes = new Uint8Array(buf), s = '';
+          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+          return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function b64urlDecode(str) {
+          var s = str.replace(/-/g, '+').replace(/_/g, '/');
+          while (s.length % 4) s += '=';
+          var bin = atob(s), out = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+        function loadFaceCred() {
+          try { var v = localStorage.getItem(FACE_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+        }
+        function saveFaceCred(rec) {
+          try { localStorage.setItem(FACE_KEY, JSON.stringify(rec)); } catch (e) {}
+        }
+        function clearFaceCred() {
+          try { localStorage.removeItem(FACE_KEY); } catch (e) {}
+        }
+        function refreshFaceUI() {
+          var cred = loadFaceCred();
+          if (faceBox) faceBox.hidden = !cred;
+          if (bindBox) bindBox.hidden = !!cred;
+          if (boundBox) boundBox.hidden = !cred;
+        }
+        var waSupported = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get && window.isSecureContext);
+        if (!waSupported) {
+          if (unsupNote) unsupNote.hidden = false;
+        } else if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
+          PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function (avail) {
+            if (avail) { refreshFaceUI(); }
+            else if (unsupNote) { unsupNote.hidden = false; }
+          }, function () { if (unsupNote) unsupNote.hidden = false; });
+        } else {
+          refreshFaceUI();
+        }
+        if (faceBtn) faceBtn.addEventListener('click', function () {
+          var cred = loadFaceCred();
+          if (!cred || !cred.id) { showErr('这台手机的人脸绑定不见了，请用密码打开后重新绑定。'); refreshFaceUI(); return; }
+          hideErr();
+          faceBtn.disabled = true;
+          var label = faceBtn.lastChild;
+          if (label) label.textContent = ' 请看手机… ';
+          var challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          navigator.credentials.get({
+            publicKey: {
+              challenge: challenge,
+              timeout: 60000,
+              userVerification: 'required',
+              allowCredentials: [{ type: 'public-key', id: b64urlDecode(cred.id) }]
+            }
+          }).then(function () {
+            openSite();
+          }, function () {
+            faceBtn.disabled = false;
+            if (label) label.textContent = ' 用人脸解锁 ';
+            showErr('人脸没通过，或者取消了。用密码打开也一样。');
+          });
+        });
+        if (bindBtn) bindBtn.addEventListener('click', function () {
+          var val = input ? input.value : '';
+          if (!val) { showErr('先在上面输入密码，再点绑定人脸。'); if (input) input.focus(); return; }
+          hideErr();
+          bindBtn.disabled = true;
+          bindBtn.lastChild.textContent = ' 先验证密码… ';
+          verifyPassword(val).then(function (ok) {
+            if (!ok) {
+              bindBtn.disabled = false;
+              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
+              showErr('密码不对，先输对密码才能绑定人脸。');
+              if (input) { input.value = ''; input.focus(); }
+              return;
+            }
+            bindBtn.lastChild.textContent = ' 请看手机，绑定中… ';
+            var challenge = new Uint8Array(32);
+            crypto.getRandomValues(challenge);
+            var userId = new Uint8Array(16);
+            crypto.getRandomValues(userId);
+            var createOpts = {
+              publicKey: {
+                challenge: challenge,
+                rp: { name: '木子时光' },
+                user: { id: userId, name: 'mozi', displayName: '木子时光' },
+                pubKeyCredParams: [
+                  { type: 'public-key', alg: -7 },
+                  { type: 'public-key', alg: -257 }
+                ],
+                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+                timeout: 60000,
+                attestation: 'none'
+              }
+            };
+            if (window.location && location.hostname) createOpts.publicKey.rp.id = location.hostname;
+            var existing = loadFaceCred();
+            if (existing && existing.id) {
+              createOpts.publicKey.excludeCredentials = [{ type: 'public-key', id: b64urlDecode(existing.id) }];
+            }
+            navigator.credentials.create(createOpts).then(function (cred) {
+              bindBtn.disabled = false;
+              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
+              if (cred && cred.rawId) {
+                saveFaceCred({ id: b64urlEncode(cred.rawId) });
+                if (input) input.value = '';
+                openSite();
+              } else {
+                showErr('绑定没成功，请再试一次，或者直接用密码打开。');
+              }
+            }, function () {
+              bindBtn.disabled = false;
+              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
+              showErr('绑定没完成（可能取消了）。密码已经对了，点「打开」就能进。');
+            });
+          }, function () {
+            bindBtn.disabled = false;
+            bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
+            showErr('校验时出了点问题，请再试一次。');
+          });
+        });
+        if (unbindBtn) unbindBtn.addEventListener('click', function () {
+          clearFaceCred();
+          refreshFaceUI();
+          showErr('已取消这台手机的人脸绑定，下次请用密码打开。');
         });
       })();
     </script>
