@@ -611,6 +611,46 @@
       .pdot.on { background: #3d9d63; box-shadow: 0 0 0 3px rgba(61, 157, 99, .18); }
       .whoami-logout { font: inherit; font-size: 13px; padding: 6px 12px; min-height: 34px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
       .whoami-logout:hover { color: var(--ink); border-color: var(--pine); }
+      .whoami-partner[data-goto] { cursor: pointer; }
+      .whoami-partner[data-goto]:hover { color: var(--pine-text); }
+      .unread-badge { background: #c62f3b; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; min-width: 19px; height: 19px; display: inline-grid; place-items: center; padding: 0 5px; line-height: 1; vertical-align: 2px; margin-left: 2px; }
+      .unread-badge[hidden] { display: none; }
+      .nav .unread-badge { margin-left: 6px; vertical-align: 1px; }
+
+      /* ---------- 对方那边 · 大事提醒 ---------- */
+      .alert-banner { background: #a32b1f; color: #fff8ec; border-radius: 14px; padding: 14px 20px; margin-bottom: 22px; font-size: 15.5px; line-height: 1.6; box-shadow: var(--shadow-soft); }
+      .alert-banner[hidden] { display: none; }
+      .alert-banner b { font-weight: 700; }
+      .alert-banner a { color: #ffe1b8; text-decoration: underline; text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { .alert-banner { background: #7c2d20; color: #ffe9dd; } }
+      .alert-card h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .alert-card h3 .who { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+      .alert-list { list-style: none; margin: 6px 0 0; padding: 0; }
+      .alert-list li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+      .alert-list li:last-child { border-bottom: 0; }
+      .al-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 8px; background: #b9b0a2; }
+      .al-dot.bad { background: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, .16); }
+      .al-dot.warn { background: #d99a26; box-shadow: 0 0 0 3px rgba(217, 154, 38, .16); }
+      .al-dot.info { background: var(--pine); }
+      .al-body { min-width: 0; }
+      .al-title { font-weight: 600; font-size: 15px; line-height: 1.55; }
+      .al-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+      .al-title a:hover { color: var(--pine-text); }
+      .al-meta { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; }
+      .al-none { color: var(--ink-2); font-size: 14.5px; padding: 8px 0 2px; }
+      .al-src { font-size: 12.5px; color: var(--ink-3); margin-top: 12px; line-height: 1.6; }
+
+      /* ---------- 双人聊天 ---------- */
+      .chat-msgs { max-height: 52vh; min-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 6px 2px 10px; }
+      .chat-row { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+      .chat-row.me { align-items: flex-end; }
+      .chat-who { font-size: 12px; color: var(--ink-3); margin: 0 2px 3px; }
+      .chat-bub { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+      .chat-row.me .chat-bub { background: var(--pine-tint); border-color: color-mix(in srgb, var(--pine) 35%, var(--line)); border-bottom-left-radius: 16px; border-bottom-right-radius: 6px; }
+      .chat-form { display: flex; gap: 10px; margin-top: 12px; }
+      .chat-form .tinput { flex: 1; min-width: 0; }
+      .chat-form .btn { flex: none; }
+      @media (max-width: 620px) { .chat-bub { max-width: 88%; } .chat-msgs { max-height: 56vh; } }
       @media (max-width: 560px) {
         .topbar-in { flex-wrap: wrap; row-gap: 6px; }
         .navwrap { top: 108px; }
@@ -1168,7 +1208,7 @@
         </div>
         <div class="whoami" id="whoami" hidden>
           <span class="whoami-me">登录：<b id="whoami-name"></b></span>
-          <span class="whoami-partner" id="whoami-partner"></span>
+          <span class="whoami-partner" id="whoami-partner" data-goto="chat" title="点一下，和对方聊天"></span><span class="unread-badge" id="chat-badge" hidden></span>
           <button type="button" class="whoami-logout" id="whoami-logout">退出</button>
         </div>
         <div class="topbar-date"><b>2026年11月30日</b>星期一 · 深圳</div>
@@ -1186,6 +1226,7 @@
         <button role="tab" data-view="family" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
         <button role="tab" data-view="memory" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>时光回忆</button>
         <button role="tab" data-view="together" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>双人时光</button>
+        <button role="tab" data-view="chat" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天<span class="unread-badge" id="chat-badge-nav" hidden></span></button>
         <button role="tab" data-view="goals" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>目标习惯</button>
         <button role="tab" data-view="cloud" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg></span>云端后台</button>
         <div class="searchbox">
@@ -1198,6 +1239,7 @@
     <main>
       <!-- ======================= 首页 ======================= -->
       <div class="view active" id="view-home">
+        <div class="alert-banner" id="alert-banner" role="alert" hidden></div>
         <div class="hero">
           <div class="hero-text">
             <svg class="hero-sprig" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
@@ -1266,6 +1308,24 @@
               <p class="cp-time" id="home-clock-la">--:--:--</p>
               <p class="cp-date" id="home-clock-la-d">—</p>
               <p class="cp-wx">天气：待同步（暂未接入真实天气数据）</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="cityalerts" aria-labelledby="h-alerts" style="margin-top:36px">
+          <div class="sec-head"><h2 id="h-alerts">对方那边 · 大事提醒</h2><span class="en">Alerts From Their City</span>
+            <p>两个人互相看对方城市的大事，打开页面自动抓取，不用谁手动维护：官方天气预警、附近地震、重大灾害事件和当地新闻都来自下面的公开数据源，抓不到就如实显示「暂无」，不编造。有红色大事时，首页最上方会先亮起横幅。<button class="btn ghost" type="button" id="alert-refresh" style="min-height:40px;padding:7px 18px;margin-left:10px">重新抓取</button></p>
+          </div>
+          <div class="grid c2">
+            <div class="card alert-card">
+              <h3>深圳 <span class="who">李红军在这边</span></h3>
+              <ul class="alert-list" id="alert-list-sz"><li class="al-none">正在抓取深圳那边的公开数据…</li></ul>
+              <p class="al-src" id="alert-meta-sz"></p>
+            </div>
+            <div class="card alert-card">
+              <h3>洛杉矶 · 圣盖博 <span class="who">胡琨耀在这边</span></h3>
+              <ul class="alert-list" id="alert-list-la"><li class="al-none">正在抓取洛杉矶那边的公开数据…</li></ul>
+              <p class="al-src" id="alert-meta-la"></p>
             </div>
           </div>
         </section>
@@ -3480,6 +3540,22 @@
       </div>
 
       <!-- ======================= 目标习惯 ======================= -->
+      <div class="view" id="view-chat">
+        <section class="block" aria-labelledby="h-chat" style="margin-top:8px">
+          <div class="sec-head"><h2 id="h-chat">双人聊天</h2><span class="en">Just the Two of Us</span>
+            <p id="chat-sub">只有你们两个人。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。</p>
+          </div>
+          <div class="card">
+            <div class="chat-msgs" id="chat-msgs"><p class="al-none" id="chat-empty">正在加载消息…</p></div>
+            <form class="chat-form" id="chat-form">
+              <input class="tinput" id="chat-input" type="text" maxlength="500" placeholder="写句话发给对方…" autocomplete="off" aria-label="消息内容" />
+              <button class="btn" type="submit" id="chat-send">发送</button>
+            </form>
+            <p class="fineprint" id="chat-msg" style="margin-top:8px"></p>
+          </div>
+        </section>
+      </div>
+
       <div class="view" id="view-goals">
         <div class="sec-head"><h2>目标与习惯</h2><span class="en">Goals &amp; Habits</span>
           <p>目标不从口号来，从指标来。每一条都对着两人的检查结果，复查一次，更新一次。</p>
@@ -3628,7 +3704,7 @@
         <section class="block" style="margin-top:28px">
           <div class="card">
             <h3>第一次使用：先在 Supabase 里建表（只需做一次）</h3>
-            <p>打开 <a href="https://supabase.com/dashboard/project/ffhqqcsqffisrbbphqdr" target="_blank" rel="noopener">Supabase 项目后台</a> → 左侧 SQL Editor → New query → 把下面整段 SQL 粘进去 → Run。建好三张空表并开启 RLS：只有登录用户能读写，匿名访问一律拒绝，健康数据不对公开网络开放。表里不预填任何真实数据。</p>
+            <p>打开 <a href="https://supabase.com/dashboard/project/ffhqqcsqffisrbbphqdr" target="_blank" rel="noopener">Supabase 项目后台</a> → 左侧 SQL Editor → New query → 把下面整段 SQL 粘进去 → Run。建好四张空表并开启 RLS（日志、指标、花园事件、双人聊天）：只有登录用户能读写，匿名访问一律拒绝，健康数据不对公开网络开放。表里不预填任何真实数据。之前已经建过前三张表的，只跑 SQL 里「双人聊天」那一段就能补上聊天表。</p>
             <div class="gen-row">
               <button class="btn ghost" type="button" id="cl-copy-sql">复制建表 SQL</button>
               <span class="fineprint" id="cl-copy-msg"></span>
@@ -3690,7 +3766,29 @@ create policy "auth delete health_metrics" on public.health_metrics   for delete
 create policy "auth read garden_events"   on public.garden_events   for select to authenticated using (true);
 create policy "auth write garden_events"  on public.garden_events   for insert to authenticated with check (true);
 create policy "auth update garden_events" on public.garden_events   for update to authenticated using (true) with check (true);
-create policy "auth delete garden_events" on public.garden_events   for delete to authenticated using (true);</pre>
+create policy "auth delete garden_events" on public.garden_events   for delete to authenticated using (true);
+
+-- 双人聊天：后加的表；如果之前已经跑过上面的 SQL，只跑这一段即可
+create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete set null,
+  sender text not null check (sender in ('李红军','胡琨耀')),
+  content text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.messages enable row level security;
+
+create policy "auth read messages"   on public.messages for select to authenticated using (true);
+create policy "auth write messages"  on public.messages for insert to authenticated with check (true);
+create policy "auth update messages" on public.messages for update to authenticated using (true) with check (true);
+create policy "auth delete messages" on public.messages for delete to authenticated using (true);
+
+-- 让聊天能实时推送（已添加过会报错，忽略即可）
+do $$ begin
+  alter publication supabase_realtime add table public.messages;
+exception when duplicate_object then null;
+end $$;</pre>
             <p class="fineprint" style="margin-top:10px">连接信息：Project URL 为 ffhqqcsqffisrbbphqdr.supabase.co，前端用的是可公开的 publishable key；真正的权限由上面的 RLS 把守——没登录，连读都读不到。</p>
           </div>
         </section>
@@ -4191,6 +4289,8 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
           { t: '手表数据 · 心率与睡眠', w: '首页', view: 'home', anchor: 'watch-data', k: '手表 华为 心率 睡眠 apple 健康 同步 shoubiao' },
           { t: '今日状态分', w: '首页', view: 'home', anchor: 'watch-data', k: '状态分 今日 睡眠 活动 心情 身体 评分' },
           { t: '双城此刻 · 首页深圳洛杉矶时钟', w: '首页', view: 'home', anchor: 'citystrip', k: '双城 深圳 洛杉矶 时钟 时间 日期 天气 待同步 首页顶部' },
+          { t: '对方那边 · 大事提醒 地震 天气预警 新闻', w: '首页', view: 'home', anchor: 'cityalerts', k: '大事提醒 对方那边 地震 台风 暴雨 高温 预警 洛杉矶 深圳 新闻 灾害 USGS 气象局' },
+          { t: '双人聊天 · 给对方发消息', w: '双人聊天', view: 'chat', k: '聊天 发消息 留言 说话 未读 对方 私聊' },
           { t: '当前状态（推测）· 手表判断', w: '首页', view: 'home', anchor: 'watch-data', k: '当前状态 推测 睡觉 跑单 运动 刚起床 夜里醒着 手表 判断 依据' },
           { t: '三角梅养成 · 浇水施肥', w: '首页', view: 'home', anchor: 'plant', k: '三角梅 养成 浇水 施肥 健康值 枯萎 复活 花株 打卡' },
           { t: '置顶关注指标 · 复查倒计时', w: '首页', view: 'home', anchor: 'pinned', k: '置顶 指标 倒计时 复查 迷你趋势 尿酸 抗体' },
@@ -6163,6 +6263,479 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sql).then(done, function () { $('cl-copy-msg').textContent = '复制失败，长按/选中下方 SQL 手动复制。'; });
           else $('cl-copy-msg').textContent = '请选中下方 SQL 手动复制。';
         });
+      })();
+    </script>
+
+    <script>
+      /* =====================================================================
+         对方那边 · 大事提醒 + 双人聊天（后加模块）
+         大事提醒：打开页面自动抓公开数据——USGS 地震台网、NWS 美国国家
+         气象局官方预警、Open-Meteo 气象数据（深圳侧据此判断暴雨/高温/
+         大风/雷暴，并如实标注非官方预警）、GDACS 全球灾害预警。抓不到
+         就如实显示「暂无」，不编造。有红色大事时首页顶部亮横幅。
+         双人聊天：消息存 Supabase messages 表，Realtime 实时推送，
+         发送者由登录账号自动带入；未读数只存本机（看过即清零）。
+         ===================================================================== */
+      (function () {
+        'use strict';
+        function $(id) { return document.getElementById(id); }
+        function sb() { return window.__moziSB || null; }
+        function me() { try { return window.moziWhoami ? window.moziWhoami() : null; } catch (e) { return null; } }
+        function partnerOf(name) { return name === '李红军' ? '胡琨耀' : name === '胡琨耀' ? '李红军' : null; }
+        function fetchTO(url, ms) {
+          var ctrl = ('AbortController' in window) ? new AbortController() : null;
+          var t = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 12000) : null;
+          return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+            if (t) clearTimeout(t);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r;
+          }, function (e) { if (t) clearTimeout(t); throw e; });
+        }
+        function fetchJSON(url, ms) { return fetchTO(url, ms).then(function (r) { return r.json(); }); }
+        function havKm(a, b, c, d) {
+          var R = 6371, p = Math.PI / 180;
+          var x = Math.pow(Math.sin((c - a) * p / 2), 2) + Math.cos(a * p) * Math.cos(c * p) * Math.pow(Math.sin((d - b) * p / 2), 2);
+          return Math.round(2 * R * Math.asin(Math.sqrt(x)));
+        }
+        function fmtT(ts, tz) {
+          try { return new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)); }
+          catch (e) { return new Date(ts).toLocaleString('zh-CN'); }
+        }
+        function fmtLocal(ts) {
+          try { return new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)); }
+          catch (e) { return new Date(ts).toLocaleString('zh-CN'); }
+        }
+        function fmtDay(ts, tz) {
+          try { return new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: 'numeric', day: 'numeric', weekday: 'short' }).format(new Date(ts)); }
+          catch (e) { return ''; }
+        }
+
+        var CITIES = {
+          sz: { city: '深圳', person: '李红军', lat: 22.55, lon: 114.06, tz: 'Asia/Shanghai' },
+          la: { city: '洛杉矶', person: '胡琨耀', lat: 34.05, lon: -118.24, tz: 'America/Los_Angeles' }
+        };
+
+        /* ---------------- 大事提醒：数据抓取 ---------------- */
+        var alertData = { sz: [], la: [] };
+        var alertFail = { sz: [], la: [] };
+        var alertFetchedAt = 0;
+
+        function loadQuakes() {
+          var out = { sz: [], la: [] };
+          var since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+          function circle(k) {
+            var c = CITIES[k];
+            var url = 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=' + since + '&latitude=' + c.lat + '&longitude=' + c.lon + '&maxradiuskm=300&minmagnitude=3&orderby=time';
+            return fetchJSON(url, 15000).then(function (g) {
+              (g.features || []).forEach(function (f) {
+                var p = f.properties || {}, co = (f.geometry && f.geometry.coordinates) || [];
+                var d = co.length >= 2 ? havKm(c.lat, c.lon, co[1], co[0]) : 300;
+                out[k].push({
+                  lv: (p.mag || 0) >= 5 ? 'bad' : (p.mag || 0) >= 4 ? 'warn' : 'info',
+                  title: '地震 ' + (p.mag != null ? p.mag.toFixed(1) : '—') + ' 级 · ' + (p.place || ''),
+                  meta: fmtT(p.time, c.tz) + '（当地）· 距' + c.city + '约 ' + d + ' 公里' + (co[2] != null ? ' · 深度 ' + Math.round(co[2]) + ' 公里' : ''),
+                  url: p.url || '', src: 'USGS 美国地质调查局地震台网', ts: p.time || 0
+                });
+              });
+            });
+          }
+          var big = fetchJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', 15000).then(function (g) {
+            (g.features || []).forEach(function (f) {
+              var p = f.properties || {}, co = (f.geometry && f.geometry.coordinates) || [];
+              if (co.length < 2) return;
+              ['sz', 'la'].forEach(function (k) {
+                var c = CITIES[k], d = havKm(c.lat, c.lon, co[1], co[0]);
+                if (d > 2000 || d <= 300) return;
+                out[k].push({
+                  lv: (p.mag || 0) >= 6 ? 'bad' : 'warn',
+                  title: '区域大震 ' + (p.mag != null ? p.mag.toFixed(1) : '—') + ' 级 · ' + (p.place || ''),
+                  meta: fmtT(p.time, c.tz) + '（当地）· 距' + c.city + '约 ' + d + ' 公里',
+                  url: p.url || '', src: 'USGS 美国地质调查局地震台网', ts: p.time || 0
+                });
+              });
+            });
+          });
+          return Promise.all([circle('sz'), circle('la'), big]).then(function () { return out; });
+        }
+
+        function loadNWS() {
+          return fetchJSON('https://api.weather.gov/alerts/active?point=34.096,-118.106', 12000).then(function (g) {
+            return (g.features || []).map(function (f) {
+              var p = f.properties || {};
+              var sev = (p.severity || '').toLowerCase();
+              return {
+                lv: (sev === 'extreme' || sev === 'severe') ? 'bad' : sev === 'moderate' ? 'warn' : 'info',
+                title: '官方天气预警 · ' + (p.event || '天气预警'),
+                meta: (p.headline || '') + '（生效至 ' + fmtT(p.ends || p.expires || p.onset, CITIES.la.tz) + ' 当地）',
+                url: 'https://forecast.weather.gov/MapClick.php?lat=34.096&lon=-118.106',
+                src: 'NWS 美国国家气象局', ts: Date.parse(p.onset || p.effective || '') || 0
+              };
+            });
+          });
+        }
+
+        function loadShenzhenWx() {
+          var url = 'https://api.open-meteo.com/v1/forecast?latitude=22.55&longitude=114.06&daily=temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,weather_code&forecast_days=3&timezone=Asia%2FShanghai';
+          return fetchJSON(url, 12000).then(function (g) {
+            var d = g.daily || {}, items = [];
+            (d.time || []).forEach(function (day, i) {
+              var rain = d.precipitation_sum ? d.precipitation_sum[i] : null;
+              var prob = d.precipitation_probability_max ? d.precipitation_probability_max[i] : null;
+              var tmax = d.temperature_2m_max ? d.temperature_2m_max[i] : null;
+              var gust = d.wind_gusts_10m_max ? d.wind_gusts_10m_max[i] : null;
+              var code = d.weather_code ? d.weather_code[i] : null;
+              var label = i === 0 ? '今天' : i === 1 ? '明天' : '后天';
+              var when = label + '（' + fmtDay(day + 'T12:00:00+08:00', 'Asia/Shanghai') + '）';
+              var ts = Date.parse(day + 'T00:00:00+08:00') || 0;
+              var src = 'Open-Meteo 气象数据（据此判断）';
+              if (rain != null && rain >= 50) items.push({ lv: rain >= 100 ? 'bad' : 'warn', title: when + (rain >= 100 ? '大暴雨' : '暴雨') + '提示：预计降水 ' + Math.round(rain) + ' 毫米', meta: '降雨概率最高 ' + (prob != null ? Math.round(prob) + '%' : '—') + ' · 按气象数据推算、非官方预警，出门前请再看深圳气象台发布', url: '', src: src, ts: ts });
+              else if (rain != null && rain >= 25) items.push({ lv: 'info', title: when + '有大雨：预计降水 ' + Math.round(rain) + ' 毫米', meta: '按气象数据推算、非官方预警', url: '', src: src, ts: ts });
+              if (tmax != null && tmax >= 35) items.push({ lv: tmax >= 37 ? 'bad' : 'warn', title: when + '高温：最高 ' + Math.round(tmax) + '°C', meta: '按气象数据推算、非官方预警；注意防暑补水', url: '', src: src, ts: ts });
+              if (gust != null && gust >= 62) items.push({ lv: gust >= 89 ? 'bad' : 'warn', title: when + '大风：阵风可达 ' + Math.round(gust) + ' km/h', meta: '按气象数据推算、非官方预警', url: '', src: src, ts: ts });
+              if (code === 95 || code === 96 || code === 99) items.push({ lv: 'warn', title: when + '有雷暴天气', meta: '按气象数据推算、非官方预警', url: '', src: src, ts: ts });
+            });
+            return items;
+          });
+        }
+
+        function gdacsFromXml(xmlText) {
+          var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          var items = doc.getElementsByTagName('item'), out = { sz: [], la: [] };
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            var tag = function (n) { var e = it.getElementsByTagName(n)[0]; return e ? (e.textContent || '') : ''; };
+            var lat = parseFloat(tag('geo:lat')), lon = parseFloat(tag('geo:long'));
+            if (isNaN(lat) || isNaN(lon)) continue;
+            var level = tag('gdacs:alertlevel');
+            var ts = Date.parse(tag('pubDate')) || 0;
+            ['sz', 'la'].forEach(function (k) {
+              var c = CITIES[k], d = havKm(c.lat, c.lon, lat, lon);
+              var keep = level === 'Red' ? d <= 1200 : level === 'Orange' ? d <= 1000 : d <= 400;
+              if (!keep) return;
+              out[k].push({
+                lv: level === 'Red' ? 'bad' : level === 'Orange' ? 'warn' : 'info',
+                title: tag('title'),
+                meta: fmtT(ts, c.tz) + '（当地）· 距' + c.city + '约 ' + d + ' 公里 · GDACS ' + level + ' 级灾害事件',
+                url: tag('link'), src: 'GDACS 全球灾害预警与协调系统', ts: ts
+              });
+            });
+          }
+          return out;
+        }
+        function loadGdacs() {
+          return fetchTO('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://www.gdacs.org/xml/rss.xml'), 20000)
+            .then(function (r) { return r.text(); })
+            .then(gdacsFromXml)
+            .catch(function () {
+              return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.gdacs.org/xml/rss.xml'), 20000).then(function (j) {
+                var out = { sz: [], la: [] };
+                (j.items || []).forEach(function (it) {
+                  var t = it.title || '', ts = Date.parse(it.pubDate) || 0;
+                  var lv = /^Red/.test(t) ? 'bad' : /^Orange/.test(t) ? 'warn' : 'info';
+                  if (/China/i.test(t)) out.sz.push({ lv: lv, title: t, meta: fmtT(ts, CITIES.sz.tz) + '（深圳当地）· 按标题国家粗筛、无精确定位', url: it.link || '', src: 'GDACS 全球灾害预警与协调系统', ts: ts });
+                  if (/United States|California/i.test(t)) out.la.push({ lv: lv, title: t, meta: fmtT(ts, CITIES.la.tz) + '（洛杉矶当地）· 按标题国家粗筛、无精确定位', url: it.link || '', src: 'GDACS 全球灾害预警与协调系统', ts: ts });
+                });
+                return out;
+              });
+            });
+        }
+
+        /* 当地新闻：Google 新闻公开 RSS 按城市名检索，经 rss2json 转 JSON；
+           只取近 3 天、最多 3 条，标题里带灾害关键词的标黄。抓不到就跳过，
+           不影响其他来源，也不在卡片上报错。 */
+        function loadNews(k) {
+          var c = CITIES[k];
+          var rss = k === 'sz'
+            ? 'https://news.google.com/rss/search?q=' + encodeURIComponent('深圳') + '&hl=zh-CN&gl=CN&ceid=CN:zh-Hans'
+            : 'https://news.google.com/rss/search?q=' + encodeURIComponent('"Los Angeles"') + '&hl=en-US&gl=US&ceid=US:en';
+          return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss), 20000).then(function (j) {
+            if (!j || j.status !== 'ok') throw new Error('news unavailable');
+            var hot = /地震|台风|暴雨|洪水|火灾|事故|停电|earthquake|wildfire|flood|storm|shooting|evacuation/i;
+            return (j.items || []).map(function (it) {
+              var t = it.title || '', outlet = '';
+              var parts = t.split(' - ');
+              if (parts.length > 1) { outlet = parts[parts.length - 1]; t = parts.slice(0, -1).join(' - '); }
+              var ts = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z');
+              if (isNaN(ts)) ts = Date.parse(it.pubDate) || 0;
+              return {
+                lv: hot.test(t) ? 'warn' : 'info',
+                title: '新闻 · ' + t,
+                meta: fmtT(ts, c.tz) + '（当地）' + (outlet ? ' · ' + outlet : ''),
+                url: it.link || '', src: 'Google 新闻（公开 RSS）', ts: ts
+              };
+            }).filter(function (x) { return x.ts && (Date.now() - x.ts) < 3 * 864e5; }).slice(0, 3);
+          });
+        }
+
+        /* ---------------- 大事提醒：渲染 ---------------- */
+        function alertLi(it) {
+          var li = document.createElement('li');
+          var dot = document.createElement('span'); dot.className = 'al-dot ' + it.lv;
+          var body = document.createElement('div'); body.className = 'al-body';
+          var t = document.createElement('div'); t.className = 'al-title';
+          if (it.url) {
+            var a = document.createElement('a');
+            a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.title;
+            t.appendChild(a);
+          } else t.textContent = it.title;
+          var m = document.createElement('div'); m.className = 'al-meta';
+          m.textContent = it.meta + ' · 来源：' + it.src;
+          body.appendChild(t); body.appendChild(m);
+          li.appendChild(dot); li.appendChild(body);
+          return li;
+        }
+        function renderBanner() {
+          var b = $('alert-banner'); if (!b) return;
+          var m = me(), partner = partnerOf(m && m.name);
+          var order = partner === '胡琨耀' ? ['la', 'sz'] : ['sz', 'la'];
+          var bad = [];
+          order.forEach(function (k) {
+            alertData[k].forEach(function (it) { if (it.lv === 'bad') bad.push({ k: k, it: it }); });
+          });
+          if (!bad.length) { b.hidden = true; b.innerHTML = ''; return; }
+          b.innerHTML = '';
+          var head = document.createElement('b'); head.textContent = '大事提醒：';
+          b.appendChild(head);
+          var show = bad.slice(0, 3);
+          show.forEach(function (x, i) {
+            var label = (x.k === 'sz' ? '深圳（李红军那边）' : '洛杉矶（胡琨耀那边）') + ' · ' + x.it.title;
+            if (x.it.url) {
+              var a = document.createElement('a');
+              a.href = x.it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
+              b.appendChild(a);
+            } else b.appendChild(document.createTextNode(label));
+            if (i < show.length - 1) b.appendChild(document.createTextNode('；'));
+          });
+          if (bad.length > show.length) b.appendChild(document.createTextNode('；等共 ' + bad.length + ' 条，往下看「对方那边 · 大事提醒」'));
+          b.hidden = false;
+        }
+        function renderAlerts() {
+          ['sz', 'la'].forEach(function (k) {
+            var ul = $('alert-list-' + k), meta = $('alert-meta-' + k);
+            if (!ul) return;
+            ul.innerHTML = '';
+            var w = { bad: 0, warn: 1, info: 2 };
+            var items = alertData[k].slice().sort(function (a, b2) { return (w[a.lv] - w[b2.lv]) || (b2.ts - a.ts); }).slice(0, 6);
+            if (!items.length) {
+              var li = document.createElement('li'); li.className = 'al-none';
+              li.textContent = alertFail[k].length >= 3
+                ? '暂时抓不到数据，无法确认那边的情况，点上方「重新抓取」再试一次。'
+                : '暂无大事，一切平安。';
+              ul.appendChild(li);
+            }
+            items.forEach(function (it) { ul.appendChild(alertLi(it)); });
+            if (meta) {
+              var srcs = k === 'sz'
+                ? 'USGS 地震台网 · Open-Meteo 气象数据 · GDACS 全球灾害预警 · Google 新闻 RSS'
+                : 'USGS 地震台网 · NWS 美国国家气象局 · GDACS 全球灾害预警 · Google 新闻 RSS';
+              meta.textContent = '数据来源：' + srcs + ' · 更新于 ' + fmtT(alertFetchedAt, CITIES[k].tz) + '（当地）'
+                + (alertFail[k].length ? ' · ' + alertFail[k].join('、') + '暂时抓不到，已显示其余来源' : '');
+            }
+          });
+          renderBanner();
+        }
+        function loadAlerts() {
+          alertData = { sz: [], la: [] };
+          alertFail = { sz: [], la: [] };
+          var jobs = [];
+          jobs.push(loadQuakes().then(function (o) {
+            alertData.sz.push.apply(alertData.sz, o.sz);
+            alertData.la.push.apply(alertData.la, o.la);
+          }, function () { alertFail.sz.push('地震数据'); alertFail.la.push('地震数据'); }));
+          jobs.push(loadNWS().then(function (items) {
+            alertData.la.push.apply(alertData.la, items);
+          }, function () { alertFail.la.push('NWS 天气预警'); }));
+          jobs.push(loadShenzhenWx().then(function (items) {
+            alertData.sz.push.apply(alertData.sz, items);
+          }, function () { alertFail.sz.push('深圳气象数据'); }));
+          jobs.push(loadGdacs().then(function (o) {
+            alertData.sz.push.apply(alertData.sz, o.sz);
+            alertData.la.push.apply(alertData.la, o.la);
+          }, function () { alertFail.sz.push('GDACS 灾害数据'); alertFail.la.push('GDACS 灾害数据'); }));
+          jobs.push(loadNews('sz').then(function (items) {
+            alertData.sz.push.apply(alertData.sz, items);
+          }, function () {}));
+          jobs.push(loadNews('la').then(function (items) {
+            alertData.la.push.apply(alertData.la, items);
+          }, function () {}));
+          return Promise.all(jobs).then(function () { alertFetchedAt = Date.now(); renderAlerts(); });
+        }
+
+        /* ---------------- 双城此刻：补上真实天气 ---------------- */
+        function wxText(code) {
+          if (code === 0) return '晴';
+          if (code === 1 || code === 2) return '多云';
+          if (code === 3) return '阴';
+          if (code === 45 || code === 48) return '有雾';
+          if (code >= 51 && code <= 57) return '毛毛雨';
+          if (code >= 61 && code <= 67) return '有雨';
+          if (code >= 71 && code <= 77) return '有雪';
+          if (code >= 80 && code <= 82) return '阵雨';
+          if (code >= 95) return '雷暴';
+          return '—';
+        }
+        function fillWx(clockId, txt) {
+          var el = $(clockId); if (!el || !el.parentNode) return;
+          var wx = el.parentNode.querySelector('.cp-wx');
+          if (wx) wx.textContent = txt;
+        }
+        function loadCurrentWx() {
+          [['sz', 22.55, 114.06, 'Asia/Shanghai', ['home-clock-sz', 'clock-sz']],
+           ['la', 34.05, -118.24, 'America/Los_Angeles', ['home-clock-la', 'clock-la']]].forEach(function (cfg) {
+            var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + cfg[1] + '&longitude=' + cfg[2]
+              + '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=' + encodeURIComponent(cfg[3]);
+            fetchJSON(url, 12000).then(function (g) {
+              var cur = g.current || {}, d = g.daily || {};
+              if (cur.temperature_2m == null) return;
+              var txt = '天气：' + wxText(cur.weather_code) + ' ' + Math.round(cur.temperature_2m) + '°C'
+                + (d.temperature_2m_max && d.temperature_2m_max[0] != null ? ' · 今天 ' + Math.round(d.temperature_2m_min[0]) + '–' + Math.round(d.temperature_2m_max[0]) + '°C' : '')
+                + '（Open-Meteo 实时数据）';
+              cfg[4].forEach(function (id) { fillWx(id, txt); });
+            }).catch(function () {});
+          });
+        }
+
+        /* ---------------- 双人聊天 ---------------- */
+        var chatCh = null, chatLoadedFor = null, chatMsgs = [];
+        function seenKey() { var m = me(); return 'mozi-chat-seen-' + ((m && m.name) || 'anon'); }
+        function getSeen() { try { return localStorage.getItem(seenKey()) || ''; } catch (e) { return ''; } }
+        function setSeen(v) { try { localStorage.setItem(seenKey(), v); } catch (e) {} }
+        function chatActive() { var v = $('view-chat'); return !!(v && v.classList.contains('active')); }
+        function setBadges(n) {
+          ['chat-badge', 'chat-badge-nav'].forEach(function (id) {
+            var b = $(id); if (!b) return;
+            if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; }
+            else b.hidden = true;
+          });
+        }
+        function updateUnread() {
+          var m = me();
+          if (!m || !m.name || chatActive()) { setBadges(0); return; }
+          var seen = getSeen(), n = 0;
+          chatMsgs.forEach(function (msg) { if (msg.sender !== m.name && msg.created_at > seen) n++; });
+          setBadges(n);
+        }
+        function markSeen() {
+          if (chatMsgs.length) setSeen(chatMsgs[chatMsgs.length - 1].created_at);
+          setBadges(0);
+        }
+        function renderChat() {
+          var box = $('chat-msgs'); if (!box) return;
+          var m = me(), myName = m && m.name;
+          box.innerHTML = '';
+          if (!chatMsgs.length) {
+            var p = document.createElement('p'); p.className = 'al-none';
+            p.textContent = '还没有消息，在下面写第一句吧。';
+            box.appendChild(p);
+            return;
+          }
+          chatMsgs.forEach(function (msg) {
+            var mineMsg = msg.sender === myName;
+            var row = document.createElement('div');
+            row.className = 'chat-row' + (mineMsg ? ' me' : '');
+            var who = document.createElement('p'); who.className = 'chat-who';
+            who.textContent = (mineMsg ? '我' : msg.sender) + ' · ' + fmtLocal(Date.parse(msg.created_at));
+            var bub = document.createElement('div'); bub.className = 'chat-bub';
+            bub.textContent = msg.content || '';
+            row.appendChild(who); row.appendChild(bub);
+            box.appendChild(row);
+          });
+          box.scrollTop = box.scrollHeight;
+        }
+        function chatError(err) {
+          var msgEl = $('chat-msg'); if (!msgEl) return;
+          var t = (err && err.message) || String(err || '');
+          if (/messages/.test(t) || (err && err.code === '42P01') || /schema cache/i.test(t)) {
+            msgEl.textContent = '聊天表还没在云端建好：到「云端后台」页，复制建表 SQL 里「双人聊天」那一段，去 Supabase 运行一次就能聊了。';
+          } else msgEl.textContent = '出错了：' + t;
+        }
+        function loadChat() {
+          var client = sb(), m = me();
+          var box = $('chat-msgs');
+          if (!client || !m || !m.name) {
+            if (box) box.innerHTML = '<p class="al-none">登录后这里会显示你们的聊天。</p>';
+            return;
+          }
+          var sub = $('chat-sub');
+          if (sub) sub.textContent = '你是' + m.name + '，正在和' + (partnerOf(m.name) || '对方') + '聊天。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。';
+          if (chatLoadedFor === m.name && chatCh) { renderChat(); updateUnread(); return; }
+          chatLoadedFor = m.name;
+          client.from('messages').select('*').order('created_at', { ascending: true }).limit(300).then(function (r) {
+            if (r.error) {
+              chatError(r.error);
+              if (box) box.innerHTML = '<p class="al-none">消息暂时加载不出来，看下方提示。</p>';
+              return;
+            }
+            chatMsgs = r.data || [];
+            renderChat();
+            if (chatActive()) markSeen(); else updateUnread();
+          });
+          if (!chatCh) {
+            try {
+              chatCh = client.channel('mozi-chat');
+              chatCh.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, function (payload) {
+                var msg = payload.new; if (!msg) return;
+                var dup = chatMsgs.some(function (x) { return x.id === msg.id; });
+                if (dup) return;
+                chatMsgs.push(msg);
+                renderChat();
+                if (chatActive()) markSeen(); else updateUnread();
+              });
+              chatCh.subscribe();
+            } catch (e) { chatCh = null; }
+          }
+        }
+        var chatForm = $('chat-form');
+        if (chatForm) chatForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var client = sb(), m = me();
+          var input = $('chat-input'), btn = $('chat-send'), msgEl = $('chat-msg');
+          if (!client || !m || !m.name) { if (msgEl) msgEl.textContent = '先登录才能发消息。'; return; }
+          var text = (input.value || '').trim();
+          if (!text) return;
+          btn.disabled = true;
+          client.from('messages').insert({ sender: m.name, content: text }).then(function (r) {
+            btn.disabled = false;
+            if (r.error) { chatError(r.error); return; }
+            input.value = '';
+            if (msgEl) msgEl.textContent = '';
+            setTimeout(function () {
+              var last = chatMsgs[chatMsgs.length - 1];
+              if (!last || last.sender !== m.name || last.content !== text) {
+                client.from('messages').select('*').order('created_at', { ascending: true }).limit(300).then(function (r2) {
+                  if (!r2.error) { chatMsgs = r2.data || []; renderChat(); if (chatActive()) markSeen(); }
+                });
+              }
+            }, 1200);
+          });
+        });
+        var chatView = $('view-chat');
+        if (chatView && 'MutationObserver' in window) {
+          new MutationObserver(function () {
+            if (chatActive()) { loadChat(); markSeen(); }
+          }).observe(chatView, { attributes: true, attributeFilter: ['class'] });
+        }
+        function onAuth() {
+          var m = me();
+          if (m && m.name) loadChat();
+          else {
+            if (chatCh && sb()) { try { sb().removeChannel(chatCh); } catch (e) {} }
+            chatCh = null; chatLoadedFor = null; chatMsgs = [];
+            var box = $('chat-msgs');
+            if (box) box.innerHTML = '<p class="al-none">登录后这里会显示你们的聊天。</p>';
+            setBadges(0);
+          }
+          renderBanner();
+        }
+        window.addEventListener('mozi-auth-changed', onAuth);
+
+        /* ---------------- 启动 ---------------- */
+        var rbtn = $('alert-refresh');
+        if (rbtn) rbtn.addEventListener('click', function () { loadAlerts(); });
+        loadAlerts();
+        loadCurrentWx();
+        setInterval(function () { loadAlerts(); loadCurrentWx(); }, 30 * 60 * 1000);
+        if (me() && me().name) loadChat();
       })();
     </script>
   </body>
