@@ -1778,7 +1778,7 @@
         </div>
         <section class="block" id="home-diary" aria-labelledby="h-hdiary" style="margin-top:36px">
           <div class="sec-head"><h2 id="h-hdiary">今日日记 · 写一点，互相看看</h2><span class="en">Today's Journal</span>
-            <p>每天一笔：心情、上下班、累不累、吃了啥。每条日记下方直接带点赞区和评论区，跟 QQ 空间说说一样——对方写的日记，你在下面就能点赞、发笑脸、写评论，实时同步；设成私密的只有自己看得到。</p>
+            <p>每天一笔：心情、上下班、累不累、吃了啥。每条日记下方直接带点赞区和评论区，跟 QQ 空间说说一样——对方写的日记，你在下面就能点赞、发笑脸、写评论，实时同步；设成私密的只有自己看得到。深圳和洛杉矶有时差，对方按他那边日期写的日记可能落在你这边的昨天，所以卡片下面还摆着两个人的最近 3 条日记，刚写的不会漏掉。</p>
           </div>
           <div class="grid c2">
             <div class="card">
@@ -1787,13 +1787,19 @@
               <div class="gen-row"><button class="btn" type="button" id="hd-write-btn" data-goto="diary">写今天的日记</button></div>
             </div>
             <div class="card">
-              <h3>对方今天</h3>
-              <div id="hd-partner"><p>登录后这里会显示对方今天的日记。</p></div>
+              <h3>对方 · 今天与最近</h3>
+              <div id="hd-partner"><p>登录后这里会显示对方今天的日记；今天还没写时，会先显示 TA 最近的一篇，不会误报没写。</p></div>
               <div class="gen-row">
                 <button class="btn ghost" type="button" id="hd-goto-partner" data-goto="diary">去看 TA 的日记</button>
                 <button class="btn ghost" type="button" id="hd-remind" hidden>提醒 TA 写</button>
               </div>
             </div>
+          </div>
+          <div style="margin-top:20px">
+            <h3 style="margin:0 0 4px">最近日记 · 最新 3 条</h3>
+            <p class="fineprint" style="margin:0 0 12px">按日期从新到旧，两个人的公开日记都在这里（私密的只有作者本人看得到）；每条下面就能点赞、发表情、写评论，跟日记页完全同步。</p>
+            <div id="hd-recent"><p>登录后这里会显示最近写的日记。</p></div>
+            <div class="gen-row"><button class="btn ghost" type="button" data-goto="diary">去日记页看全部</button></div>
           </div>
         </section>
         <section class="block" id="citystrip" aria-labelledby="h-citystrip" style="margin-top:36px">
@@ -8880,6 +8886,19 @@ end $$;</pre>
           try { return new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)); }
           catch (e) { return ''; }
         }
+        /* 两个人不在一个时区：「今天」必须按各自所在城市算——李红军在深圳、
+           胡琨耀在洛杉矶。对方按他那边日期写的日记，对查看者可能是「明天」
+           或「昨天」，拿查看者本地日期硬比就会误报「今天还没写」。 */
+        var TZ_OF = { '李红军': 'Asia/Shanghai', '胡琨耀': 'America/Los_Angeles' };
+        function dateInTZ(tz) {
+          try {
+            var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+            var y = '', mo = '', da = '';
+            parts.forEach(function (p) { if (p.type === 'year') y = p.value; else if (p.type === 'month') mo = p.value; else if (p.type === 'day') da = p.value; });
+            return y && mo && da ? (y + '-' + mo + '-' + da) : TODAY;
+          } catch (e) { return TODAY; }
+        }
+        function todayOf(person) { return TZ_OF[person] ? dateInTZ(TZ_OF[person]) : TODAY; }
         function client() { return window.__moziSB || null; }
         function me() { try { return window.moziWhoami ? window.moziWhoami() : null; } catch (e) { return null; } }
         function partnerOf(n) { return n === '李红军' ? '胡琨耀' : n === '胡琨耀' ? '李红军' : null; }
@@ -9025,15 +9044,18 @@ end $$;</pre>
         }
 
         /* ---------- 渲染 ---------- */
-        function renderAll() { renderStatus(); renderList(); renderHome(); renderChatCard(); renderStats(); updateBadge(); }
+        function renderAll() { renderStatus(); renderList(); renderHome(); renderHomeRecent(); renderChatCard(); renderStats(); updateBadge(); }
         function renderStatus() {
           var m = me(), st = $('diary-streak'), pt = $('diary-partner-today'), rb = $('diary-remind');
           if (!m || !m.name) { if (st) st.textContent = '登录后这里会显示连续写日记的天数。'; if (rb) rb.hidden = true; return; }
           var partner = partnerOf(m.name);
           if (st) st.innerHTML = '🔥 我已连续写 <b>' + streakOf(m.name) + '</b> 天 · ' + esc(partner) + ' 连续 <b>' + streakOf(partner) + '</b> 天';
-          var pToday = logs.some(function (l) { return l.person === partner && l.log_date === TODAY && visibleTo(l, m.name) && hasContent(l); });
-          if (pt) pt.textContent = partner + ' 今天：' + (pToday ? '已经写了 ✓' : '还没写公开日记');
-          if (rb) rb.hidden = pToday;
+          var pToday = logs.some(function (l) { return l.person === partner && l.log_date === todayOf(partner) && visibleTo(l, m.name) && hasContent(l); });
+          var pRecent = logs.filter(function (l) { return l.person === partner && visibleTo(l, m.name) && hasContent(l); })[0];
+          if (pt) pt.textContent = pToday
+            ? partner + ' 今天：已经写了 ✓'
+            : (pRecent ? partner + ' 今天还没写新的一篇，但已经写过——最近一篇是 ' + fmtDate(pRecent.log_date) + '，就在下面' : partner + ' 今天：还没写公开日记');
+          if (rb) rb.hidden = pToday || (pRecent && pRecent.log_date >= addDays(TODAY, -1));
         }
         function detailHTML(l) {
           var m = me(), myName = m && m.name;
@@ -9113,7 +9135,7 @@ end $$;</pre>
           var m = me(); if (!m || !m.name) return;
           var partner = partnerOf(m.name);
           var hdM = $('hd-mine'), hdP = $('hd-partner'), wb = $('hd-write-btn'), rb = $('hd-remind');
-          var mine = myLogOn(TODAY);
+          var mine = myLogOn(todayOf(m.name));
           if (hdM) {
             if (mine && hasContent(mine)) {
               var f1 = fieldsOf(mine);
@@ -9122,23 +9144,47 @@ end $$;</pre>
                 + '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(mine.id) + ' · 💬 ' + commentCount(mine.id) + ' 条点评</p>';
               if (wb) wb.textContent = '修改今天的日记';
             } else {
-              hdM.innerHTML = '<p style="margin:0">今天还没写。写一笔，对方就能给你点赞点评。</p>';
+              var myRecent = logs.filter(function (l) { return l.person === m.name && hasContent(l); })[0];
+              hdM.innerHTML = '<p style="margin:0">今天还没写。写一笔，对方就能给你点赞点评。</p>'
+                + (myRecent ? '<p class="fineprint" style="margin:6px 0 0">你最近的一篇是 ' + fmtDate(myRecent.log_date) + ' 写的，就在下面「最近日记」里。</p>' : '');
               if (wb) wb.textContent = '写今天的日记';
             }
           }
           if (hdP) {
-            var pl = logs.filter(function (l) { return l.person === partner && l.log_date === TODAY && visibleTo(l, m.name) && hasContent(l); })[0];
-            if (pl) {
-              var f2 = fieldsOf(pl);
-              hdP.innerHTML = '<p style="margin:0 0 6px"><b>' + esc(partner) + '</b> ' + (pl.mood ? MOODF[pl.mood] + ' 心情 ' + pl.mood + '/5 · ' : '') + (f2.tired ? '累 ' + f2.tired + '/5' : '') + '</p>'
-                + (cleanText(pl) ? '<p style="margin:0">' + esc(cleanText(pl).slice(0, 80)) + '</p>' : (pl.food ? '<p style="margin:0">吃了：' + esc(pl.food) + '</p>' : ''))
-                + '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(pl.id) + ' · 💬 ' + commentCount(pl.id) + ' 条点评，点右边按钮去互动</p>';
-              if (rb) rb.hidden = true;
+            var pl = logs.filter(function (l) { return l.person === partner && l.log_date === todayOf(partner) && visibleTo(l, m.name) && hasContent(l); })[0];
+            var plRecent = logs.filter(function (l) { return l.person === partner && visibleTo(l, m.name) && hasContent(l); })[0];
+            var shown = pl || plRecent;
+            if (shown) {
+              var f2 = fieldsOf(shown);
+              hdP.innerHTML = (pl
+                  ? '<p style="margin:0 0 6px"><b>' + esc(partner) + '</b> 今天已经写了 ✓' + (shown.log_date !== TODAY ? '（' + fmtDate(shown.log_date) + ' · TA 那边的今天）' : '') + '</p>'
+                  : '<p style="margin:0 0 6px"><b>' + esc(partner) + '</b> 今天还没写新的一篇——这是 TA 最近的一篇（' + fmtDate(shown.log_date) + '，按 TA 那边日期算可能就是 TA 的今天）：</p>')
+                + '<p style="margin:0 0 6px">' + (shown.mood ? MOODF[shown.mood] + ' 心情 ' + shown.mood + '/5 · ' : '') + (f2.tired ? '累 ' + f2.tired + '/5' : '') + '</p>'
+                + (cleanText(shown) ? '<p style="margin:0">' + esc(cleanText(shown).slice(0, 80)) + '</p>' : (shown.food ? '<p style="margin:0">吃了：' + esc(shown.food) + '</p>' : ''))
+                + '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(shown.id) + ' · 💬 ' + commentCount(shown.id) + ' 条点评，下面「最近日记」里就能直接点赞评论</p>';
+              if (rb) rb.hidden = !!pl || shown.log_date >= addDays(TODAY, -1);
             } else {
-              hdP.innerHTML = '<p style="margin:0">' + esc(partner) + ' 今天还没写公开日记。</p>';
+              hdP.innerHTML = '<p style="margin:0">' + esc(partner) + ' 还没有写过公开日记。</p>';
               if (rb) rb.hidden = false;
             }
           }
+        }
+        function renderHomeRecent() {
+          var box = $('hd-recent'); if (!box) return;
+          var m = me();
+          box.querySelectorAll('[data-comment-form]').forEach(function (f) {
+            var inp = f.querySelector('input');
+            if (inp && inp.value) commentDrafts[f.getAttribute('data-comment-form')] = inp.value;
+          });
+          if (!m || !m.name) { box.innerHTML = '<p>登录后这里会显示最近写的日记。</p>'; return; }
+          var list = logs.filter(function (l) { return visibleTo(l, m.name) && hasContent(l); }).slice(0, 3);
+          box.innerHTML = list.length
+            ? list.map(entryHTML).join('')
+            : '<div class="card"><p>还没有日记。写下第一笔，就会摆在这里。</p></div>';
+          box.querySelectorAll('[data-comment-form]').forEach(function (f) {
+            var v = commentDrafts[f.getAttribute('data-comment-form')];
+            if (v) { var inp = f.querySelector('input'); if (inp) inp.value = v; }
+          });
         }
         function renderChatCard() {
           var card = $('chat-diary-card'), body = $('chat-diary-body');
@@ -9502,7 +9548,7 @@ end $$;</pre>
         }
 
         /* ---------- 事件绑定 ---------- */
-        $('diary-list').addEventListener('click', function (ev) {
+        function onDiaryClick(ev) {
           var rBtn = ev.target.closest ? ev.target.closest('[data-react]') : null;
           if (rBtn) { toggleReact(rBtn.getAttribute('data-log'), rBtn.getAttribute('data-react')); return; }
           var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
@@ -9518,20 +9564,33 @@ end $$;</pre>
           }
           else if (act === 'heart') toggleReact(id, '❤️');
           else if (act === 'chat') chatAbout(l);
-          else if (act === 'edit') openWrite(l.log_date);
+          else if (act === 'edit') {
+            if (!diaryActive()) {
+              var nb = document.querySelector('.nav [data-view="diary"]');
+              if (nb) nb.click();
+              setTimeout(function () { openWrite(l.log_date); }, 150);
+            } else openWrite(l.log_date);
+          }
           else if (act === 'vis') toggleVis(l);
-        });
-        $('diary-list').addEventListener('input', function (ev) {
+        }
+        function onDiaryInput(ev) {
           var form = ev.target.closest ? ev.target.closest('[data-comment-form]') : null;
           if (form) commentDrafts[form.getAttribute('data-comment-form')] = ev.target.value;
-        });
-        $('diary-list').addEventListener('submit', function (ev) {
+        }
+        function onDiarySubmit(ev) {
           var form = ev.target.closest ? ev.target.closest('[data-comment-form]') : null;
           if (!form) return;
           ev.preventDefault();
           var input = form.querySelector('input');
           var text = (input.value || '').trim();
           if (text) { delete commentDrafts[form.getAttribute('data-comment-form')]; addComment(form.getAttribute('data-comment-form'), text, form); }
+        }
+        /* 日记页列表与首页「最近日记」共用同一套点赞 / 表情 / 评论 / 编辑处理 */
+        ['diary-list', 'hd-recent'].forEach(function (cid) {
+          var el = $(cid); if (!el) return;
+          el.addEventListener('click', onDiaryClick);
+          el.addEventListener('input', onDiaryInput);
+          el.addEventListener('submit', onDiarySubmit);
         });
         document.querySelectorAll('#dj-moodpick [data-mood]').forEach(function (b) {
           b.addEventListener('click', function () { var v = Number(b.getAttribute('data-mood')); setMood(v === selMood ? 0 : v); });
