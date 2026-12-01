@@ -1548,6 +1548,7 @@
       .sresults .all-row { font-weight: 700; color: var(--plum-text); justify-content: center; }
       /* ---------- 拓扑图标签：描边光晕，线条穿过也看得清 ---------- */
       .tnode .tname, .tnode .tval { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .tsys text.tsys-label { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
       .topo-svgbox { background: radial-gradient(circle at 50% 42%, var(--rose-tint) 0, transparent 62%), var(--surface); }
 
       @media (prefers-color-scheme: dark) {
@@ -2889,9 +2890,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <h3 style="margin:0 0 6px">花园装饰 · 积分兑换</h3>
       <div class="pts-row">
         <button class="pts-btn" type="button" id="decor-butterfly">蝴蝶来访 · 45 分</button>
-        <button class="pts-btn" type="button" id="decor-arch">蔷薇花架 · 50 分</button>
-        <button class="pts-btn" type="button" id="decor-lamp">亭子灯 · 60 分</button>
-        <button class="pts-btn" type="button" id="decor-bird">小鸟常驻 · 70 分</button>
+        <button class="pts-btn" type="button" id="decor-arch">花架 · 40 分</button>
+        <button class="pts-btn" type="button" id="decor-lamp">彩灯 · 50 分</button>
+        <button class="pts-btn" type="button" id="decor-bird">小鸟窝 · 80 分</button>
       </div>
       <p class="fineprint" id="decor-hint" style="margin:10px 0 0">兑换后永久留在花园里，出现在大株旁边。装饰不用等双人打卡，攒够分就能换。</p>
     </div>
@@ -7269,7 +7270,7 @@ end $$;</pre>
             return '<div class="card"><h3>' + a.m + '</h3><div style="max-width:150px;margin:0 auto">' + plantSVG(85, { idx: a.idx, weather: '', festival: '', rare: false }) + '</div><p style="margin:6px 0 0">阶段：<b>' + st.cur.n + '</b><br/>累计养护 ' + a.days + ' 天 · 累计开花 ' + a.blooms + ' 朵</p></div>';
           }).join('');
         }
-        var DECOR = { butterfly: { cost: 45, label: '蝴蝶来访' }, arch: { cost: 50, label: '蔷薇花架' }, lamp: { cost: 60, label: '亭子灯' }, bird: { cost: 70, label: '小鸟常驻' } };
+        var DECOR = { butterfly: { cost: 45, label: '蝴蝶来访' }, arch: { cost: 40, label: '花架' }, lamp: { cost: 50, label: '彩灯' }, bird: { cost: 80, label: '小鸟窝' } };
         function renderDecor() {
           var layer = $('decor-layer'); if (!layer) return;
           var owned = store('mozi4-decor', []);
@@ -8346,6 +8347,26 @@ end $$;</pre>
           if ($('plant-today-hu')) $('plant-today-hu').innerHTML = '<b>琨耀今天：</b>' + (res.personsToday['胡琨耀'] ? '已浇水 ✓（云端有记录）' : '还没浇水——去「云端后台」记一笔就算');
           if ($('plant-streak')) $('plant-streak').innerHTML = '<b>连续浇水：</b>' + res.streak + ' 天' + (res.streak >= 3 ? '（正在享受连续加成 +3/天）' : '（连满 3 天起，每天额外 +3）');
           if ($('plant-last')) $('plant-last').innerHTML = '<b>上次浇水：</b>' + (res.last ? (res.last.ago === 0 ? '就是今天' : res.last.ago === 1 ? '昨天（' + res.last.d + '）' : res.last.ago + ' 天前（' + res.last.d + '）') : '最近 60 天还没有云端浇水记录');
+          /* 双人同日状态与上面两行同源（都按云端 personsToday），避免一边说「已浇水」一边说「还差打卡」 */
+          var tgC = $('plant-together');
+          if (tgC) {
+            var liT = !!res.personsToday['李红军'], huT = !!res.personsToday['胡琨耀'];
+            if (liT && huT) {
+              tgC.innerHTML = '<b>今天两个人都在 ✓</b> —— 可以施肥、可以长个儿。藤蔓会再伸长一截，新花也会跟着开。';
+            } else {
+              var missC = !liT && !huT ? '红军和琨耀都' : !liT ? '红军' : '琨耀';
+              tgC.innerHTML = '<b>今天还差 ' + missC + ' 打卡。</b> 一个人打卡只能浇水保命（健康值不掉）；两个人都到了，才能施肥、长新芽、开新花。' +
+                ' <button class="btn ghost" type="button" data-goto="diary" style="min-height:40px;padding:6px 14px">去写日记打卡</button>' +
+                ' <button class="btn ghost" type="button" data-goto="habits" style="min-height:40px;padding:6px 14px">去习惯打卡</button>';
+              tgC.querySelectorAll('[data-goto]').forEach(function (b) {
+                b.addEventListener('click', function () { var t = document.querySelector('[data-view="' + b.getAttribute('data-goto') + '"]'); if (t) t.click(); });
+              });
+            }
+          }
+          /* 花株按钮与花形上的健康值与大数字同源：把本机回放写进 aria-label 的旧数值换成云端这个数 */
+          var stageBtn = $('plant-stage');
+          if (stageBtn) { var curL = stageBtn.getAttribute('aria-label') || ''; if (/健康值 -?\d+/.test(curL)) stageBtn.setAttribute('aria-label', curL.replace(/健康值 -?\d+/, '健康值 ' + hp)); }
+          document.querySelectorAll('#plant-svg svg, #garden-svg-big svg').forEach(function (sv) { var al = sv.getAttribute('aria-label') || ''; if (/健康值 -?\d+/.test(al)) sv.setAttribute('aria-label', al.replace(/健康值 -?\d+/, '健康值 ' + hp)); });
           var src = $('cl-plant-src'); if (src) { src.textContent = '三角梅数据来源：云端记录'; src.className = 'tag pine'; }
         }
 
@@ -9210,7 +9231,7 @@ end $$;</pre>
           out += '<g class="tnode tperson"><circle class="core" cx="' + cx + '" cy="' + cy + '" r="37" fill="var(--rose)"/><text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">' + esc(NAMES[topoPerson]) + '</text></g>';
           D.systems.forEach(function (s) {
             var st = sysStatus(topoPerson, s.n);
-            out += '<g class="tnode tsys" data-kind="sys" data-name="' + esc(s.n) + '" tabindex="0" role="button" aria-label="系统 ' + esc(s.n) + '"><circle class="core" cx="' + s.x + '" cy="' + s.y + '" r="31" fill="var(--pine-deep)"/><circle cx="' + (s.x + 24) + '" cy="' + (s.y - 24) + '" r="8" fill="' + STC[st] + '" stroke="var(--surface)" stroke-width="2"/><text class="tname" x="' + s.x + '" y="' + (s.y + 5.5) + '" text-anchor="middle">' + esc(s.n) + '</text></g>';
+            out += '<g class="tnode tsys" data-kind="sys" data-name="' + esc(s.n) + '" tabindex="0" role="button" aria-label="系统 ' + esc(s.n) + '"><circle class="core" cx="' + s.x + '" cy="' + s.y + '" r="31" fill="var(--pine-deep)"/><circle cx="' + (s.x + 24) + '" cy="' + (s.y - 24) + '" r="8" fill="' + STC[st] + '" stroke="var(--surface)" stroke-width="2"/><text class="tname tsys-label" x="' + s.x + '" y="' + (s.y + 52) + '" text-anchor="middle">' + esc(s.n) + '</text></g>';
           });
           D.metrics.forEach(function (m) {
             var p = pos[m.n], st = metricStatus(m);
@@ -11818,6 +11839,7 @@ end $$;</pre>
       me = sel.value; save('mozi4-me', me);
       WHO_IDS.forEach(function (o) { var s2 = $(o); if (s2 && s2 !== sel) s2.value = me; });
       renderMood();
+      renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude');
     });
   });
   function myName() { var s = $('gm-who'); return s ? s.value : me; }
@@ -11868,16 +11890,31 @@ end $$;</pre>
   renderMood();
 
   /* ---------- 通用墙（夸夸 / 感恩） ---------- */
+  function wallMe() {
+    try { var w = window.moziWhoami && window.moziWhoami(); if (w && (w.name === LI || w.name === HU)) return w.name; } catch (e) {}
+    return myName();
+  }
   function renderWall(listId, key, kind) {
     var host = $(listId); if (!host) return;
     var list = store(key, []);
     if (!list.length) { host.innerHTML = '<p style="margin:0">' + (kind === 'praise' ? '墙上还空着——第一句夸奖，由你来贴。' : '还没有记录——今天的第一件小事，值得记下来。') + '</p>'; return; }
+    var mine = wallMe();
     host.innerHTML = list.slice().reverse().map(function (it) {
-      return '<div class="wall-note' + (kind === 'gratitude' ? ' g-note' : '') + '"><p>' + esc(it.text) + '</p><div class="wn-meta"><span>' + esc(it.from) + (kind === 'gratitude' ? ' 感谢 ' : ' 夸 ') + esc(other(it.from)) + ' · ' + esc(it.date) + '</span><button type="button" class="wn-del" data-del="' + it.id + '">删除</button></div></div>';
+      var canDel = kind === 'gratitude' ? it.from === mine : true;
+      return '<div class="wall-note' + (kind === 'gratitude' ? ' g-note' : '') + '"><p>' + esc(it.text) + '</p><div class="wn-meta"><span>' + esc(it.from) + (kind === 'gratitude' ? ' 感谢 ' : ' 夸 ') + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' + (canDel ? '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button>' : '') + '</div></div>';
     }).join('');
     host.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-del');
+        if (kind === 'gratitude') {
+          var it2 = store(key, []).filter(function (x) { return String(x.id) === String(id); })[0];
+          if (!it2 || it2.from !== wallMe()) return;
+          if (b.getAttribute('data-arm') !== '1') {
+            b.setAttribute('data-arm', '1'); b.textContent = '确认删除？再点一次';
+            setTimeout(function () { if (b.isConnected) { b.removeAttribute('data-arm'); b.textContent = '删除'; } }, 3500);
+            return;
+          }
+        }
         save(key, store(key, []).filter(function (x) { return String(x.id) !== String(id); }));
         renderWall(listId, key, kind);
         if (kind === 'gratitude') renderGratitudeCount();
@@ -11904,6 +11941,7 @@ end $$;</pre>
   renderWall('praise-list', 'mozi4-praise', 'praise');
   renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude');
   renderGratitudeCount();
+  window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); });
 
   /* ---------- 每日点歌 + 双人歌单 ---------- */
   function kugouLink(it) {
