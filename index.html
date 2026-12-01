@@ -955,6 +955,136 @@
         body { background: #fff; }
         .card { box-shadow: none; break-inside: avoid; }
       }
+      /* ================= v20 全面优化：配色精修 · 拓扑图 · 报告向导 · 小工具箱 ================= */
+      :root {
+        --bg: #fdf8ef;
+        --rose: #c2437a;
+        --rose-deep: #9c2c50;
+        --rose-tint: #fbe9f1;
+        --st-ok: #2e7d46;
+        --st-ok-bg: #e4f1e2;
+        --st-warn: #a8740a;
+        --st-warn-bg: #faf0cd;
+        --st-bad: #b3372a;
+        --st-bad-bg: #fbe5df;
+        --st-na: #8a7a63;
+        --radius-lg: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --rose: #f0a8c2; --rose-deep: #e58fb2; --rose-tint: #402631;
+          --st-ok: #a9d8ae; --st-ok-bg: #2c3b2a;
+          --st-warn: #eccd8f; --st-warn-bg: #3e3319;
+          --st-bad: #f2a794; --st-bad-bg: #462b24;
+          --st-na: #bda78c;
+        }
+      }
+      .card { border-radius: var(--radius-lg); }
+      .nav button[aria-selected="true"] { box-shadow: 0 4px 14px rgba(51, 84, 63, .25); }
+
+      /* ---------- 健康关系拓扑图 ---------- */
+      .topo-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; padding: 0; overflow: hidden; }
+      @media (max-width: 900px) { .topo-wrap { grid-template-columns: 1fr; } }
+      .topo-svgbox { padding: 10px; background:
+        radial-gradient(circle at 50% 42%, var(--rose-tint) 0, transparent 62%); }
+      .topo-svgbox svg { width: 100%; height: auto; display: block; }
+      .topo-side { border-left: 1px solid var(--line); padding: 18px; background: var(--surface); }
+      @media (max-width: 900px) { .topo-side { border-left: none; border-top: 1px solid var(--line); } }
+      .topo-side h3 { margin: 0 0 8px; font-size: 18px; }
+      .tlink { stroke: var(--line-strong); stroke-width: 1.4; fill: none; opacity: .75; }
+      .tlink.cross { stroke: var(--rose); stroke-width: 1.6; stroke-dasharray: 5 4; opacity: .8; }
+      .tnode { cursor: pointer; }
+      .tnode circle.core { stroke: var(--surface); stroke-width: 2.5; transition: transform .15s ease; }
+      .tnode:hover circle.core, .tnode.sel circle.core { stroke: var(--ink); }
+      .tnode text { font-family: "Noto Sans SC", sans-serif; pointer-events: none; }
+      .tnode .tname { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+      .tnode .tval { font-size: 11.5px; fill: var(--ink-2); }
+      .tsys circle.core { stroke-width: 3; }
+      .tsys .tname { font-size: 15px; font-weight: 800; fill: var(--surface); }
+      .topo-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+      .topo-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+      .topo-legend .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+      .td-rows { margin: 10px 0 0; padding: 0; list-style: none; }
+      .td-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+      .td-rows li:last-child { border-bottom: none; }
+      .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+      .chip.ok { background: var(--st-ok-bg); color: var(--st-ok); }
+      .chip.warn { background: var(--st-warn-bg); color: var(--st-warn); }
+      .chip.bad { background: var(--st-bad-bg); color: var(--st-bad); }
+      .chip.na { background: var(--surface-2); color: var(--st-na); }
+      .trend-alerts { display: grid; gap: 10px; margin-top: 16px; }
+      @media (min-width: 760px) { .trend-alerts { grid-template-columns: 1fr 1fr; } }
+      .ta-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; box-shadow: var(--shadow-soft); }
+      .ta-item .dot { margin-top: 7px; }
+
+      /* ---------- 报告上传归类向导 ---------- */
+      .wiz-file { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+      .wiz-file img { width: 132px; height: 96px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+      .wiz-rows { display: grid; gap: 10px; margin-top: 6px; }
+      .wiz-row { display: grid; grid-template-columns: 1.3fr .7fr .6fr 1fr auto; gap: 8px; align-items: end; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+      @media (max-width: 760px) { .wiz-row { grid-template-columns: 1fr 1fr; } }
+      .wiz-row label { font-size: 12.5px; color: var(--ink-2); display: block; margin-bottom: 3px; }
+      .wiz-row input, .wiz-row select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+      .wiz-del { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--bad); border-radius: 10px; min-height: 44px; padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
+      .wiz-group { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 12px; background: var(--surface); }
+      .wiz-group h4 { margin: 0 0 6px; font-size: 16px; color: var(--rose-deep); }
+      .wiz-item { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      .wiz-item:last-child { border-bottom: none; }
+      .wiz-item .delta { font-weight: 700; }
+      .rep-spark { display: inline-block; vertical-align: middle; }
+
+      /* ---------- 小工具箱 ---------- */
+      .tools-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+      @media (min-width: 820px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+      .tool-card h3 { display: flex; align-items: center; gap: 9px; }
+      .tool-card h3 .tic { width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--rose-tint); display: grid; place-items: center; }
+      .tool-card h3 .tic svg { width: 18px; height: 18px; fill: none; stroke: var(--rose-deep); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .tform2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .tform2 .full { grid-column: 1 / -1; }
+      .tform2 label { font-size: 13px; color: var(--ink-2); display: block; margin-bottom: 3px; }
+      .tform2 input, .tform2 select { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 46px; }
+      .tlist { list-style: none; margin: 12px 0 0; padding: 0; }
+      .tlist li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      .tlist li:last-child { border-bottom: none; }
+      .tlist .tdel { margin-left: auto; appearance: none; border: none; background: none; color: var(--bad); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; min-height: 36px; padding: 2px 6px; }
+      .big-result { font-size: 21px; font-weight: 800; margin: 10px 0 2px; }
+      .water-ring { display: flex; align-items: center; gap: 16px; }
+      .wbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+      .wbtns button { min-width: 52px; font-size: 18px; font-weight: 800; }
+      .med-banner { background: var(--st-warn-bg); border: 1px solid var(--st-warn); color: var(--ink); border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+      .sheet-box { background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 16px; font-size: 15px; }
+      .sheet-box h4 { margin: 0 0 8px; font-size: 18px; }
+      .sheet-box ul { margin: 6px 0; padding-left: 20px; }
+      .cd-grid { display: grid; gap: 10px; }
+      .cd-item { display: flex; align-items: baseline; gap: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+      .cd-item .cd-days { font-size: 24px; font-weight: 900; color: var(--rose-deep); white-space: nowrap; }
+      .fx-out { font-size: 19px; font-weight: 800; }
+
+      /* ---------- 精简导航：更多 ---------- */
+      .nav-more { display: none; }
+      .nav-more.open { display: contents; }
+      #nav-more-btn { border-style: dashed; }
+      /* ---------- 习惯打卡 ---------- */
+      .habit-cat { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
+      .habit-cat h4 { margin: 0 0 8px; font-size: 16px; }
+      .habit-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hchip { appearance: none; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 15px; min-height: 44px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+      .hchip[aria-pressed="true"] { background: var(--pine-deep); border-color: var(--pine-deep); color: #f8f2e4; }
+      @media (prefers-color-scheme: dark) { .hchip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #12241a; } }
+      .habit-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .habit-grid { grid-template-columns: 1fr 1fr; } }
+      /* ---------- 统计分析 ---------- */
+      .stat-bars { display: grid; gap: 8px; }
+      .stat-row { display: grid; grid-template-columns: 86px 1fr 52px; gap: 10px; align-items: center; font-size: 14.5px; }
+      .stat-track { height: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; display: flex; }
+      .stat-track i { display: block; height: 100%; }
+      .heat28 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 420px; }
+      .heat28 .hc { aspect-ratio: 1; border-radius: 5px; background: var(--surface-2); display: grid; place-items: center; font-size: 10.5px; color: var(--ink-3); }
+      .advice-list { display: grid; gap: 10px; }
+      .advice-item { display: flex; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15.5px; box-shadow: var(--shadow-soft); }
+      .advice-item .dot { margin-top: 7px; }
+      details.tool-more { margin-top: 10px; }
+      details.tool-more summary { cursor: pointer; font-weight: 700; color: var(--rose-deep); min-height: 44px; display: flex; align-items: center; }
     </style>
   </head>
   <body class="locked">
@@ -1216,20 +1346,28 @@
     </header>
 
     <div class="navwrap">
-      <nav class="nav" role="tablist" aria-label="生活中心栏目">
+            <nav class="nav" role="tablist" aria-label="生活中心栏目">
         <button role="tab" data-view="home" aria-selected="true"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>首页</button>
+        <button role="tab" data-view="habits" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>习惯记录</button>
         <button role="tab" data-view="health" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>健康档案</button>
-        <button role="tab" data-view="care" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>就诊工具</button>
-        <button role="tab" data-view="calendar" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>健康日历</button>
-        <button role="tab" data-view="food" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg></span>饮食锻炼</button>
-        <button role="tab" data-view="work" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>工作日常</button>
-        <button role="tab" data-view="family" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
-        <button role="tab" data-view="memory" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>时光回忆</button>
-        <button role="tab" data-view="together" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>双人时光</button>
+        <button role="tab" data-view="stats" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>统计分析</button>
         <button role="tab" data-view="chat" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天<span class="unread-badge" id="chat-badge-nav" hidden></span></button>
-        <button role="tab" data-view="goals" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>目标习惯</button>
-        <button role="tab" data-view="cloud" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg></span>云端后台</button>
-        <div class="searchbox">
+        <button role="tab" data-view="home" data-anchor-link="cityalerts" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.2v.3"/></svg></span>大事提醒</button>
+        <button role="tab" data-view="tools" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg></span>小工具箱</button>
+        <button type="button" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more">更多 ▾</button>
+        <div class="nav-more" id="nav-more">
+          <button role="tab" data-view="health" data-topo-link="1" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><circle cx="12" cy="12" r="2.4"/><path d="M7.2 11l2.4.6M14.2 10.8l2.5-3M14.2 13.2l2.5 3"/></svg></span>健康拓扑</button>
+          <button role="tab" data-view="care" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>就诊工具</button>
+          <button role="tab" data-view="calendar" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>健康日历</button>
+          <button role="tab" data-view="food" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg></span>饮食锻炼</button>
+          <button role="tab" data-view="goals" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>目标习惯</button>
+          <button role="tab" data-view="together" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>双人时光</button>
+          <button role="tab" data-view="memory" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>时光回忆</button>
+          <button role="tab" data-view="family" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
+          <button role="tab" data-view="work" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>工作日常</button>
+          <button role="tab" data-view="cloud" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg></span>云端后台</button>
+        </div>
+<div class="searchbox">
           <input type="search" id="site-search" placeholder="搜全站：尿酸、菜单、生日、疫苗…" aria-label="全站搜索" autocomplete="off" />
           <div class="sresults" id="search-results" role="listbox" aria-label="搜索结果"></div>
         </div>
@@ -1294,20 +1432,20 @@
 
         <section class="block" id="citystrip" aria-labelledby="h-citystrip" style="margin-top:36px">
           <div class="sec-head"><h2 id="h-citystrip">双城此刻 · 深圳 ↔ 洛杉矶</h2><span class="en">Two Cities, Right Now</span>
-            <p>两个人的城市并排放在首页最上面：时钟按各自时区秒级走字。天气暂未接入真实数据，如实标「待同步」，不编造数值——出门前请看当地预报。</p>
+            <p>两个人的城市并排放在首页最上面：时钟按各自时区秒级走字。天气打开页面时从 Open-Meteo 现抓实时数据，抓不到会如实标「本次未抓到」，不编造数值。</p>
           </div>
           <div class="clock-grid">
             <div class="clock-panel">
               <div class="cp-top"><span class="cp-city">深圳 <span>· 中国 · 李红军</span></span><span class="cp-live"><i></i>当地时间</span></div>
               <p class="cp-time" id="home-clock-sz">--:--:--</p>
               <p class="cp-date" id="home-clock-sz-d">—</p>
-              <p class="cp-wx">天气：待同步（暂未接入真实天气数据）</p>
+              <p class="cp-wx">天气：正在同步…</p>
             </div>
             <div class="clock-panel">
               <div class="cp-top"><span class="cp-city">洛杉矶 <span>· 美国 · 胡琨耀</span></span><span class="cp-live"><i></i>当地时间</span></div>
               <p class="cp-time" id="home-clock-la">--:--:--</p>
               <p class="cp-date" id="home-clock-la-d">—</p>
-              <p class="cp-wx">天气：待同步（暂未接入真实天气数据）</p>
+              <p class="cp-wx">天气：正在同步…</p>
             </div>
           </div>
         </section>
@@ -1834,6 +1972,33 @@
           <p>每次检查自动对比：新值与上次并排，转正常、转异常、升降幅度一目了然。点上方名字切换成员。每人档案最前面是「长辈易读版」：先看结论大字卡，再看每份报告的红黄绿灯一图看懂、指标正常范围条、人体部位图和身体故事线——不懂医学也能看明白；后面的详细数据与图表原样保留。</p>
         </div>
 
+
+        <section class="block" id="topo" aria-labelledby="h-topo" style="margin-top:8px">
+          <div class="sec-head"><h2 id="h-topo">健康关系拓扑图 · 一张图看懂全身</h2><span class="en">Body Systems Topology</span>
+            <p>把身体拆成几个系统（大圆），每个系统挂着它的指标（小圆）：绿色正常、黄色留意、红色异常、灰色还没测。虚线是跨系统的关联——比如血脂和颈动脉、尿酸和肾。点任意一个圆，右边看它的详情、历年数值和趋势小图。数据全部来自下面档案里已有的记录，没有的就标「未测」，不猜。</p>
+          </div>
+          <div class="switcher" role="tablist" aria-label="拓扑图成员" style="margin-bottom:14px">
+            <button role="tab" data-topo-person="li" aria-selected="true">李红军的拓扑图</button>
+            <button role="tab" data-topo-person="hu" aria-selected="false">胡琨耀的拓扑图</button>
+          </div>
+          <div class="card topo-wrap">
+            <div class="topo-svgbox"><svg id="topo-svg" viewBox="0 0 920 660" role="img" aria-label="健康关系拓扑图"></svg></div>
+            <div class="topo-side">
+              <h3 id="topo-detail-title">点一个圆看看</h3>
+              <div id="topo-detail"><p style="margin:0">大圆是身体系统，小圆是指标。点指标看历年趋势，点系统看它名下全部指标的状态。</p></div>
+              <div class="topo-legend" aria-label="图例">
+                <span class="lg"><span class="sw" style="background:var(--st-ok)"></span>正常</span>
+                <span class="lg"><span class="sw" style="background:var(--st-warn)"></span>留意 / 待随访</span>
+                <span class="lg"><span class="sw" style="background:var(--st-bad)"></span>异常</span>
+                <span class="lg"><span class="sw" style="background:var(--st-na)"></span>未测</span>
+                <span class="lg">- - 虚线 = 跨系统关联</span>
+              </div>
+            </div>
+          </div>
+          <h3 style="margin:22px 0 4px;font-size:19px">智能趋势预警 <span class="tag info">自动算 · 只提醒不诊断</span></h3>
+          <p class="fineprint" style="margin:0 0 10px">规则：指标连续两次同方向变差、或最新值异常且比上次更差，自动标红建议复查；异常但在往好走的，标绿鼓励。建议都是一般性的，具体听医生的。</p>
+          <div class="trend-alerts" id="trend-alerts"></div>
+        </section>
 
         <section class="block" id="cmp20" aria-labelledby="h-cmp" style="margin-top:8px">
           <div class="sec-head"><h2 id="h-cmp">体检对比表 2.0</h2><span class="en">Compare · CN / US Standards</span>
@@ -3321,13 +3486,13 @@
                 <div class="cp-top"><span class="cp-city">深圳 <span>· 李红军</span></span><span class="cp-live"><i></i>当地时间</span></div>
                 <p class="cp-time" id="clock-sz">--:--:--</p>
                 <p class="cp-date" id="clock-sz-d">—</p>
-                <p class="cp-wx">天气：待同步（公开版暂未接入天气数据，出门前请看当地预报）</p>
+                <p class="cp-wx">天气：正在同步…</p>
               </div>
               <div class="clock-panel">
                 <div class="cp-top"><span class="cp-city">洛杉矶 <span>· 胡琨耀</span></span><span class="cp-live"><i></i>当地时间</span></div>
                 <p class="cp-time" id="clock-la">--:--:--</p>
                 <p class="cp-date" id="clock-la-d">—</p>
-                <p class="cp-wx">天气：待同步（公开版暂未接入天气数据，出门前请看当地预报）</p>
+                <p class="cp-wx">天气：正在同步…</p>
               </div>
             </div>
             <p class="fineprint" style="margin-top:12px" id="city-diff">时钟按两地时区秒级走字；洛杉矶有夏令时，时差会自动变化。面板里的「现在在做什么」是按当地时间推测的作息，仅供参考。</p>
@@ -3701,6 +3866,47 @@
           </div>
         </section>
 
+        <section class="block" style="margin-top:28px" id="wiz">
+          <div class="sec-head"><h2 style="font-size:22px">上传体检报告 · 自动归类整理</h2>
+            <p>把报告照片或 PDF 选进来留档，再照着报告把指标逐项填上——填的时候系统自动认指标：自动归到血脂 / 血糖 / 甲状腺 / 肝肾等系统，自动对照中国、美国两套标准判定正常 / 偏高 / 偏低，确认无误再保存。保存后自动和上一次同指标对比，生成变化摘要，并并入下方档案与健康拓扑图的数据来源。识别不了的指标可以手选系统；数值以你填的为准，填错了删掉重录，不会编造。</p>
+          </div>
+          <div class="card">
+            <h3>第一步 · 报告信息与原件</h3>
+            <div class="cloud-form">
+              <div><label for="wiz-person">是谁的报告</label>
+                <select id="wiz-person"><option>李红军</option><option>胡琨耀</option></select></div>
+              <div><label for="wiz-date">检查日期</label><input type="date" id="wiz-date" /></div>
+              <div class="full"><label for="wiz-org">机构 / 来源</label><input type="text" id="wiz-org" placeholder="如 深圳美兆门诊部 / 宝安中医院检验单" maxlength="80" /></div>
+              <div class="full"><label for="wiz-file">报告照片 / PDF（留档预览，不上传到别处）</label><input type="file" id="wiz-file" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
+            </div>
+            <div class="wiz-file" id="wiz-filebox" style="margin-top:10px" hidden>
+              <img id="wiz-preview" alt="体检报告照片预览" hidden />
+              <p class="fineprint" id="wiz-filename" style="margin:0"></p>
+            </div>
+            <h3 style="margin-top:22px">第二步 · 逐项录入（输指标名会自动归类）</h3>
+            <div class="wiz-rows" id="wiz-rows"></div>
+            <div class="gen-row" style="margin-top:12px">
+              <button class="btn ghost" type="button" id="wiz-add">＋ 再加一项</button>
+              <button class="btn" type="button" id="wiz-preview-btn">生成归类预览</button>
+            </div>
+            <div id="wiz-preview-box"></div>
+            <div class="gen-row" style="margin-top:14px" id="wiz-confirm-row" hidden>
+              <button class="btn" type="button" id="wiz-save">确认无误 · 保存这份报告</button>
+              <span class="fineprint">保存 = 存进本机档案；已登录云端时同步写入 health_metrics，两个人都能看。</span>
+            </div>
+            <p class="cloud-msg" id="wiz-msg" role="status"></p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>已归类的报告档案 <span class="tag info">按系统整理 · 含与上次对比</span></h3>
+            <div class="switcher" role="tablist" aria-label="报告档案成员" style="margin-bottom:6px">
+              <button role="tab" data-rep-person="li" aria-selected="true">李红军</button>
+              <button role="tab" data-rep-person="hu" aria-selected="false">胡琨耀</button>
+            </div>
+            <div id="wiz-archive"><p class="fineprint">还没有用向导录入的报告。上面录一份，这里就会按系统归好类、带趋势小图存下来。</p></div>
+          </div>
+          <datalist id="wiz-metrics"></datalist>
+        </section>
+
         <section class="block" style="margin-top:28px">
           <div class="card">
             <h3>第一次使用：先在 Supabase 里建表（只需做一次）</h3>
@@ -3792,6 +3998,230 @@ end $$;</pre>
             <p class="fineprint" style="margin-top:10px">连接信息：Project URL 为 ffhqqcsqffisrbbphqdr.supabase.co，前端用的是可公开的 publishable key；真正的权限由上面的 RLS 把守——没登录，连读都读不到。</p>
           </div>
         </section>
+      </div>
+
+      <!-- ======================= 习惯记录 ======================= -->
+      <div class="view" id="view-habits">
+        <div class="sec-head"><h2>习惯记录 · 每天点几下就行</h2><span class="en">Daily Habits</span>
+          <p>生活、饮食、作息、运动四类，做到了就点亮，不用写字。先选是谁在记（登录后一般就是你自己），打卡自动存下来，去「统计分析」能看到热力和周报。</p>
+        </div>
+        <div class="switcher" role="tablist" aria-label="记录人" style="margin-bottom:14px">
+          <button role="tab" data-hab-person="li" aria-selected="true">李红军</button>
+          <button role="tab" data-hab-person="hu" aria-selected="false">胡琨耀</button>
+        </div>
+        <p style="margin:0 0 12px"><b id="habit-date-label">今天</b> · <span id="habit-today-summary">还没打卡，点下面任意一项开始。</span></p>
+        <div class="habit-grid" id="habit-grid"></div>
+
+        <section class="block" style="margin-top:30px">
+          <div class="sec-head"><h2 style="font-size:22px">帮对方记 · 重要事情别靠脑子</h2>
+            <p>替对方记一件重要的事（复查、吃药、要办的手续），写清楚给谁、哪天、什么事。对方打开这里就能看到，也会出现在统计页的提醒里。</p>
+          </div>
+          <div class="card">
+            <form class="tform2" id="fp-form">
+              <div><label for="fp-for">记给谁</label><select id="fp-for"><option>李红军</option><option>胡琨耀</option></select></div>
+              <div><label for="fp-kind">类型</label><select id="fp-kind"><option>重要事情</option><option>提醒</option><option>复查</option><option>待办</option></select></div>
+              <div class="full"><label for="fp-title">什么事</label><input type="text" id="fp-title" placeholder="如 周五上午去宝安中医院复查甲功" maxlength="80" /></div>
+              <div><label for="fp-date">日期</label><input type="date" id="fp-date" /></div>
+              <div><label for="fp-from">记的人</label><select id="fp-from"><option>李红军</option><option>胡琨耀</option></select></div>
+              <div class="full"><label for="fp-note">备注（可不填）</label><input type="text" id="fp-note" placeholder="如 记得带上次的报告单" maxlength="120" /></div>
+            </form>
+            <div class="gen-row" style="margin-top:12px"><button class="btn" type="button" id="fp-add">记下来</button><span class="cloud-msg" id="fp-msg" role="status"></span></div>
+            <ul class="tlist" id="fp-list"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ======================= 统计分析 ======================= -->
+      <div class="view" id="view-stats">
+        <div class="sec-head"><h2>统计分析 · 数据集中看</h2><span class="en">Analytics</span>
+          <p>把两类数据放一起看：体检指标（达标率、按系统汇总、单项趋势）和日常记录（习惯热力、睡眠与运动周报）。最后按这些数据给一份亚健康提示与生活建议——只给一般性建议，不下诊断。</p>
+        </div>
+        <div class="switcher" role="tablist" aria-label="统计对象" style="margin-bottom:14px">
+          <button role="tab" data-stat-person="li" aria-selected="true">李红军</button>
+          <button role="tab" data-stat-person="hu" aria-selected="false">胡琨耀</button>
+        </div>
+        <div class="grid c2">
+          <div class="card">
+            <h3>指标达标总览</h3>
+            <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+              <svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="达标率环形图">
+                <circle cx="59" cy="59" r="52" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
+                <circle id="stat-ring-arc" cx="59" cy="59" r="52" fill="none" stroke="var(--pine)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 326.7" transform="rotate(-90 59 59)"/>
+                <text id="stat-ring-num" x="59" y="66" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">—</text>
+              </svg>
+              <div id="stat-counts" style="font-size:15.5px;line-height:1.9"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>按系统看达标</h3>
+            <div class="stat-bars" id="stat-systems"></div>
+            <p class="fineprint" style="margin-top:8px">绿 = 正常，黄 = 留意 / 待随访，红 = 异常，灰色段 = 还没测。</p>
+          </div>
+          <div class="card">
+            <h3>单项指标趋势</h3>
+            <div class="tform2" style="grid-template-columns:1fr"><div><label for="stat-metric-select">选一个指标</label><select id="stat-metric-select"></select></div></div>
+            <div id="stat-chart" style="margin-top:10px"></div>
+            <p class="fineprint" id="stat-chart-note" style="margin-top:6px"></p>
+          </div>
+          <div class="card">
+            <h3>习惯热力 · 近 28 天</h3>
+            <div class="heat28" id="stat-heat"></div>
+            <p class="fineprint" style="margin-top:8px">颜色越深，那天点的习惯越多（满格 = 四类都齐）。数据来自「习惯记录」。</p>
+          </div>
+          <div class="card">
+            <h3>睡眠周报</h3>
+            <div id="stat-sleep"></div>
+          </div>
+          <div class="card">
+            <h3>运动周报 · 步数</h3>
+            <div id="stat-sport"></div>
+          </div>
+        </div>
+        <section class="block" style="margin-top:26px">
+          <div class="sec-head"><h2 style="font-size:22px">亚健康提示与建议</h2>
+            <p>根据上面的指标状态、睡眠、运动和习惯记录自动生成，只谈生活方式层面的一般建议（吃、睡、动、复查节奏），不判断是什么病、不用药。仅供参考，不舒服还是要去看医生。</p>
+          </div>
+          <div class="advice-list" id="advice-list"></div>
+        </section>
+      </div>
+
+      <!-- ======================= 小工具箱 ======================= -->
+      <div class="view" id="view-tools">
+        <div class="sec-head"><h2>小工具箱 · 都是天天用得上的</h2><span class="en">Toolbox</span>
+          <p>每个工具打开就能用，历史和图表收在「看历史」里点开才显示。血压、饮水、步数、睡眠、用药按人分开记，先选人。</p>
+        </div>
+        <div class="switcher" role="tablist" aria-label="工具记录人" style="margin-bottom:14px">
+          <button role="tab" data-tool-person="li" aria-selected="true">李红军</button>
+          <button role="tab" data-tool-person="hu" aria-selected="false">胡琨耀</button>
+        </div>
+        <div class="med-banner" id="med-banner" hidden></div>
+        <div class="tools-grid">
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M3 13l2-5 2 5a3.5 3.5 0 0 1-4 0zM17 13l2-5 2 5a3.5 3.5 0 0 1-4 0zM8 21h8"/></svg></span>BMI 计算器</h3>
+            <div class="tform2">
+              <div><label for="bmi-h">身高（厘米）</label><input type="number" id="bmi-h" inputmode="decimal" placeholder="如 168" /></div>
+              <div><label for="bmi-w">体重（公斤）</label><input type="number" id="bmi-w" inputmode="decimal" placeholder="如 66" /></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="bmi-btn">算一下</button></div>
+            <p class="big-result" id="bmi-out"></p>
+            <div id="bmi-gauge"></div>
+            <p class="fineprint" id="bmi-note"></p>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>血压记录</h3>
+            <div class="tform2">
+              <div><label for="bp-sys">收缩压（高压）</label><input type="number" id="bp-sys" inputmode="numeric" placeholder="如 119" /></div>
+              <div><label for="bp-dia">舒张压（低压）</label><input type="number" id="bp-dia" inputmode="numeric" placeholder="如 83" /></div>
+              <div><label for="bp-pulse">心率（可不填）</label><input type="number" id="bp-pulse" inputmode="numeric" placeholder="如 72" /></div>
+              <div style="align-self:end"><button class="btn" type="button" id="bp-add" style="width:100%">记一次</button></div>
+            </div>
+            <p class="big-result" id="bp-latest"></p>
+            <details class="tool-more"><summary>看历史与趋势图</summary>
+              <div id="bp-chart"></div>
+              <ul class="tlist" id="bp-list"></ul>
+            </details>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>用药提醒</h3>
+            <div class="tform2">
+              <div><label for="med-name">药名 / 事项</label><input type="text" id="med-name" placeholder="如 降压药" maxlength="40" /></div>
+              <div><label for="med-time">每天几点</label><input type="time" id="med-time" /></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="med-add">加一条提醒</button></div>
+            <ul class="tlist" id="med-list"></ul>
+            <p class="fineprint">页面开着的时候，到点会在这里和工具箱顶部弹出提醒；页面关了不会响，别把它当闹钟。</p>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.3 6 11a6 6 0 0 1-12 0c0-4.7 6-11 6-11z"/></svg></span>今日饮水</h3>
+            <div class="water-ring">
+              <svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="今日饮水进度">
+                <circle cx="52" cy="52" r="44" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
+                <circle id="water-arc" cx="52" cy="52" r="44" fill="none" stroke="var(--rose)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 276.5" transform="rotate(-90 52 52)"/>
+                <text id="water-txt" x="52" y="58" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">0 杯</text>
+              </svg>
+              <div>
+                <p style="margin:0 0 8px">目标 8 杯（约 250ml/杯）</p>
+                <div class="wbtns">
+                  <button class="btn" type="button" id="water-plus" aria-label="喝了一杯">＋1</button>
+                  <button class="btn ghost" type="button" id="water-minus" aria-label="少记一杯">－1</button>
+                  <button class="btn ghost" type="button" id="water-reset">清零</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M13 4l3 5-2 4 3 7M13 4L9 9l-3 1M14 13l-4 2-2 6M6 10l-2 4"/></svg></span>步数记录</h3>
+            <div class="tform2">
+              <div><label for="steps-date">日期</label><input type="date" id="steps-date" /></div>
+              <div><label for="steps-val">步数</label><input type="number" id="steps-val" inputmode="numeric" placeholder="如 8000" /></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="steps-add">记步数</button><span class="cloud-msg" id="steps-msg" role="status"></span></div>
+            <details class="tool-more"><summary>看近 7 次与周汇总</summary>
+              <div id="steps-chart"></div>
+              <p class="fineprint" id="steps-sum"></p>
+            </details>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span>睡眠记录</h3>
+            <div class="tform2">
+              <div><label for="sleep-bed">昨晚入睡</label><input type="time" id="sleep-bed" /></div>
+              <div><label for="sleep-wake">今早起床</label><input type="time" id="sleep-wake" /></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="sleep-add">记一晚</button><span class="cloud-msg" id="sleep-msg" role="status"></span></div>
+            <p class="big-result" id="sleep-last"></p>
+            <details class="tool-more"><summary>看历史与周平均</summary>
+              <p class="fineprint" id="sleep-avg"></p>
+              <ul class="tlist" id="sleep-list"></ul>
+            </details>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span>就诊清单 · 给医生看的一页纸</h3>
+            <p style="margin:0 0 10px">把当前选中这个人的异常 / 待随访指标、最近血压和用药整理成一页，去医院直接出示或发给医生。</p>
+            <div class="gen-row"><button class="btn" type="button" id="sheet-gen">生成清单</button>
+              <button class="btn ghost" type="button" id="sheet-copy">复制文本</button>
+              <button class="btn ghost" type="button" id="sheet-dl">下载文件</button></div>
+            <div class="sheet-box" id="sheet-box" style="margin-top:12px"><p style="margin:0">点「生成清单」后显示在这里。</p></div>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>倒计时</h3>
+            <div class="cd-grid" id="cd-list"></div>
+            <div class="tform2" style="margin-top:12px">
+              <div><label for="cd-title">什么日子</label><input type="text" id="cd-title" placeholder="如 下次见面 / 复查日" maxlength="30" /></div>
+              <div><label for="cd-date">日期</label><input type="date" id="cd-date" /></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn ghost" type="button" id="cd-add">加一个倒计时</button></div>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg></span>汇率换算 · 人民币 ↔ 美元</h3>
+            <div class="tform2">
+              <div><label for="fx-amt">金额</label><input type="number" id="fx-amt" inputmode="decimal" placeholder="如 100" /></div>
+              <div><label for="fx-dir">方向</label><select id="fx-dir"><option value="c2u">人民币 → 美元</option><option value="u2c">美元 → 人民币</option></select></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="fx-btn">按最新汇率换算</button></div>
+            <p class="fx-out" id="fx-out"></p>
+            <p class="fineprint" id="fx-meta">汇率打开页面时从公开接口现取，取不到会如实提示。</p>
+          </div>
+
+          <div class="card tool-card">
+            <h3><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>时差计算 · 深圳 ↔ 洛杉矶</h3>
+            <div class="tform2">
+              <div><label for="tz-input">时间</label><input type="datetime-local" id="tz-input" /></div>
+              <div><label for="tz-dir">这是哪边的时间</label><select id="tz-dir"><option value="sz">深圳时间 → 看洛杉矶</option><option value="la">洛杉矶时间 → 看深圳</option></select></div>
+            </div>
+            <div class="gen-row" style="margin-top:10px"><button class="btn" type="button" id="tz-btn">换算</button>
+              <button class="btn ghost" type="button" id="tz-now">就现在</button></div>
+            <p class="fx-out" id="tz-out"></p>
+            <p class="fineprint">深圳 UTC+8 全年不变；洛杉矶有夏令时，按当地规则自动算。</p>
+          </div>
+        </div>
       </div>
 
       <footer>
@@ -3953,7 +4383,7 @@ end $$;</pre>
               trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff < 0 ? '下降' : '上升') + '约 ' + pct + '%，趋势向好。';
               improve.push(m.who + '·' + m.name);
             } else {
-              trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff > 0 ? '上升' : '下降') + ' ' + Math.abs(diff) + '（约 ' + pct + '%），趋势变差。';
+              trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff > 0 ? '上升' : '下降') + ' ' + (Math.round(Math.abs(diff) * 100) / 100) + '（约 ' + pct + '%），趋势变差。';
               worsen.push(m.who + '·' + m.name);
             }
             if (abn && better) { sev = 2; tag = ['仍超标 · 向好', 'warn']; }
@@ -6591,7 +7021,9 @@ end $$;</pre>
                 + (d.temperature_2m_max && d.temperature_2m_max[0] != null ? ' · 今天 ' + Math.round(d.temperature_2m_min[0]) + '–' + Math.round(d.temperature_2m_max[0]) + '°C' : '')
                 + '（Open-Meteo 实时数据）';
               cfg[4].forEach(function (id) { fillWx(id, txt); });
-            }).catch(function () {});
+            }).catch(function () {
+              cfg[4].forEach(function (id) { fillWx(id, '天气：本次未抓到（网络问题），出门前请看当地预报'); });
+            });
           });
         }
 
@@ -6738,5 +7170,1031 @@ end $$;</pre>
         if (me() && me().name) loadChat();
       })();
     </script>
-  </body>
+      <script>
+      /* ================= v20：拓扑图 / 报告向导 / 习惯 / 统计 / 工具箱 ================= */
+      (function () {
+        'use strict';
+        function $(id) { return document.getElementById(id); }
+        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function store(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+        function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        function todayStr(d) { d = d || new Date(); var m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+        var NAMES = { li: '李红军', hu: '胡琨耀' };
+        function statusOfVal(v, r) {
+          if (!r) return 'na';
+          if (r.hi != null && v > r.hi) return 'bad';
+          if (r.lo != null && v < r.lo) return 'bad';
+          return 'ok';
+        }
+        var STC = { ok: 'var(--st-ok)', warn: 'var(--st-warn)', bad: 'var(--st-bad)', na: 'var(--st-na)' };
+        var STT = { ok: '正常', warn: '留意', bad: '异常', na: '未测' };
+
+        /* ---------- 拓扑图数据（全部来自本页档案已有记录） ---------- */
+        var TOPO = {
+          li: {
+            systems: [
+              { n: '心血管', x: 150, y: 118 }, { n: '血糖', x: 460, y: 74 }, { n: '甲状腺', x: 772, y: 118 },
+              { n: '肝肾', x: 796, y: 336 }, { n: '乳腺', x: 706, y: 548 }, { n: '骨骼', x: 452, y: 586 },
+              { n: '消化', x: 138, y: 520 }
+            ],
+            cx: 460, cy: 330,
+            metrics: [
+              { n: '总胆固醇', s: '心血管', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['2019', 4.96], ['2021', 4.67], ['2024', 5.52]] },
+              { n: '甘油三酯', s: '心血管', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['2019', 0.54], ['2021', 0.65], ['2024', 0.72]] },
+              { n: '血压', s: '心血管', st: 'ok', note: '104/64 mmHg（体检记录），在正常范围。' },
+              { n: '心电图T波', s: '心血管', st: 'warn', note: '2024 年体检提示 T 波改变，属随访项，复查时带上旧图对比。' },
+              { n: '空腹血糖', s: '血糖', unit: 'mmol/L', cn: { lo: 3.9, hi: 6.1 }, us: { lo: 3.9, hi: 5.6 }, vals: [['2019', 3.74], ['2021', 5.51], ['2024', 4.54]] },
+              { n: '糖化血红蛋白', s: '血糖', unit: '%', cn: { hi: 6.0 }, us: { hi: 5.7 }, vals: [['2024', 5.1]] },
+              { n: '抗TPO抗体', s: '甲状腺', unit: 'IU/mL', cn: { hi: 60 }, us: { hi: 34 }, vals: [['2024-01', 218.4], ['峰值', 1000], ['2025-11', 230.05]] },
+              { n: '抗Tg抗体', s: '甲状腺', unit: 'IU/mL', cn: { hi: 115 }, us: null, vals: [['2024', 32.4]], note: '2024 年报告标注偏高，与抗 TPO 一起半年复查。' },
+              { n: 'TSH', s: '甲状腺', unit: 'mIU/L', cn: null, us: { lo: 0.45, hi: 4.5 }, vals: [['2019', 0.79], ['2021', 2.42]] },
+              { n: '甲状腺结节', s: '甲状腺', st: 'warn', note: '双侧小结节（2021：右多发 3×2mm、左 2×2mm），年度超声随访。' },
+              { n: '尿酸', s: '肝肾', unit: 'µmol/L', cn: { hi: 360 }, us: { hi: 357 }, vals: [['2019', 233], ['2021', 201], ['2024', 273]] },
+              { n: '肌酐', s: '肝肾', unit: 'µmol/L', cn: { lo: 41, hi: 73 }, us: null, vals: [['2024', 57]] },
+              { n: '脂肪肝趋势', s: '肝肾', st: 'warn', note: '2021 年超声提示脂肪肝趋势，靠体重和血脂一起管。' },
+              { n: '左肾结晶', s: '肝肾', st: 'warn', note: '2021 年超声见左肾结晶，多喝水、年度复查超声。' },
+              { n: '乳腺囊肿', s: '乳腺', st: 'warn', note: 'BI-RADS 2 类（良性），右乳囊性结节 11×4mm（2024），年度复查。' },
+              { n: '小叶增生', s: '乳腺', st: 'warn', note: '历次体检均有记录，与囊肿一起年度超声随访。' },
+              { n: '颈椎退变', s: '骨骼', st: 'warn', note: '2024 年提示颈椎退行性变、C4–6 不稳，少低头、枕头别太高。' },
+              { n: '骨密度', s: '骨骼', st: 'ok', note: '2024 年骨密度正常。' },
+              { n: '幽门螺杆菌', s: '消化', st: 'ok', note: '2021 年碳14 阳性（dpm 530）→ 2024 年碳13 阴性，已根除。' },
+              { n: 'HPV', s: '消化', st: 'ok', note: '2021 年 HPV 全阴。这一格借放在「消化·其他」组，指妇科筛查。' },
+              { n: '血沉', s: '消化', unit: 'mm/h', cn: { hi: 20 }, us: null, vals: [['2018', 33]], note: '33 是 2018 年的旧数据，一直没复测，下次抽血顺带查。' }
+            ],
+            links: [
+              ['抗TPO抗体', 'TSH', '抗体高低会影响甲功'],
+              ['抗TPO抗体', '甲状腺结节', '同属甲状腺，一起随访'],
+              ['总胆固醇', '脂肪肝趋势', '血脂与脂肪肝互相影响'],
+              ['尿酸', '左肾结晶', '尿酸与肾结晶都和喝水、代谢有关']
+            ]
+          },
+          hu: {
+            systems: [
+              { n: '心血管', x: 158, y: 112 }, { n: '血糖', x: 468, y: 76 }, { n: '肝肾', x: 788, y: 128 },
+              { n: '消化', x: 800, y: 366 }, { n: '体重', x: 636, y: 560 }, { n: '骨骼', x: 214, y: 544 }
+            ],
+            cx: 468, cy: 322,
+            metrics: [
+              { n: '甘油三酯', s: '心血管', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['第1次', 3.85], ['第2次', 5.36], ['2025-04', 3.55]] },
+              { n: '总胆固醇', s: '心血管', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['第1次', 5.03], ['第2次', 6.28], ['2025-04', 5.45]] },
+              { n: '颈动脉狭窄', s: '心血管', st: 'bad', note: '已确诊颈动脉狭窄，超声年检别落下；血脂就是它的源头之一。' },
+              { n: '收缩压', s: '心血管', unit: 'mmHg', cn: { hi: 140 }, us: { hi: 120 }, vals: [['家庭记录', 119]] },
+              { n: '舒张压', s: '心血管', unit: 'mmHg', cn: { hi: 90 }, us: { hi: 80 }, vals: [['家庭记录', 83]], note: '83 按中国标准正常，按美国标准（<80）偏高，继续在家监测。' },
+              { n: '空腹血糖', s: '血糖', st: 'na', note: '还没有血糖记录，下次抽血复查时把空腹血糖和糖化一起测了。' },
+              { n: '尿酸', s: '肝肾', unit: 'µmol/L', cn: { hi: 420 }, us: { hi: 416 }, vals: [['2024-08', 342], ['2024-11', 446], ['2025-04', 460]] },
+              { n: '肠道息肉', s: '消化', st: 'warn', note: '肠道息肉微创切除史，按医嘱节奏复查肠镜。' },
+              { n: '食物过敏', s: '消化', st: 'warn', note: '海鲜、牛肉过敏，外出吃饭先问清食材。' },
+              { n: 'BMI', s: '体重', unit: '', cn: { lo: 18.5, hi: 23.9 }, us: { lo: 18.5, hi: 24.9 }, vals: [['现今', 27.0]], note: '身高 180cm、体重 175 斤。超重是尿酸和血脂的共同推手。' },
+              { n: '脚骨裂', s: '骨骼', st: 'warn', note: '2025-06 脚骨裂，恢复期别猛增运动量，循序渐进。' }
+            ],
+            links: [
+              ['甘油三酯', '颈动脉狭窄', '血脂高会加重动脉负担'],
+              ['总胆固醇', '颈动脉狭窄', '胆固醇与动脉斑块相关'],
+              ['BMI', '尿酸', '体重下来，尿酸通常跟着降'],
+              ['尿酸', '舒张压', '代谢与血压互相影响，一起管']
+            ]
+          }
+        };
+        function metricStatus(m) {
+          if (m.st) return m.st;
+          if (m.vals && m.vals.length) return statusOfVal(m.vals[m.vals.length - 1][1], m.cn || m.us);
+          return 'na';
+        }
+        function mergedVals(person, m) {
+          var out = (m.vals || []).slice();
+          var reps = store('mozi3-reports', []);
+          reps.forEach(function (r) {
+            if (r.person !== NAMES[person]) return;
+            r.items.forEach(function (it) { if (it.name === m.n && typeof it.value === 'number') out.push([r.date, it.value]); });
+          });
+          return out;
+        }
+        function sparkSVG(vals, ref, w, h) {
+          w = w || 260; h = h || 84;
+          if (!vals || vals.length < 2) return '';
+          var vs = vals.map(function (v) { return v[1]; });
+          var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+          if (ref) { if (ref.lo != null) lo = Math.min(lo, ref.lo); if (ref.hi != null) hi = Math.max(hi, ref.hi); }
+          var pad = (hi - lo) * 0.18 || 1; lo -= pad; hi += pad;
+          function X(i) { return 14 + (w - 28) * (vals.length === 1 ? 0.5 : i / (vals.length - 1)); }
+          function Y(v) { return h - 16 - (h - 30) * (v - lo) / (hi - lo); }
+          var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="趋势图">';
+          if (ref && (ref.lo != null || ref.hi != null)) {
+            var y1 = ref.hi != null ? Y(ref.hi) : 4, y2 = ref.lo != null ? Y(ref.lo) : h - 12;
+            s += '<rect x="0" y="' + Math.min(y1, y2) + '" width="' + w + '" height="' + Math.abs(y2 - y1) + '" fill="var(--pine)" opacity="0.13"/>';
+            if (ref.hi != null) s += '<line x1="0" y1="' + Y(ref.hi) + '" x2="' + w + '" y2="' + Y(ref.hi) + '" stroke="var(--pine)" stroke-width="1" stroke-dasharray="4 3"/>';
+          }
+          s += '<polyline points="' + vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="var(--rose)" stroke-width="2.4" stroke-linecap="round"/>';
+          vals.forEach(function (v, i) {
+            var st = statusOfVal(v[1], ref);
+            s += '<circle cx="' + X(i) + '" cy="' + Y(v[1]) + '" r="4" fill="' + (st === 'bad' ? 'var(--st-bad)' : st === 'ok' ? 'var(--st-ok)' : 'var(--ink-3)') + '"/>';
+            s += '<text x="' + X(i) + '" y="' + (h - 2) + '" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">' + esc(v[0]) + '</text>';
+          });
+          return s + '</svg>';
+        }
+
+        /* ---------- 拓扑图渲染 ---------- */
+        var topoPerson = 'li';
+        function sysStatus(person, sysName) {
+          var ms = TOPO[person].metrics.filter(function (m) { return m.s === sysName; });
+          var rank = { ok: 0, na: 0, warn: 1, bad: 2 }, worst = 'ok';
+          ms.forEach(function (m) { if (rank[metricStatus(m)] > rank[worst]) worst = metricStatus(m); });
+          return worst;
+        }
+        function renderTopo() {
+          var svg = $('topo-svg'); if (!svg) return;
+          var D = TOPO[topoPerson], cx = D.cx, cy = D.cy;
+          var sysPos = {}; D.systems.forEach(function (s) { sysPos[s.n] = s; });
+          var pos = {};
+          D.systems.forEach(function (s) {
+            var ms = D.metrics.filter(function (m) { return m.s === s.n; });
+            var base = Math.atan2(s.y - cy, s.x - cx);
+            ms.forEach(function (m, i) {
+              var ang = base + (ms.length === 1 ? 0 : (i - (ms.length - 1) / 2) * 0.62);
+              var r = 104;
+              pos[m.n] = { x: Math.max(52, Math.min(868, s.x + r * Math.cos(ang))), y: Math.max(40, Math.min(620, s.y + r * Math.sin(ang))) };
+            });
+          });
+          var out = '';
+          D.systems.forEach(function (s) { out += '<line class="tlink" x1="' + cx + '" y1="' + cy + '" x2="' + s.x + '" y2="' + s.y + '"/>'; });
+          D.metrics.forEach(function (m) { var p = pos[m.n], s = sysPos[m.s]; out += '<line class="tlink" x1="' + s.x + '" y1="' + s.y + '" x2="' + p.x + '" y2="' + p.y + '"/>'; });
+          D.links.forEach(function (L) {
+            var a = pos[L[0]], b = pos[L[1]]; if (!a || !b) return;
+            var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 26;
+            out += '<path class="tlink cross" d="M' + a.x + ' ' + a.y + ' Q' + mx + ' ' + my + ' ' + b.x + ' ' + b.y + '"/>';
+          });
+          out += '<g class="tnode tperson"><circle class="core" cx="' + cx + '" cy="' + cy + '" r="37" fill="var(--rose)"/><text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">' + esc(NAMES[topoPerson]) + '</text></g>';
+          D.systems.forEach(function (s) {
+            var st = sysStatus(topoPerson, s.n);
+            out += '<g class="tnode tsys" data-kind="sys" data-name="' + esc(s.n) + '" tabindex="0" role="button" aria-label="系统 ' + esc(s.n) + '"><circle class="core" cx="' + s.x + '" cy="' + s.y + '" r="31" fill="var(--pine-deep)"/><circle cx="' + (s.x + 24) + '" cy="' + (s.y - 24) + '" r="8" fill="' + STC[st] + '" stroke="var(--surface)" stroke-width="2"/><text class="tname" x="' + s.x + '" y="' + (s.y + 5.5) + '" text-anchor="middle">' + esc(s.n) + '</text></g>';
+          });
+          D.metrics.forEach(function (m) {
+            var p = pos[m.n], st = metricStatus(m);
+            var last = m.vals && m.vals.length ? m.vals[m.vals.length - 1][1] : null;
+            out += '<g class="tnode" data-kind="metric" data-name="' + esc(m.n) + '" tabindex="0" role="button" aria-label="指标 ' + esc(m.n) + '"><circle class="core" cx="' + p.x + '" cy="' + p.y + '" r="16" fill="' + STC[st] + '"/>' +
+              '<text class="tname" x="' + p.x + '" y="' + (p.y + 31) + '" text-anchor="middle">' + esc(m.n) + '</text>' +
+              (last != null ? '<text class="tval" x="' + p.x + '" y="' + (p.y + 46) + '" text-anchor="middle">' + last + (m.unit ? ' ' + esc(m.unit) : '') + '</text>' : '') + '</g>';
+          });
+          svg.innerHTML = out;
+          svg.querySelectorAll('.tnode[data-kind]').forEach(function (g) {
+            function pick() { topoDetail(g.getAttribute('data-kind'), g.getAttribute('data-name')); svg.querySelectorAll('.tnode').forEach(function (x) { x.classList.remove('sel'); }); g.classList.add('sel'); }
+            g.addEventListener('click', pick);
+            g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+          });
+          renderTrendAlerts();
+        }
+        function chip(st) { return '<span class="chip ' + st + '">' + STT[st] + '</span>'; }
+        function topoDetail(kind, name) {
+          var box = $('topo-detail'), title = $('topo-detail-title'); if (!box) return;
+          var D = TOPO[topoPerson];
+          if (kind === 'sys') {
+            title.textContent = name + '系统 · ' + NAMES[topoPerson];
+            var ms = D.metrics.filter(function (m) { return m.s === name; });
+            box.innerHTML = '<ul class="td-rows">' + ms.map(function (m) {
+              var st = metricStatus(m), last = m.vals && m.vals.length ? m.vals[m.vals.length - 1][1] + (m.unit ? ' ' + m.unit : '') : '—';
+              return '<li><span>' + esc(m.n) + '</span><span><b>' + esc(last) + '</b> ' + chip(st) + '</span></li>';
+            }).join('') + '</ul><p class="fineprint" style="margin-top:8px">点任意小圆看这个指标的历年趋势。</p>';
+            return;
+          }
+          var m = null; D.metrics.forEach(function (x) { if (x.n === name) m = x; });
+          if (!m) return;
+          var st = metricStatus(m), vals = mergedVals(topoPerson, m);
+          title.textContent = m.n + ' · ' + m.s + '系统';
+          var h = '';
+          if (vals.length) {
+            h += '<ul class="td-rows">' + vals.map(function (v) { return '<li><span>' + esc(v[0]) + '</span><b>' + v[1] + (m.unit ? ' ' + esc(m.unit) : '') + '</b></li>'; }).join('') + '</ul>';
+            h += sparkSVG(vals, m.cn || m.us, 280, 92);
+            var last = vals[vals.length - 1][1];
+            h += '<p style="margin:6px 0 0">最新判定：中国标准 ' + chip(statusOfVal(last, m.cn)) + ' · 美国标准 ' + chip(statusOfVal(last, m.us)) + '</p>';
+          } else {
+            h += '<p style="margin:0">状态：' + chip(st) + '</p>';
+          }
+          if (m.note) h += '<p class="fineprint" style="margin-top:8px">' + esc(m.note) + '</p>';
+          box.innerHTML = h;
+        }
+        function renderTrendAlerts() {
+          var box = $('trend-alerts'); if (!box) return;
+          var D = TOPO[topoPerson], items = [];
+          D.metrics.forEach(function (m) {
+            var st = metricStatus(m), vals = mergedVals(topoPerson, m);
+            if (vals.length >= 3) {
+              var a = vals[vals.length - 3][1], b = vals[vals.length - 2][1], c = vals[vals.length - 1][1];
+              var worse = m.cn && m.cn.lo != null && m.cn.hi == null ? (c < b && b < a) : (c > b && b > a);
+              var better = m.cn && m.cn.lo != null && m.cn.hi == null ? (c > b && b > a) : (c < b && b < a);
+              if (st === 'bad' && worse) items.push({ lv: 'bad', t: '<b>' + esc(m.n) + ' ' + c + (m.unit ? ' ' + esc(m.unit) : '') + '</b> —— 连续两次往差的方向走（' + a + ' → ' + b + ' → ' + c + '），建议尽快约一次复查，把这条线给医生看。' });
+              else if (st === 'bad' && better) items.push({ lv: 'ok', t: '<b>' + esc(m.n) + ' ' + c + (m.unit ? ' ' + esc(m.unit) : '') + '</b> —— 还没回到参考线内，但连续在往好走，保持现在的吃法和运动，别松劲。' });
+              else if (st === 'bad') items.push({ lv: 'bad', t: '<b>' + esc(m.n) + ' ' + c + (m.unit ? ' ' + esc(m.unit) : '') + '</b> —— 最新值仍异常，按 3–6 个月节奏复查，别拖过半年。' });
+            } else if (st === 'bad') {
+              items.push({ lv: 'bad', t: '<b>' + esc(m.n) + '</b> —— ' + esc(m.note || '最新值异常，建议复查确认。') });
+            } else if (st === 'warn') {
+              items.push({ lv: 'warn', t: '<b>' + esc(m.n) + '</b> —— ' + esc(m.note || '随访项，按年度复查。') });
+            } else if (st === 'na') {
+              items.push({ lv: 'warn', t: '<b>' + esc(m.n) + '</b> —— 还没有数据，下次体检记得加上这一项。' });
+            }
+          });
+          items.sort(function (x, y) { var r = { bad: 0, warn: 1, ok: 2 }; return r[x.lv] - r[y.lv]; });
+          items = items.slice(0, 8);
+          box.innerHTML = items.length ? items.map(function (it) {
+            return '<div class="ta-item"><span class="dot ' + (it.lv === 'bad' ? 'red' : it.lv === 'warn' ? 'amber' : 'green') + '"></span><span>' + it.t + '</span></div>';
+          }).join('') : '<div class="ta-item"><span class="dot green"></span><span>暂时没有需要特别提醒的趋势。</span></div>';
+        }
+        document.querySelectorAll('[data-topo-person]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            topoPerson = b.getAttribute('data-topo-person');
+            document.querySelectorAll('[data-topo-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+            renderTopo();
+            $('topo-detail-title').textContent = '点一个圆看看';
+            $('topo-detail').innerHTML = '<p style="margin:0">大圆是身体系统，小圆是指标。点指标看历年趋势，点系统看它名下全部指标的状态。</p>';
+          });
+        });
+
+        /* ---------- 导航：更多 / 锚点 ---------- */
+        var moreBtn = $('nav-more-btn'), moreBox = $('nav-more');
+        if (moreBtn && moreBox) moreBtn.addEventListener('click', function () {
+          var open = moreBox.classList.toggle('open');
+          moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          moreBtn.textContent = open ? '收起 ▴' : '更多 ▾';
+        });
+        document.querySelectorAll('[data-anchor-link]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var t = $(b.getAttribute('data-anchor-link'));
+            if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90);
+          });
+        });
+        document.querySelectorAll('[data-topo-link]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var t = $('topo');
+            if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90);
+          });
+        });
+
+        /* ================= 体检报告上传 · 自动归类向导 ================= */
+        var DICT = [
+          { n: '总胆固醇', a: ['TC', '胆固醇'], sys: '血脂', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 } },
+          { n: '甘油三酯', a: ['TG', '三酰甘油'], sys: '血脂', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 } },
+          { n: '低密度脂蛋白', a: ['LDL', 'LDL-C', '低密度脂蛋白胆固醇'], sys: '血脂', unit: 'mmol/L', cn: { hi: 3.4 }, us: { hi: 2.6 } },
+          { n: '高密度脂蛋白', a: ['HDL', 'HDL-C', '高密度脂蛋白胆固醇'], sys: '血脂', unit: 'mmol/L', cn: { lo: 1.0 }, us: { lo: 1.0 } },
+          { n: '尿酸', a: ['UA', '血尿酸'], sys: '肾功能', unit: 'µmol/L', cnM: { hi: 420 }, cnF: { hi: 360 }, usM: { hi: 416 }, usF: { hi: 357 } },
+          { n: '肌酐', a: ['Cr', '血肌酐'], sys: '肾功能', unit: 'µmol/L', cnM: { lo: 57, hi: 97 }, cnF: { lo: 41, hi: 73 }, us: null },
+          { n: '尿素', a: ['BUN', '尿素氮'], sys: '肾功能', unit: 'mmol/L', cn: { lo: 2.6, hi: 7.5 }, us: null },
+          { n: '空腹血糖', a: ['GLU', '血糖', '空腹葡萄糖'], sys: '血糖', unit: 'mmol/L', cn: { lo: 3.9, hi: 6.1 }, us: { lo: 3.9, hi: 5.6 } },
+          { n: '糖化血红蛋白', a: ['HbA1c', '糖化'], sys: '血糖', unit: '%', cn: { hi: 6.0 }, us: { hi: 5.7 } },
+          { n: 'TSH', a: ['促甲状腺激素'], sys: '甲状腺', unit: 'mIU/L', cn: null, us: { lo: 0.45, hi: 4.5 } },
+          { n: 'FT4', a: ['游离甲状腺素', '游离T4'], sys: '甲状腺', unit: 'pmol/L', cn: { lo: 12, hi: 22 }, us: null },
+          { n: 'FT3', a: ['游离三碘甲状腺原氨酸', '游离T3'], sys: '甲状腺', unit: 'pmol/L', cn: { lo: 3.1, hi: 6.8 }, us: null },
+          { n: '抗TPO抗体', a: ['TPOAb', '抗甲状腺过氧化物酶抗体', '抗过氧化物酶抗体'], sys: '甲状腺', unit: 'IU/mL', cn: { hi: 60 }, us: { hi: 34 } },
+          { n: '抗Tg抗体', a: ['TgAb', '抗甲状腺球蛋白抗体'], sys: '甲状腺', unit: 'IU/mL', cn: { hi: 115 }, us: null },
+          { n: '谷丙转氨酶', a: ['ALT', '丙氨酸氨基转移酶'], sys: '肝功能', unit: 'U/L', cn: { hi: 40 }, us: null },
+          { n: '谷草转氨酶', a: ['AST', '天冬氨酸氨基转移酶'], sys: '肝功能', unit: 'U/L', cn: { hi: 40 }, us: null },
+          { n: '总胆红素', a: ['TBIL', '胆红素'], sys: '肝功能', unit: 'µmol/L', cn: { hi: 21 }, us: { hi: 20.5 } },
+          { n: '白蛋白', a: ['ALB'], sys: '肝功能', unit: 'g/L', cn: { lo: 40, hi: 55 }, us: null },
+          { n: '白细胞', a: ['WBC', '白细胞计数'], sys: '血常规', unit: '10^9/L', cn: { lo: 3.5, hi: 9.5 }, us: null },
+          { n: '红细胞', a: ['RBC', '红细胞计数'], sys: '血常规', unit: '10^12/L', cnM: { lo: 4.3, hi: 5.8 }, cnF: { lo: 3.8, hi: 5.1 }, us: null },
+          { n: '血红蛋白', a: ['HGB', 'Hb'], sys: '血常规', unit: 'g/L', cnM: { lo: 130, hi: 175 }, cnF: { lo: 115, hi: 150 }, us: null },
+          { n: '血小板', a: ['PLT', '血小板计数'], sys: '血常规', unit: '10^9/L', cn: { lo: 125, hi: 350 }, us: null },
+          { n: '血沉', a: ['ESR', '红细胞沉降率'], sys: '炎症', unit: 'mm/h', cnM: { hi: 15 }, cnF: { hi: 20 }, us: null },
+          { n: 'C反应蛋白', a: ['CRP'], sys: '炎症', unit: 'mg/L', cn: { hi: 10 }, us: null },
+          { n: '收缩压', a: ['高压', 'SBP'], sys: '血压体格', unit: 'mmHg', cn: { hi: 140 }, us: { hi: 120 } },
+          { n: '舒张压', a: ['低压', 'DBP'], sys: '血压体格', unit: 'mmHg', cn: { hi: 90 }, us: { hi: 80 } },
+          { n: 'BMI', a: ['体质指数', '体重指数'], sys: '血压体格', unit: '', cn: { lo: 18.5, hi: 23.9 }, us: { lo: 18.5, hi: 24.9 } },
+          { n: '癌胚抗原', a: ['CEA'], sys: '肿瘤标志物', unit: 'ng/mL', cn: { hi: 5 }, us: null },
+          { n: '甲胎蛋白', a: ['AFP'], sys: '肿瘤标志物', unit: 'ng/mL', cn: { hi: 20 }, us: null },
+          { n: 'CA19-9', a: ['糖类抗原19-9', 'CA199'], sys: '肿瘤标志物', unit: 'U/mL', cn: { hi: 37 }, us: null },
+          { n: '维生素D', a: ['25-羟维生素D', '25(OH)D'], sys: '其他', unit: 'ng/mL', cn: { lo: 20 }, us: { lo: 20 } }
+        ];
+        var WIZ_SYS = ['血脂', '血糖', '甲状腺', '肝功能', '肾功能', '血常规', '炎症', '肿瘤标志物', '血压体格', '影像与结论', '其他'];
+        function dictMatch(name) {
+          if (!name) return null;
+          var q = name.trim().toLowerCase();
+          for (var i = 0; i < DICT.length; i++) {
+            var d = DICT[i];
+            if (d.n.toLowerCase() === q) return d;
+            for (var j = 0; j < d.a.length; j++) if (d.a[j].toLowerCase() === q) return d;
+          }
+          for (var k = 0; k < DICT.length; k++) {
+            if (DICT[k].n.indexOf(name.trim()) >= 0 || name.trim().indexOf(DICT[k].n) >= 0) return DICT[k];
+          }
+          return null;
+        }
+        function refFor(d, std, personName) {
+          if (!d) return null;
+          var f = personName === '李红军';
+          if (std === 'cn') return (f ? d.cnF : d.cnM) || d.cn || null;
+          return (f ? d.usF : d.usM) || d.us || null;
+        }
+        function wizRow() {
+          var div = document.createElement('div');
+          div.className = 'wiz-row';
+          div.innerHTML =
+            '<div><label>指标名</label><input type="text" class="wz-name" list="wiz-metrics" placeholder="如 尿酸 / 抗TPO抗体" /></div>' +
+            '<div><label>数值（结论类可不填）</label><input type="number" step="any" class="wz-val" placeholder="如 460" /></div>' +
+            '<div><label>单位</label><input type="text" class="wz-unit" placeholder="自动" /></div>' +
+            '<div><label>自动归类</label><select class="wz-sys">' + WIZ_SYS.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></div>' +
+            '<div><span class="wz-badge"></span><button type="button" class="wiz-del" aria-label="删掉这一项">删</button></div>';
+          var nameIn = div.querySelector('.wz-name'), valIn = div.querySelector('.wz-val'), unitIn = div.querySelector('.wz-unit'), sysSel = div.querySelector('.wz-sys'), badge = div.querySelector('.wz-badge');
+          function refresh() {
+            var d = dictMatch(nameIn.value);
+            if (d) {
+              if (!unitIn.value || unitIn.getAttribute('data-auto') === '1') { unitIn.value = d.unit; unitIn.setAttribute('data-auto', '1'); }
+              if (sysSel.getAttribute('data-auto') !== '0') sysSel.value = d.sys;
+            }
+            var v = parseFloat(valIn.value);
+            if (!isNaN(v) && d) {
+              var st = statusOfVal(v, refFor(d, 'cn', $('wiz-person').value));
+              badge.innerHTML = chip(st === 'na' ? 'na' : st) + ' <span class="fineprint">已认出：' + esc(d.sys) + '</span>';
+            } else if (nameIn.value.trim()) {
+              badge.innerHTML = '<span class="fineprint">没认出，按右边选的系统归类</span>';
+            } else badge.innerHTML = '';
+          }
+          nameIn.addEventListener('input', refresh);
+          valIn.addEventListener('input', refresh);
+          sysSel.addEventListener('change', function () { sysSel.setAttribute('data-auto', '0'); });
+          unitIn.addEventListener('input', function () { unitIn.setAttribute('data-auto', '0'); });
+          div.querySelector('.wiz-del').addEventListener('click', function () { div.remove(); });
+          return div;
+        }
+        var wizItemsCache = null;
+        function wizCollect() {
+          var person = $('wiz-person').value, items = [];
+          document.querySelectorAll('#wiz-rows .wiz-row').forEach(function (row) {
+            var name = row.querySelector('.wz-name').value.trim();
+            if (!name) return;
+            var raw = row.querySelector('.wz-val').value;
+            var v = raw === '' ? null : parseFloat(raw);
+            var d = dictMatch(name);
+            var it = { name: d ? d.n : name, value: (v == null || isNaN(v)) ? null : v, unit: row.querySelector('.wz-unit').value.trim() || (d ? d.unit : ''), sys: row.querySelector('.wz-sys').value };
+            it.cnSt = it.value == null ? 'na' : statusOfVal(it.value, refFor(d, 'cn', person));
+            it.usSt = it.value == null ? 'na' : statusOfVal(it.value, refFor(d, 'us', person));
+            items.push(it);
+          });
+          return items;
+        }
+        function prevValue(personName, metricName, beforeId) {
+          var reps = store('mozi3-reports', []), found = null;
+          reps.forEach(function (r) {
+            if (r.person !== personName || r.id === beforeId) return;
+            r.items.forEach(function (it) { if (it.name === metricName && typeof it.value === 'number') found = { v: it.value, when: r.date, src: '上次录入' }; });
+          });
+          if (found) return found;
+          var pk = personName === '李红军' ? 'li' : 'hu';
+          var D = TOPO[pk];
+          for (var i = 0; i < D.metrics.length; i++) {
+            var m = D.metrics[i];
+            if (m.n === metricName && m.vals && m.vals.length) return { v: m.vals[m.vals.length - 1][1], when: m.vals[m.vals.length - 1][0], src: '档案基线' };
+          }
+          return null;
+        }
+        function wizPreviewHTML(person, items, repId) {
+          var groups = {};
+          items.forEach(function (it) { (groups[it.sys] = groups[it.sys] || []).push(it); });
+          var bad = items.filter(function (i) { return i.cnSt === 'bad'; }).length;
+          var h = '<p style="margin:12px 0 2px"><b>归类预览：</b>共 ' + items.length + ' 项，按中国标准异常 ' + bad + ' 项，其余正常或为结论记录。确认无误再保存。</p>';
+          Object.keys(groups).forEach(function (sys) {
+            h += '<div class="wiz-group"><h4>' + esc(sys) + '系统</h4>' + groups[sys].map(function (it) {
+              var line = '<div class="wiz-item"><b>' + esc(it.name) + '</b>';
+              if (it.value != null) {
+                line += '<span>' + it.value + (it.unit ? ' ' + esc(it.unit) : '') + '</span>' + chip(it.cnSt) + '<span class="fineprint">美 ' + STT[it.usSt] + '</span>';
+                var pv = prevValue(person, it.name, repId);
+                if (pv) {
+                  var d = Math.round((it.value - pv.v) * 100) / 100;
+                  line += '<span class="delta" style="color:' + (d === 0 ? 'var(--ink-2)' : 'var(--rose-deep)') + '">' + (d === 0 ? '与上次持平' : (d > 0 ? '▲ +' : '▼ ') + d) + '</span><span class="fineprint">（' + esc(pv.src) + ' ' + esc(pv.when) + '：' + pv.v + '）</span>';
+                } else line += '<span class="fineprint">首次记录，无对比</span>';
+              } else line += '<span class="chip na">结论记录</span>';
+              return line + '</div>';
+            }).join('') + '</div>';
+          });
+          return h;
+        }
+        function initWizard() {
+          var rowsBox = $('wiz-rows'); if (!rowsBox) return;
+          var dl = $('wiz-metrics');
+          dl.innerHTML = DICT.map(function (d) { return '<option value="' + esc(d.n) + '">'; }).join('');
+          for (var i = 0; i < 3; i++) rowsBox.appendChild(wizRow());
+          $('wiz-date').value = todayStr();
+          try { var me = window.moziWhoami && window.moziWhoami(); if (me && me.name) $('wiz-person').value = me.name; } catch (e) {}
+          $('wiz-file').addEventListener('change', function () {
+            var f = this.files && this.files[0]; if (!f) return;
+            $('wiz-filebox').hidden = false;
+            $('wiz-filename').textContent = '已选原件：' + f.name + '（' + Math.max(1, Math.round(f.size / 1024)) + ' KB）。原件只在本机预览、不外传；归类靠下面逐项录入的数值，准确可核对。';
+            var img = $('wiz-preview');
+            if (/^image\//.test(f.type)) { img.src = URL.createObjectURL(f); img.hidden = false; } else img.hidden = true;
+          });
+          $('wiz-add').addEventListener('click', function () { rowsBox.appendChild(wizRow()); });
+          $('wiz-preview-btn').addEventListener('click', function () {
+            wizItemsCache = wizCollect();
+            if (!wizItemsCache.length) { $('wiz-msg').textContent = '先至少填一项指标再预览。'; return; }
+            $('wiz-msg').textContent = '';
+            $('wiz-preview-box').innerHTML = wizPreviewHTML($('wiz-person').value, wizItemsCache, null);
+            $('wiz-confirm-row').hidden = false;
+          });
+          $('wiz-save').addEventListener('click', function () {
+            var items = wizItemsCache || wizCollect();
+            if (!items.length) { $('wiz-msg').textContent = '没有可保存的指标。'; return; }
+            var rep = { id: 'r' + Date.now(), person: $('wiz-person').value, date: $('wiz-date').value || todayStr(), org: $('wiz-org').value.trim(), file: ($('wiz-file').files && $('wiz-file').files[0]) ? $('wiz-file').files[0].name : '', items: items };
+            var reps = store('mozi3-reports', []); reps.unshift(rep); save('mozi3-reports', reps);
+            wizItemsCache = null;
+            $('wiz-confirm-row').hidden = true;
+            $('wiz-preview-box').innerHTML = '';
+            document.querySelectorAll('#wiz-rows .wiz-row').forEach(function (r) { r.remove(); });
+            for (var i = 0; i < 3; i++) rowsBox.appendChild(wizRow());
+            renderArchive();
+            var msg = '已保存到本机报告档案（' + rep.date + '，' + items.length + ' 项），并已按系统归类。';
+            var sb = window.__moziSB;
+            if (sb) {
+              sb.auth.getSession().then(function (res) {
+                var sess = res && res.data && res.data.session;
+                if (!sess) { $('wiz-msg').textContent = msg + ' 未登录云端，登录后可用云端后台同步给对方看。'; return; }
+                var rows = items.filter(function (it) { return typeof it.value === 'number'; }).map(function (it) {
+                  return { user_id: sess.user.id, person: rep.person, metric_name: it.name, value: it.value, unit: it.unit || null, measured_date: rep.date, source_note: (rep.org || '体检报告向导') + ' · ' + it.sys };
+                });
+                if (!rows.length) { $('wiz-msg').textContent = msg; return; }
+                sb.from('health_metrics').insert(rows).then(function (r2) {
+                  $('wiz-msg').textContent = r2.error ? (msg + ' 云端同步失败：' + r2.error.message) : (msg + ' 已同步云端 health_metrics（' + rows.length + ' 条），对方登录就能看到。');
+                });
+              }).catch(function () { $('wiz-msg').textContent = msg; });
+            } else $('wiz-msg').textContent = msg;
+          });
+        }
+        var repPerson = 'li';
+        function renderArchive() {
+          var box = $('wiz-archive'); if (!box) return;
+          var reps = store('mozi3-reports', []).filter(function (r) { return r.person === NAMES[repPerson]; });
+          if (!reps.length) { box.innerHTML = '<p class="fineprint">还没有用向导录入的报告。上面录一份，这里就会按系统归好类、带趋势小图存下来。</p>'; return; }
+          box.innerHTML = reps.map(function (r) {
+            var bad = r.items.filter(function (i) { return i.cnSt === 'bad'; }).length;
+            var head = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>' + esc(r.date) + '</b><span>' + esc(r.org || '未填机构') + '</span><span class="chip ' + (bad ? 'bad' : 'ok') + '">' + r.items.length + ' 项 · 异常 ' + bad + '</span>' +
+              (r.file ? '<span class="fineprint">原件：' + esc(r.file) + '</span>' : '') +
+              '<button type="button" class="wiz-del" data-del-rep="' + r.id + '" style="margin-left:auto">删这份</button></div>';
+            var body = wizPreviewHTML(r.person, r.items, r.id);
+            var sparks = '';
+            var seen = {};
+            r.items.forEach(function (it) {
+              if (typeof it.value !== 'number' || seen[it.name]) return; seen[it.name] = 1;
+              var series = [];
+              store('mozi3-reports', []).filter(function (x) { return x.person === r.person; }).slice().reverse().forEach(function (x) {
+                x.items.forEach(function (y) { if (y.name === it.name && typeof y.value === 'number') series.push([x.date.slice(5), y.value]); });
+              });
+              if (series.length >= 2) sparks += '<div style="margin-top:8px"><span class="fineprint">' + esc(it.name) + ' 历次趋势</span>' + sparkSVG(series, null, 300, 70) + '</div>';
+            });
+            return '<div class="wiz-group">' + head + body + sparks + '</div>';
+          }).join('');
+          box.querySelectorAll('[data-del-rep]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var reps2 = store('mozi3-reports', []).filter(function (x) { return x.id !== b.getAttribute('data-del-rep'); });
+              save('mozi3-reports', reps2); renderArchive();
+            });
+          });
+        }
+        document.querySelectorAll('[data-rep-person]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            repPerson = b.getAttribute('data-rep-person');
+            document.querySelectorAll('[data-rep-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+            renderArchive();
+          });
+        });
+
+        /* ================= 习惯记录（生活/饮食/作息/运动） ================= */
+        var HABIT_CATS = [
+          { k: 'life', t: '生活习惯', items: ['喝够水', '晒太阳', '泡脚', '称体重', '好心情', '没久坐'] },
+          { k: 'food', t: '饮食习惯', items: ['吃早餐', '蔬菜管够', '少糖少饮料', '细嚼慢咽', '没吃夜宵', '七分饱'] },
+          { k: 'sleep', t: '作息习惯', items: ['23点前睡', '午休一会', '按时起床', '睡前放下手机'] },
+          { k: 'sport', t: '运动习惯', items: ['步行6000步', '拉伸放松', '力量练习', '快走或跑步', '游泳或骑行'] }
+        ];
+        var habPerson = 'li';
+        function habitsAll() { return store('mozi3-habits', { li: {}, hu: {} }); }
+        function renderHabits() {
+          var grid = $('habit-grid'); if (!grid) return;
+          var all = habitsAll(), day = todayStr(), mine = (all[habPerson] || {})[day] || [];
+          $('habit-date-label').textContent = '今天（' + day + '）· ' + NAMES[habPerson];
+          grid.innerHTML = HABIT_CATS.map(function (c) {
+            return '<div class="habit-cat"><h4>' + c.t + '</h4><div class="habit-chips">' + c.items.map(function (it) {
+              var on = mine.indexOf(it) >= 0;
+              return '<button type="button" class="hchip" data-hab="' + esc(it) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + esc(it) + '</button>';
+            }).join('') + '</div></div>';
+          }).join('');
+          var total = HABIT_CATS.reduce(function (n, c) { return n + c.items.length; }, 0);
+          $('habit-today-summary').textContent = mine.length ? ('已点亮 ' + mine.length + ' / ' + total + ' 项，做得不错，继续。') : '还没打卡，点下面任意一项开始。';
+          grid.querySelectorAll('[data-hab]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var all2 = habitsAll(); all2[habPerson] = all2[habPerson] || {};
+              var arr = all2[habPerson][day] || [], it = b.getAttribute('data-hab'), i = arr.indexOf(it);
+              if (i >= 0) arr.splice(i, 1); else arr.push(it);
+              all2[habPerson][day] = arr; save('mozi3-habits', all2);
+              renderHabits(); renderStats();
+            });
+          });
+        }
+        document.querySelectorAll('[data-hab-person]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            habPerson = b.getAttribute('data-hab-person');
+            document.querySelectorAll('[data-hab-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+            renderHabits();
+          });
+        });
+
+        /* ================= 帮对方记 ================= */
+        function renderFP() {
+          var list = $('fp-list'); if (!list) return;
+          var items = store('mozi3-forpartner', []).slice().sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; });
+          list.innerHTML = items.length ? items.map(function (it, i) {
+            return '<li><span class="chip ' + (it.for === '李红军' ? 'warn' : 'ok') + '">给' + esc(it.for) + '</span><b>' + esc(it.title) + '</b><span>' + esc(it.date || '') + '</span><span class="chip na">' + esc(it.kind) + '</span><span class="fineprint">' + esc(it.from) + ' 记' + (it.note ? ' · ' + esc(it.note) : '') + '</span><button type="button" class="tdel" data-fp-del="' + i + '">删除</button></li>';
+          }).join('') : '<li class="fineprint">还没有替对方记的事。在上面写一条，对方在这里就能看到。</li>';
+          list.querySelectorAll('[data-fp-del]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var arr = store('mozi3-forpartner', []).slice().sort(function (a, b2) { return (b2.date || '') < (a.date || '') ? -1 : 1; });
+              arr.splice(parseInt(b.getAttribute('data-fp-del'), 10), 1); save('mozi3-forpartner', arr); renderFP();
+            });
+          });
+        }
+        function initFP() {
+          if (!$('fp-add')) return;
+          $('fp-date').value = todayStr();
+          try { var me = window.moziWhoami && window.moziWhoami(); if (me && me.name) { $('fp-from').value = me.name; $('fp-for').value = me.name === '李红军' ? '胡琨耀' : '李红军'; } } catch (e) {}
+          $('fp-add').addEventListener('click', function () {
+            var title = $('fp-title').value.trim();
+            if (!title) { $('fp-msg').textContent = '先写清楚是什么事。'; return; }
+            var arr = store('mozi3-forpartner', []);
+            arr.push({ for: $('fp-for').value, kind: $('fp-kind').value, title: title, date: $('fp-date').value || todayStr(), from: $('fp-from').value, note: $('fp-note').value.trim() });
+            save('mozi3-forpartner', arr);
+            $('fp-title').value = ''; $('fp-note').value = '';
+            $('fp-msg').textContent = '记好了，对方在「习惯记录」页就能看到。';
+            renderFP();
+          });
+        }
+
+        /* ================= 统计分析 ================= */
+        var statPerson = 'li';
+        function barChartSVG(pairs, color, w, h) {
+          w = w || 300; h = h || 110;
+          if (!pairs.length) return '<p class="fineprint">还没有记录，去小工具箱记第一笔，这里就会出图。</p>';
+          var max = Math.max.apply(null, pairs.map(function (p) { return p[1]; }).concat([1]));
+          var bw = (w - 10) / pairs.length;
+          var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="柱状图">';
+          pairs.forEach(function (p, i) {
+            var bh = (h - 30) * p[1] / max, x = 5 + i * bw, y = h - 18 - bh;
+            s += '<rect x="' + (x + 3) + '" y="' + y + '" width="' + (bw - 6) + '" height="' + bh + '" rx="3" fill="' + color + '"/>' +
+              '<text x="' + (x + bw / 2) + '" y="' + (y - 4) + '" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">' + p[1] + '</text>' +
+              '<text x="' + (x + bw / 2) + '" y="' + (h - 4) + '" text-anchor="middle" font-size="10" fill="var(--ink-3)">' + esc(p[0]) + '</text>';
+          });
+          return s + '</svg>';
+        }
+        function renderStats() {
+          if (!$('stat-ring-arc')) return;
+          var D = TOPO[statPerson], counts = { ok: 0, warn: 0, bad: 0, na: 0 };
+          D.metrics.forEach(function (m) { counts[metricStatus(m)]++; });
+          var total = D.metrics.length, denom = total - counts.na;
+          var pct = denom ? Math.round(counts.ok / denom * 100) : 0;
+          $('stat-ring-arc').setAttribute('stroke-dasharray', (326.7 * pct / 100).toFixed(1) + ' 326.7');
+          $('stat-ring-arc').setAttribute('stroke', counts.bad ? 'var(--st-bad)' : counts.warn ? 'var(--st-warn)' : 'var(--pine)');
+          $('stat-ring-num').textContent = pct + '%';
+          $('stat-counts').innerHTML = '已测 ' + denom + ' 项：<br><span class="chip ok">正常 ' + counts.ok + '</span> <span class="chip warn">留意 ' + counts.warn + '</span> <span class="chip bad">异常 ' + counts.bad + '</span>' + (counts.na ? '<br><span class="chip na">未测 ' + counts.na + ' 项</span>' : '');
+          var sysNames = [];
+          D.metrics.forEach(function (m) { if (sysNames.indexOf(m.s) < 0) sysNames.push(m.s); });
+          $('stat-systems').innerHTML = sysNames.map(function (sn) {
+            var c = { ok: 0, warn: 0, bad: 0, na: 0 };
+            D.metrics.filter(function (m) { return m.s === sn; }).forEach(function (m) { c[metricStatus(m)]++; });
+            var t = c.ok + c.warn + c.bad + c.na;
+            function seg(n, col) { return n ? '<i style="width:' + (n / t * 100) + '%;background:' + col + '"></i>' : ''; }
+            return '<div class="stat-row"><span>' + esc(sn) + '</span><span class="stat-track">' + seg(c.ok, 'var(--st-ok)') + seg(c.warn, 'var(--st-warn)') + seg(c.bad, 'var(--st-bad)') + seg(c.na, 'var(--line-strong)') + '</span><span>' + (c.ok + c.warn + c.bad + c.na) + ' 项</span></div>';
+          }).join('');
+          var sel = $('stat-metric-select');
+          var withVals = D.metrics.filter(function (m) { return mergedVals(statPerson, m).length >= 2; });
+          var cur = sel.value;
+          sel.innerHTML = withVals.map(function (m) { return '<option value="' + esc(m.n) + '">' + esc(m.n) + '</option>'; }).join('');
+          if (cur && withVals.some(function (m) { return m.n === cur; })) sel.value = cur;
+          var m = withVals.filter(function (x) { return x.n === sel.value; })[0] || withVals[0];
+          if (m) {
+            var vals = mergedVals(statPerson, m);
+            $('stat-chart').innerHTML = sparkSVG(vals, m.cn || m.us, 520, 170);
+            var last = vals[vals.length - 1], prev = vals[vals.length - 2];
+            $('stat-chart-note').textContent = '最新 ' + last[0] + '：' + last[1] + (m.unit ? ' ' + m.unit : '') + (prev ? '，上次 ' + prev[1] + '，变化 ' + (Math.round((last[1] - prev[1]) * 100) / 100) : '') + '。浅绿带 = 中国标准参考区。';
+          }
+          var all = habitsAll(), mine = all[statPerson] || {}, cells = '';
+          for (var i = 27; i >= 0; i--) {
+            var d = new Date(); d.setDate(d.getDate() - i);
+            var key = todayStr(d), n = (mine[key] || []).length;
+            var op = n === 0 ? 0 : n <= 3 ? 0.3 : n <= 6 ? 0.55 : n <= 10 ? 0.8 : 1;
+            cells += '<div class="hc" style="' + (n ? 'background:color-mix(in srgb, var(--pine) ' + Math.round(op * 100) + '%, var(--surface-2));color:' + (op > 0.6 ? '#fff' : 'var(--ink-2)') : '') + '" title="' + key + '：' + n + ' 项">' + d.getDate() + '</div>';
+          }
+          $('stat-heat').innerHTML = cells;
+          var tools = store('mozi3-tools', { sleep: { li: [], hu: [] }, steps: { li: {}, hu: {} } });
+          var sl = (tools.sleep[statPerson] || []).slice(-7);
+          $('stat-sleep').innerHTML = sl.length ? barChartSVG(sl.map(function (e) { return [e.date.slice(5), e.hrs]; }), 'var(--rose)') +
+            '<p class="fineprint" style="margin-top:6px">近 ' + sl.length + ' 晚平均 ' + (Math.round(sl.reduce(function (a, e) { return a + e.hrs; }, 0) / sl.length * 10) / 10) + ' 小时。数据来自小工具箱的睡眠记录。</p>'
+            : '<p class="fineprint">还没有睡眠记录，去小工具箱「睡眠记录」记几晚，这里自动出周报。</p>';
+          var stObj = tools.steps[statPerson] || {}, stKeys = Object.keys(stObj).sort().slice(-7);
+          $('stat-sport').innerHTML = stKeys.length ? barChartSVG(stKeys.map(function (k) { return [k.slice(5), stObj[k]]; }), 'var(--pine)') +
+            '<p class="fineprint" style="margin-top:6px">近 ' + stKeys.length + ' 天日均 ' + Math.round(stKeys.reduce(function (a, k) { return a + stObj[k]; }, 0) / stKeys.length) + ' 步。数据来自小工具箱的步数记录。</p>'
+            : '<p class="fineprint">还没有步数记录，去小工具箱「步数记录」记几天，这里自动出周报。</p>';
+          renderAdvice(counts, tools);
+        }
+        function renderAdvice(counts, tools) {
+          var box = $('advice-list'); if (!box) return;
+          var D = TOPO[statPerson], adv = [];
+          function has(name, st) { var f = null; D.metrics.forEach(function (m) { if (m.n === name) f = m; }); return f && metricStatus(f) === st; }
+          if (has('尿酸', 'bad')) adv.push({ lv: 'bad', t: '<b>尿酸偏高：</b>先把酒、海鲜、动物内脏和含糖饮料减下来，每天喝够水（约 2000ml，肾功能有问题听医生的）；复查时把这几次的数值一起带给医生看趋势。' });
+          if (has('甘油三酯', 'bad') || has('总胆固醇', 'bad')) adv.push({ lv: 'bad', t: '<b>血脂偏高：</b>少油炸、少肥肉，主食一半换粗粮；每周至少 150 分钟中等强度运动（快走、骑行到微微出汗）；3–6 个月复查一次血脂。' });
+          if (has('BMI', 'bad') || has('BMI', 'warn')) adv.push({ lv: 'warn', t: '<b>体重超标：</b>定小目标——每月减 1–2 斤就够，晚餐七分饱、饭后散步 15 分钟。体重下来，尿酸和血脂通常会跟着改善。' });
+          if (has('抗TPO抗体', 'bad')) adv.push({ lv: 'warn', t: '<b>甲状腺抗体偏高：</b>不用自己补碘或吃偏方，按医生节奏半年复查一次甲功 + 抗体；作息规律、少熬夜，情绪别长期紧绷。' });
+          if (has('颈动脉狭窄', 'bad')) adv.push({ lv: 'bad', t: '<b>颈动脉狭窄随访：</b>超声年检别落下；戒烟限酒、血压血脂一起管，突然出现说话不清、单侧肢体无力要立刻就医。' });
+          var sl = (tools.sleep[statPerson] || []).slice(-7);
+          if (sl.length >= 3) {
+            var avg = sl.reduce(function (a, e) { return a + e.hrs; }, 0) / sl.length;
+            if (avg < 7) adv.push({ lv: 'warn', t: '<b>睡眠偏少（近一周平均 ' + (Math.round(avg * 10) / 10) + ' 小时）：</b>固定起床时间倒推入睡点，睡前一小时放下手机；长期睡不好、打鼾憋醒，去医院做个睡眠检查。' });
+          }
+          var stObj = tools.steps[statPerson] || {}, stKeys = Object.keys(stObj).sort().slice(-7);
+          if (stKeys.length >= 3) {
+            var savg = stKeys.reduce(function (a, k) { return a + stObj[k]; }, 0) / stKeys.length;
+            if (savg < 6000) adv.push({ lv: 'warn', t: '<b>运动偏少（日均约 ' + Math.round(savg) + ' 步）：</b>不用一下子上一万步，先每天多走 2000 步，饭后散步最容易坚持，连续两周再往上加。' });
+          }
+          var all = habitsAll(), mine = all[statPerson] || {}, done = 0;
+          for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() - i); done += (mine[todayStr(d)] || []).length; }
+          if (done < 10) adv.push({ lv: 'warn', t: '<b>习惯打卡偏少：</b>近 7 天只点了 ' + done + ' 项。别贪多，先只盯一类（比如作息）连做两周，比四类都点更管用。' });
+          var warns = D.metrics.filter(function (m) { return metricStatus(m) === 'warn'; }).map(function (m) { return m.n; });
+          if (warns.length) adv.push({ lv: 'warn', t: '<b>待随访清单：</b>' + warns.join('、') + '——都是良性或观察项，按年度体检节奏复查即可，不用焦虑，但别忘。' });
+          if (!adv.length) adv.push({ lv: 'ok', t: '近期记录里没有发现明显问题，保持现在的吃、睡、动节奏，按年体检就行。' });
+          box.innerHTML = adv.slice(0, 6).map(function (a) {
+            return '<div class="advice-item"><span class="dot ' + (a.lv === 'bad' ? 'red' : a.lv === 'warn' ? 'amber' : 'green') + '"></span><span>' + a.t + '</span></div>';
+          }).join('') + '<p class="fineprint" style="margin-top:4px">以上为基于本站记录的一般性生活建议，仅供参考，不构成诊断或治疗意见；身体不适请及时就医。</p>';
+        }
+        document.querySelectorAll('[data-stat-person]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            statPerson = b.getAttribute('data-stat-person');
+            document.querySelectorAll('[data-stat-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+            renderStats();
+          });
+        });
+        var statSel = $('stat-metric-select');
+        if (statSel) statSel.addEventListener('change', renderStats);
+
+        /* ================= 小工具箱 ================= */
+        var toolPerson = 'li';
+        function toolsAll() {
+          var t = store('mozi3-tools', null);
+          if (!t) t = { bp: { li: [], hu: [] }, meds: [], water: {}, steps: { li: {}, hu: {} }, sleep: { li: [], hu: [] }, cds: [] };
+          t.bp = t.bp || { li: [], hu: [] }; t.meds = t.meds || []; t.water = t.water || {};
+          t.steps = t.steps || { li: {}, hu: {} }; t.sleep = t.sleep || { li: [], hu: [] }; t.cds = t.cds || [];
+          return t;
+        }
+        /* --- BMI --- */
+        function bmiGrade(v, std) {
+          if (std === 'cn') return v < 18.5 ? '偏瘦' : v < 24 ? '正常' : v < 28 ? '超重' : '肥胖';
+          return v < 18.5 ? '偏瘦' : v < 25 ? '正常' : v < 30 ? '超重' : '肥胖';
+        }
+        function initBMI() {
+          if (!$('bmi-btn')) return;
+          var saved = store('mozi3-bmi', null);
+          if (saved) { $('bmi-h').value = saved.h; $('bmi-w').value = saved.w; }
+          $('bmi-btn').addEventListener('click', function () {
+            var h = parseFloat($('bmi-h').value), w = parseFloat($('bmi-w').value);
+            if (!h || !w || h < 80 || h > 250 || w < 20 || w > 400) { $('bmi-out').textContent = '身高体重填对再算（身高 80–250cm，体重 20–400kg）。'; return; }
+            var bmi = Math.round(w / Math.pow(h / 100, 2) * 10) / 10;
+            save('mozi3-bmi', { h: h, w: w });
+            $('bmi-out').textContent = 'BMI ' + bmi + '（体重约 ' + Math.round(w * 2) + ' 斤）';
+            $('bmi-note').innerHTML = '中国标准：<b>' + bmiGrade(bmi, 'cn') + '</b>（正常 18.5–23.9）· 美国/WHO 标准：<b>' + bmiGrade(bmi, 'us') + '</b>（正常 18.5–24.9）。两套标准分界不同，判定以左边中国标准为主。';
+            var lo = 14, hi = 36, x = 20 + 260 * Math.max(0, Math.min(1, (bmi - lo) / (hi - lo)));
+            function zx(v) { return 20 + 260 * (v - lo) / (hi - lo); }
+            $('bmi-gauge').innerHTML = '<svg viewBox="0 0 300 44" width="100%" height="44" role="img" aria-label="BMI 分级条">' +
+              '<rect x="' + zx(14) + '" y="14" width="' + (zx(18.5) - zx(14)) + '" height="12" fill="var(--st-na)"/>' +
+              '<rect x="' + zx(18.5) + '" y="14" width="' + (zx(24) - zx(18.5)) + '" height="12" fill="var(--st-ok)"/>' +
+              '<rect x="' + zx(24) + '" y="14" width="' + (zx(28) - zx(24)) + '" height="12" fill="var(--st-warn)"/>' +
+              '<rect x="' + zx(28) + '" y="14" width="' + (zx(36) - zx(28)) + '" height="12" fill="var(--st-bad)"/>' +
+              '<path d="M' + x + ' 4 l6 9 h-12 z" fill="var(--ink)"/>' +
+              '<text x="' + zx(18.5) + '" y="40" text-anchor="middle" font-size="10" fill="var(--ink-3)">18.5</text>' +
+              '<text x="' + zx(24) + '" y="40" text-anchor="middle" font-size="10" fill="var(--ink-3)">24</text>' +
+              '<text x="' + zx(28) + '" y="40" text-anchor="middle" font-size="10" fill="var(--ink-3)">28</text></svg>';
+          });
+          if (saved) $('bmi-btn').click();
+        }
+        /* --- 血压 --- */
+        function bpGradeCN(s, d) {
+          if (s >= 180 || d >= 110) return ['3 级高血压', 'bad'];
+          if (s >= 160 || d >= 100) return ['2 级高血压', 'bad'];
+          if (s >= 140 || d >= 90) return ['1 级高血压', 'bad'];
+          if (s >= 120 || d >= 80) return ['正常高值', 'warn'];
+          return ['正常', 'ok'];
+        }
+        function bpGradeUS(s, d) {
+          if (s > 180 || d > 120) return ['高血压危象', 'bad'];
+          if (s >= 140 || d >= 90) return ['2 期高血压', 'bad'];
+          if (s >= 130 || d >= 80) return ['1 期高血压', 'bad'];
+          if (s >= 120) return ['偏高', 'warn'];
+          return ['正常', 'ok'];
+        }
+        function renderBP() {
+          var t = toolsAll(), arr = t.bp[toolPerson] || [];
+          var last = arr[arr.length - 1];
+          if (last) {
+            var cn = bpGradeCN(last.sys, last.dia), us = bpGradeUS(last.sys, last.dia);
+            $('bp-latest').innerHTML = '最近一次 ' + last.sys + '/' + last.dia + (last.pulse ? ' · 心率 ' + last.pulse : '') + '<br><span style="font-size:15px;font-weight:600">中国：' + cn[0] + ' · 美国：' + us[0] + '</span>';
+          } else $('bp-latest').textContent = '还没有记录，先量一次记下来。';
+          $('bp-list').innerHTML = arr.slice(-8).reverse().map(function (e, i) {
+            var cn = bpGradeCN(e.sys, e.dia);
+            return '<li><span>' + esc(e.date) + '</span><b>' + e.sys + '/' + e.dia + '</b>' + (e.pulse ? '<span>心率 ' + e.pulse + '</span>' : '') + chip(cn[1] === 'bad' ? 'bad' : cn[1]) + '<span class="fineprint">' + cn[0] + '</span><button type="button" class="tdel" data-bp-del="' + (arr.length - 1 - i) + '">删除</button></li>';
+          }).join('');
+          $('bp-list').querySelectorAll('[data-bp-del]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var t2 = toolsAll(); t2.bp[toolPerson].splice(parseInt(b.getAttribute('data-bp-del'), 10), 1); save('mozi3-tools', t2); renderBP(); renderStats();
+            });
+          });
+          var pts = arr.slice(-10);
+          if (pts.length >= 2) {
+            var max = Math.max.apply(null, pts.map(function (e) { return e.sys; }).concat([120])) + 10;
+            var min = Math.min.apply(null, pts.map(function (e) { return e.dia; }).concat([70])) - 10;
+            function X(i) { return 16 + 268 * i / (pts.length - 1); }
+            function Y(v) { return 78 - 66 * (v - min) / (max - min); }
+            $('bp-chart').innerHTML = '<svg viewBox="0 0 300 92" width="100%" height="92" role="img" aria-label="血压趋势图">' +
+              '<line x1="0" y1="' + Y(140) + '" x2="300" y2="' + Y(140) + '" stroke="var(--st-bad)" stroke-width="1" stroke-dasharray="4 3"/>' +
+              '<text x="2" y="' + (Y(140) - 3) + '" font-size="9.5" fill="var(--st-bad)">140 线</text>' +
+              '<polyline points="' + pts.map(function (e, i) { return X(i) + ',' + Y(e.sys); }).join(' ') + '" fill="none" stroke="var(--rose)" stroke-width="2.2"/>' +
+              '<polyline points="' + pts.map(function (e, i) { return X(i) + ',' + Y(e.dia); }).join(' ') + '" fill="none" stroke="var(--pine)" stroke-width="2.2"/>' +
+              '<text x="230" y="12" font-size="10.5" fill="var(--rose-deep)">— 收缩压</text><text x="230" y="25" font-size="10.5" fill="var(--pine-text)">— 舒张压</text></svg>';
+          } else $('bp-chart').innerHTML = '<p class="fineprint">记满 2 次这里出趋势图。</p>';
+        }
+        function initBP() {
+          if (!$('bp-add')) return;
+          $('bp-add').addEventListener('click', function () {
+            var s = parseInt($('bp-sys').value, 10), d = parseInt($('bp-dia').value, 10), p = parseInt($('bp-pulse').value, 10);
+            if (!s || !d || s < 60 || s > 260 || d < 30 || d > 160) { $('bp-latest').textContent = '数值不对：收缩压 60–260、舒张压 30–160 再记。'; return; }
+            var t = toolsAll(); t.bp[toolPerson].push({ date: todayStr(), sys: s, dia: d, pulse: isNaN(p) ? null : p });
+            save('mozi3-tools', t); $('bp-sys').value = ''; $('bp-dia').value = ''; $('bp-pulse').value = '';
+            renderBP(); renderStats();
+          });
+        }
+        /* --- 用药提醒 --- */
+        function renderMeds() {
+          var t = toolsAll(), list = $('med-list'); if (!list) return;
+          var mine = t.meds.filter(function (m) { return m.person === NAMES[toolPerson]; });
+          list.innerHTML = mine.length ? mine.map(function (m) {
+            return '<li><b>' + esc(m.name) + '</b><span>每天 ' + esc(m.time) + '</span><button type="button" class="tdel" data-med-del="' + m.id + '">删除</button></li>';
+          }).join('') : '<li class="fineprint">还没有提醒。在上面加一条。</li>';
+          list.querySelectorAll('[data-med-del]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var t2 = toolsAll(); t2.meds = t2.meds.filter(function (m) { return m.id !== b.getAttribute('data-med-del'); });
+              save('mozi3-tools', t2); renderMeds();
+            });
+          });
+        }
+        function checkMeds() {
+          var t = toolsAll(), now = new Date();
+          var hm = (now.getHours() < 10 ? '0' : '') + now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+          var due = t.meds.filter(function (m) { return m.time === hm && m.fired !== todayStr() + ' ' + hm; });
+          var banner = $('med-banner');
+          if (due.length && banner) {
+            banner.hidden = false;
+            banner.textContent = '⏰ 到点提醒：' + due.map(function (m) { return m.person + ' · ' + m.name + '（' + m.time + '）'; }).join('；');
+            due.forEach(function (m) { m.fired = todayStr() + ' ' + hm; });
+            save('mozi3-tools', t);
+          }
+        }
+        function initMeds() {
+          if (!$('med-add')) return;
+          $('med-add').addEventListener('click', function () {
+            var name = $('med-name').value.trim(), time = $('med-time').value;
+            if (!name || !time) return;
+            var t = toolsAll(); t.meds.push({ id: 'm' + Date.now(), person: NAMES[toolPerson], name: name, time: time, fired: '' });
+            save('mozi3-tools', t); $('med-name').value = ''; renderMeds(); checkMeds();
+          });
+          setInterval(checkMeds, 30000);
+        }
+        /* --- 饮水 --- */
+        function renderWater() {
+          var t = toolsAll(), key = toolPerson + ':' + todayStr(), cups = t.water[key] || 0;
+          var arc = $('water-arc'); if (!arc) return;
+          arc.setAttribute('stroke-dasharray', (276.5 * Math.min(1, cups / 8)).toFixed(1) + ' 276.5');
+          $('water-txt').textContent = cups + ' 杯';
+        }
+        function initWater() {
+          if (!$('water-plus')) return;
+          function bump(d) { var t = toolsAll(), key = toolPerson + ':' + todayStr(); t.water[key] = Math.max(0, (t.water[key] || 0) + d); save('mozi3-tools', t); renderWater(); }
+          $('water-plus').addEventListener('click', function () { bump(1); });
+          $('water-minus').addEventListener('click', function () { bump(-1); });
+          $('water-reset').addEventListener('click', function () { var t = toolsAll(); t.water[toolPerson + ':' + todayStr()] = 0; save('mozi3-tools', t); renderWater(); });
+        }
+        /* --- 步数 --- */
+        function renderSteps() {
+          var t = toolsAll(), obj = t.steps[toolPerson] || {}, keys = Object.keys(obj).sort().slice(-7);
+          $('steps-chart').innerHTML = barChartSVG(keys.map(function (k) { return [k.slice(5), obj[k]]; }), 'var(--pine)');
+          $('steps-sum').textContent = keys.length ? ('近 ' + keys.length + ' 天合计 ' + keys.reduce(function (a, k) { return a + obj[k]; }, 0) + ' 步，日均 ' + Math.round(keys.reduce(function (a, k) { return a + obj[k]; }, 0) / keys.length) + ' 步。') : '';
+        }
+        function initSteps() {
+          if (!$('steps-add')) return;
+          $('steps-date').value = todayStr();
+          $('steps-add').addEventListener('click', function () {
+            var v = parseInt($('steps-val').value, 10), d = $('steps-date').value || todayStr();
+            if (!v || v < 0 || v > 100000) { $('steps-msg').textContent = '步数填一个 0–100000 的数。'; return; }
+            var t = toolsAll(); t.steps[toolPerson][d] = v; save('mozi3-tools', t);
+            $('steps-msg').textContent = '记好了。'; renderSteps(); renderStats();
+          });
+        }
+        /* --- 睡眠 --- */
+        function renderSleep() {
+          var t = toolsAll(), arr = t.sleep[toolPerson] || [], last = arr[arr.length - 1];
+          $('sleep-last').textContent = last ? ('最近一晚睡了 ' + last.hrs + ' 小时（' + last.bed + ' → ' + last.wake + '）') : '还没有记录。';
+          var recent = arr.slice(-7);
+          $('sleep-avg').textContent = recent.length ? ('近 ' + recent.length + ' 晚平均 ' + (Math.round(recent.reduce(function (a, e) { return a + e.hrs; }, 0) / recent.length * 10) / 10) + ' 小时。') : '';
+          $('sleep-list').innerHTML = arr.slice(-7).reverse().map(function (e, i) {
+            return '<li><span>' + esc(e.date) + '</span><span>' + esc(e.bed) + ' → ' + esc(e.wake) + '</span><b>' + e.hrs + ' 小时</b><button type="button" class="tdel" data-sleep-del="' + (arr.length - 1 - i) + '">删除</button></li>';
+          }).join('');
+          $('sleep-list').querySelectorAll('[data-sleep-del]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var t2 = toolsAll(); t2.sleep[toolPerson].splice(parseInt(b.getAttribute('data-sleep-del'), 10), 1); save('mozi3-tools', t2); renderSleep(); renderStats();
+            });
+          });
+        }
+        function initSleep() {
+          if (!$('sleep-add')) return;
+          $('sleep-add').addEventListener('click', function () {
+            var bed = $('sleep-bed').value, wake = $('sleep-wake').value;
+            if (!bed || !wake) { $('sleep-msg').textContent = '入睡和起床时间都填上。'; return; }
+            var b = bed.split(':'), w = wake.split(':');
+            var mins = (parseInt(w[0], 10) * 60 + parseInt(w[1], 10)) - (parseInt(b[0], 10) * 60 + parseInt(b[1], 10));
+            if (mins <= 0) mins += 1440;
+            var hrs = Math.round(mins / 60 * 10) / 10;
+            var t = toolsAll(); t.sleep[toolPerson].push({ date: todayStr(), bed: bed, wake: wake, hrs: hrs });
+            save('mozi3-tools', t); $('sleep-msg').textContent = '记好了：这一晚 ' + hrs + ' 小时。';
+            renderSleep(); renderStats();
+          });
+        }
+        /* --- 就诊清单 --- */
+        var sheetText = '';
+        function renderSheet() {
+          var pk = toolPerson, name = NAMES[pk], D = TOPO[pk], t = toolsAll();
+          var lines = [], html = '<h4>' + name + ' · 就诊清单（' + todayStr() + ' 生成）</h4>';
+          lines.push(name + ' · 就诊清单（' + todayStr() + '）');
+          var focus = D.metrics.filter(function (m) { var s = metricStatus(m); return s === 'bad' || s === 'warn'; });
+          html += '<p style="margin:0"><b>请医生关注：</b></p><ul>' + focus.map(function (m) {
+            var last = m.vals && m.vals.length ? m.vals[m.vals.length - 1][1] + (m.unit ? ' ' + m.unit : '') : '';
+            lines.push('- ' + m.n + (last ? '：' + last : '') + '（' + STT[metricStatus(m)] + '）' + (m.note ? ' ' + m.note : ''));
+            return '<li><b>' + esc(m.n) + '</b>' + (last ? '：' + esc(last) : '') + ' ' + chip(metricStatus(m)) + (m.note ? '<br><span class="fineprint">' + esc(m.note) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>';
+          var bp = (t.bp[pk] || []).slice(-3);
+          if (bp.length) {
+            html += '<p style="margin:8px 0 0"><b>最近血压：</b>' + bp.map(function (e) { return e.date + ' ' + e.sys + '/' + e.dia; }).join('；') + '</p>';
+            lines.push('最近血压：' + bp.map(function (e) { return e.date + ' ' + e.sys + '/' + e.dia; }).join('；'));
+          }
+          var meds = t.meds.filter(function (m) { return m.person === name; });
+          if (meds.length) {
+            html += '<p style="margin:8px 0 0"><b>日常用药/事项：</b>' + meds.map(function (m) { return esc(m.name) + ' ' + esc(m.time); }).join('；') + '</p>';
+            lines.push('日常用药/事项：' + meds.map(function (m) { return m.name + ' ' + m.time; }).join('；'));
+          }
+          var fps = store('mozi3-forpartner', []).filter(function (f) { return f.for === name && f.date >= todayStr(); });
+          if (fps.length) {
+            html += '<p style="margin:8px 0 0"><b>待办/复查：</b>' + fps.map(function (f) { return esc(f.date) + ' ' + esc(f.title); }).join('；') + '</p>';
+            lines.push('待办/复查：' + fps.map(function (f) { return f.date + ' ' + f.title; }).join('；'));
+          }
+          html += '<p class="fineprint" style="margin-top:10px">数据来自木子时光本站记录，数值以医院报告原件为准。</p>';
+          lines.push('（数据来自木子时光本站记录，数值以医院报告原件为准）');
+          $('sheet-box').innerHTML = html;
+          sheetText = lines.join('\n');
+        }
+        function initSheet() {
+          if (!$('sheet-gen')) return;
+          $('sheet-gen').addEventListener('click', renderSheet);
+          $('sheet-copy').addEventListener('click', function () {
+            if (!sheetText) renderSheet();
+            function done() { $('sheet-copy').textContent = '已复制 ✓'; setTimeout(function () { $('sheet-copy').textContent = '复制文本'; }, 1600); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sheetText).then(done).catch(done);
+            else {
+              var ta = document.createElement('textarea'); ta.value = sheetText; document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              ta.remove(); done();
+            }
+          });
+          $('sheet-dl').addEventListener('click', function () {
+            if (!sheetText) renderSheet();
+            var blob = new Blob([sheetText], { type: 'text/plain;charset=utf-8' });
+            var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = '就诊清单-' + NAMES[toolPerson] + '-' + todayStr() + '.txt';
+            document.body.appendChild(a); a.click(); a.remove();
+          });
+        }
+        /* --- 倒计时 --- */
+        function daysTo(y, m, d) {
+          var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          var t = new Date(y, m - 1, d);
+          if (t < today) t = new Date(y + 1, m - 1, d);
+          return Math.round((t - today) / 86400000);
+        }
+        function renderCDs() {
+          var box = $('cd-list'); if (!box) return;
+          var t = toolsAll(), items = [{ title: '胡琨耀生日 · 12月12日', days: daysTo(new Date().getFullYear(), 12, 12), fixed: true }];
+          t.cds.forEach(function (c) {
+            var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            var dd = Math.round((new Date(c.date + 'T00:00:00') - today) / 86400000);
+            items.push({ title: c.title + ' · ' + c.date, days: dd, id: c.id });
+          });
+          items.sort(function (a, b) { return a.days - b.days; });
+          box.innerHTML = items.map(function (it) {
+            var label = it.days === 0 ? '就是今天' : it.days > 0 ? '还有 ' + it.days + ' 天' : '已过 ' + Math.abs(it.days) + ' 天';
+            return '<div class="cd-item"><span class="cd-days">' + label + '</span><span>' + esc(it.title) + '</span>' + (it.id ? '<button type="button" class="tdel" data-cd-del="' + it.id + '" style="margin-left:auto">删除</button>' : '') + '</div>';
+          }).join('');
+          box.querySelectorAll('[data-cd-del]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var t2 = toolsAll(); t2.cds = t2.cds.filter(function (c) { return c.id !== b.getAttribute('data-cd-del'); });
+              save('mozi3-tools', t2); renderCDs();
+            });
+          });
+        }
+        function initCDs() {
+          if (!$('cd-add')) return;
+          $('cd-add').addEventListener('click', function () {
+            var title = $('cd-title').value.trim(), date = $('cd-date').value;
+            if (!title || !date) return;
+            var t = toolsAll(); t.cds.push({ id: 'c' + Date.now(), title: title, date: date });
+            save('mozi3-tools', t); $('cd-title').value = ''; renderCDs();
+          });
+        }
+        /* --- 汇率 --- */
+        function initFX() {
+          if (!$('fx-btn')) return;
+          $('fx-btn').addEventListener('click', function () {
+            var amt = parseFloat($('fx-amt').value);
+            if (!amt || amt <= 0) { $('fx-out').textContent = '先填金额。'; return; }
+            $('fx-out').textContent = '正在取最新汇率…';
+            function apply(rate, meta) {
+              var dir = $('fx-dir').value;
+              $('fx-out').textContent = dir === 'c2u' ? ('¥' + amt + ' ≈ $' + Math.round(amt / rate * 100) / 100) : ('$' + amt + ' ≈ ¥' + Math.round(amt * rate * 100) / 100);
+              $('fx-meta').textContent = meta;
+            }
+            fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
+              var rate = j && j.rates && j.rates.CNY;
+              if (!rate) throw new Error('no rate');
+              save('mozi3-fx', { rate: rate, at: Date.now() });
+              apply(rate, '汇率 1 美元 = ' + rate + ' 人民币 · 来源 open.er-api.com' + (j.time_last_update_utc ? ' · 更新于 ' + j.time_last_update_utc : ''));
+            }).catch(function () {
+              var c = store('mozi3-fx', null);
+              if (c) apply(c.rate, '网络取不到新汇率，用的是上次存下的（1 美元 = ' + c.rate + ' 人民币，' + new Date(c.at).toLocaleString() + '）。');
+              else $('fx-out').textContent = '汇率接口暂时取不到，检查网络后再试。';
+            });
+          });
+        }
+        /* --- 时差 --- */
+        function tzOffsetMs(tz, date) {
+          var dtf = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          var parts = {};
+          dtf.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+          var asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+          return asUTC - date.getTime();
+        }
+        function wallToUTC(tz, y, mo, d, h, mi) {
+          var guess = Date.UTC(y, mo - 1, d, h, mi);
+          var off = tzOffsetMs(tz, new Date(guess));
+          return new Date(guess - off);
+        }
+        function fmtIn(tz, date) {
+          return new Intl.DateTimeFormat('zh-CN', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
+        }
+        function initTZ() {
+          if (!$('tz-btn')) return;
+          var inp = $('tz-input');
+          function setNow() {
+            var now = new Date(), tz = $('tz-dir').value === 'sz' ? 'Asia/Shanghai' : 'America/Los_Angeles';
+            var parts = {};
+            new Intl.DateTimeFormat('en-CA', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+            inp.value = parts.year + '-' + parts.month + '-' + parts.day + 'T' + (parts.hour % 24 < 10 ? '0' : '') + (parts.hour % 24) + ':' + parts.minute;
+          }
+          setNow();
+          $('tz-now').addEventListener('click', function () { setNow(); $('tz-btn').click(); });
+          $('tz-btn').addEventListener('click', function () {
+            if (!inp.value) { $('tz-out').textContent = '先选一个时间。'; return; }
+            var p = inp.value.split('T'), dp = p[0].split('-'), tp = p[1].split(':');
+            var fromSZ = $('tz-dir').value === 'sz';
+            var utc = wallToUTC(fromSZ ? 'Asia/Shanghai' : 'America/Los_Angeles', +dp[0], +dp[1], +dp[2], +tp[0], +tp[1]);
+            $('tz-out').textContent = fromSZ ? ('洛杉矶那边是：' + fmtIn('America/Los_Angeles', utc)) : ('深圳那边是：' + fmtIn('Asia/Shanghai', utc));
+          });
+        }
+        /* --- 工具人切换 --- */
+        document.querySelectorAll('[data-tool-person]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            toolPerson = b.getAttribute('data-tool-person');
+            document.querySelectorAll('[data-tool-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+            renderBP(); renderMeds(); renderWater(); renderSteps(); renderSleep();
+            $('sheet-box').innerHTML = '<p style="margin:0">点「生成清单」后显示在这里。</p>'; sheetText = '';
+          });
+        });
+
+        /* ================= 初始化 ================= */
+        var tbEl = document.querySelector('.topbar-date');
+        if (tbEl) {
+          var nowD = new Date();
+          var dParts = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric' }).format(nowD).split('/');
+          var wkTxt = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', weekday: 'long' }).format(nowD);
+          tbEl.innerHTML = '<b>' + dParts[0] + '年' + (+dParts[1]) + '月' + (+dParts[2]) + '日</b>' + wkTxt + ' · 深圳';
+        }
+        renderTopo();
+        initWizard(); renderArchive();
+        renderHabits(); initFP(); renderFP();
+        renderStats();
+        initBMI(); initBP(); renderBP();
+        initMeds(); renderMeds(); checkMeds();
+        initWater(); renderWater();
+        initSteps(); renderSteps();
+        initSleep(); renderSleep();
+        initSheet(); renderCDs(); initCDs();
+        initFX(); initTZ();
+      })();
+    </script>
+
+</body>
 </html>
