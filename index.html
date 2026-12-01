@@ -721,6 +721,10 @@
       /* 应用内刷脸入口（顶部身份条，挨着「退出」）与输密码确认弹层 */
       .whoami-face-on { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--pine-text); font-weight: 600; }
       .whoami-face-on[hidden] { display: none; }
+      /* 刷脸不可用时身份条里的小字原因提示（独占一行，不挤其他元素） */
+      .whoami { flex-wrap: wrap; }
+      .whoami-face-note { flex: 1 1 100%; order: 5; font-size: 12px; line-height: 1.5; color: var(--ink-2-on-bg); white-space: normal; }
+      .whoami-face-note[hidden] { display: none; }
       .whoami-face-unb { font: inherit; font-size: 12.5px; padding: 4px 10px; min-height: 30px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
       .whoami-face-unb:hover { color: var(--ink); border-color: var(--pine); }
       .face-pw-modal { position: fixed; inset: 0; z-index: 460; display: flex; align-items: flex-end; justify-content: center; background: rgba(3, 20, 14, .45); padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
@@ -2014,6 +2018,15 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!hasWebAuthn() || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
             return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
           }
+          /* 刷脸不可用时的原因小字（登录门与登录后身份条共用，不再静默隐藏） */
+          var FACE_REASON_WECHAT = '微信里用不了刷脸，请用 Safari 打开';
+          var FACE_REASON_NO_WA = '这个浏览器不支持刷脸，请用 Safari 打开';
+          var FACE_REASON_NO_PLATFORM = '这台手机暂未开放刷脸，请确认已设置面容 ID 和锁屏密码，或用 Safari 打开本页';
+          function faceSyncReason() {
+            if (isWeChat) return FACE_REASON_WECHAT;
+            if (!hasWebAuthn()) return FACE_REASON_NO_WA;
+            return null;
+          }
           function refreshFaceZone() {
             var zone = document.getElementById('gate-face-zone');
             if (!zone) return;
@@ -2023,19 +2036,18 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             var hint = document.getElementById('gate-face-hint');
             var unb = document.getElementById('gate-unbind');
             if (!isMobileUA) { zone.hidden = true; return; }
-            if (isWeChat) {
-              /* 微信里保持原样：只有已绑定时才显示提示文案 */
-              if (!bind) { zone.hidden = true; return; }
+            /* 刷脸不可用时不要静默隐藏：按钮收起，改显示一行小字说明原因 */
+            function showFaceUnavailable(reason) {
               zone.hidden = false;
               if (btn) btn.style.display = 'none';
               if (bindBtn) bindBtn.style.display = 'none';
               if (unb) unb.style.display = 'none';
-              if (hint) { hint.hidden = false; hint.textContent = '微信里用不了刷脸。请用 Safari 打开本页，再点刷脸登录。'; }
-              return;
+              if (hint) { hint.hidden = false; hint.textContent = reason; }
             }
-            if (!hasWebAuthn()) { zone.hidden = true; return; }
+            var syncReason = faceSyncReason();
+            if (syncReason) { showFaceUnavailable(syncReason); return; }
             platformOK().then(function (ok) {
-              if (!ok) { zone.hidden = true; return; }
+              if (!ok) { showFaceUnavailable(FACE_REASON_NO_PLATFORM); return; }
               zone.hidden = false;
               if (bind) {
                 /* 已绑定：原来的「刷脸登录」+「取消本机刷脸绑定」 */
@@ -2189,16 +2201,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
 
           /* ---------- 应用内刷脸入口（顶部身份条，挨着「退出」） ----------
-             手机、非微信、平台认证器可用时才出现：本机没绑当前账号 → 「开启刷脸登录」；
-             已绑 → 「刷脸已开启」+「取消绑定」。绑定前先输一次密码确认身份。 */
+             平台认证器可用时：本机没绑当前账号 → 「开启刷脸登录」；
+             已绑 → 「刷脸已开启」+「取消绑定」。绑定前先输一次密码确认身份。
+             刷脸不可用时（微信 / 浏览器不支持 / 平台认证器不可用）不完全消失，
+             改在身份条里显示一行同登录门的原因小字。 */
           function refreshAppFace() {
             var btn = document.getElementById('whoami-face');
             var onWrap = document.getElementById('whoami-face-on');
+            var note = document.getElementById('whoami-face-note');
             if (!btn || !onWrap) return;
-            function hideBoth() { btn.hidden = true; onWrap.hidden = true; }
-            if (!mySession || !mySession.user || !isMobileUA || isWeChat || !hasWebAuthn()) { hideBoth(); return; }
+            function hideBoth() { btn.hidden = true; onWrap.hidden = true; if (note) note.hidden = true; }
+            function showNote(reason) { btn.hidden = true; onWrap.hidden = true; if (note) { note.textContent = reason; note.hidden = false; } }
+            if (!mySession || !mySession.user || !isMobileUA) { hideBoth(); return; }
+            var syncReason = faceSyncReason();
+            if (syncReason) { showNote(syncReason); return; }
             platformOK().then(function (ok) {
-              if (!ok || !mySession || !mySession.user) { hideBoth(); return; }
+              if (!mySession || !mySession.user) { hideBoth(); return; }
+              if (!ok) { showNote(FACE_REASON_NO_PLATFORM); return; }
+              if (note) note.hidden = true;
               var bind = fbLoad();
               var mine = !!(bind && bind.email === mySession.user.email);
               btn.hidden = mine;
@@ -2319,6 +2339,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           <span class="whoami-partner" id="whoami-partner" data-goto="chat" title="点一下，和对方聊天"></span><span class="unread-badge" id="chat-badge" hidden></span>
           <button type="button" class="whoami-logout" id="whoami-face" hidden>开启刷脸登录</button>
           <span class="whoami-face-on" id="whoami-face-on" hidden>刷脸已开启<button type="button" class="whoami-face-unb" id="whoami-face-unb">取消绑定</button></span>
+          <span class="whoami-face-note" id="whoami-face-note" hidden></span>
           <button type="button" class="whoami-logout" id="whoami-logout">退出</button>
         </div>
         <div class="topbar-date"><b>深圳 —</b>洛杉矶 —</div>
