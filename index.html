@@ -15,12 +15,12 @@
     <meta name="apple-mobile-web-app-title" content="木子时光" />
     <meta name="application-name" content="木子时光" />
     <style>
-      #pwa-install-tip { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 400; width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px 10px 16px; font-size: 14px; line-height: 1.5; }
+      #pwa-install-tip { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 400; width: min(320px, calc(100vw - 24px)); display: flex; align-items: flex-start; gap: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 8px 10px 14px; font-size: 13.5px; line-height: 1.5; }
       #pwa-install-tip[hidden] { display: none; }
       #pwa-install-tip .tip-text { flex: 1; }
       #pwa-install-tip .tip-sub { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
       #pwa-install-tip .tip-text b { color: var(--plum-text); }
-      #pwa-install-close { appearance: none; border: 0; background: transparent; color: var(--ink-3); font-size: 20px; line-height: 1; width: 40px; height: 40px; min-height: 40px; border-radius: 999px; cursor: pointer; flex: none; }
+      #pwa-install-close { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 20px; line-height: 1; width: 44px; height: 44px; min-height: 44px; border-radius: 999px; cursor: pointer; flex: none; }
     </style>
     <title>木子时光 · 智能生活中心</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1502,10 +1502,10 @@
       .fineprint:not(.card .fineprint):not(.tile .fineprint):not(.dash-card .fineprint):not(.clock-panel .fineprint):not(.gate-card .fineprint):not(.alert-banner .fineprint):not(.garden-panel .fineprint) {
         color: var(--ink-2-on-bg); font-weight: 500;
       }
-      /* 日记页顶部状态行（坐在底色上） */
-      .dstatus { color: var(--ink-2-on-bg); font-weight: 500; font-size: 15.5px; }
-      .dstatus .dstreak b { color: var(--mint-on-bg); }
-      #diary-partner-today { color: var(--ink-2-on-bg); font-weight: 600; }
+      /* 日记页顶部状态行（在浅色卡片里，用深色字保证对比） */
+      .dstatus { color: var(--ink); font-weight: 600; font-size: 15.5px; }
+      .dstatus .dstreak b { color: var(--plum-text); font-size: 19px; }
+      #diary-partner-today { color: var(--ink-2); font-weight: 600; }
       #diary-list-msg, #chat-diary-body, .view > p { color: var(--ink-2-on-bg); }
 
       /* 章节说明：字重抬一档，英文小标字号抬高 */
@@ -1521,6 +1521,34 @@
       .dcounts { color: var(--ink-2); font-weight: 600; }
       .clock-panel .cp-date { font-weight: 600; }
       .clock-panel .cp-wx { font-weight: 500; }
+
+      /* ---------- 删除 / 撤回 ---------- */
+      .dbtn.danger { color: var(--bad); border-color: var(--bad); }
+      .dbtn.danger:hover { background: var(--bad-tint); color: var(--bad); border-color: var(--bad); }
+      .chat-del { appearance: none; background: none; border: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-3); cursor: pointer; padding: 4px 10px; min-height: 32px; border-radius: 999px; }
+      .chat-del:hover { color: var(--bad); background: var(--bad-tint); }
+      /* 页内确认弹窗（删除 / 撤回前确认） */
+      #mozi-confirm { position: fixed; inset: 0; z-index: 600; background: rgba(4, 26, 19, .55); display: grid; place-items: center; padding: 18px; }
+      #mozi-confirm[hidden] { display: none; }
+      .confirm-card { background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow); padding: 22px 20px 18px; width: 100%; max-width: 400px; }
+      .confirm-card p { margin: 0 0 18px; font-size: 16px; line-height: 1.65; }
+      .confirm-row { display: flex; gap: 10px; justify-content: flex-end; }
+      .confirm-row .btn { min-height: 48px; }
+      .btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      /* ---------- 搜索结果列表面板 ---------- */
+      #search-panel { max-width: 1180px; margin: 14px auto 0; padding: 0 20px; }
+      #search-panel[hidden] { display: none; }
+      .search-panel-in { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-soft); padding: 14px 16px 8px; }
+      .search-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .search-panel-head b { font-size: 16px; }
+      .sr-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 6px; min-height: 48px; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+      .sr-row:last-child { border-bottom: 0; }
+      .sr-row:hover, .sr-row:focus-visible { background: var(--surface-2); }
+      .sr-row .where { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+      .sresults .all-row { font-weight: 700; color: var(--plum-text); justify-content: center; }
+      /* ---------- 拓扑图标签：描边光晕，线条穿过也看得清 ---------- */
+      .tnode .tname, .tnode .tval { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .topo-svgbox { background: radial-gradient(circle at 50% 42%, var(--rose-tint) 0, transparent 62%), var(--surface); }
 
       @media (prefers-color-scheme: dark) {
         .card .fineprint, .dash-card .fineprint { color: var(--ink-2); }
@@ -1911,6 +1939,13 @@
           <div class="sresults" id="search-results" role="listbox" aria-label="搜索结果"></div>
         </div>
       </nav>
+    </div>
+
+    <div id="search-panel" hidden role="region" aria-label="搜索结果列表">
+      <div class="search-panel-in">
+        <div class="search-panel-head"><b id="search-panel-title">搜索结果</b><button type="button" class="dbtn" id="search-panel-close">关闭</button></div>
+        <div id="search-panel-list"></div>
+      </div>
     </div>
 
     <main>
@@ -5351,7 +5386,7 @@ end $$;</pre>
             { n: '蒸南瓜', t: [], s: '替代部分主食，稳血糖' }
           ],
           soup: [
-            { n: '冬瓜薏米汤', t: [], s: '利水清爽，帮尿酸往外走' },
+            { n: '冬瓜薏米汤', t: [], s: '利水清爽，喝着没负担' },
             { n: '山药排骨汤（撇浮油）', t: [], s: '健脾，喝汤也吃山药' },
             { n: '丝瓜鸡蛋汤', t: [], s: '清淡润燥' },
             { n: '海鲜豆腐汤', t: ['seafood'], s: '鲜美好喝' },
@@ -5368,7 +5403,7 @@ end $$;</pre>
           drink: [
             { n: '枸杞菊花茶', t: [], s: '疏肝明目，久坐看屏适合' },
             { n: '玫瑰花茶', t: [], s: '疏肝解郁，情绪紧绷时喝' },
-            { n: '玉米须茶', t: [], s: '利水，老胡的尿酸小帮手' },
+            { n: '玉米须茶', t: [], s: '利水清爽，日常代茶饮正合适' },
             { n: '陈皮山楂水', t: [], s: '消食，饭后一杯' }
           ],
           staple: ['糙米饭', '燕麦饭', '杂粮饭（二米饭）', '藜麦饭']
@@ -5594,6 +5629,8 @@ end $$;</pre>
           { t: '目标与习惯', w: '目标习惯', view: 'goals', k: '目标 习惯 减重 进度 尿酸 抗体' }
         ];
         var sInput = $('site-search'), sBox = $('search-results');
+        var sPanel = $('search-panel'), sList = $('search-panel-list'), sTitle = $('search-panel-title'), sClose = $('search-panel-close');
+        var lastHits = [], lastQuery = '';
         function goResult(r) {
           var navBtn = document.querySelector('.nav [data-view="' + r.view + '"]');
           if (navBtn) navBtn.click();
@@ -5602,7 +5639,9 @@ end $$;</pre>
             if (pBtn) pBtn.click();
           }
           sBox.classList.remove('open');
+          if (sPanel) sPanel.hidden = true;
           sInput.value = '';
+          lastHits = []; lastQuery = '';
           if (r.anchor) {
             setTimeout(function () {
               var el = $(r.anchor);
@@ -5610,37 +5649,74 @@ end $$;</pre>
             }, 80);
           }
         }
-        function renderSearch() {
-          var q = sInput.value.trim().toLowerCase();
-          if (!q) { sBox.classList.remove('open'); sBox.innerHTML = ''; return; }
-          var hits = INDEX.filter(function (r) {
-            return (r.t + ' ' + r.w + ' ' + r.k).toLowerCase().indexOf(q) >= 0;
-          }).slice(0, 8);
-          if (!hits.length) {
-            sBox.innerHTML = '<div class="none">没找到「' + esc(sInput.value.trim()) + '」，试试：尿酸、菜单、生日、疫苗</div>';
-          } else {
-            sBox.innerHTML = hits.map(function (r, i) {
-              return '<button type="button" role="option" data-hit="' + i + '"><span>' + esc(r.t) + '</span><span class="where">' + esc(r.w) + '</span></button>';
-            }).join('');
-            sBox.querySelectorAll('[data-hit]').forEach(function (b) {
-              b.addEventListener('click', function () { goResult(hits[Number(b.getAttribute('data-hit'))]); });
+        function matchHits(q) {
+          var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+          if (!terms.length) return [];
+          var all = INDEX.filter(function (r) {
+            var hay = (r.t + ' ' + r.w + ' ' + r.k).toLowerCase();
+            return terms.every(function (t) { return hay.indexOf(t) >= 0; });
+          });
+          if (!all.length && terms.length > 1) {
+            all = INDEX.filter(function (r) {
+              var hay = (r.t + ' ' + r.w + ' ' + r.k).toLowerCase();
+              return terms.some(function (t) { return hay.indexOf(t) >= 0; });
             });
           }
+          return all;
+        }
+        function openPanel(noScroll) {
+          if (!sPanel || !sList || !lastHits.length) return;
+          sTitle.textContent = '「' + lastQuery + '」找到 ' + lastHits.length + ' 条结果';
+          sList.innerHTML = lastHits.map(function (r, i) {
+            return '<button type="button" class="sr-row" data-phit="' + i + '"><span>' + esc(r.t) + '</span><span class="where">' + esc(r.w) + ' · 点开 →</span></button>';
+          }).join('');
+          sList.querySelectorAll('[data-phit]').forEach(function (b) {
+            b.addEventListener('click', function () { goResult(lastHits[Number(b.getAttribute('data-phit'))]); });
+          });
+          sPanel.hidden = false;
+          sBox.classList.remove('open');
+          if (!noScroll) sPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        function renderSearch() {
+          var q = sInput.value.trim();
+          if (!q) { sBox.classList.remove('open'); sBox.innerHTML = ''; lastHits = []; lastQuery = ''; return; }
+          lastQuery = q;
+          lastHits = matchHits(q).slice(0, 30);
+          if (!lastHits.length) {
+            sBox.innerHTML = '<div class="none">没找到「' + esc(q) + '」，试试：尿酸、菜单、生日、疫苗</div>';
+          } else {
+            var top = lastHits.slice(0, 8);
+            sBox.innerHTML = top.map(function (r, i) {
+              return '<button type="button" role="option" data-hit="' + i + '"><span>' + esc(r.t) + '</span><span class="where">' + esc(r.w) + '</span></button>';
+            }).join('') + '<button type="button" class="all-row" data-all="1">查看全部 ' + lastHits.length + ' 条结果 ↓</button>';
+            sBox.querySelectorAll('[data-hit]').forEach(function (b) {
+              b.addEventListener('click', function () { goResult(lastHits[Number(b.getAttribute('data-hit'))]); });
+            });
+            var allBtn = sBox.querySelector('[data-all]');
+            if (allBtn) allBtn.addEventListener('click', openPanel);
+          }
           sBox.classList.add('open');
+          /* 结果面板开着时，改关键词同步刷新列表 */
+          if (sPanel && !sPanel.hidden) {
+            if (lastHits.length) openPanel(true); else { sPanel.hidden = true; }
+          }
         }
         if (sInput && sBox) {
           sInput.addEventListener('input', renderSearch);
           sInput.addEventListener('focus', renderSearch);
           sInput.addEventListener('keydown', function (e) {
             if (e.key === 'Enter') {
-              var first = sBox.querySelector('[data-hit]');
-              if (first) first.click();
+              e.preventDefault();
+              if (lastHits.length === 1) goResult(lastHits[0]);
+              else if (lastHits.length > 1) openPanel();
+              else renderSearch();
             }
-            if (e.key === 'Escape') sBox.classList.remove('open');
+            if (e.key === 'Escape') { sBox.classList.remove('open'); if (sPanel) sPanel.hidden = true; }
           });
           document.addEventListener('click', function (e) {
             if (!sBox.contains(e.target) && e.target !== sInput) sBox.classList.remove('open');
           });
+          if (sClose) sClose.addEventListener('click', function () { sPanel.hidden = true; });
         }
       })();
     </script>
@@ -7924,9 +8000,30 @@ end $$;</pre>
             var bub = document.createElement('div'); bub.className = 'chat-bub';
             bub.textContent = msg.content || '';
             row.appendChild(who); row.appendChild(bub);
+            if (mineMsg) {
+              var del = document.createElement('button');
+              del.type = 'button'; del.className = 'chat-del'; del.textContent = '撤回';
+              del.setAttribute('aria-label', '撤回这条消息');
+              del.addEventListener('click', function () { deleteChatMsg(msg); });
+              row.appendChild(del);
+            }
             box.appendChild(row);
           });
           box.scrollTop = box.scrollHeight;
+        }
+        function deleteChatMsg(msg) {
+          var client = sb(), m = me();
+          if (!client || !m || !m.name || msg.sender !== m.name) return;
+          var ask = window.moziConfirm || function () { return Promise.resolve(false); };
+          ask('撤回这条消息？对方那边也会消失，撤回后不能恢复。').then(function (ok) {
+            if (!ok) return;
+            client.from('messages').delete().eq('id', msg.id).then(function (r) {
+              if (r.error) { chatError(r.error); return; }
+              chatMsgs = chatMsgs.filter(function (x) { return x.id !== msg.id; });
+              renderChat(); updateUnread();
+              var msgEl = $('chat-msg'); if (msgEl) msgEl.textContent = '已撤回一条消息。';
+            });
+          });
         }
         function chatError(err) {
           var msgEl = $('chat-msg'); if (!msgEl) return;
@@ -7966,6 +8063,12 @@ end $$;</pre>
                 chatMsgs.push(msg);
                 renderChat();
                 if (chatActive()) markSeen(); else updateUnread();
+              });
+              chatCh.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, function (payload) {
+                var old = payload.old; if (!old || !old.id) return;
+                var before = chatMsgs.length;
+                chatMsgs = chatMsgs.filter(function (x) { return x.id !== old.id; });
+                if (chatMsgs.length !== before) { renderChat(); updateUnread(); }
               });
               chatCh.subscribe();
             } catch (e) { chatCh = null; }
@@ -8164,11 +8267,36 @@ end $$;</pre>
             var ms = D.metrics.filter(function (m) { return m.s === s.n; });
             var base = Math.atan2(s.y - cy, s.x - cx);
             ms.forEach(function (m, i) {
-              var ang = base + (ms.length === 1 ? 0 : (i - (ms.length - 1) / 2) * 0.62);
-              var r = 104;
-              pos[m.n] = { x: Math.max(52, Math.min(868, s.x + r * Math.cos(ang))), y: Math.max(40, Math.min(620, s.y + r * Math.sin(ang))) };
+              /* 扇形张角加大、半径交错，避免同组小标签挤成一团 */
+              var ang = base + (ms.length === 1 ? 0 : (i - (ms.length - 1) / 2) * 0.88);
+              var r = 102 + (i % 2) * 34;
+              pos[m.n] = { x: Math.max(64, Math.min(856, s.x + r * Math.cos(ang))), y: Math.max(48, Math.min(612, s.y + r * Math.sin(ang))) };
             });
           });
+          /* 碰撞松弛：任意两个指标圆心至少拉开 78px，标签（圆下方约 46px）不再互相压字 */
+          (function () {
+            var keys = Object.keys(pos);
+            for (var it = 0; it < 60; it++) {
+              var moved = false;
+              for (var a = 0; a < keys.length; a++) for (var b = a + 1; b < keys.length; b++) {
+                var pa = pos[keys[a]], pb = pos[keys[b]];
+                var dx = pb.x - pa.x, dy = pb.y - pa.y;
+                var d2 = dx * dx + dy * dy, min = 78;
+                if (d2 >= min * min) continue;
+                var d = Math.sqrt(d2) || 1;
+                if (d2 === 0) { dx = (a % 2 ? 1 : -1); dy = 0.6; d = Math.sqrt(dx * dx + dy * dy); }
+                var push = (min - d) / 2 + 0.5, ux = dx / d, uy = dy / d;
+                pa.x -= ux * push; pa.y -= uy * push;
+                pb.x += ux * push; pb.y += uy * push;
+                moved = true;
+              }
+              keys.forEach(function (k) {
+                pos[k].x = Math.max(64, Math.min(856, pos[k].x));
+                pos[k].y = Math.max(48, Math.min(612, pos[k].y));
+              });
+              if (!moved) break;
+            }
+          })();
           var out = '';
           D.systems.forEach(function (s) { out += '<line class="tlink" x1="' + cx + '" y1="' + cy + '" x2="' + s.x + '" y2="' + s.y + '"/>'; });
           D.metrics.forEach(function (m) { var p = pos[m.n], s = sysPos[m.s]; out += '<line class="tlink" x1="' + s.x + '" y1="' + s.y + '" x2="' + p.x + '" y2="' + p.y + '"/>'; });
@@ -8545,6 +8673,19 @@ end $$;</pre>
             renderHabits();
           });
         });
+        /* 默认打卡人 = 当前登录人（登录状态变化时同步；之后手动切换以手动为准） */
+        function syncHabToLogin() {
+          try {
+            var w = window.moziWhoami && window.moziWhoami();
+            if (!w || !w.name) return;
+            var key = w.name === NAMES.hu ? 'hu' : (w.name === NAMES.li ? 'li' : null);
+            if (!key) return;
+            habPerson = key;
+            document.querySelectorAll('[data-hab-person]').forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-hab-person') === key ? 'true' : 'false'); });
+            renderHabits();
+          } catch (e) {}
+        }
+        window.addEventListener('mozi-auth-changed', syncHabToLogin);
 
         /* ================= 帮对方记 ================= */
         function renderFP() {
@@ -9040,7 +9181,7 @@ end $$;</pre>
         }
         renderTopo();
         initWizard(); renderArchive();
-        renderHabits(); initFP(); renderFP();
+        renderHabits(); syncHabToLogin(); initFP(); renderFP();
         renderStats();
         initBMI(); initBP(); renderBP();
         initMeds(); renderMeds(); checkMeds();
@@ -9303,6 +9444,7 @@ end $$;</pre>
           if (mine) {
             h += '<button class="dbtn" type="button" data-act="edit">编辑</button>';
             h += '<button class="dbtn" type="button" data-act="vis">' + (isPrivate(l) ? '改为公开' : '设为私密') + '</button>';
+            h += '<button class="dbtn danger" type="button" data-act="del">删除</button>';
           }
           h += '</div>';
           h += detailHTML(l);
@@ -9719,6 +9861,28 @@ end $$;</pre>
             renderAll();
           });
         }
+        function deleteDiary(l) {
+          var c = client(), m = me();
+          if (!c || !m || !m.name || l.person !== m.name) return;
+          var ask = window.moziConfirm || function () { return Promise.resolve(false); };
+          ask('删除这篇日记？它下面的点赞和评论会一起删掉，删了不能恢复。').then(function (ok) {
+            if (!ok) return;
+            var msg = $('diary-list-msg');
+            /* 先删这篇日记的评论与点赞，再删日记本身 */
+            c.from('diary_comments').delete().eq('log_id', l.id).then(function () {
+              return c.from('diary_reactions').delete().eq('log_id', l.id);
+            }).then(function () {
+              return c.from('daily_logs').delete().eq('id', l.id);
+            }).then(function (r) {
+              if (r && r.error) { if (msg) msg.textContent = '删除没成功：' + (r.error.message || '请稍后再试'); return; }
+              logs = logs.filter(function (x) { return x.id !== l.id; });
+              delete reactions[l.id]; delete comments[l.id]; delete openDetail[l.id];
+              renderAll();
+              var msg2 = $('diary-list-msg');
+              if (msg2) msg2.textContent = '已删除这篇日记（连同它的点赞和评论）。';
+            });
+          });
+        }
         function chatAbout(l) {
           var text = cleanText(l);
           var ex = text ? text.slice(0, 60) : (l.food ? '吃了：' + l.food : '');
@@ -9768,6 +9932,7 @@ end $$;</pre>
             } else openWrite(l.log_date);
           }
           else if (act === 'vis') toggleVis(l);
+          else if (act === 'del') deleteDiary(l);
         }
         function onDiaryInput(ev) {
           var form = ev.target.closest ? ev.target.closest('[data-comment-form]') : null;
@@ -9779,7 +9944,11 @@ end $$;</pre>
           ev.preventDefault();
           var input = form.querySelector('input');
           var text = (input.value || '').trim();
-          if (text) { delete commentDrafts[form.getAttribute('data-comment-form')]; addComment(form.getAttribute('data-comment-form'), text, form); }
+          if (text) {
+            delete commentDrafts[form.getAttribute('data-comment-form')];
+            if (input) input.value = ''; /* 提交后立刻清空输入框 */
+            addComment(form.getAttribute('data-comment-form'), text, form);
+          }
         }
         /* 日记页列表与首页「最近日记」共用同一套点赞 / 表情 / 评论 / 编辑处理 */
         ['diary-list', 'hd-recent'].forEach(function (cid) {
@@ -9860,6 +10029,40 @@ end $$;</pre>
       })();
     </script>
 
+<div id="mozi-confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="mozi-confirm-text">
+      <div class="confirm-card">
+        <p id="mozi-confirm-text">确定要删除吗？</p>
+        <div class="confirm-row">
+          <button type="button" class="btn ghost" id="mozi-confirm-no">取消</button>
+          <button type="button" class="btn danger" id="mozi-confirm-yes">确认删除</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* 页内确认弹窗：删除 / 撤回前确认用。window.moziConfirm(文案) 返回 Promise<boolean>。 */
+      (function () {
+        var box = document.getElementById('mozi-confirm');
+        var txt = document.getElementById('mozi-confirm-text');
+        var yes = document.getElementById('mozi-confirm-yes');
+        var no = document.getElementById('mozi-confirm-no');
+        var resolver = null;
+        function done(v) { box.hidden = true; if (resolver) { var r = resolver; resolver = null; r(v); } }
+        if (yes) yes.addEventListener('click', function () { done(true); });
+        if (no) no.addEventListener('click', function () { done(false); });
+        if (box) box.addEventListener('click', function (e) { if (e.target === box) done(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) done(false); });
+        window.moziConfirm = function (message) {
+          return new Promise(function (resolve) {
+            if (!box || !txt) { resolve(false); return; }
+            txt.textContent = message || '确定要删除吗？删了不能恢复。';
+            resolver = resolve;
+            box.hidden = false;
+            if (no) no.focus();
+          });
+        };
+      })();
+    </script>
+
 <div id="pwa-install-tip" role="note" hidden>
       <span class="tip-text">把<b>木子时光</b>放到桌面：点浏览器「分享 → 添加到主屏幕」，像 App 一样用。<span class="tip-sub">添加到主屏幕后可全屏打开、图标可用；离线缓存未实现，打开时需要联网。</span></span>
       <button type="button" id="pwa-install-close" aria-label="关闭提示">×</button>
@@ -9875,10 +10078,17 @@ end $$;</pre>
         var closeBtn = document.getElementById('pwa-install-close');
         var standalone = (window.navigator && window.navigator.standalone === true) ||
           (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-        if (tip && !standalone) {
+        var tipClosed = false;
+        try { tipClosed = sessionStorage.getItem('mozi-tip-closed') === '1'; } catch (e) {}
+        if (tip && !standalone && !tipClosed) {
           tip.hidden = false;
-          if (closeBtn) closeBtn.addEventListener('click', function () { tip.hidden = true; });
+          var hideTip = function () {
+            tip.hidden = true;
+            try { sessionStorage.setItem('mozi-tip-closed', '1'); } catch (e) {}
+          };
+          if (closeBtn) closeBtn.addEventListener('click', hideTip);
           window.addEventListener('appinstalled', function () { tip.hidden = true; });
+          setTimeout(function () { tip.hidden = true; }, 20000);
         }
         if ('serviceWorker' in navigator) {
           try {
