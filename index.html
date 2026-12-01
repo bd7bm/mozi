@@ -676,12 +676,15 @@
       #view-home .clock-panel .cp-live i.cdot.on { background: radial-gradient(circle at 50% 42%, #FFEDB0, #F5C542 55%, #D99A16); box-shadow: 0 0 8px 2px rgba(245, 197, 66, .75), 0 0 18px 6px rgba(245, 197, 66, .35); animation: cityDotPulse 1.8s ease-in-out infinite; opacity: 1; }
       @keyframes cityDotPulse { 0%, 100% { box-shadow: 0 0 6px 2px rgba(245, 197, 66, .55), 0 0 14px 4px rgba(245, 197, 66, .25); } 50% { box-shadow: 0 0 11px 4px rgba(245, 197, 66, .9), 0 0 24px 10px rgba(245, 197, 66, .45); } }
       @media (prefers-reduced-motion: reduce) { #view-home .clock-panel .cp-live i.cdot.on { animation: none; } }
-      .gate-card { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); max-width: 400px; width: 100%; padding: 36px 32px 30px; text-align: center; }
+      /* 登录卡片：半透明毛玻璃（浅色约 82% 不透明白 + 背景模糊），后面的水印地图与双城发光点能柔和透出；标题/标签/按钮文字仍用深色高对比，输入框保持接近不透明的实底 */
+      .gate-card { position: relative; z-index: 1; background: rgba(248, 247, 238, .82); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); border: 1px solid rgba(143, 191, 171, .75); border-radius: 18px; box-shadow: var(--shadow); max-width: 400px; width: 100%; padding: 36px 32px 30px; text-align: center; }
+      @media (prefers-color-scheme: dark) { .gate-card { background: rgba(12, 53, 39, .82); border-color: rgba(30, 91, 71, .8); } }
       .gate-card h1 { font-size: 26px; margin: 4px 0 6px; color: var(--ink); letter-spacing: .06em; }
       .gate-card .gate-sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 22px; line-height: 1.6; }
       .gate-form { display: flex; flex-direction: column; gap: 12px; }
       .gate-form label { font-size: 13px; color: var(--ink-3); text-align: left; }
-      .gate-form input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
+      .gate-form input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, .97); color: var(--ink); width: 100%; }
+      @media (prefers-color-scheme: dark) { .gate-form input { background: rgba(22, 68, 51, .97); } }
       .gate-form input:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
       .gate-form button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 14px; border: none; border-radius: 10px; background: var(--plum); color: #fff; cursor: pointer; letter-spacing: .2em; }
       .gate-form button:hover { background: var(--plum-deep); }
@@ -715,7 +718,8 @@
       .gate-unbind { appearance: none; background: none; border: none; font: inherit; font-size: 13px; color: var(--ink-3); text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 32px; margin-top: 8px; }
       .gate-face-note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.6; }
       .gate-form[hidden] { display: none; }
-      .gate-form select { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
+      .gate-form select { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, .97); color: var(--ink); width: 100%; }
+      @media (prefers-color-scheme: dark) { .gate-form select { background: rgba(22, 68, 51, .97); } }
       .gate-form select:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
       .gate-form button:disabled { opacity: .6; cursor: wait; }
       .gate-form button.gate-alt-btn { background: transparent; color: var(--pine-text); border: 1px solid var(--line-strong); letter-spacing: .04em; font-weight: 600; }
@@ -5741,49 +5745,10 @@ end $$;</pre>
 
         /* ================= 智能健康洞察 ================= */
         // dir: -1 表示数值越低越好；limit 为参考上限
-        var METRICS = [
-          { who: '胡琨耀', name: '尿酸', unit: 'µmol/L', limit: 420, dir: -1,
-            vals: [['2024-08-14', 342], ['2024-11-12', 446], ['2025-04-04', 460]],
-            advice: '连续上升并已超标：戒酒、每天饮水 2000 mL 以上、低嘌呤饮食，并尽快复查尿酸与肾功能。' },
-          { who: '胡琨耀', name: '甘油三酯', unit: 'mmol/L', limit: 1.7, dir: -1,
-            vals: [['第一次', 3.85], ['第二次', 5.36], ['2025-04-04', 3.55]],
-            advice: '较峰值回落约 34%，方向对了；仍是参考上限的两倍多，少糖、少油炸、停夜宵继续坚持。' },
-          { who: '胡琨耀', name: '总胆固醇', unit: 'mmol/L', limit: 5.2, dir: -1,
-            vals: [['第一次', 5.03], ['第二次', 6.28], ['2025-04-04', 5.45]],
-            advice: '较峰值回落，仍略高于 5.2。它和颈动脉狭窄直接相关，是血脂管理的硬指标。' },
-          { who: '李红军', name: '抗 TPO 抗体', unit: 'IU/mL', limit: 34, dir: -1, disp: ['218.4', '>1000', '230.05'],
-            vals: [['2024-01-28', 218.4], ['2025-02', 1000], ['2025-11-19', 230.05]],
-            advice: '2024 年本在 218.4，2025 年 2 月冲高过 1000，11 月又回落到 230.05，接近 2024 年水平；仍高于常见参考上限，按桥本方向每半年复查甲功与抗体，不自行停药补碘。' },
-          { who: '李红军', name: '血沉', unit: 'mm/h', limit: 20, dir: -1,
-            vals: [['2018-09-29', 33]],
-            advice: '这是 2018 年的记录，此后未复查——不是确认正常了，是数据过期。下次抽血顺带复测。' },
-          { who: '李红军', name: '总胆固醇', unit: 'mmol/L', limit: 5.2, dir: -1,
-            vals: [['2019-11-02', 4.96], ['2021-11-14', 4.67], ['2024-01-28', 5.52]],
-            advice: '2019、2021 年都在参考内，2024 年升到 5.52 略超 5.2——结合 2021 年的脂肪肝趋势一起管理，年度复查别落下。' },
-          { who: '李红军', name: '甘油三酯', unit: 'mmol/L', limit: 1.7, dir: -1,
-            vals: [['2019-11-02', 0.54], ['2021-11-14', 0.65], ['2024-01-28', 0.72]],
-            advice: '三次都在参考内，只是缓缓上升，与体重走势同向，继续清淡饮食即可。' },
-          { who: '李红军', name: '空腹血糖', unit: 'mmol/L', limit: 6.1, dir: -1,
-            vals: [['2019-11-02', 3.74], ['2021-11-14', 5.51], ['2024-01-28', 4.54]],
-            advice: '2024 年 4.54 回到理想区间，糖化血红蛋白 5.1% 也正常；2019 年的 3.74 略低于下限，多半是当天空腹偏久，不必紧张。' },
-          { who: '李红军', name: '尿酸', unit: 'µmol/L', limit: 360, dir: -1,
-            vals: [['2019-11-02', 233], ['2021-11-14', 201], ['2024-01-28', 273]],
-            advice: '三次都在女性参考内，与老胡的高尿酸正好相反，日常饮食不用刻意低嘌呤。' }
-        ];
-        var NOTE_CARDS = [
-          { who: '李红军', name: '幽门螺杆菌（HP）', sev: 1, tag: ['已根除', 'good'], big: '2024 · 碳13 阴性',
-            body: '时间线：2019 年抗体阳性（43 AU/mL）→ 2021 年碳14 阳性（dpm 530，现症感染）→ 2024-01-28 碳13 阴性，确认根除。2024 年 UreB 抗体弱阳性只是既往感染的痕迹；没有胃痛、胃胀等不适，不必年年复查。' },
-          { who: '李红军', name: '甲状腺结节', sev: 1, tag: ['年度超声随访', 'info'], big: '2024 · 未见明显异常',
-            body: '时间线：2018 年回声不均 → 2019 年回声欠均匀 → 2021 年双侧结节（右多发较大 3×2 mm、左 2×2 mm）→ 2024 年彩超未见明显异常。结节很小且这次未再报出，每年超声与甲功抗体一起随访即可。' },
-          { who: '李红军', name: '乳腺囊肿', sev: 1, tag: ['BI-RADS 2 类', 'info'], big: '11×4 mm · 2024',
-            body: '时间线：2018 年小叶增生 → 2019 年右侧囊性结节 4×3 mm → 2021 年右侧囊肿多发 → 2024 年右乳囊性结节 11×4 mm，均为 BI-RADS 2 类良性。每年超声随访，出现硬块、溢液或短期内明显变大及时就诊。' },
-          { who: '李红军', name: '脂肪肝趋势', sev: 2, tag: ['待超声确认', 'warn'], big: '2021 · 趋势提示',
-            body: '2021 年体检提示脂肪肝趋势，同年体重升到 61.5 kg（2019 年 56.2 kg），2024 年回落到 59 kg，但还没有腹部超声确认现状。下次体检加做腹部超声，日常控糖控油、晚餐七分饱。' },
-          { who: '胡琨耀', name: '血压（家庭记录）', sev: 0, tag: ['基本平稳', 'good'], big: '119 / 83',
-            body: '收缩压正常，舒张压略临界。每周测 2–3 次取平均，比单次数字更可信；颈动脉狭窄更要盯住血压。' },
-          { who: '李红军', name: '血压（2019–2024 体检）', sev: 0, tag: ['低正常 · 稳定', 'good'], big: '104–109 / 64–71',
-            body: '三次体检 106/65、109/71、104/64，稳定在低正常范围：起身放缓、三餐规律即可。2021 年心率 58 次/分（窦性心动过缓），无头晕胸闷多为体质性。' }
-        ];
+        var METRICS = [];
+        var NOTE_CARDS = [];
+        var REMIND = [];
+        function renderHealthCore() {
         var worsen = [], improve = [], stillAbn = [];
         var cards = [];
         METRICS.forEach(function (m) {
@@ -5841,19 +5806,6 @@ end $$;</pre>
         var bday = new Date(y, 11, 12); if (bday < today) bday = new Date(y + 1, 11, 12);
         var fluDue = (mo <= 2) ? new Date(y, 2, 31) : new Date(y, 11, 31);
         var monthEnd = new Date(y, mo + 1, 0);
-        var REMIND = [
-          { who: '胡琨耀', item: '尿酸 + 肾功能复查', due: new Date(2025, 9, 4), note: '上次 2025-04-04 · 节奏每 3–6 个月，尿酸已 460' },
-          { who: '胡琨耀', item: '血脂四项复查', due: new Date(2025, 9, 4), note: '与尿酸同次抽血 · 甘油三酯 3.55、总胆固醇 5.45 均未达标' },
-          { who: '李红军', item: '甲状腺功能 + 抗 TPO 抗体复查', due: new Date(2026, 4, 19), note: '上次 2025-11-19 · 半年随访间隔已到；抗体 2024 年 218.4 → 2025 年 2 月 >1000 → 现 230.05' },
-          { who: '李红军', item: '空腹血脂 + 血糖年度复查', due: new Date(2025, 0, 28), note: '上次 2024-01-28 · 总胆固醇 5.52 略高；顺带复测血沉（仍停留在 2018 年的 33）' },
-          { who: '胡琨耀', item: (bday.getFullYear() - 1978) + ' 岁生日', due: bday, note: '12 月 12 日 · 提前给深圳的木子留言或约好友视频' },
-          { who: '两人', item: '本季流感疫苗', due: fluDue, note: '初冬正是接种窗口，两人各一针' },
-          { who: '李红军', item: '乳腺超声年检', due: monthEnd, note: '右侧囊性结节 BI-RADS 2 类（2024 年 11×4mm）· 每年一次，本月内安排即可' },
-          { who: '李红军', item: '甲状腺彩超年检', due: monthEnd, note: '结节随访 · 2021 年曾双侧小结节，2024 年未见明显异常，本月内安排即可' },
-          { who: '胡琨耀', item: '颈动脉超声年检', due: monthEnd, note: '随访狭窄变化 · 每年一次，本月内安排即可' },
-          { who: '李红军', item: '久坐提醒 · 每小时起身活动 2 分钟', due: null, routine: true, note: '工作日全天 · 配颈椎米字操与 20-20-20 护眼' },
-          { who: '胡琨耀', item: '家庭血压记录 · 每周 2–3 次', due: null, routine: true, note: '晨起与睡前各一次，记入家庭健康工作簿' }
-        ];
         REMIND.forEach(function (r) {
           r.days = r.routine ? null : (r.due ? daysUntil(r.due) : -99999);
           r.sortKey = r.routine ? 999999 : r.days;
@@ -5886,6 +5838,26 @@ end $$;</pre>
         fill('act-now', buckets.now, '暂无逾期事项');
         fill('act-week', buckets.week, '本周暂无安排');
         fill('act-month', buckets.month, '本月暂无跟进项');
+        }
+        /* 健康档案数据由云端加载器登录后注入（METRICS / NOTE_CARDS / REMIND 明文已迁入 Supabase）。
+           REMIND 的 due 在云端是 ISO 字符串，注入时还原成 Date 对象再渲染。 */
+        window.__haSetCore = function (d) {
+          if (d.METRICS) METRICS = d.METRICS;
+          if (d.NOTE_CARDS) NOTE_CARDS = d.NOTE_CARDS;
+          if (d.REMIND) {
+            REMIND = d.REMIND;
+            REMIND.forEach(function (r) {
+              if (r.due != null && !(r.due instanceof Date)) { var dt = new Date(r.due); r.due = isNaN(dt.getTime()) ? null : dt; }
+            });
+          }
+          renderHealthCore();
+        };
+        (function () {
+          var ig = $('insight-grid');
+          if (ig) ig.innerHTML = '<div class="card"><p style="margin:0">健康档案加载中…</p></div>';
+          var rl = $('remind-list');
+          if (rl) rl.innerHTML = '<li>健康档案加载中…</li>';
+        })();
 
         /* ================= 智能一日菜单 ================= */
         var MENU = {
@@ -6340,24 +6312,7 @@ end $$;</pre>
         renderMutual();
 
         /* ---------- 对比表 2.0 ---------- */
-        var CMP = {
-          li: [
-            { name: '总胆固醇', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['2019', 4.96], ['2021', 4.67], ['2024', 5.52]] },
-            { name: '甘油三酯', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['2019', 0.54], ['2021', 0.65], ['2024', 0.72]] },
-            { name: '尿酸', unit: 'µmol/L', cn: { hi: 360 }, us: { hi: 357 }, vals: [['2019', 233], ['2021', 201], ['2024', 273]] },
-            { name: '空腹血糖', unit: 'mmol/L', cn: { lo: 3.9, hi: 6.1 }, us: { lo: 3.9, hi: 5.6 }, vals: [['2019', 3.74], ['2021', 5.51], ['2024', 4.54]] },
-            { name: 'BMI', unit: '', cn: { lo: 18.5, hi: 23.9 }, us: { lo: 18.5, hi: 24.9 }, vals: [['2019', 20.3], ['2021', 22.1], ['2024', 21.2]] },
-            { name: 'TSH', unit: 'mIU/L', cn: null, us: { lo: 0.45, hi: 4.5 }, vals: [['2019', 0.79], ['2021', 2.42]] }
-          ],
-          hu: [
-            { name: '尿酸', unit: 'µmol/L', cn: { hi: 420 }, us: { hi: 416 }, vals: [['2024-08', 342], ['2024-11', 446], ['2025-04', 460]] },
-            { name: '甘油三酯', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['第1次', 3.85], ['第2次', 5.36], ['2025-04', 3.55]] },
-            { name: '总胆固醇', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['第1次', 5.03], ['第2次', 6.28], ['2025-04', 5.45]] },
-            { name: 'BMI', unit: '', cn: { lo: 18.5, hi: 23.9 }, us: { lo: 18.5, hi: 24.9 }, vals: [['现今', 27.0]] },
-            { name: '收缩压', unit: 'mmHg', cn: { hi: 140 }, us: { hi: 120 }, vals: [['家庭记录', 119]] },
-            { name: '舒张压', unit: 'mmHg', cn: { hi: 90 }, us: { hi: 80 }, vals: [['家庭记录', 83]] }
-          ]
-        };
+        var CMP = { li: [], hu: [] }; /* 数据登录后从云端注入，见 __haSetCmp */
         var cmpPerson = 'li', cmpStd = 'cn';
         function refText(r, unit) {
           if (!r) return '以报告参考为准';
@@ -6374,6 +6329,7 @@ end $$;</pre>
         function renderCmp() {
           var body = $('cmp-body');
           if (!body) return;
+          if (!CMP[cmpPerson] || !CMP[cmpPerson].length) { body.innerHTML = '<tr><td colspan="5">' + (window.__haMsg || '健康档案加载中…') + '</td></tr>'; return; }
           body.innerHTML = CMP[cmpPerson].map(function (row) {
             var ref = cmpStd === 'cn' ? row.cn : row.us;
             var last = row.vals[row.vals.length - 1];
@@ -6411,6 +6367,8 @@ end $$;</pre>
             renderCmp();
           });
         });
+        /* 健康档案数据由云端加载器登录后注入（原 CMP 明文已迁入 Supabase） */
+        window.__haSetCmp = function (d) { if (d) CMP = d; renderCmp(); };
         renderCmp();
 
         /* ---------- 热力月历 ---------- */
@@ -7904,26 +7862,7 @@ end $$;</pre>
         }
 
         /* ---------------- 与体检综合分析（数据取自本站健康档案） ---------------- */
-        var BZ_METRICS = [
-          { person: '李红军', date: '2025-11-19', name: '抗过氧化物酶抗体', value: 230.05, unit: 'IU/mL', refLow: null, refHigh: 34 },
-          { person: '李红军', date: '2021-11-14', name: 'TSH', value: 2.42, unit: 'mIU/L', refLow: 0.27, refHigh: 4.2 },
-          { person: '李红军', date: '2024-01-28', name: '总胆固醇', value: 5.52, unit: 'mmol/L', refLow: null, refHigh: 5.2 },
-          { person: '李红军', date: '2024-01-28', name: '甘油三酯', value: 0.72, unit: 'mmol/L', refLow: null, refHigh: 1.7 },
-          { person: '李红军', date: '2024-01-28', name: '低密度脂蛋白', value: 2.99, unit: 'mmol/L', refLow: null, refHigh: 3.4 },
-          { person: '李红军', date: '2024-01-28', name: '高密度脂蛋白', value: 2.01, unit: 'mmol/L', refLow: 1.0, refHigh: null },
-          { person: '李红军', date: '2024-01-28', name: '尿酸', value: 273, unit: 'µmol/L', refLow: null, refHigh: 360 },
-          { person: '李红军', date: '2024-01-28', name: '肌酐', value: 57, unit: 'µmol/L', refLow: 41, refHigh: 81 },
-          { person: '李红军', date: '档案记录', name: '收缩压', value: 104, unit: 'mmHg', refLow: null, refHigh: 140 },
-          { person: '李红军', date: '档案记录', name: '舒张压', value: 64, unit: 'mmHg', refLow: null, refHigh: 90 },
-          { person: '李红军', date: '2021-11-14', name: '心率', value: 58, unit: '次/分', refLow: 60, refHigh: 100 },
-          { person: '李红军', date: '2024-01-28', name: '空腹血糖', value: 4.54, unit: 'mmol/L', refLow: 3.9, refHigh: 6.1 },
-          { person: '李红军', date: '2024-01-28', name: '糖化血红蛋白', value: 5.1, unit: '%', refLow: null, refHigh: 5.7 },
-          { person: '胡琨耀', date: '2025-04-04', name: '尿酸', value: 460, unit: 'µmol/L', refLow: null, refHigh: 420 },
-          { person: '胡琨耀', date: '2025-04-04', name: '甘油三酯', value: 3.55, unit: 'mmol/L', refLow: null, refHigh: 1.7 },
-          { person: '胡琨耀', date: '2025-04-04', name: '总胆固醇', value: 5.45, unit: 'mmol/L', refLow: null, refHigh: 5.2 },
-          { person: '胡琨耀', date: '档案记录', name: '收缩压', value: 119, unit: 'mmHg', refLow: null, refHigh: 140 },
-          { person: '胡琨耀', date: '档案记录', name: '舒张压', value: 83, unit: 'mmHg', refLow: null, refHigh: 90 }
-        ];
+        var BZ_METRICS = []; /* 数据登录后从云端注入，见 __haSetBz */
         var BZ_SYSTEMS = [
           { system: '甲状腺 · 内分泌', element: '木', metrics: ['抗过氧化物酶抗体', '抗甲状腺球蛋白抗体', 'TSH', '促甲状腺激素'] },
           { system: '血脂 · 代谢', element: '土', metrics: ['甘油三酯', '总胆固醇', '低密度脂蛋白', '高密度脂蛋白'] },
@@ -7970,17 +7909,18 @@ end $$;</pre>
         /* ---------------- 档案（只存本机） ---------------- */
         var PEOPLE = ['李红军', '胡琨耀'];
         var DEFAULTS = {
-          '李红军': { gender: '女', calendar: 'lunar', birthDate: '1987-02-19', birthTime: '', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' },
-          '胡琨耀': { gender: '男', calendar: 'solar', birthDate: '1978-12-12', birthTime: '14:00', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' }
+          '李红军': { gender: '', calendar: 'solar', birthDate: '', birthTime: '', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' },
+          '胡琨耀': { gender: '', calendar: 'solar', birthDate: '', birthTime: '', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' }
         };
         var LS_KEY = 'mozi-bazi-profiles-v1';
         function loadProfiles() { try { var v = localStorage.getItem(LS_KEY); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
         function saveProfiles(p) { try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch (e) {} }
         function effectiveProfile(person) {
           var saved = loadProfiles()[person];
-          var base = saved || DEFAULTS[person];
+          var defs = DEFAULTS[person] || {};
+          var base = saved || defs;
           var out = {}, k;
-          for (k in DEFAULTS[person]) out[k] = base[k] != null ? base[k] : DEFAULTS[person][k];
+          for (k in defs) out[k] = base[k] != null ? base[k] : defs[k];
           return out;
         }
         function resolveBirth(f) {
@@ -8351,6 +8291,9 @@ end $$;</pre>
           $('bz-palm-note-msg').textContent = '已保存（只存本机）。';
           render();
         });
+
+        /* 健康档案数据由云端加载器登录后注入（BZ_METRICS / DEFAULTS 明文已迁入 Supabase） */
+        window.__haSetBz = function (bz, defs) { if (bz) BZ_METRICS = bz; if (defs) DEFAULTS = defs; form = null; render(); };
 
         render();
       })();
@@ -9209,71 +9152,7 @@ end $$;</pre>
         var STT = { ok: '正常', warn: '留意', bad: '异常', na: '未测' };
 
         /* ---------- 拓扑图数据（全部来自本页档案已有记录） ---------- */
-        var TOPO = {
-          li: {
-            systems: [
-              { n: '心血管', x: 150, y: 118 }, { n: '血糖', x: 460, y: 74 }, { n: '甲状腺', x: 738, y: 110 },
-              { n: '肝肾', x: 758, y: 352 }, { n: '乳腺', x: 706, y: 548 }, { n: '骨骼', x: 452, y: 586 },
-              { n: '消化', x: 138, y: 520 }
-            ],
-            cx: 460, cy: 330,
-            metrics: [
-              { n: '总胆固醇', s: '心血管', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['2019', 4.96], ['2021', 4.67], ['2024', 5.52]] },
-              { n: '甘油三酯', s: '心血管', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['2019', 0.54], ['2021', 0.65], ['2024', 0.72]] },
-              { n: '血压', s: '心血管', st: 'ok', note: '104/64 mmHg（体检记录），在正常范围。' },
-              { n: '心电图T波', s: '心血管', st: 'warn', note: '2024 年体检提示 T 波改变，属随访项，复查时带上旧图对比。' },
-              { n: '空腹血糖', s: '血糖', unit: 'mmol/L', cn: { lo: 3.9, hi: 6.1 }, us: { lo: 3.9, hi: 5.6 }, vals: [['2019', 3.74], ['2021', 5.51], ['2024', 4.54]] },
-              { n: '糖化血红蛋白', s: '血糖', unit: '%', cn: { hi: 6.0 }, us: { hi: 5.7 }, vals: [['2024', 5.1]] },
-              { n: '抗TPO抗体', s: '甲状腺', unit: 'IU/mL', cn: { hi: 60 }, us: { hi: 34 }, vals: [['2024-01', 218.4], ['峰值', 1000], ['2025-11', 230.05]] },
-              { n: '抗Tg抗体', s: '甲状腺', unit: 'IU/mL', cn: { hi: 115 }, us: null, vals: [['2024', 32.4]], note: '2024 年报告标注偏高，与抗 TPO 一起半年复查。' },
-              { n: 'TSH', s: '甲状腺', unit: 'mIU/L', cn: null, us: { lo: 0.45, hi: 4.5 }, vals: [['2019', 0.79], ['2021', 2.42]] },
-              { n: '甲状腺结节', s: '甲状腺', st: 'warn', note: '双侧小结节（2021：右多发 3×2mm、左 2×2mm），年度超声随访。' },
-              { n: '尿酸', s: '肝肾', unit: 'µmol/L', cn: { hi: 360 }, us: { hi: 357 }, vals: [['2019', 233], ['2021', 201], ['2024', 273]] },
-              { n: '肌酐', s: '肝肾', unit: 'µmol/L', cn: { lo: 41, hi: 73 }, us: null, vals: [['2024', 57]] },
-              { n: '脂肪肝趋势', s: '肝肾', st: 'warn', note: '2021 年超声提示脂肪肝趋势，靠体重和血脂一起管。' },
-              { n: '左肾结晶', s: '肝肾', st: 'warn', note: '2021 年超声见左肾结晶，多喝水、年度复查超声。' },
-              { n: '乳腺囊肿', s: '乳腺', st: 'warn', note: 'BI-RADS 2 类（良性），右乳囊性结节 11×4mm（2024），年度复查。' },
-              { n: '小叶增生', s: '乳腺', st: 'warn', note: '历次体检均有记录，与囊肿一起年度超声随访。' },
-              { n: '颈椎退变', s: '骨骼', st: 'warn', note: '2024 年提示颈椎退行性变、C4–6 不稳，少低头、枕头别太高。' },
-              { n: '骨密度', s: '骨骼', st: 'ok', note: '2024 年骨密度正常。' },
-              { n: '幽门螺杆菌', s: '消化', st: 'ok', note: '2021 年碳14 阳性（dpm 530）→ 2024 年碳13 阴性，已根除。' },
-              { n: 'HPV', s: '消化', st: 'ok', note: '2021 年 HPV 全阴。这一格借放在「消化·其他」组，指妇科筛查。' },
-              { n: '血沉', s: '消化', unit: 'mm/h', cn: { hi: 20 }, us: null, vals: [['2018', 33]], note: '33 是 2018 年的旧数据，一直没复测，下次抽血顺带查。' }
-            ],
-            links: [
-              ['抗TPO抗体', 'TSH', '抗体高低会影响甲功'],
-              ['抗TPO抗体', '甲状腺结节', '同属甲状腺，一起随访'],
-              ['总胆固醇', '脂肪肝趋势', '血脂与脂肪肝互相影响'],
-              ['尿酸', '左肾结晶', '尿酸与肾结晶都和喝水、代谢有关']
-            ]
-          },
-          hu: {
-            systems: [
-              { n: '心血管', x: 158, y: 112 }, { n: '血糖', x: 468, y: 76 }, { n: '肝肾', x: 772, y: 128 },
-              { n: '消化', x: 782, y: 366 }, { n: '体重', x: 636, y: 560 }, { n: '骨骼', x: 214, y: 544 }
-            ],
-            cx: 468, cy: 322,
-            metrics: [
-              { n: '甘油三酯', s: '心血管', unit: 'mmol/L', cn: { hi: 1.7 }, us: { hi: 1.7 }, vals: [['第1次', 3.85], ['第2次', 5.36], ['2025-04', 3.55]] },
-              { n: '总胆固醇', s: '心血管', unit: 'mmol/L', cn: { hi: 5.2 }, us: { hi: 5.2 }, vals: [['第1次', 5.03], ['第2次', 6.28], ['2025-04', 5.45]] },
-              { n: '颈动脉狭窄', s: '心血管', st: 'bad', note: '已确诊颈动脉狭窄，超声年检别落下；血脂就是它的源头之一。' },
-              { n: '收缩压', s: '心血管', unit: 'mmHg', cn: { hi: 140 }, us: { hi: 120 }, vals: [['家庭记录', 119]] },
-              { n: '舒张压', s: '心血管', unit: 'mmHg', cn: { hi: 90 }, us: { hi: 80 }, vals: [['家庭记录', 83]], note: '83 按中国标准正常，按美国标准（<80）偏高，继续在家监测。' },
-              { n: '空腹血糖', s: '血糖', st: 'na', note: '还没有血糖记录，下次抽血复查时把空腹血糖和糖化一起测了。' },
-              { n: '尿酸', s: '肝肾', unit: 'µmol/L', cn: { hi: 420 }, us: { hi: 416 }, vals: [['2024-08', 342], ['2024-11', 446], ['2025-04', 460]] },
-              { n: '肠道息肉', s: '消化', st: 'warn', note: '肠道息肉微创切除史，按医嘱节奏复查肠镜。' },
-              { n: '食物过敏', s: '消化', st: 'warn', note: '海鲜、牛肉过敏，外出吃饭先问清食材。' },
-              { n: 'BMI', s: '体重', unit: '', cn: { lo: 18.5, hi: 23.9 }, us: { lo: 18.5, hi: 24.9 }, vals: [['现今', 27.0]], note: '身高 180cm、体重 175 斤。超重是尿酸和血脂的共同推手。' },
-              { n: '脚骨裂', s: '骨骼', st: 'warn', note: '2025-06 脚骨裂，恢复期别猛增运动量，循序渐进。' }
-            ],
-            links: [
-              ['甘油三酯', '颈动脉狭窄', '血脂高会加重动脉负担'],
-              ['总胆固醇', '颈动脉狭窄', '胆固醇与动脉斑块相关'],
-              ['BMI', '尿酸', '体重下来，尿酸通常跟着降'],
-              ['尿酸', '舒张压', '代谢与血压互相影响，一起管']
-            ]
-          }
-        };
+        var TOPO = null; /* 数据登录后从云端注入，见 __haSetTopo */
         function metricStatus(m) {
           if (m.st) return m.st;
           if (m.vals && m.vals.length) return statusOfVal(m.vals[m.vals.length - 1][1], m.cn || m.us);
@@ -9322,6 +9201,7 @@ end $$;</pre>
         }
         function renderTopo() {
           var svg = $('topo-svg'); if (!svg) return;
+          if (!TOPO) { svg.innerHTML = '<text x="460" y="330" text-anchor="middle" font-size="20" fill="var(--ink-3)">' + (window.__haMsg || '健康档案加载中…') + '</text>'; return; }
           var D = TOPO[topoPerson], cx = D.cx, cy = D.cy;
           var sysPos = {}; D.systems.forEach(function (s) { sysPos[s.n] = s; });
           var pos = {};
@@ -9407,6 +9287,7 @@ end $$;</pre>
         }
         function chip(st) { return '<span class="chip ' + st + '">' + STT[st] + '</span>'; }
         function topoDetail(kind, name) {
+          if (!TOPO) return;
           var box = $('topo-detail'), title = $('topo-detail-title'); if (!box) return;
           var D = TOPO[topoPerson];
           if (kind === 'sys') {
@@ -9600,6 +9481,7 @@ end $$;</pre>
           if (found) return found;
           var pk = personName === '李红军' ? 'li' : 'hu';
           var D = TOPO[pk];
+          if (!D) return null;
           for (var i = 0; i < D.metrics.length; i++) {
             var m = D.metrics[i];
             if (m.n === metricName && m.vals && m.vals.length) return { v: m.vals[m.vals.length - 1][1], when: m.vals[m.vals.length - 1][0], src: '档案基线' };
@@ -9815,6 +9697,7 @@ end $$;</pre>
         }
         function renderStats() {
           if (!$('stat-ring-arc')) return;
+          if (!TOPO) return;
           var D = TOPO[statPerson], counts = { ok: 0, warn: 0, bad: 0, na: 0 };
           D.metrics.forEach(function (m) { counts[metricStatus(m)]++; });
           var total = D.metrics.length, denom = total - counts.na;
@@ -10095,6 +9978,7 @@ end $$;</pre>
         var sheetText = '';
         function renderSheet() {
           var pk = toolPerson, name = NAMES[pk], D = TOPO[pk], t = toolsAll();
+          if (!D) { var sbx = $('sheet-box'); if (sbx) sbx.innerHTML = '<p style="margin:0">' + (window.__haMsg || '健康档案加载中…') + '</p>'; return; }
           var lines = [], html = '<h4>' + name + ' · 就诊清单（' + todayStr() + ' 生成）</h4>';
           lines.push(name + ' · 就诊清单（' + todayStr() + '）');
           var focus = D.metrics.filter(function (m) { var s = metricStatus(m); return s === 'bad' || s === 'warn'; });
@@ -10249,6 +10133,9 @@ end $$;</pre>
           });
         });
 
+        /* 健康档案数据由云端加载器登录后注入（原 TOPO 明文已迁入 Supabase） */
+        window.__haSetTopo = function (d) { if (d) TOPO = d; renderTopo(); renderStats(); };
+
         /* ================= 初始化 ================= */
         var tbEl = document.querySelector('.topbar-date');
         if (tbEl) {
@@ -10270,6 +10157,91 @@ end $$;</pre>
         initSleep(); renderSleep();
         initSheet(); renderCDs(); initCDs();
         initFX(); initTZ();
+      })();
+    </script>
+    <script>
+      /* =====================================================================
+         健康档案云端加载：METRICS / NOTE_CARDS / CMP / BZ_METRICS / TOPO /
+         REMIND / DEFAULTS 已迁入 Supabase 表 health_archive_objects（仅登录
+         的两人可读，RLS 已锁）。页面源码不再内嵌档案明文；登录成功后统一
+         拉取，按 key 赋值给各模块原来的变量并触发重渲染。读取完成前健康区
+         显示「加载中」，失败显示提示与重试按钮，不白屏。
+         ===================================================================== */
+      (function () {
+        'use strict';
+        function $(id) { return document.getElementById(id); }
+        var KEYS = ['METRICS', 'NOTE_CARDS', 'CMP', 'BZ_METRICS', 'TOPO', 'REMIND', 'DEFAULTS'];
+        var state = 'idle'; /* idle | loading | ready | error */
+        window.__haMsg = '健康档案加载中…';
+        window.__haState = function () { return state; };
+
+        function paintLoading() {
+          window.__haMsg = '健康档案加载中…';
+          var ig = $('insight-grid');
+          if (ig) ig.innerHTML = '<div class="card"><p style="margin:0">健康档案加载中…</p></div>';
+          var rl = $('remind-list');
+          if (rl) rl.innerHTML = '<li>健康档案加载中…</li>';
+        }
+        function paintError() {
+          state = 'error';
+          window.__haMsg = '健康档案读取失败，点此重试';
+          var btn = '<button type="button" class="btn" data-ha-retry style="margin-top:10px">重新读取健康档案</button>';
+          var ig = $('insight-grid');
+          if (ig) ig.innerHTML = '<div class="card"><p style="margin:0">健康档案这次没读出来（网络或登录状态问题），其他功能不受影响。</p>' + btn + '</div>';
+          var ds = $('diff-summary');
+          if (ds) ds.textContent = '健康档案读取失败，点上方按钮重试。';
+          var rl = $('remind-list');
+          if (rl) rl.innerHTML = '<li>健康档案读取失败，点上方按钮重试。</li>';
+          var cb = $('cmp-body');
+          if (cb) cb.innerHTML = '<tr><td colspan="5">健康档案读取失败，点上方按钮重试。</td></tr>';
+          var svg = $('topo-svg');
+          if (svg) svg.innerHTML = '<text x="460" y="330" text-anchor="middle" font-size="20" fill="var(--ink-3)">健康档案读取失败，点上方按钮重试</text>';
+        }
+        function applyData(map) {
+          try { if (window.__haSetCore) window.__haSetCore({ METRICS: map.METRICS, NOTE_CARDS: map.NOTE_CARDS, REMIND: map.REMIND }); } catch (e) {}
+          try { if (window.__haSetCmp) window.__haSetCmp(map.CMP); } catch (e) {}
+          try { if (window.__haSetBz) window.__haSetBz(map.BZ_METRICS, map.DEFAULTS); } catch (e) {}
+          try { if (window.__haSetTopo) window.__haSetTopo(map.TOPO); } catch (e) {}
+          state = 'ready';
+          window.__haMsg = '';
+        }
+        function load() {
+          if (state === 'loading' || state === 'ready') return;
+          var c = window.__moziSB;
+          if (!c) return;
+          c.auth.getSession().then(function (r) {
+            if (!r.data || !r.data.session) return; /* 还没登录，等登录事件再拉 */
+            if (state === 'loading' || state === 'ready') return;
+            state = 'loading';
+            paintLoading();
+            c.from('health_archive_objects').select('key,data').then(function (res) {
+              if (res.error || !res.data) { paintError(); return; }
+              var map = {};
+              res.data.forEach(function (row) { map[row.key] = row.data; });
+              for (var i = 0; i < KEYS.length; i++) {
+                if (!(KEYS[i] in map)) { paintError(); return; }
+              }
+              applyData(map);
+            }, paintError);
+          }, function () {});
+        }
+        window.__haLoad = load;
+        document.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (t && t.getAttribute && t.getAttribute('data-ha-retry') != null) {
+            state = 'idle';
+            paintLoading();
+            load();
+          }
+        });
+        window.addEventListener('mozi-auth-changed', function () { load(); });
+        var tries = 0;
+        var iv = setInterval(function () {
+          tries++;
+          if (state === 'ready' || tries > 40) { clearInterval(iv); return; }
+          load();
+        }, 1500);
+        load();
       })();
     </script>
 
