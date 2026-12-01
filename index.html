@@ -718,6 +718,17 @@
       .gate-unbind { appearance: none; background: none; border: none; font: inherit; font-size: 13px; color: var(--mint-on-bg); text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 32px; margin-top: 8px; text-shadow: 0 1px 6px rgba(2, 24, 17, .5); }
       .gate-face-note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.6; }
       .gate .gate-face-note { color: var(--ink-2-on-bg); text-shadow: 0 1px 6px rgba(2, 24, 17, .5); }
+      /* 应用内刷脸入口（顶部身份条，挨着「退出」）与输密码确认弹层 */
+      .whoami-face-on { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--pine-text); font-weight: 600; }
+      .whoami-face-on[hidden] { display: none; }
+      .whoami-face-unb { font: inherit; font-size: 12.5px; padding: 4px 10px; min-height: 30px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+      .whoami-face-unb:hover { color: var(--ink); border-color: var(--pine); }
+      .face-pw-modal { position: fixed; inset: 0; z-index: 460; display: flex; align-items: flex-end; justify-content: center; background: rgba(3, 20, 14, .45); padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+      .face-pw-modal[hidden] { display: none; }
+      .face-pw-card { width: min(440px, 94vw); background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); padding: 18px; }
+      .face-pw-card input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 11px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+      .face-pw-card input:focus { outline: none; border-color: var(--pine); }
+      .face-pw-err { color: var(--bad); font-size: 13.5px; margin: 10px 0 0; line-height: 1.5; }
       .gate-form[hidden] { display: none; }
       .gate-form select { font: inherit; font-size: 16px; padding: 12px 4px; border: none; border-bottom: 1.5px solid color-mix(in srgb, var(--ink-2-on-bg) 55%, transparent); border-radius: 0; background: transparent; color: var(--ink-on-bg); width: 100%; }
       .gate-form select:focus { outline: none; border-bottom: 2px solid var(--mint-on-bg); }
@@ -1766,6 +1777,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div id="gate-face-zone" hidden>
           <div class="gate-or">或</div>
           <button type="button" class="gate-face-btn" id="gate-face-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10.5" r="3.2"/><path d="M6.5 19.5c.8-2.3 2.9-3.5 5.5-3.5s4.7 1.2 5.5 3.5"/></svg>刷脸登录</button>
+          <button type="button" class="gate-face-btn" id="gate-bind-btn" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10.5" r="3.2"/><path d="M6.5 19.5c.8-2.3 2.9-3.5 5.5-3.5s4.7 1.2 5.5 3.5"/></svg>开启刷脸登录</button>
           <p class="gate-face-hint" id="gate-face-hint" hidden></p>
           <button type="button" class="gate-unbind" id="gate-unbind">取消本机刷脸绑定</button>
         </div>
@@ -1773,13 +1785,25 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       </div>
     </div>
     <div id="face-bind-bar" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:400;width:min(440px,93vw);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);padding:18px;">
-      <p style="margin:0 0 6px;font-size:16px;font-weight:700;">开启刷脸登录？</p>
-      <p style="margin:0 0 14px;font-size:14px;color:var(--ink-2);line-height:1.6;">绑定这台手机的人脸后，下次打开点「刷脸登录」就能进，不用再输密码。凭据只存这台手机。</p>
+      <p id="fbb-title" style="margin:0 0 6px;font-size:16px;font-weight:700;">开启刷脸登录？</p>
+      <p id="fbb-desc" style="margin:0 0 14px;font-size:14px;color:var(--ink-2);line-height:1.6;">绑定这台手机的人脸后，下次打开点「刷脸登录」就能进，不用再输密码。凭据只存这台手机。</p>
       <div style="display:flex;gap:10px;align-items:center;">
         <button type="button" class="gate-bind-btn" id="fbb-yes" style="width:auto;flex:1;">开启刷脸</button>
         <button type="button" class="gate-unbind" id="fbb-no" style="margin-top:0;">不用了</button>
       </div>
       <p class="gate-face-note" id="fbb-msg" hidden></p>
+    </div>
+    <div class="face-pw-modal" id="face-pw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="fpw-title">
+      <div class="face-pw-card">
+        <p id="fpw-title" style="margin:0 0 6px;font-size:16px;font-weight:700;">开启刷脸登录</p>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2);line-height:1.6;">输一次当前账号的密码确认身份，验证通过后按提示刷脸，把这台手机绑定到你的账号。凭据只存这台手机。</p>
+        <input type="password" id="fpw-input" autocomplete="current-password" placeholder="当前账号密码" />
+        <p class="face-pw-err" id="fpw-err" hidden></p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:14px;">
+          <button type="button" class="gate-bind-btn" id="fpw-yes" style="width:auto;flex:1;">验证并刷脸绑定</button>
+          <button type="button" class="gate-unbind" id="fpw-no" style="margin-top:0;">取消</button>
+        </div>
+      </div>
     </div>
     <script>
       /* =====================================================================
@@ -1995,12 +2019,16 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!zone) return;
             var bind = fbLoad();
             var btn = document.getElementById('gate-face-btn');
+            var bindBtn = document.getElementById('gate-bind-btn');
             var hint = document.getElementById('gate-face-hint');
             var unb = document.getElementById('gate-unbind');
-            if (!isMobileUA || !bind) { zone.hidden = true; return; }
+            if (!isMobileUA) { zone.hidden = true; return; }
             if (isWeChat) {
+              /* 微信里保持原样：只有已绑定时才显示提示文案 */
+              if (!bind) { zone.hidden = true; return; }
               zone.hidden = false;
               if (btn) btn.style.display = 'none';
+              if (bindBtn) bindBtn.style.display = 'none';
               if (unb) unb.style.display = 'none';
               if (hint) { hint.hidden = false; hint.textContent = '微信里用不了刷脸。请用 Safari 打开本页，再点刷脸登录。'; }
               return;
@@ -2009,9 +2037,19 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             platformOK().then(function (ok) {
               if (!ok) { zone.hidden = true; return; }
               zone.hidden = false;
-              if (btn) btn.style.display = '';
-              if (unb) unb.style.display = '';
-              if (hint) hint.hidden = true;
+              if (bind) {
+                /* 已绑定：原来的「刷脸登录」+「取消本机刷脸绑定」 */
+                if (btn) btn.style.display = '';
+                if (bindBtn) bindBtn.style.display = 'none';
+                if (unb) unb.style.display = '';
+                if (hint) hint.hidden = true;
+              } else {
+                /* 还没绑定：直接给「开启刷脸登录」入口，不用等登录后的那次提示 */
+                if (btn) btn.style.display = 'none';
+                if (bindBtn) bindBtn.style.display = '';
+                if (unb) unb.style.display = 'none';
+                if (hint) { hint.hidden = false; hint.textContent = '这台手机还没绑定刷脸：先在上面填好邮箱和密码，再点「开启刷脸登录」，验证通过后刷一次脸就行。'; }
+              }
             });
           }
           var faceBtn = document.getElementById('gate-face-btn');
@@ -2043,9 +2081,80 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           var unbBtn = document.getElementById('gate-unbind');
           if (unbBtn) unbBtn.addEventListener('click', function () {
-            fbClear(); refreshFaceZone();
+            fbClear(); refreshFaceZone(); refreshAppFace();
             showOk('已取消这台手机的刷脸绑定。');
           });
+          /* 登录门「开启刷脸登录」（未绑定时显示）：先用表单里填的邮箱+密码验证登录，
+             成功后立刻创建平台凭据并保存绑定，再进入应用；刷脸没完成也照常进应用，
+             进去后用提示条告知结果（可直接重试）。 */
+          var gateBindBtn = document.getElementById('gate-bind-btn');
+          if (gateBindBtn) gateBindBtn.addEventListener('click', function () {
+            var email = (emailIn.value || '').trim(), pw = pwIn.value || '';
+            if (!email || !pw) {
+              showErr('先在上面把邮箱和密码都填好，再点「开启刷脸登录」。');
+              if (!email && emailIn) emailIn.focus(); else if (pwIn) pwIn.focus();
+              return;
+            }
+            if (!sb) { showErr('云端组件没加载出来（网络问题），刷新页面再试。'); return; }
+            gateBindBtn.disabled = true;
+            showOk('正在验证账号…通过后会弹出刷脸，按提示完成绑定。');
+            sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
+              if (r.error) {
+                gateBindBtn.disabled = false;
+                showErr(friendly(r.error));
+                return;
+              }
+              var creds = { email: email, pw: pw };
+              createFaceBind(creds).then(function (bound) {
+                gateBindBtn.disabled = false;
+                try { localStorage.setItem(EMAIL_KEY, email); } catch (e) {}
+                lastPw = creds;
+                if (pwIn) pwIn.value = '';
+                enter(r.data.session);
+                refreshFaceZone(); refreshAppFace();
+                if (bound) {
+                  showFaceBarNote('刷脸已开启', '这台手机已绑定你的账号。下次打开点「刷脸登录」就能进，不用再输密码。', false);
+                } else {
+                  showFaceBarNote('登录成功，刷脸没绑上', '可能取消了刷脸。点「开启刷脸」再试一次，或之后在页面顶部「开启刷脸登录」里绑定。', true);
+                }
+              });
+            }).catch(function () {
+              gateBindBtn.disabled = false;
+              showErr('网络有点问题，验证没完成，再试一次。');
+            });
+          });
+          /* 创建平台凭据并把绑定存本机（凭据 + 账号 + 密码，仅本机）；成功返回 true */
+          function createFaceBind(creds) {
+            return navigator.credentials.create({ publicKey: {
+              challenge: randChallenge(),
+              rp: { name: '木子时光' },
+              user: { id: new TextEncoder().encode(creds.email), name: creds.email, displayName: creds.email },
+              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+              authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+              timeout: 60000
+            } }).then(function (cred) {
+              fbSave({ credId: b64url(cred.rawId), email: creds.email, pw: creds.pw });
+              return true;
+            }).catch(function () { return false; });
+          }
+          /* 底部提示条恢复成「是否开启刷脸」的默认样子 */
+          function resetFaceBar() {
+            var t = document.getElementById('fbb-title'); if (t) t.textContent = '开启刷脸登录？';
+            var d = document.getElementById('fbb-desc'); if (d) d.textContent = '绑定这台手机的人脸后，下次打开点「刷脸登录」就能进，不用再输密码。凭据只存这台手机。';
+            var yes = document.getElementById('fbb-yes'); if (yes) { yes.style.display = ''; yes.disabled = false; }
+            var msg = document.getElementById('fbb-msg'); if (msg) msg.hidden = true;
+          }
+          /* 底部提示条当结果通知用：canRetry 时保留「开启刷脸」按钮（靠 lastPw 重试），否则几秒后自动收起 */
+          function showFaceBarNote(title, text, canRetry) {
+            var bar = document.getElementById('face-bind-bar');
+            if (!bar) return;
+            resetFaceBar();
+            var t = document.getElementById('fbb-title'); if (t) t.textContent = title;
+            var d = document.getElementById('fbb-desc'); if (d) d.textContent = text;
+            var yes = document.getElementById('fbb-yes'); if (yes) yes.style.display = canRetry ? '' : 'none';
+            bar.hidden = false;
+            if (!canRetry) setTimeout(function () { bar.hidden = true; }, 4500);
+          }
           /* 密码登录成功后，手机上提示绑定刷脸（电脑不提示） */
           function maybeOfferBind() {
             if (!lastPw || !isMobileUA || isWeChat || !hasWebAuthn()) return;
@@ -2054,7 +2163,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             platformOK().then(function (ok) {
               if (!ok) return;
               var bar = document.getElementById('face-bind-bar');
-              if (bar) bar.hidden = false;
+              if (bar) { resetFaceBar(); bar.hidden = false; }
             });
           }
           var fbbYes = document.getElementById('fbb-yes');
@@ -2062,26 +2171,86 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!lastPw) return;
             fbbYes.disabled = true;
             var msg = document.getElementById('fbb-msg');
-            navigator.credentials.create({ publicKey: {
-              challenge: randChallenge(),
-              rp: { name: '木子时光' },
-              user: { id: new TextEncoder().encode(lastPw.email), name: lastPw.email, displayName: lastPw.email },
-              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-              authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
-              timeout: 60000
-            } }).then(function (cred) {
-              fbSave({ credId: b64url(cred.rawId), email: lastPw.email, pw: lastPw.pw });
-              if (msg) { msg.hidden = false; msg.textContent = '已绑定。下次打开点「刷脸登录」就能进。'; }
-              setTimeout(function () { var bar = document.getElementById('face-bind-bar'); if (bar) bar.hidden = true; fbbYes.disabled = false; }, 2600);
-            }).catch(function () {
-              fbbYes.disabled = false;
-              if (msg) { msg.hidden = false; msg.textContent = '没绑定成功（可能取消了刷脸），下次登录还能再开。'; }
+            createFaceBind(lastPw).then(function (ok) {
+              if (ok) {
+                if (msg) { msg.hidden = false; msg.textContent = '已绑定。下次打开点「刷脸登录」就能进。'; }
+                refreshFaceZone(); refreshAppFace();
+                setTimeout(function () { var bar = document.getElementById('face-bind-bar'); if (bar) bar.hidden = true; fbbYes.disabled = false; }, 2600);
+              } else {
+                fbbYes.disabled = false;
+                if (msg) { msg.hidden = false; msg.textContent = '没绑定成功（可能取消了刷脸），下次登录还能再开。'; }
+              }
             });
           });
           var fbbNo = document.getElementById('fbb-no');
           if (fbbNo) fbbNo.addEventListener('click', function () {
             var bar = document.getElementById('face-bind-bar');
             if (bar) bar.hidden = true;
+          });
+
+          /* ---------- 应用内刷脸入口（顶部身份条，挨着「退出」） ----------
+             手机、非微信、平台认证器可用时才出现：本机没绑当前账号 → 「开启刷脸登录」；
+             已绑 → 「刷脸已开启」+「取消绑定」。绑定前先输一次密码确认身份。 */
+          function refreshAppFace() {
+            var btn = document.getElementById('whoami-face');
+            var onWrap = document.getElementById('whoami-face-on');
+            if (!btn || !onWrap) return;
+            function hideBoth() { btn.hidden = true; onWrap.hidden = true; }
+            if (!mySession || !mySession.user || !isMobileUA || isWeChat || !hasWebAuthn()) { hideBoth(); return; }
+            platformOK().then(function (ok) {
+              if (!ok || !mySession || !mySession.user) { hideBoth(); return; }
+              var bind = fbLoad();
+              var mine = !!(bind && bind.email === mySession.user.email);
+              btn.hidden = mine;
+              onWrap.hidden = !mine;
+            });
+          }
+          var appFaceBtn = document.getElementById('whoami-face');
+          if (appFaceBtn) appFaceBtn.addEventListener('click', function () {
+            var modal = document.getElementById('face-pw-modal');
+            var input = document.getElementById('fpw-input');
+            var err = document.getElementById('fpw-err');
+            if (err) err.hidden = true;
+            if (input) input.value = '';
+            if (modal) modal.hidden = false;
+            if (input) setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+          });
+          var appFaceUnb = document.getElementById('whoami-face-unb');
+          if (appFaceUnb) appFaceUnb.addEventListener('click', function () {
+            fbClear();
+            refreshAppFace(); refreshFaceZone();
+          });
+          var fpwModal = document.getElementById('face-pw-modal');
+          var fpwNo = document.getElementById('fpw-no');
+          if (fpwNo) fpwNo.addEventListener('click', function () { if (fpwModal) fpwModal.hidden = true; });
+          if (fpwModal) fpwModal.addEventListener('click', function (ev) { if (ev.target === fpwModal) fpwModal.hidden = true; });
+          var fpwYes = document.getElementById('fpw-yes');
+          if (fpwYes) fpwYes.addEventListener('click', function () {
+            var input = document.getElementById('fpw-input');
+            var err = document.getElementById('fpw-err');
+            function fpwErr(m) { if (err) { err.textContent = m; err.hidden = false; } }
+            if (!sb) { fpwErr('云端组件没加载出来（网络问题），刷新页面再试。'); return; }
+            if (!mySession || !mySession.user) { fpwErr('登录状态丢了，退出重新登录后再试。'); return; }
+            var pw = input ? (input.value || '') : '';
+            if (!pw) { fpwErr('先输入当前账号的密码。'); return; }
+            var email = mySession.user.email;
+            fpwYes.disabled = true;
+            if (err) err.hidden = true;
+            sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
+              if (r.error) { fpwYes.disabled = false; fpwErr(friendly(r.error)); return; }
+              createFaceBind({ email: email, pw: pw }).then(function (bound) {
+                fpwYes.disabled = false;
+                if (input) input.value = '';
+                if (!bound) { fpwErr('密码对了，但刷脸没完成（可能取消了）。再点一次「验证并刷脸绑定」重试。'); return; }
+                if (fpwModal) fpwModal.hidden = true;
+                lastPw = { email: email, pw: pw };
+                refreshAppFace(); refreshFaceZone();
+                showFaceBarNote('刷脸已开启', '这台手机已绑定你的账号。下次打开点「刷脸登录」就能进，不用再输密码。', false);
+              });
+            }).catch(function () {
+              fpwYes.disabled = false;
+              fpwErr('网络有点问题，验证没完成，再试一次。');
+            });
           });
 
 
@@ -2110,6 +2279,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 mySession = s; myName = personFor(s.user);
                 renderWhoami(null); renderPresence(); startPresence();
               } else if (mySession) leave();
+              refreshAppFace();
             });
           });
 
@@ -2147,6 +2317,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="whoami" id="whoami" hidden>
           <span class="whoami-me">登录：<b id="whoami-name"></b></span>
           <span class="whoami-partner" id="whoami-partner" data-goto="chat" title="点一下，和对方聊天"></span><span class="unread-badge" id="chat-badge" hidden></span>
+          <button type="button" class="whoami-logout" id="whoami-face" hidden>开启刷脸登录</button>
+          <span class="whoami-face-on" id="whoami-face-on" hidden>刷脸已开启<button type="button" class="whoami-face-unb" id="whoami-face-unb">取消绑定</button></span>
           <button type="button" class="whoami-logout" id="whoami-logout">退出</button>
         </div>
         <div class="topbar-date"><b>深圳 —</b>洛杉矶 —</div>
