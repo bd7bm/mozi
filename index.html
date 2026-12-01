@@ -2055,6 +2055,15 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <!-- ======================= 首页 ======================= -->
       <div class="view active" id="view-home">
         <div class="alert-banner" id="alert-banner" role="alert" hidden></div>
+        <section class="block" id="push-card" aria-labelledby="h-push" style="margin-top:28px" hidden>
+          <div class="card">
+            <h3 id="h-push" style="margin:0 0 6px">手机通知</h3>
+            <p style="margin:0 0 6px">开启后，对方发新日记、发来消息时，你的手机会弹出提醒，不用打开网站也能第一时间知道。</p>
+            <p class="fineprint" style="margin:0 0 10px">iPhone 请先用浏览器打开本站，点「分享 → 添加到主屏幕」，再从桌面图标打开来开启通知；在微信里打开是收不到通知的。</p>
+            <div class="gen-row"><button class="btn" type="button" id="push-btn">开启手机通知</button></div>
+            <p class="fineprint" id="push-msg" style="margin:8px 0 0" aria-live="polite"></p>
+          </div>
+        </section>
         <div class="hero">
           <div class="hero-text">
             <svg class="hero-sprig" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
@@ -9006,6 +9015,7 @@ end $$;</pre>
             btn.disabled = false;
             if (r.error) { chatError(r.error); return; }
             input.value = '';
+            try { if (window.moziPushPartner) window.moziPushPartner('对方发来一条消息'); } catch (e) {}
             if (msgEl) msgEl.textContent = '';
             setTimeout(function () {
               var last = chatMsgs[chatMsgs.length - 1];
@@ -10937,6 +10947,7 @@ end $$;</pre>
             btn.disabled = false;
             if (!res.ok) { setDjMsg('保存失败：' + ((res.err && res.err.message) || '未知错误') + '。如果提示表不存在，去「云端后台」跑一次建表 SQL。', false); return; }
             gardenPing(vals.person, vals.date, !!vals.text);
+            if (vals.vis !== 'private') { try { if (window.moziPushPartner) window.moziPushPartner('对方发了新日记'); } catch (e) {} }
             setDjMsg(res.fallback
               ? '已保存。（云端还没补新列，上下班 / 累 / 私密先借备注和正文存着；去云端后台跑一次「日记互动」那段 SQL 后自动改用新列。）'
               : '已保存到云端' + (vals.vis === 'private' ? '，这篇是私密的，只有你自己看得到。' : '，对方打开就能看到。'), true);
@@ -12191,6 +12202,127 @@ end $$;</pre>
   });
 })();
 </script>
+
+    <script>
+      /* =====================================================================
+         手机推送通知（Web Push）：登录后首页顶部出现「手机通知」卡片。
+         点「开启手机通知」→ 注册同目录 sw.js → 请求通知权限 → 用 VAPID
+         公钥订阅 PushManager → 订阅 upsert 到 Supabase push_subscriptions
+         表（endpoint / p256dh / auth / user_email，onConflict endpoint）。
+         已订阅时按钮显示「通知已开启」。
+         发送端：window.moziPushPartner(文案) —— 写日记成功、发聊天成功后
+         调用，调 Edge Function mozi-push 只推给对方，失败一律静默，
+         不打断写日记和聊天本身。
+         ===================================================================== */
+      (function () {
+        'use strict';
+        var VAPID_PUBLIC_KEY = 'BLSzQbD2vgk3zIiyDVGmu9GiBnU30-_G4XCPDiRJxhJTMVhFSUqMyjdraMB0XBqXmEva06LMsWmX2mRRMPlEsKU';
+        var EMAILS = { '李红军': 'mozi.li@gmail.com', '胡琨耀': 'kunyao.hu@gmail.com' };
+        var card = document.getElementById('push-card');
+        var btn = document.getElementById('push-btn');
+        var msg = document.getElementById('push-msg');
+        if (!card || !btn) return;
+
+        function sb() { return window.__moziSB || null; }
+        function me() { try { return window.moziWhoami ? window.moziWhoami() : null; } catch (e) { return null; } }
+        function partnerEmail() {
+          var m = me(); if (!m || !m.name) return null;
+          var pn = m.name === '李红军' ? '胡琨耀' : m.name === '胡琨耀' ? '李红军' : null;
+          return pn ? (EMAILS[pn] || null) : null;
+        }
+        function setMsg(t) { if (msg) msg.textContent = t || ''; }
+        function supported() { return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+        function urlB64ToUint8Array(base64String) {
+          var padding = '='.repeat((4 - base64String.length % 4) % 4);
+          var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+          var raw = window.atob(base64);
+          var arr = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+          return arr;
+        }
+        function bufToB64Url(buf) {
+          if (!buf) return '';
+          var bytes = new Uint8Array(buf), s = '';
+          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+          return window.btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function markOn() {
+          btn.textContent = '通知已开启';
+          btn.disabled = true;
+          setMsg('已开启：对方发新日记、发来消息时，这台手机会弹出提醒。');
+        }
+        function refresh() {
+          var m = me();
+          if (!m || !m.name) { card.hidden = true; return; }
+          card.hidden = false;
+          if (!supported()) {
+            btn.disabled = true;
+            btn.textContent = '开启手机通知';
+            setMsg('这台手机或这个打开方式暂时用不了通知。iPhone 请先「添加到主屏幕」，再从桌面图标打开本站开启；微信里打开收不到通知。');
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            btn.disabled = true;
+            setMsg('通知权限被关掉了：请到手机「设置 → 通知」里允许本站通知，再回来打开本页。');
+            return;
+          }
+          navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (!reg) return null;
+            return reg.pushManager.getSubscription();
+          }).then(function (sub) {
+            if (sub) markOn();
+          }).catch(function () {});
+        }
+        btn.addEventListener('click', function () {
+          var c = sb(), m = me();
+          if (!c || !m || !m.email) { setMsg('先登录，再开启通知。'); return; }
+          if (!supported()) { refresh(); return; }
+          btn.disabled = true;
+          setMsg('正在开启…手机弹出询问时，请点「允许」。');
+          navigator.serviceWorker.register('sw.js').then(function (reg) {
+            return Notification.requestPermission().then(function (perm) {
+              if (perm !== 'granted') throw new Error('permission');
+              return reg.pushManager.getSubscription().then(function (old) {
+                if (old) return old;
+                return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY) });
+              });
+            });
+          }).then(function (sub) {
+            var j = (sub.toJSON ? sub.toJSON() : {}) || {};
+            var keys = j.keys || {};
+            var row = {
+              endpoint: sub.endpoint,
+              p256dh: keys.p256dh || bufToB64Url(sub.getKey ? sub.getKey('p256dh') : null),
+              auth: keys.auth || bufToB64Url(sub.getKey ? sub.getKey('auth') : null),
+              user_email: m.email
+            };
+            return c.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }).then(function (r) {
+              if (r.error) throw r.error;
+              markOn();
+            });
+          }).catch(function (err) {
+            btn.disabled = false;
+            if (err && err.message === 'permission') setMsg('刚才没有点「允许」，通知还没开启。想好了再点一次按钮，弹出询问时点「允许」。');
+            else setMsg('这次没开启成功，检查一下网络，再点一次按钮试试。');
+          });
+        });
+
+        /* 发给对方：只推对方、不推自己；任何失败都静默 */
+        window.moziPushPartner = function (bodyText) {
+          try {
+            var c = sb(), m = me();
+            if (!c || !m || !m.email || !c.functions || !c.functions.invoke) return;
+            var to = partnerEmail();
+            if (!to || to === m.email) return;
+            var p = c.functions.invoke('mozi-push', { body: { to: to, title: '木子时光', body: bodyText, url: './' } });
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        };
+
+        window.addEventListener('mozi-auth-changed', refresh);
+        refresh();
+      })();
+    </script>
 
 </body>
 </html>
