@@ -593,6 +593,29 @@
       .gate-bind-hint { color: var(--ink-2); font-size: 13.5px; margin: 9px 0 0; line-height: 1.55; }
       .gate-unbind { appearance: none; background: none; border: none; font: inherit; font-size: 13px; color: var(--ink-3); text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 32px; margin-top: 8px; }
       .gate-face-note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.6; }
+      .gate-form[hidden] { display: none; }
+      .gate-form select { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
+      .gate-form select:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
+      .gate-form button:disabled { opacity: .6; cursor: wait; }
+      .gate-form button.gate-alt-btn { background: transparent; color: var(--pine-text); border: 1px solid var(--line-strong); letter-spacing: .04em; font-weight: 600; }
+      .gate-form button.gate-alt-btn:hover { background: var(--pine-tint); }
+      .gate-ok { color: var(--pine-text); background: var(--pine-tint); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 2px 0 0; text-align: left; line-height: 1.55; }
+      .gate-loading { color: var(--ink-2); font-size: 15px; margin: 6px 0 20px; }
+      /* ---------- topbar identity / presence ---------- */
+      .whoami { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--ink-2); }
+      .whoami[hidden] { display: none; }
+      .whoami + .topbar-date { margin-left: 0; }
+      .whoami b { color: var(--ink); }
+      .whoami-partner { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+      .pdot { width: 9px; height: 9px; border-radius: 50%; background: #b9b0a2; flex: none; }
+      .pdot.on { background: #3d9d63; box-shadow: 0 0 0 3px rgba(61, 157, 99, .18); }
+      .whoami-logout { font: inherit; font-size: 13px; padding: 6px 12px; min-height: 34px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+      .whoami-logout:hover { color: var(--ink); border-color: var(--pine); }
+      @media (max-width: 560px) {
+        .topbar-in { flex-wrap: wrap; row-gap: 6px; }
+        .navwrap { top: 108px; }
+        .whoami { gap: 8px; font-size: 12.5px; margin-left: 0; }
+      }
       .fam dl { margin: 0; }
       .fam .frow { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; line-height: 1.6; }
       .fam .frow:last-child { border-bottom: 0; }
@@ -922,224 +945,226 @@
           </g>
         </svg>
         <h1 class="serif" id="gate-title">木子时光</h1>
-        <p class="gate-sub">这里收着木子的日子，只给自己人看。<br />用人脸，或者输入密码打开。</p>
-        <div id="gate-face" hidden>
-          <button type="button" class="gate-face-btn" id="gate-face-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10.2v1.3M15 10.2v1.3M12 9.8v3l-1 1.2M9.8 16.2c.7.5 1.4.7 2.2.7s1.5-.2 2.2-.7"/></svg>
-            用人脸解锁
-          </button>
-          <p class="gate-face-hint">看一眼手机就能进，不用输密码。</p>
-          <div class="gate-or" aria-hidden="true"><span>或用密码</span></div>
-        </div>
-        <form class="gate-form" id="gate-form" autocomplete="off">
+        <p class="gate-sub">这里收着木子的日子，只给自己人看。<br />用你自己的账号登录一次就行。</p>
+        <p class="gate-loading" id="gate-loading">正在确认登录状态…</p>
+        <form class="gate-form" id="gate-form" autocomplete="off" hidden>
+          <label for="gate-email">邮箱（用户名）</label>
+          <input type="email" id="gate-email" name="gate-email" autocomplete="username" placeholder="如 name@example.com" />
           <label for="gate-pw">密码</label>
-          <input type="password" id="gate-pw" name="gate-pw" autocomplete="current-password" placeholder="请输入密码" />
+          <input type="password" id="gate-pw" name="gate-pw" autocomplete="current-password" placeholder="至少 6 位" />
+          <label for="gate-who">我是（注册新账号时选，登录不用改）</label>
+          <select id="gate-who" name="gate-who">
+            <option value="">请选择…</option>
+            <option>李红军</option>
+            <option>胡琨耀</option>
+          </select>
           <p class="gate-err" id="gate-err" hidden></p>
-          <button type="submit">打 开</button>
+          <p class="gate-ok" id="gate-ok" hidden></p>
+          <button type="submit" id="gate-login-btn">登 录</button>
+          <button type="button" class="gate-alt-btn" id="gate-signup-btn">没有账号？注册新账号</button>
         </form>
-        <div class="gate-bind" id="gate-bind" hidden>
-          <button type="button" class="gate-bind-btn" id="gate-bind-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10.2v1.3M15 10.2v1.3M12 9.8v3l-1 1.2M9.8 16.2c.7.5 1.4.7 2.2.7s1.5-.2 2.2-.7"/></svg>
-            绑定本机人脸解锁
-          </button>
-          <p class="gate-bind-hint">先在上面输入密码，再点这里绑定这台手机；以后打开网站，刷脸就能进。</p>
-        </div>
-        <div id="gate-bound" hidden>
-          <button type="button" class="gate-unbind" id="gate-unbind-btn">这台手机已绑定人脸 · 取消绑定</button>
-        </div>
-        <p class="gate-face-note" id="gate-face-unsupported" hidden>这台设备不支持人脸解锁，用密码打开就好。</p>
-        <p class="gate-note">验证通过后，本次打开期间不用再输。人脸信息只存在这台手机里，不会上传；换手机后重新绑定即可，密码一直能用。</p>
+        <p class="gate-note">登录一次后，这台设备会记住登录状态，下次打开直接进，不用再输密码；浇水、记日志都会自动记在登录人的名下，页面顶部还会显示对方在不在线。想换人，用页面顶部的「退出」换另一个账号登录。</p>
       </div>
     </div>
     <script>
+      /* =====================================================================
+         全站唯一登录：Supabase 账号（邮箱 + 密码）。打开网站先在这里登录
+         一次；登录状态由 Supabase 保存在本机浏览器里，下次打开自动恢复，
+         不用再输密码，主动点「退出」才会清除。登录人名字来自注册时选的
+         身份（存 user metadata 的 display_name），本机另存一份邮箱→名字
+         映射兜底；记日志 / 打卡时由云端后台脚本按这个名字自动带入。
+         在线状态走 Supabase Realtime Presence（频道 mozi-presence）：
+         登录后上报自己，顶部身份条显示对方在线（绿点）/ 不在线。
+         云端后台脚本共用这个客户端（window.__moziSB）与同一份会话。
+         ===================================================================== */
       (function () {
-        var SALT = '8c38f8412203fda7c0625a1a6c147f4a';
-        var ITER = 600000;
-        var VERIFIER = '907a55bec5af0b47ffbbcf0b830f6ac955a69173ec3e3ca23012b87754d58700';
-        var KEY = 'mozi-unlocked';
+        var SUPABASE_URL = 'https://ffhqqcsqffisrbbphqdr.supabase.co';
+        var SUPABASE_KEY = 'sb_publishable_3PrBE3o1e4Ka1eHjyUgEFQ_jc9OzN-T';
+        var NAMES = ['李红军', '胡琨耀'];
+        var MAP_KEY = 'mozi-id-names';
         var gate = document.getElementById('gate');
-        function unlock() {
-          document.body.classList.remove('locked');
-          if (gate) gate.hidden = true;
-        }
-        try { if (sessionStorage.getItem(KEY) === '1') { unlock(); return; } } catch (e) {}
-        var form = document.getElementById('gate-form');
-        var input = document.getElementById('gate-pw');
-        var err = document.getElementById('gate-err');
-        function showErr(msg) {
-          if (err) { err.textContent = msg; err.hidden = false; }
-        }
-        function hideErr() { if (err) { err.hidden = true; } }
-        function hexToBytes(h) {
-          var a = new Uint8Array(h.length / 2);
-          for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
-          return a;
-        }
-        function verifyPassword(val) {
-          if (!(window.crypto && crypto.subtle && crypto.subtle.importKey && crypto.subtle.deriveBits && window.TextEncoder)) {
-            return Promise.reject(new Error('unsupported'));
+        var sb = null;
+        try {
+          if (window.supabase && window.supabase.createClient) {
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            window.__moziSB = sb;
           }
-          return crypto.subtle.importKey('raw', new TextEncoder().encode(val), 'PBKDF2', false, ['deriveBits']).then(function (key) {
-            return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(SALT), iterations: ITER, hash: 'SHA-256' }, key, 256);
-          }).then(function (bits) {
-            var h = Array.prototype.map.call(new Uint8Array(bits), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-            return h === VERIFIER;
-          });
-        }
-        function openSite() {
-          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-          unlock();
-        }
-        if (input) input.focus();
-        if (form) form.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var val = input ? input.value : '';
-          if (!val) { showErr('先输入密码，再点打开。'); if (input) input.focus(); return; }
-          var btn = form.querySelector('button[type="submit"]');
-          if (btn) { btn.disabled = true; btn.textContent = '验证中…'; }
-          function done() { if (btn) { btn.disabled = false; btn.textContent = '打 开'; } }
-          verifyPassword(val).then(function (ok) {
-            done();
-            if (ok) { hideErr(); openSite(); }
-            else { showErr('密码不对，请再试一次。'); if (input) { input.value = ''; input.focus(); } }
-          }, function () { done(); showErr('校验时出了点问题，请再试一次。'); });
-        });
+        } catch (e) { sb = null; }
 
-        /* ---------- face / fingerprint unlock: WebAuthn platform authenticator ---------- */
-        var FACE_KEY = 'mozi-face-cred';
-        var faceBox = document.getElementById('gate-face');
-        var faceBtn = document.getElementById('gate-face-btn');
-        var bindBox = document.getElementById('gate-bind');
-        var bindBtn = document.getElementById('gate-bind-btn');
-        var boundBox = document.getElementById('gate-bound');
-        var unbindBtn = document.getElementById('gate-unbind-btn');
-        var unsupNote = document.getElementById('gate-face-unsupported');
-        function b64urlEncode(buf) {
-          var bytes = new Uint8Array(buf), s = '';
-          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
-          return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        function loadMap() { try { var v = localStorage.getItem(MAP_KEY); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
+        function saveMap(email, name) { try { var m = loadMap(); m[email] = name; localStorage.setItem(MAP_KEY, JSON.stringify(m)); } catch (e) {} }
+        function personFor(user) {
+          if (!user) return null;
+          var dn = user.user_metadata && user.user_metadata.display_name;
+          if (dn && NAMES.indexOf(dn) >= 0) return dn;
+          var m = loadMap();
+          return (user.email && m[user.email]) || null;
         }
-        function b64urlDecode(str) {
-          var s = str.replace(/-/g, '+').replace(/_/g, '/');
-          while (s.length % 4) s += '=';
-          var bin = atob(s), out = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-          return out;
+        window.moziPersonFor = personFor;
+        window.moziWhoami = function () {
+          if (!mySession || !mySession.user) return null;
+          return { email: mySession.user.email || '', name: myName };
+        };
+
+        var mySession = null, myName = null, presCh = null;
+
+        function unlock() { document.body.classList.remove('locked'); if (gate) gate.hidden = true; }
+        function lock() {
+          document.body.classList.add('locked');
+          if (gate) gate.hidden = false;
+          var l = document.getElementById('gate-loading'); if (l) l.hidden = true;
+          var f = document.getElementById('gate-form'); if (f) f.hidden = false;
         }
-        function loadFaceCred() {
-          try { var v = localStorage.getItem(FACE_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+        function notify() {
+          try { window.dispatchEvent(new CustomEvent('mozi-auth-changed', { detail: { session: mySession } })); } catch (e) {}
         }
-        function saveFaceCred(rec) {
-          try { localStorage.setItem(FACE_KEY, JSON.stringify(rec)); } catch (e) {}
+
+        /* ---------- 顶部身份条：我是谁 + 对方在不在线 ---------- */
+        function partnerName() { return myName === '李红军' ? '胡琨耀' : myName === '胡琨耀' ? '李红军' : null; }
+        function renderWhoami(partner) {
+          var box = document.getElementById('whoami');
+          if (!box) return;
+          if (!mySession || !mySession.user) { box.hidden = true; return; }
+          box.hidden = false;
+          var nm = document.getElementById('whoami-name');
+          if (nm) nm.textContent = myName || (mySession.user.email || '');
+          var pt = document.getElementById('whoami-partner');
+          if (pt) {
+            var pn = partnerName() || (partner && partner.name) || '对方';
+            var on = !!(partner && partner.online);
+            pt.innerHTML = '';
+            var dot = document.createElement('span');
+            dot.className = 'pdot' + (on ? ' on' : '');
+            pt.appendChild(dot);
+            pt.appendChild(document.createTextNode(pn + (on ? ' 在线' : ' 不在线')));
+          }
         }
-        function clearFaceCred() {
-          try { localStorage.removeItem(FACE_KEY); } catch (e) {}
-        }
-        function refreshFaceUI() {
-          var cred = loadFaceCred();
-          if (faceBox) faceBox.hidden = !cred;
-          if (bindBox) bindBox.hidden = !!cred;
-          if (boundBox) boundBox.hidden = !cred;
-        }
-        var waSupported = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get && window.isSecureContext);
-        if (!waSupported) {
-          if (unsupNote) unsupNote.hidden = false;
-        } else if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
-          PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function (avail) {
-            if (avail) { refreshFaceUI(); }
-            else if (unsupNote) { unsupNote.hidden = false; }
-          }, function () { if (unsupNote) unsupNote.hidden = false; });
-        } else {
-          refreshFaceUI();
-        }
-        if (faceBtn) faceBtn.addEventListener('click', function () {
-          var cred = loadFaceCred();
-          if (!cred || !cred.id) { showErr('这台手机的人脸绑定不见了，请用密码打开后重新绑定。'); refreshFaceUI(); return; }
-          hideErr();
-          faceBtn.disabled = true;
-          var label = faceBtn.lastChild;
-          if (label) label.textContent = ' 请看手机… ';
-          var challenge = new Uint8Array(32);
-          crypto.getRandomValues(challenge);
-          navigator.credentials.get({
-            publicKey: {
-              challenge: challenge,
-              timeout: 60000,
-              userVerification: 'required',
-              allowCredentials: [{ type: 'public-key', id: b64urlDecode(cred.id) }]
-            }
-          }).then(function () {
-            openSite();
-          }, function () {
-            faceBtn.disabled = false;
-            if (label) label.textContent = ' 用人脸解锁 ';
-            showErr('人脸没通过，或者取消了。用密码打开也一样。');
+        function renderPresence() {
+          if (!presCh) { renderWhoami(null); return; }
+          var state = presCh.presenceState();
+          var myEmail = mySession && mySession.user ? mySession.user.email : null;
+          var partner = null;
+          Object.keys(state).forEach(function (k) {
+            if (k === myEmail) return;
+            var metas = state[k];
+            if (metas && metas.length) partner = { online: true, name: metas[0].name || null };
           });
-        });
-        if (bindBtn) bindBtn.addEventListener('click', function () {
-          var val = input ? input.value : '';
-          if (!val) { showErr('先在上面输入密码，再点绑定人脸。'); if (input) input.focus(); return; }
-          hideErr();
-          bindBtn.disabled = true;
-          bindBtn.lastChild.textContent = ' 先验证密码… ';
-          verifyPassword(val).then(function (ok) {
-            if (!ok) {
-              bindBtn.disabled = false;
-              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
-              showErr('密码不对，先输对密码才能绑定人脸。');
-              if (input) { input.value = ''; input.focus(); }
-              return;
+          renderWhoami(partner);
+        }
+        function startPresence() {
+          if (!sb || !mySession || !mySession.user || presCh) return;
+          var email = mySession.user.email;
+          presCh = sb.channel('mozi-presence', { config: { presence: { key: email } } });
+          presCh.on('presence', { event: 'sync' }, renderPresence);
+          presCh.on('presence', { event: 'join' }, renderPresence);
+          presCh.on('presence', { event: 'leave' }, renderPresence);
+          presCh.subscribe(function (status) {
+            if (status === 'SUBSCRIBED') {
+              try { presCh.track({ name: myName || '', email: email, at: new Date().toISOString() }); } catch (e) {}
             }
-            bindBtn.lastChild.textContent = ' 请看手机，绑定中… ';
-            var challenge = new Uint8Array(32);
-            crypto.getRandomValues(challenge);
-            var userId = new Uint8Array(16);
-            crypto.getRandomValues(userId);
-            var createOpts = {
-              publicKey: {
-                challenge: challenge,
-                rp: { name: '木子时光' },
-                user: { id: userId, name: 'mozi', displayName: '木子时光' },
-                pubKeyCredParams: [
-                  { type: 'public-key', alg: -7 },
-                  { type: 'public-key', alg: -257 }
-                ],
-                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
-                timeout: 60000,
-                attestation: 'none'
-              }
-            };
-            if (window.location && location.hostname) createOpts.publicKey.rp.id = location.hostname;
-            var existing = loadFaceCred();
-            if (existing && existing.id) {
-              createOpts.publicKey.excludeCredentials = [{ type: 'public-key', id: b64urlDecode(existing.id) }];
-            }
-            navigator.credentials.create(createOpts).then(function (cred) {
-              bindBtn.disabled = false;
-              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
-              if (cred && cred.rawId) {
-                saveFaceCred({ id: b64urlEncode(cred.rawId) });
-                if (input) input.value = '';
-                openSite();
-              } else {
-                showErr('绑定没成功，请再试一次，或者直接用密码打开。');
-              }
-            }, function () {
-              bindBtn.disabled = false;
-              bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
-              showErr('绑定没完成（可能取消了）。密码已经对了，点「打开」就能进。');
+          });
+        }
+        function stopPresence() {
+          if (!presCh) return;
+          var ch = presCh; presCh = null;
+          try { ch.untrack(); } catch (e) {}
+          if (sb) { try { sb.removeChannel(ch); } catch (e) {} }
+        }
+
+        function enter(session) {
+          mySession = session;
+          myName = personFor(session.user);
+          unlock();
+          renderWhoami(null);
+          startPresence();
+          notify();
+        }
+        function leave() {
+          stopPresence();
+          mySession = null; myName = null;
+          renderWhoami(null);
+          lock();
+          notify();
+        }
+
+        /* ---------- 登录 / 注册表单 ---------- */
+        function friendly(err) {
+          var m = (err && err.message) || String(err || '未知错误');
+          if (/Invalid login credentials/i.test(m)) return '邮箱或密码不对，再检查一下。';
+          if (/already registered/i.test(m)) return '这个邮箱已经注册过了，直接点「登录」。';
+          if (/Email not confirmed/i.test(m)) return '邮箱还没确认：去邮箱点确认链接，点开后会自动登录进来。';
+          return m;
+        }
+        function init() {
+          var form = document.getElementById('gate-form');
+          var loading = document.getElementById('gate-loading');
+          var emailIn = document.getElementById('gate-email');
+          var pwIn = document.getElementById('gate-pw');
+          var whoIn = document.getElementById('gate-who');
+          var errEl = document.getElementById('gate-err');
+          var okEl = document.getElementById('gate-ok');
+          function showErr(m) { if (okEl) okEl.hidden = true; if (errEl) { errEl.textContent = m; errEl.hidden = false; } }
+          function showOk(m) { if (errEl) errEl.hidden = true; if (okEl) { okEl.textContent = m; okEl.hidden = false; } }
+          function showForm() { if (loading) loading.hidden = true; if (form) form.hidden = false; }
+
+          var outBtn = document.getElementById('whoami-logout');
+          if (outBtn) outBtn.addEventListener('click', function () {
+            if (sb) sb.auth.signOut().then(leave, leave); else leave();
+          });
+
+          if (!sb) {
+            if (loading) loading.textContent = '云端组件没加载出来（网络问题），刷新页面再试。';
+            return;
+          }
+          sb.auth.getSession().then(function (r) {
+            if (r.data && r.data.session) enter(r.data.session);
+            else showForm();
+          }, showForm);
+          sb.auth.onAuthStateChange(function (_evt, s) {
+            if (s && (!mySession || s.user.id !== mySession.user.id)) enter(s);
+            else if (!s && mySession) leave();
+          });
+          /* 云端后台里换账号 / 绑身份 / 退出时，跟着同步身份条与在线状态 */
+          window.addEventListener('mozi-auth-changed', function () {
+            sb.auth.getSession().then(function (r) {
+              var s = r.data && r.data.session;
+              if (s) {
+                mySession = s; myName = personFor(s.user);
+                renderWhoami(null); renderPresence(); startPresence();
+              } else if (mySession) leave();
             });
-          }, function () {
-            bindBtn.disabled = false;
-            bindBtn.lastChild.textContent = ' 绑定本机人脸解锁 ';
-            showErr('校验时出了点问题，请再试一次。');
           });
-        });
-        if (unbindBtn) unbindBtn.addEventListener('click', function () {
-          clearFaceCred();
-          refreshFaceUI();
-          showErr('已取消这台手机的人脸绑定，下次请用密码打开。');
-        });
+
+          if (form) form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var email = (emailIn.value || '').trim(), pw = pwIn.value || '';
+            if (!email || !pw) { showErr('邮箱和密码都填上再登录。'); return; }
+            var btn = document.getElementById('gate-login-btn');
+            if (btn) { btn.disabled = true; btn.textContent = '登录中…'; }
+            sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
+              if (btn) { btn.disabled = false; btn.textContent = '登 录'; }
+              if (r.error) { showErr(friendly(r.error)); return; }
+              if (emailIn) emailIn.value = ''; if (pwIn) pwIn.value = '';
+              enter(r.data.session);
+            });
+          });
+          var suBtn = document.getElementById('gate-signup-btn');
+          if (suBtn) suBtn.addEventListener('click', function () {
+            var email = (emailIn.value || '').trim(), pw = pwIn.value || '', who = whoIn.value || '';
+            if (!email || pw.length < 6) { showErr('注册要填邮箱，密码至少 6 位。'); return; }
+            if (!who) { showErr('注册前先在上面选「我是」——选了名字，登录后大家就知道是谁。'); return; }
+            suBtn.disabled = true; suBtn.textContent = '注册中…';
+            sb.auth.signUp({ email: email, password: pw, options: { data: { display_name: who } } }).then(function (r) {
+              suBtn.disabled = false; suBtn.textContent = '没有账号？注册新账号';
+              if (r.error) { showErr(friendly(r.error)); return; }
+              saveMap(email, who);
+              if (r.data.session) enter(r.data.session);
+              else showOk('注册已提交：去邮箱点确认链接，点开后会自动登录进来。');
+            });
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
       })();
     </script>
     <header class="topbar">
@@ -1157,6 +1182,11 @@
             <div class="brand-name">木子时光</div>
             <div class="brand-sub">智能生活中心 · MOZI</div>
           </div>
+        </div>
+        <div class="whoami" id="whoami" hidden>
+          <span class="whoami-me">登录：<b id="whoami-name"></b></span>
+          <span class="whoami-partner" id="whoami-partner"></span>
+          <button type="button" class="whoami-logout" id="whoami-logout">退出</button>
         </div>
         <div class="topbar-date"><b>2026年11月30日</b>星期一 · 深圳</div>
       </div>
@@ -1451,7 +1481,7 @@
                 </div>
                 <p class="fineprint">规则（全透明）：健康值每天自然 −5；任一人在本站记日志 / 打卡（写日记、答每日一问、留互提醒、写近况）算浇水 +15；当天有人写了日记，再算施肥 +8；连续浇水满 3 天起，每天额外 +3。按最近 60 天的本机记录从 30 分起逐日回放，封在 0–100 之间。花开多少、叶子绿黄、树冠垂不垂，都由这个健康值决定。</p>
                 <p class="fineprint" id="plant-revive" style="margin-top:6px"></p>
-                <p class="ls-note">本机记录只保存在这台设备的浏览器里，和「双人时光」里的三角梅花园用的是同一份打卡记录；想两个人共用一份、换手机也不丢，去顶部「云端后台」登录后在那里记日志和打卡，健康值改按云端记录算。</p>
+                <p class="ls-note">本机记录只保存在这台设备的浏览器里，和「双人时光」里的三角梅花园用的是同一份打卡记录；想两个人共用一份、换手机也不丢，去顶部「云端后台」记日志和打卡（打开网站时登录一次即可，之后自动保持登录、自动带入你的名字），健康值改按云端记录算。</p>
               </div>
             </div>
           </div>
@@ -3501,7 +3531,7 @@
       <!-- ======================= 云端后台（Supabase） ======================= -->
       <div class="view" id="view-cloud">
         <div class="sec-head"><h2>云端后台 · 两个人共用一个家</h2><span class="en">Cloud · Supabase</span>
-          <p>页面还是放在 GitHub Pages，数据存进 Supabase 云端数据库。各自用邮箱+密码登录后，在这里记的每日日志、打卡和体检指标，两个人都能看到、换手机也不丢；首页三角梅的健康值，登录后改按云端记录算。没登录时，本站原有内容照常看，本机记录照常记。</p>
+          <p>打开网站时用自己的账号登录一次，这台设备就会记住登录状态，之后打开直接进，浇水、记日志不用再登录，也不用再选是谁——自动记在登录人名下。数据存进 Supabase 云端数据库，在这里记的每日日志、打卡和体检指标，两个人都能看到、换手机也不丢；首页三角梅的健康值，云端有记录时改按云端记录算。</p>
         </div>
 
         <div class="cloud-status">
@@ -3512,8 +3542,8 @@
 
         <div class="grid c2">
           <div class="card" id="cl-auth-card">
-            <h3>登录 / 注册 <span class="tag info">邮箱 + 密码</span></h3>
-            <p>一人一个账号，用自己的邮箱注册。注册后如果提示去邮箱确认，点邮件里的链接再回来登录；想免确认，管理员可在 Supabase 后台 Authentication → Providers → Email 里关掉「Confirm email」。</p>
+            <h3>账号与身份 <span class="tag info">邮箱 + 密码</span></h3>
+            <p>打开网站时登录的就是这个账号，这里可以换账号、退出，或绑定「我是谁」。名字绑定后，记日志、打卡、录指标都自动带你的名字，不用再手选记录人。注册后如果提示去邮箱确认，点邮件里的链接就会自动登录进来。</p>
             <form class="cloud-form" id="cl-auth-form" autocomplete="off">
               <div class="full"><label for="cl-email">邮箱</label><input type="email" id="cl-email" placeholder="如 name@example.com" autocomplete="username" /></div>
               <div class="full"><label for="cl-password">密码</label><input type="password" id="cl-password" placeholder="至少 6 位" autocomplete="current-password" /></div>
@@ -3523,12 +3553,18 @@
               <button class="btn ghost" type="button" id="cl-signup-btn">注册新账号</button>
               <button class="btn ghost" type="button" id="cl-logout-btn" hidden>退出登录</button>
             </div>
+            <div class="cloud-form" id="cl-id-row" hidden>
+              <div><label for="cl-id-who">我的身份（账号对应的名字）</label>
+                <select id="cl-id-who"><option value="">未绑定</option><option>李红军</option><option>胡琨耀</option></select></div>
+              <div style="align-self:end"><button class="btn ghost" type="button" id="cl-id-save" style="width:100%">保存身份</button></div>
+              <p class="fineprint full" id="cl-id-hint" style="margin:0"></p>
+            </div>
             <p class="cloud-msg" id="cl-auth-msg" role="status"></p>
           </div>
 
           <div class="card">
             <h3>今日打卡 · 给三角梅浇水 <span class="tag pine">云端</span></h3>
-            <p>选好是谁，点一下就算今天浇过水：记日志 / 习惯 / 服药 / 运动都 +15 的浇水资格，写日记另算施肥 +8。打卡会同时写进云端 garden_events，也记一份在本机，首页花株立刻有反应。</p>
+            <p>点一下就算今天浇过水（自动记在登录人名下）：记日志 / 习惯 / 服药 / 运动都 +15 的浇水资格，写日记另算施肥 +8。打卡会同时写进云端 garden_events，也记一份在本机，首页花株立刻有反应。</p>
             <div class="cloud-form">
               <div><label for="cl-g-person">打卡人</label>
                 <select id="cl-g-person"><option>李红军</option><option>胡琨耀</option></select></div>
@@ -5842,7 +5878,10 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
          体检指标都存云端，两人共享。RLS 只允许 authenticated 读写。
          三角梅健康值：登录且云端有记录时，按 garden_events + daily_logs
          最近 60 天回放（每天 −5 / 浇水 +15 / 日记施肥 +8 / 连浇 3 天起 +3）；
-         否则沿用本机记录的原有算法，互不影响。原有密码门不经过这里。
+         否则沿用本机记录的原有算法，互不影响。
+         登录与入口登录页共用同一个 Supabase 客户端（window.__moziSB）和
+         同一份会话：打开网站登录一次即可，这里不再重复登录；记录人、
+         打卡人、指标归属都按登录身份（注册/绑定时选的名字）自动带入。
          ===================================================================== */
       (function () {
         'use strict';
@@ -5871,7 +5910,8 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
 
         var sb = null;
         try {
-          if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+          if (window.__moziSB) sb = window.__moziSB;
+          else if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         } catch (e) { sb = null; }
         var connEl = $('cl-conn');
         if (!sb) {
@@ -5883,14 +5923,40 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
 
         var session = null;
         function userId() { return session && session.user ? session.user.id : null; }
+        function personName() {
+          if (!session || !session.user) return null;
+          if (window.moziPersonFor) return window.moziPersonFor(session.user);
+          var dn = session.user.user_metadata && session.user.user_metadata.display_name;
+          return (dn === '李红军' || dn === '胡琨耀') ? dn : null;
+        }
+        function broadcast() {
+          try { window.dispatchEvent(new CustomEvent('mozi-auth-changed', { detail: { session: session } })); } catch (e) {}
+        }
+        function applyIdentity() {
+          var nm = personName();
+          ['cl-person', 'cl-g-person', 'cl-m-person'].forEach(function (id) {
+            var el = $(id); if (!el) return;
+            if (nm) { el.value = nm; el.disabled = true; el.title = '按登录身份自动带入'; }
+            else { el.disabled = false; el.title = ''; }
+          });
+          var sel = $('cl-id-who'); if (sel && nm) sel.value = nm;
+          var hint = $('cl-id-hint');
+          if (hint) hint.textContent = nm
+            ? '记日志、打卡、录指标都会自动记在「' + nm + '」名下，不用再选人。'
+            : '还没绑定名字：先在左边选你是谁并保存，之后记日志、打卡就不用再手选记录人了。';
+        }
         function renderAuth() {
-          var u = $('cl-user'), out = $('cl-logout-btn');
+          var u = $('cl-user'), out = $('cl-logout-btn'), idRow = $('cl-id-row');
           if (session && session.user) {
-            if (u) { u.textContent = '已登录：' + (session.user.email || ''); u.className = 'tag pine'; }
+            var nm = personName();
+            if (u) { u.textContent = nm ? ('已登录：' + nm + '（' + (session.user.email || '') + '）') : ('已登录：' + (session.user.email || '') + '（还没绑定名字）'); u.className = 'tag pine'; }
             if (out) out.hidden = false;
+            if (idRow) idRow.hidden = false;
+            applyIdentity();
           } else {
             if (u) { u.textContent = '未登录'; u.className = 'tag info'; }
             if (out) out.hidden = true;
+            if (idRow) idRow.hidden = true;
           }
         }
         function needLogin(msgId) {
@@ -6001,7 +6067,7 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
           setMsg('cl-auth-msg', '正在登录…', true);
           sb.auth.signInWithPassword(c).then(function (r) {
             if (r.error) { setMsg('cl-auth-msg', friendlyErr(r.error), false); return; }
-            session = r.data.session; renderAuth();
+            session = r.data.session; renderAuth(); broadcast();
             setMsg('cl-auth-msg', '登录成功，云端数据已拉取。', true);
             refreshCloud();
           });
@@ -6010,21 +6076,48 @@ create policy "auth delete garden_events" on public.garden_events   for delete t
           var c = creds();
           if (!c.email || c.password.length < 6) { setMsg('cl-auth-msg', '注册要填邮箱，密码至少 6 位。', false); return; }
           setMsg('cl-auth-msg', '正在注册…', true);
-          sb.auth.signUp(c).then(function (r) {
+          var who = $('cl-id-who') ? $('cl-id-who').value : '';
+          var arg = { email: c.email, password: c.password };
+          if (who) arg.options = { data: { display_name: who } };
+          sb.auth.signUp(arg).then(function (r) {
             if (r.error) { setMsg('cl-auth-msg', friendlyErr(r.error), false); return; }
-            if (r.data.session) { session = r.data.session; renderAuth(); setMsg('cl-auth-msg', '注册成功并已登录，开始记第一笔吧。', true); refreshCloud(); }
-            else setMsg('cl-auth-msg', '注册已提交：去邮箱点确认链接，再回来登录（后台关掉邮箱确认后可免这一步）。', true);
+            if (who) { try { var m0 = JSON.parse(localStorage.getItem('mozi-id-names') || '{}'); m0[c.email] = who; localStorage.setItem('mozi-id-names', JSON.stringify(m0)); } catch (e) {} }
+            if (r.data.session) { session = r.data.session; renderAuth(); broadcast(); setMsg('cl-auth-msg', '注册成功并已登录，开始记第一笔吧。', true); refreshCloud(); }
+            else setMsg('cl-auth-msg', '注册已提交：去邮箱点确认链接，点开后会自动登录进来。', true);
           });
         });
         $('cl-logout-btn').addEventListener('click', function () {
           sb.auth.signOut().then(function () {
-            session = null; renderAuth(); renderLists([], [], []);
+            session = null; renderAuth(); renderLists([], [], []); broadcast();
             var src = $('cl-plant-src'); if (src) { src.textContent = '三角梅数据来源：本机记录'; src.className = 'tag pine'; }
-            setMsg('cl-auth-msg', '已退出登录。本机内容照常可用。', true);
+            setMsg('cl-auth-msg', '已退出登录，下次打开需要重新登录。', true);
           });
         });
         sb.auth.onAuthStateChange(function (_evt, s) { session = s; renderAuth(); if (s) refreshCloud(); });
         sb.auth.getSession().then(function (r) { session = r.data.session; renderAuth(); if (session) refreshCloud(); });
+        /* 入口登录页登录 / 退出 / 换人时，跟着同步这边的会话与身份 */
+        window.addEventListener('mozi-auth-changed', function () {
+          sb.auth.getSession().then(function (r) {
+            session = r.data.session; renderAuth();
+            if (session) refreshCloud(); else renderLists([], [], []);
+          });
+        });
+
+        /* ---------- 绑定身份：账号对应谁（胡琨耀 / 李红军） ---------- */
+        var idSaveBtn = $('cl-id-save');
+        if (idSaveBtn) idSaveBtn.addEventListener('click', function () {
+          if (!session) { setMsg('cl-auth-msg', '先登录，再绑定身份。', false); return; }
+          var v = $('cl-id-who').value;
+          if (!v) { setMsg('cl-auth-msg', '先选你是谁（李红军 / 胡琨耀），再保存。', false); return; }
+          setMsg('cl-auth-msg', '正在保存身份…', true);
+          sb.auth.updateUser({ data: { display_name: v } }).then(function (r) {
+            if (r.error) { setMsg('cl-auth-msg', friendlyErr(r.error), false); return; }
+            try { var m1 = JSON.parse(localStorage.getItem('mozi-id-names') || '{}'); m1[session.user.email] = v; localStorage.setItem('mozi-id-names', JSON.stringify(m1)); } catch (e) {}
+            if (r.data && r.data.user) session = Object.assign({}, session, { user: r.data.user });
+            renderAuth(); broadcast();
+            setMsg('cl-auth-msg', '身份已绑定：' + v + '。以后记日志、打卡、录指标都自动用这个名字。', true);
+          });
+        });
 
         /* ---------- 保存每日日志（同时写一条浇水事件） ---------- */
         $('cl-log-save').addEventListener('click', function () {
