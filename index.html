@@ -828,6 +828,29 @@
       .dzone .dcomments { background: var(--surface-2); border-radius: 12px; padding: 8px 14px 12px; margin-top: 10px; }
       .dzone .dcomment-form { margin-top: 10px; }
       .dzone .dcomment-form .tinput { background: var(--surface); }
+      /* 日记按天分组：一张日卡收同一天的多条 */
+      .dday { margin-bottom: 14px; }
+      .dday-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+      .dday-date { font-size: 17px; font-weight: 800; }
+      .dday-rel { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+      .dentry-in { padding: 12px 0 4px; }
+      .dentry-in + .dentry-in { border-top: 1px dashed var(--line); margin-top: 10px; }
+      .dentry-head .dtime { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+      /* 日记照片：列表缩略图、点开大图、表单预览 */
+      .dphotos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .dphoto { appearance: none; border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 0; overflow: hidden; cursor: pointer; width: 96px; height: 96px; }
+      .dphoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .dphoto-wait { display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; color: var(--ink-3); cursor: default; }
+      .dphoto-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+      .dphoto-previews:empty { margin-bottom: 0; }
+      .dprev { position: relative; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+      .dprev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .dprev .dprev-wait { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 12.5px; color: var(--ink-3); }
+      .dprev button { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(20, 30, 25, .72); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; padding: 0; }
+      #diary-lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(12, 18, 15, .88); display: flex; align-items: center; justify-content: center; padding: 18px; }
+      #diary-lightbox[hidden] { display: none; }
+      #diary-lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+      #diary-lightbox-close { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
       @media (max-width: 560px) {
         .topbar-in { flex-wrap: wrap; row-gap: 6px; }
         .navwrap { top: 108px; }
@@ -2716,7 +2739,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         </section>
         <section class="block" id="home-diary" aria-labelledby="h-hdiary" style="margin-top:36px">
           <div class="sec-head"><h2 id="h-hdiary">今日日记 · 写一点，互相看看</h2><span class="en">Today's Journal</span>
-            <p>每天一笔：心情、上下班、累不累、吃了啥。点开每条日记的「互动」，就能点赞、发表情、写评论；私密的只有自己看得到。下面是最近 3 条，刚写的不会漏。</p>
+            <p>每天记一笔：写几句、带张照片都行。点开每条日记的「互动」，就能点赞、发表情、写评论；私密的只有自己看得到。下面是最近 3 条，刚写的不会漏。</p>
           </div>
           <div class="grid c2">
             <div class="card">
@@ -5186,7 +5209,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <!-- ======================= 日记互动 ======================= -->
       <div class="view" id="view-diary">
         <div class="sec-head"><h2>日记互动 · 每天写一点</h2><span class="en">Daily Journal</span>
-          <p>每天写一笔：心情、上下班、累不累、吃了啥。列表只显示正文，点「互动」展开点赞、表情和评论；私密的只有自己看得到。</p>
+          <p>想到什么写什么，发送时间自动记下，也可以带照片。同一天的日记收在同一张日卡里，按各自当地的日期算。点「互动」展开点赞、表情和评论；私密的只有自己看得到。</p>
         </div>
 
         <div class="card" style="margin-bottom:16px">
@@ -5203,51 +5226,19 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="card" id="diary-write-card" hidden>
           <h3 id="diary-write-title" style="margin-top:0">写今天的日记</h3>
           <form class="tform" id="diary-form">
-            <div class="row2">
-              <div><label for="dj-date">日期（可以补写前几天的）</label><input class="tinput" type="date" id="dj-date" /></div>
-              <div><label>谁看得到（随时能改）</label>
-                <div class="switcher" role="tablist" aria-label="可见范围" style="margin:0">
-                  <button type="button" role="tab" data-dj-vis="public" aria-selected="true">公开 · 对方能看</button>
-                  <button type="button" role="tab" data-dj-vis="private" aria-selected="false">私密 · 只有我看</button>
-                </div>
+            <div><label>谁看得到（随时能改）</label>
+              <div class="switcher" role="tablist" aria-label="可见范围" style="margin:0">
+                <button type="button" role="tab" data-dj-vis="public" aria-selected="true">公开 · 对方能看</button>
+                <button type="button" role="tab" data-dj-vis="private" aria-selected="false">私密 · 只有我看</button>
               </div>
             </div>
-            <div><label>今天心情怎么样</label>
-              <div class="moodpick" id="dj-moodpick" role="radiogroup" aria-label="心情（1 最差，5 最好）">
-                <button type="button" data-mood="1" title="1 · 很差" aria-label="心情 1 分">😖</button>
-                <button type="button" data-mood="2" title="2 · 不太好" aria-label="心情 2 分">😕</button>
-                <button type="button" data-mood="3" title="3 · 一般" aria-label="心情 3 分">😐</button>
-                <button type="button" data-mood="4" title="4 · 不错" aria-label="心情 4 分">🙂</button>
-                <button type="button" data-mood="5" title="5 · 很好" aria-label="心情 5 分">😄</button>
-              </div>
+            <div><label for="dj-text">日记正文</label>
+              <textarea class="tinput" id="dj-text" rows="4" maxlength="1500" placeholder="今天想记下来的，想到什么写什么…"></textarea>
             </div>
-            <div class="row2">
-              <div><label for="dj-wstart">上班时间</label><input class="tinput" type="time" id="dj-wstart" /></div>
-              <div><label for="dj-wend">下班时间</label><input class="tinput" type="time" id="dj-wend" /></div>
-            </div>
-            <div><label>累不累</label>
-              <div class="tiredpick" id="dj-tiredpick" role="radiogroup" aria-label="累不累（1 不累，5 累瘫）">
-                <button type="button" data-tired="1">1 · 精神很好</button>
-                <button type="button" data-tired="2">2 · 有点累</button>
-                <button type="button" data-tired="3">3 · 一般</button>
-                <button type="button" data-tired="4">4 · 挺累的</button>
-                <button type="button" data-tired="5">5 · 累瘫了</button>
-              </div>
-            </div>
-            <div><label for="dj-food">今天吃了啥</label><input class="tinput" type="text" id="dj-food" maxlength="300" placeholder="如 午餐清蒸鱼，晚餐自己煮了面" /></div>
-            <div class="kbd-row" style="margin:0" id="dj-foodtags" aria-label="饮食快捷标签">
-              <button type="button" class="tagchip" data-ftag="外卖">外卖</button>
-              <button type="button" class="tagchip" data-ftag="自己做">自己做</button>
-              <button type="button" class="tagchip" data-ftag="应酬聚餐">应酬聚餐</button>
-              <button type="button" class="tagchip" data-ftag="没吃好">没吃好</button>
-              <button type="button" class="tagchip" data-ftag="吃得挺健康">吃得挺健康</button>
-            </div>
-            <div><label for="dj-text">日记正文（想到什么写什么，写完下面会自动抓关键信息）</label>
-              <textarea class="tinput" id="dj-text" rows="4" maxlength="1500" placeholder="如 今天8点半上班，加班到9点才下班，有点累。午饭吃了手抓饼，晚饭自己煮的粥。心情还不错，就是颈椎有点酸。"></textarea>
-            </div>
-            <div class="dx-box" id="dj-extract" hidden>
-              <p style="margin:0 0 6px;font-weight:700;font-size:14.5px">从正文里抓到的（勾上的，保存时会填进上面的格子；抓错了去掉勾就行）</p>
-              <div id="dj-extract-items"></div>
+            <div><label>照片（可选，最多 4 张）</label>
+              <div class="dphoto-previews" id="dj-photo-previews"></div>
+              <button class="dbtn" type="button" id="dj-photo-add">＋ 加照片</button>
+              <input type="file" id="dj-photo-input" accept="image/*" multiple hidden />
             </div>
             <div class="gen-row">
               <button class="btn" type="submit" id="dj-save">保存日记</button>
@@ -6184,7 +6175,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { t: '双城此刻 · 首页深圳洛杉矶时钟', w: '首页', view: 'home', anchor: 'citystrip', k: '双城 深圳 洛杉矶 时钟 时间 日期 天气 待同步 首页顶部' },
           { t: '对方那边 · 大事提醒 地震 天气预警 新闻', w: '首页', view: 'home', anchor: 'cityalerts', k: '大事提醒 对方那边 地震 台风 暴雨 高温 预警 洛杉矶 深圳 新闻 灾害 USGS 气象局' },
           { t: '双人聊天 · 给对方发消息', w: '双人聊天', view: 'chat', k: '聊天 发消息 留言 说话 未读 对方 私聊' },
-          { t: '日记互动 · 每天写 心情 上下班 累不累 吃了啥', w: '日记互动', view: 'diary', k: '日记 互动 点赞 笑脸 点评 评论 私密 连续 打卡 心情 疲劳 累不累 上班 下班 时间 吃了什么 写日记 riji' },
+          { t: '日记互动 · 写正文 带照片 同一天放一起', w: '日记互动', view: 'diary', k: '日记 互动 点赞 笑脸 点评 评论 私密 连续 打卡 照片 写日记 riji' },
           { t: '当前状态（推测）· 手表判断', w: '首页', view: 'home', anchor: 'watch-data', k: '当前状态 推测 睡觉 跑单 运动 刚起床 夜里醒着 手表 判断 依据' },
           { t: '三角梅养成 · 浇水施肥', w: '首页', view: 'home', anchor: 'plant', k: '三角梅 养成 浇水 施肥 健康值 枯萎 复活 花株 打卡' },
           { t: '置顶关注指标 · 复查倒计时', w: '首页', view: 'home', anchor: 'pinned', k: '置顶 指标 倒计时 复查 迷你趋势 尿酸 抗体' },
@@ -11612,10 +11603,16 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <script>
       /* =====================================================================
          日记互动（后加模块）
-         每天一条日记存云端 daily_logs：心情、上下班、累不累、吃了啥、正文，
-         外加公开/私密开关（visibility 列；列还没建时借正文开头的标记存，
-         对方列表里照样不出现）。写正文时自动抓取时间 / 心情词 / 疲劳词 /
-         饮食，列出来让本人勾选确认后才填进字段，抓不到就只存原文，不编造。
+         日记存云端 daily_logs：只写正文，发送时间用 created_at 自动记录，
+         不再填心情 / 上下班 / 累不累 / 吃了啥（旧日记里的这些数据保留在
+         库里，列表里不再展示）。可带照片：上传到 Supabase Storage 私有桶
+         mozi-photos，路径存 daily_logs.photos（jsonb 数组）；桶和列还没建
+         时文字照常保存、照片自动降级并给出提示。公开/私密开关（visibility
+         列；列还没建时借正文开头的标记存，对方列表里照样不出现）。
+         列表按「天」分组：一张日卡收同一天的多条（卡内按时间先后），
+         分组按查看者自己所在时区的日期算——同一条日记在两边可能归到
+         不同的天；每条显示发送者当地的时间。同一天可以写多条，新写的是
+         新增一条，不覆盖当天已有的。
          对方可点赞、发表情、写点评（diary_reactions / diary_comments 两张
          表，Realtime 实时同步），新互动在导航上有红点提醒。点评与双人聊天
          打通：日记下「聊聊这条」直达聊天并带上引用；聊天页顶部有对方最近
@@ -11652,6 +11649,25 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           } catch (e) { return TODAY; }
         }
         function todayOf(person) { return TZ_OF[person] ? dateInTZ(TZ_OF[person]) : TODAY; }
+        /* 某个时刻在指定时区是哪一天 / 几点：分组按查看者自己的时区算，
+           每条日记的时间按发送者自己的时区显示。 */
+        function dateOfInTZ(ts, tz) {
+          try {
+            var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(ts));
+            var y = '', mo = '', da = '';
+            parts.forEach(function (p) { if (p.type === 'year') y = p.value; else if (p.type === 'month') mo = p.value; else if (p.type === 'day') da = p.value; });
+            return y && mo && da ? (y + '-' + mo + '-' + da) : null;
+          } catch (e) { return null; }
+        }
+        function timeInTZ(ts, tz) {
+          try { return new Intl.DateTimeFormat('zh-CN', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)); }
+          catch (e) { return ''; }
+        }
+        function authorTime(l) { return l.created_at ? timeInTZ(l.created_at, TZ_OF[l.person]) : ''; }
+        function dayKeyFor(l, viewer) {
+          if (l.created_at && TZ_OF[viewer]) { var d = dateOfInTZ(l.created_at, TZ_OF[viewer]); if (d) return d; }
+          return l.log_date;
+        }
         function client() { return window.__moziSB || null; }
         function me() { try { return window.moziWhoami ? window.moziWhoami() : null; } catch (e) { return null; } }
         function partnerOf(n) { return n === '李红军' ? '胡琨耀' : n === '胡琨耀' ? '李红军' : null; }
@@ -11663,7 +11679,21 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         var logs = [], reactions = {}, comments = {};
         var extOK = null, interOK = null, loadedFor = null, myUid = null;
         var openDetail = {}, diaryCh = null;
-        var selMood = 0, selTired = 0, selVis = 'public', selTags = {};
+        var selVis = 'public';
+        /* 照片：photoURLs 是存储路径 → 签名链接的缓存；photoOK=false 表示
+           daily_logs 还没有 photos 列（或桶还没建），保存时自动降级。 */
+        var photoURLs = {}, photoReq = {}, photoOK = null;
+        var formDate = TODAY, editId = null, keptPhotos = [], newPhotos = [];
+        function photosOf(l) { return (l && Array.isArray(l.photos)) ? l.photos.filter(function (p) { return typeof p === 'string' && p; }) : []; }
+        function ensurePhotoURLs() {
+          var c = client(); if (!c) return Promise.resolve();
+          var need = [];
+          logs.forEach(function (l) { photosOf(l).forEach(function (p) { if (!photoURLs[p] && !photoReq[p]) { photoReq[p] = true; need.push(p); } }); });
+          if (!need.length) return Promise.resolve();
+          return c.storage.from('mozi-photos').createSignedUrls(need, 3600).then(function (r) {
+            (r.data || []).forEach(function (x) { if (x && x.signedUrl && x.path) photoURLs[x.path] = x.signedUrl; });
+          }).catch(function () { /* 桶还没建时静默：缩略图位置会显示占位，文字不受影响 */ });
+        }
 
         /* ---------- 私密与字段容错 ---------- */
         function isPrivate(l) {
@@ -11684,7 +11714,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (!f.tired) { var c = wn.match(/累\s*(\d)\s*\/\s*5/); if (c) f.tired = Number(c[1]); }
           return f;
         }
-        function hasContent(l) { return !!(cleanText(l).trim() || l.mood || l.food || l.work_note); }
+        function hasContent(l) { return !!(cleanText(l).trim() || l.mood || l.food || l.work_note || photosOf(l).length); }
         function heartCount(id) { return (reactions[id] || []).filter(function (x) { return x.emoji === '❤️'; }).length; }
         function reactCount(id) { return (reactions[id] || []).length; }
         function commentCount(id) { return (comments[id] || []).length; }
@@ -11765,7 +11795,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           try {
             diaryCh = c.channel('mozi-diary');
             var onRemote = function () {
-              loadInteractions().then(function () {
+              Promise.all([loadInteractions(), ensurePhotoURLs()]).then(function () {
                 renderAll();
                 if (diaryActive()) markSeen(); else updateBadge();
               });
@@ -11792,7 +11822,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             }
             logs = r.data || [];
             if (logs.length) extOK = logs.some(function (l) { return 'work_start' in l || 'visibility' in l; });
-            loadInteractions().then(function () { renderAll(); subscribeDiary(); });
+            Promise.all([loadInteractions(), ensurePhotoURLs()]).then(function () { renderAll(); subscribeDiary(); });
           });
         }
 
@@ -11833,15 +11863,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           h += '</div>';
           return h;
         }
-        function entryHTML(l) {
+        function entryBodyHTML(l, showDate) {
           var m = me(), mine = m && l.person === m.name;
-          var f = fieldsOf(l);
           var chips = [];
-          if (l.mood) chips.push('<span class="dm">' + MOODF[l.mood] + ' 心情 ' + l.mood + '/5</span>');
-          if (f.ws) chips.push('<span class="dm">上班 ' + esc(f.ws) + '</span>');
-          if (f.we) chips.push('<span class="dm">下班 ' + esc(f.we) + '</span>');
-          if (f.tired) chips.push('<span class="dm">累 ' + f.tired + '/5 · ' + TIREDS[f.tired] + '</span>');
-          if (l.food) chips.push('<span class="dm">吃了：' + esc(l.food) + '</span>');
           if (isPrivate(l)) chips.push('<span class="dm priv">🔒 私密 · 只有我看</span>');
           var text = cleanText(l);
           var open = !!openDetail[l.id];
@@ -11850,13 +11874,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (hc) cparts.push('❤️ ' + hc);
           if (rc) cparts.push('表情 ' + rc);
           if (cc) cparts.push('💬 ' + cc);
-          var h = '<article class="card dentry" data-log="' + l.id + '">';
-          h += '<div class="dentry-head"><div><span class="dwho">' + esc(l.person) + '</span> <span class="ddate">' + esc(l.log_date) + ' · ' + fmtDate(l.log_date) + '</span></div>';
+          var at = authorTime(l);
+          var h = '<div class="dentry-head"><div><span class="dwho">' + esc(l.person) + '</span>'
+            + (showDate ? ' <span class="ddate">' + esc(l.log_date) + ' · ' + fmtDate(l.log_date) + '</span>' : '')
+            + (at ? ' <span class="dtime">' + at + '</span>' : '') + '</div>';
           if (cparts.length) h += '<div class="dcounts">' + cparts.join(' · ') + '</div>';
           h += '</div>';
           if (chips.length) h += '<div class="dmeta">' + chips.join('') + '</div>';
           if (text) h += '<p class="dexcerpt">' + esc(text) + '</p>';
           else if (l.work_note && !/上班 \d|下班 \d|累 \d\/5/.test(l.work_note)) h += '<p class="dexcerpt">' + esc(l.work_note) + '</p>';
+          var ph = photosOf(l);
+          if (ph.length) {
+            h += '<div class="dphotos">' + ph.map(function (p) {
+              var u = photoURLs[p];
+              return u
+                ? '<button type="button" class="dphoto" data-photo="' + esc(p) + '" aria-label="看大图"><img src="' + esc(u) + '" alt="日记照片" loading="lazy" /></button>'
+                : '<span class="dphoto dphoto-wait">照片加载中</span>';
+            }).join('') + '</div>';
+          }
           h += '<div class="dtoggle-row"><button class="dbtn dtoggle" type="button" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">互动 ' + (open ? '▴ 收起' : '▾') + '</button></div>';
           if (open) {
             var iLiked = (reactions[l.id] || []).some(function (x) { return x.emoji === '❤️' && m && x.reactor === m.name; });
@@ -11872,8 +11907,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             h += '</div>';
             h += detailHTML(l);
           }
-          h += '</article>';
           return h;
+        }
+        function entryHTML(l) {
+          return '<article class="card dentry" data-log="' + l.id + '">' + entryBodyHTML(l, true) + '</article>';
         }
         var commentDrafts = {};
         function renderList() {
@@ -11886,12 +11923,36 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           if (!m || !m.name) { box.innerHTML = '<div class="card"><p>登录后这里会显示你们的日记。</p></div>'; return; }
           var list = logs.filter(function (l) { return visibleTo(l, m.name) && hasContent(l); });
-          box.innerHTML = list.length ? list.map(entryHTML).join('') : '<div class="card"><p>还没有日记。点上面「写今天的日记」，写下第一笔。</p></div>';
+          if (!list.length) {
+            box.innerHTML = '<div class="card"><p>还没有日记。点上面「写今天的日记」，写下第一笔。</p></div>';
+          } else {
+            /* 按天分组：一天一张日卡；「天」按查看者自己所在时区的日期算，
+               卡内多条按发送时间先后排列。每条上的时间是发送者当地时间。 */
+            var groups = {}, order = [];
+            list.forEach(function (l) {
+              var k = dayKeyFor(l, m.name);
+              if (!groups[k]) { groups[k] = []; order.push(k); }
+              groups[k].push(l);
+            });
+            order.sort().reverse();
+            var myToday = todayOf(m.name), myYday = addDays(myToday, -1);
+            box.innerHTML = order.map(function (k) {
+              var items = groups[k].slice().sort(function (a, b) {
+                var x = String(a.created_at || a.log_date), y = String(b.created_at || b.log_date);
+                return x < y ? -1 : x > y ? 1 : 0;
+              });
+              var rel = k === myToday ? '今天' : (k === myYday ? '昨天' : '');
+              var h = '<section class="card dday"><div class="dday-head"><span class="dday-date">' + fmtDate(k) + (rel ? ' · ' + rel : '') + '</span>'
+                + '<span class="dday-rel">' + esc(k) + ' · 共 ' + items.length + ' 条</span></div>';
+              h += items.map(function (l) { return '<div class="dentry-in" data-log="' + l.id + '">' + entryBodyHTML(l, false) + '</div>'; }).join('');
+              return h + '</section>';
+            }).join('');
+          }
           box.querySelectorAll('[data-comment-form]').forEach(function (f) {
             var v = commentDrafts[f.getAttribute('data-comment-form')];
             if (v) { var inp = f.querySelector('input'); if (inp) inp.value = v; }
           });
-          if (msg) msg.textContent = '只显示最近 60 天；私密日记只有作者本人看得到。点「互动」可点赞、发表情、写评论。';
+          if (msg) msg.textContent = '只显示最近 60 天；按你这边的日期分组，同一天的日记在一张卡里；每条的时间是写的人当地的时间。私密日记只有作者本人看得到。';
         }
         function renderHome() {
           var m = me(); if (!m || !m.name) return;
@@ -11900,11 +11961,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var mine = myLogOn(todayOf(m.name));
           if (hdM) {
             if (mine && hasContent(mine)) {
-              var f1 = fieldsOf(mine);
-              hdM.innerHTML = '<p style="margin:0 0 6px">' + (mine.mood ? MOODF[mine.mood] + ' 心情 ' + mine.mood + '/5 · ' : '') + (f1.tired ? '累 ' + f1.tired + '/5 · ' : '') + (isPrivate(mine) ? '🔒 私密' : '公开') + '</p>'
-                + (cleanText(mine) ? '<p style="margin:0">' + esc(cleanText(mine).slice(0, 80)) + '</p>' : '')
+              hdM.innerHTML = '<p style="margin:0 0 6px">' + (isPrivate(mine) ? '🔒 私密' : '公开') + (authorTime(mine) ? ' · ' + authorTime(mine) + ' 写的' : '') + '</p>'
+                + (cleanText(mine) ? '<p style="margin:0">' + esc(cleanText(mine).slice(0, 80)) + '</p>' : (photosOf(mine).length ? '<p style="margin:0">（带了 ' + photosOf(mine).length + ' 张照片）</p>' : ''))
                 + ((heartCount(mine.id) + commentCount(mine.id)) > 0 ? '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(mine.id) + ' · 💬 ' + commentCount(mine.id) + ' 条点评</p>' : '');
-              if (wb) wb.textContent = '修改今天的日记';
+              if (wb) wb.textContent = '再写一篇';
             } else {
               var myRecent = logs.filter(function (l) { return l.person === m.name && hasContent(l); })[0];
               hdM.innerHTML = '<p style="margin:0">今天还没写。写一笔，对方就能给你点赞点评。</p>'
@@ -11917,12 +11977,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             var plRecent = logs.filter(function (l) { return l.person === partner && visibleTo(l, m.name) && hasContent(l); })[0];
             var shown = pl || plRecent;
             if (shown) {
-              var f2 = fieldsOf(shown);
               hdP.innerHTML = (pl
                   ? '<p style="margin:0 0 6px"><b>' + esc(partner) + '</b> 今天已经写了 ✓' + (shown.log_date !== TODAY ? '（' + fmtDate(shown.log_date) + ' · TA 那边的今天）' : '') + '</p>'
                   : '<p style="margin:0 0 6px"><b>' + esc(partner) + '</b> 今天还没写新的一篇——这是 TA 最近的一篇（' + fmtDate(shown.log_date) + '，按 TA 那边日期算可能就是 TA 的今天）：</p>')
-                + '<p style="margin:0 0 6px">' + (shown.mood ? MOODF[shown.mood] + ' 心情 ' + shown.mood + '/5 · ' : '') + (f2.tired ? '累 ' + f2.tired + '/5' : '') + '</p>'
-                + (cleanText(shown) ? '<p style="margin:0">' + esc(cleanText(shown).slice(0, 80)) + '</p>' : (shown.food ? '<p style="margin:0">吃了：' + esc(shown.food) + '</p>' : ''))
+                + (cleanText(shown) ? '<p style="margin:0">' + esc(cleanText(shown).slice(0, 80)) + '</p>' : (shown.food ? '<p style="margin:0">吃了：' + esc(shown.food) + '</p>' : (photosOf(shown).length ? '<p style="margin:0">（带了 ' + photosOf(shown).length + ' 张照片）</p>' : '')))
                 + ((heartCount(shown.id) + commentCount(shown.id)) > 0 ? '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(shown.id) + ' · 💬 ' + commentCount(shown.id) + ' 条点评，点开下面日记的「互动」就能回复</p>' : '');
               if (rb) rb.hidden = !!pl || shown.log_date >= addDays(TODAY, -1);
             } else {
@@ -11956,10 +12014,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var partner = partnerOf(m.name);
           var l = logs.filter(function (x) { return x.person === partner && visibleTo(x, m.name) && hasContent(x); })[0];
           if (!l) { card.hidden = true; return; }
-          var f = fieldsOf(l);
           body.innerHTML = '<p style="margin:0 0 4px"><b>' + esc(l.log_date) + ' · ' + fmtDate(l.log_date) + '</b>'
-            + (l.mood ? ' ' + MOODF[l.mood] + ' 心情 ' + l.mood + '/5' : '') + (f.tired ? ' · 累 ' + f.tired + '/5' : '') + '</p>'
-            + (cleanText(l) ? '<p style="margin:0">' + esc(cleanText(l).slice(0, 120)) + '</p>' : (l.food ? '<p style="margin:0">吃了：' + esc(l.food) + '</p>' : ''))
+            + (authorTime(l) ? ' · ' + authorTime(l) : '') + '</p>'
+            + (cleanText(l) ? '<p style="margin:0">' + esc(cleanText(l).slice(0, 120)) + '</p>' : (l.food ? '<p style="margin:0">吃了：' + esc(l.food) + '</p>' : (photosOf(l).length ? '<p style="margin:0">（带了 ' + photosOf(l).length + ' 张照片）</p>' : '')))
             + ((heartCount(l.id) + commentCount(l.id)) > 0 ? '<p class="fineprint" style="margin:6px 0 0">❤️ ' + heartCount(l.id) + ' · 💬 ' + commentCount(l.id) + ' 条点评</p>' : '');
           card.hidden = false;
         }
@@ -12019,185 +12076,105 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }
         }
 
-        /* ---------- 从正文自动抓取 ---------- */
-        function extractFromText(text) {
-          var items = [], seen = {};
-          function push(kind, value, label) {
-            var k = kind + ':' + value;
-            if (seen[k]) return; seen[k] = true;
-            items.push({ kind: kind, value: value, label: label });
-          }
-          if (!text) return items;
-          var re = /(凌晨|早上|上午|中午|下午|晚上|夜里)?\s*(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|(\d{1,2})\s*分?)?)/g, mm, times = [];
-          while ((mm = re.exec(text))) {
-            var h = parseInt(mm[2], 10); if (isNaN(h) || h > 24) continue;
-            var min = mm[3] ? parseInt(mm[3], 10) : (mm[4] === '半' ? 30 : (mm[5] ? parseInt(mm[5], 10) : 0));
-            var ap = mm[1] || '';
-            var hh = h;
-            if ((ap === '下午' || ap === '晚上' || ap === '夜里') && hh < 12) hh += 12;
-            if (ap === '中午' && hh < 11) hh += 12;
-            if (ap === '凌晨' && hh === 12) hh = 0;
-            times.push({ t: pad(hh) + ':' + pad(min), h: h, ap: ap, idx: mm.index, end: mm.index + mm[0].length });
-          }
-          var gotWS = false, gotWE = false;
-          times.forEach(function (tm) {
-            var before = text.slice(Math.max(0, tm.idx - 6), tm.idx);
-            var after = text.slice(tm.end, tm.end + 6);
-            function endTime() { return (!tm.ap && tm.h >= 1 && tm.h < 12) ? pad(tm.h + 12) + tm.t.slice(2) : tm.t; }
-            if (!gotWE && /(加班到|干到|忙到|开到|跑到|熬到)$/.test(before)) { push('we', endTime(), '下班时间 ' + endTime() + '（正文写的是「' + text.slice(tm.idx, tm.end) + '」，按晚上算）'); gotWE = true; return; }
-            if (!gotWS && /(上班|出门|到公司|开工|上岗)/.test(after)) { push('ws', tm.t, '上班时间 ' + tm.t); gotWS = true; return; }
-            if (!gotWE && /(下班|收工|到家|回家)/.test(after)) { push('we', endTime(), '下班时间 ' + endTime()); gotWE = true; return; }
-            if (!gotWS && /(上班|出门|到公司|开工)$/.test(before)) { push('ws', tm.t, '上班时间 ' + tm.t); gotWS = true; return; }
-            if (!gotWE && /(下班|收工)$/.test(before)) { push('we', endTime(), '下班时间 ' + endTime()); gotWE = true; return; }
-          });
-          var moodRules = [
-            [5, /特别开心|超开心|非常开心|开心极了|心情超好|美滋滋|太开心了/],
-            [1, /崩溃|心情很差|特别难受|难受死了|想哭|糟透了|心情糟/],
-            [4, /开心|高兴|愉快|心情不错|挺开心|很顺利|挺满足|心情好|还不错|不错/],
-            [2, /郁闷|低落|心情不好|烦躁|很烦|焦虑|难受|心累|不开心/],
-            [3, /还行|一般般|平平淡淡|就那样|还可以/]
-          ];
-          for (var i = 0; i < moodRules.length; i++) {
-            var hit = text.match(moodRules[i][1]);
-            if (hit) { push('mood', moodRules[i][0], '心情 ' + moodRules[i][0] + '/5 ' + MOODF[moodRules[i][0]] + '（因为写了「' + hit[0] + '」）'); break; }
-          }
-          var tiredRules = [
-            [5, /累死|累瘫|精疲力尽|累到不行|累吐/],
-            [4, /很累|特别累|好累|累坏了|腰酸背痛|累得/],
-            [3, /有点累|挺累|累了|好困|很困|没睡好|熬夜|困死了/],
-            [1, /不累|精神很好|精力充沛|一点都不累/]
-          ];
-          for (var j = 0; j < tiredRules.length; j++) {
-            var th = text.match(tiredRules[j][1]);
-            if (th) { push('tired', tiredRules[j][0], '累 ' + tiredRules[j][0] + '/5 · ' + TIREDS[tiredRules[j][0]] + '（因为写了「' + th[0] + '」）'); break; }
-          }
-          var mealRe = /(早餐|早饭|午饭|午餐|晚饭|晚餐|夜宵|宵夜)\s*(?:吃的是|吃了|吃|是|：|:)?\s*([^，。；;、\n]{1,24})/g, fm, foodFound = false;
-          while ((fm = mealRe.exec(text))) {
-            var cap = (fm[2] || '').trim();
-            if (cap && !/没吃|没顾上|没吃好/.test(cap)) { push('food', fm[1] + '：' + cap, '吃了 · ' + fm[1] + '：' + cap); foodFound = true; }
-          }
-          if (!foodFound) {
-            var g = text.match(/吃了\s*([^，。；;、\n]{1,24})/);
-            if (g && g[1].trim()) push('food', g[1].trim(), '吃了 · ' + g[1].trim());
-          }
-          if (/外卖/.test(text)) push('ftag', '外卖', '饮食标签：外卖');
-          if (/自己做|自己煮|下厨|自己动手做/.test(text)) push('ftag', '自己做', '饮食标签：自己做');
-          if (/没吃好|没顾上吃|没吃饱|随便对付|凑合了一顿/.test(text)) push('ftag', '没吃好', '饮食标签：没吃好');
-          if (/应酬|聚餐/.test(text)) push('ftag', '应酬聚餐', '饮食标签：应酬聚餐');
-          return items;
-        }
-        var extractItems = [];
-        function runExtract() {
-          extractItems = extractFromText($('dj-text').value || '');
-          var box = $('dj-extract'), wrap = $('dj-extract-items');
-          if (!extractItems.length) { box.hidden = true; wrap.innerHTML = ''; return; }
-          box.hidden = false;
-          wrap.innerHTML = extractItems.map(function (it, i) {
-            return '<label class="dx-item"><input type="checkbox" data-dx="' + i + '" checked /><span>' + esc(it.label) + '</span></label>';
-          }).join('');
-        }
-        function applyExtract() {
-          document.querySelectorAll('#dj-extract-items [data-dx]').forEach(function (cb) {
-            if (!cb.checked) return;
-            var it = extractItems[Number(cb.getAttribute('data-dx'))];
-            if (!it) return;
-            if (it.kind === 'ws') $('dj-wstart').value = it.value;
-            else if (it.kind === 'we') $('dj-wend').value = it.value;
-            else if (it.kind === 'mood') setMood(it.value);
-            else if (it.kind === 'tired') setTired(it.value);
-            else if (it.kind === 'food') {
-              var cur = $('dj-food').value.trim();
-              if (cur.indexOf(it.value) < 0) $('dj-food').value = cur ? cur + '，' + it.value : it.value;
-            } else if (it.kind === 'ftag') setTag(it.value, true);
-          });
-        }
-
-        /* ---------- 写日记表单 ---------- */
-        function setMood(v) {
-          selMood = v || 0;
-          document.querySelectorAll('#dj-moodpick [data-mood]').forEach(function (b) { b.classList.toggle('sel', Number(b.getAttribute('data-mood')) === selMood); });
-        }
-        function setTired(v) {
-          selTired = v || 0;
-          document.querySelectorAll('#dj-tiredpick [data-tired]').forEach(function (b) { b.classList.toggle('sel', Number(b.getAttribute('data-tired')) === selTired); });
-        }
+        /* ---------- 写日记表单（正文 + 可选照片，时间自动记） ---------- */
         function setVis(v) {
           selVis = v === 'private' ? 'private' : 'public';
           document.querySelectorAll('[data-dj-vis]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-dj-vis') === selVis ? 'true' : 'false'); });
-        }
-        function setTag(tag, on) {
-          if (on) selTags[tag] = true; else delete selTags[tag];
-          document.querySelectorAll('#dj-foodtags [data-ftag]').forEach(function (b) { b.classList.toggle('on', !!selTags[b.getAttribute('data-ftag')]); });
         }
         function setDjMsg(t, ok) {
           var el = $('dj-msg'); if (!el) return;
           el.textContent = t || '';
           el.className = 'cloud-msg ' + (t ? (ok ? 'ok' : 'err') : '');
         }
-        function refill(date) {
-          var dEl = $('dj-date'); if (dEl) dEl.value = date;
-          $('diary-write-title').textContent = date === TODAY ? '写今天的日记' : '补写 ' + date + ' 的日记';
-          var ex = myLogOn(date);
-          selTags = {};
-          document.querySelectorAll('#dj-foodtags [data-ftag]').forEach(function (b) { b.classList.remove('on'); });
-          if (ex) {
-            var f = fieldsOf(ex);
-            setMood(ex.mood || 0); setTired(f.tired || 0);
-            $('dj-wstart').value = f.ws || ''; $('dj-wend').value = f.we || '';
-            $('dj-food').value = ex.food || '';
-            $('dj-text').value = cleanText(ex);
-            setVis(isPrivate(ex) ? 'private' : 'public');
-            $('dj-save').textContent = '保存修改';
-          } else {
-            setMood(0); setTired(0);
-            $('dj-wstart').value = ''; $('dj-wend').value = '';
-            $('dj-food').value = ''; $('dj-text').value = '';
-            setVis('public');
-            $('dj-save').textContent = '保存日记';
-          }
-          runExtract();
+        function clearNewPhotos() {
+          newPhotos.forEach(function (np) { try { URL.revokeObjectURL(np.url); } catch (e) {} });
+          newPhotos = [];
         }
-        function openWrite(date) {
-          var card = $('diary-write-card');
+        function renderPhotoPreviews() {
+          var wrap = $('dj-photo-previews'); if (!wrap) return;
+          var h = '';
+          keptPhotos.forEach(function (p, i) {
+            var u = photoURLs[p];
+            h += '<span class="dprev">' + (u ? '<img src="' + esc(u) + '" alt="已加的照片" />' : '<span class="dprev-wait">照片</span>')
+              + '<button type="button" data-rm-kept="' + i + '" aria-label="去掉这张照片">×</button></span>';
+          });
+          newPhotos.forEach(function (np, i) {
+            h += '<span class="dprev"><img src="' + np.url + '" alt="新加的照片" />'
+              + '<button type="button" data-rm-new="' + i + '" aria-label="去掉这张照片">×</button></span>';
+          });
+          wrap.innerHTML = h;
+          var add = $('dj-photo-add');
+          if (add) add.disabled = (keptPhotos.length + newPhotos.length) >= 4;
+        }
+        function openWrite(date, logId) {
+          var card = $('diary-write-card'); if (!card) return;
+          var m = me();
+          var myToday = (m && m.name) ? todayOf(m.name) : TODAY;
+          var log = logId ? logs.filter(function (x) { return x.id === logId; })[0] : null;
+          formDate = log ? log.log_date : (date || myToday);
+          editId = log ? log.id : null;
+          keptPhotos = log ? photosOf(log).slice() : [];
+          clearNewPhotos();
+          $('dj-text').value = log ? cleanText(log) : '';
+          setVis(log && isPrivate(log) ? 'private' : 'public');
+          $('dj-save').textContent = log ? '保存修改' : '保存日记';
+          $('diary-write-title').textContent = log
+            ? '修改这篇日记（' + fmtDate(formDate) + (authorTime(log) ? ' ' + authorTime(log) : '') + '）'
+            : (formDate === myToday ? '写今天的日记' : '写日记 · ' + fmtDate(formDate));
+          setDjMsg('');
+          renderPhotoPreviews();
           card.hidden = false;
-          refill(date || TODAY);
           card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        function buildRows(vals) {
-          var full = {
-            person: vals.person, log_date: vals.date, mood: vals.mood,
-            work_start: vals.ws || null, work_end: vals.we || null,
-            tired: vals.tired, visibility: vals.vis,
-            food: vals.food || null, work_note: null, diary: vals.text || null
-          };
-          var legacyNote = [vals.ws ? '上班 ' + vals.ws : '', vals.we ? '下班 ' + vals.we : '', vals.tired ? '累 ' + vals.tired + '/5' : ''].filter(Boolean).join(' · ');
-          var base = {
-            person: vals.person, log_date: vals.date, mood: vals.mood,
-            food: vals.food || null, work_note: legacyNote || null,
-            diary: vals.vis === 'private' ? (PRIV_MARK + '\n' + (vals.text || '')) : (vals.text || null)
-          };
-          return { full: full, base: base };
+        function uploadNewPhotos() {
+          var c = client();
+          if (!newPhotos.length) return Promise.resolve([]);
+          var uid = myUid || 'anon';
+          var jobs = newPhotos.map(function (np, i) {
+            var ext = ((np.file.name || '').split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (!ext || ext.length > 5) ext = 'jpg';
+            var path = 'diary/' + uid + '/' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+            return c.storage.from('mozi-photos').upload(path, np.file, { contentType: np.file.type || 'image/jpeg', upsert: false }).then(function (r) {
+              if (r.error) throw r.error;
+              return path;
+            });
+          });
+          return Promise.all(jobs);
         }
         function saveDiary(vals) {
           var c = client();
-          var rows = buildRows(vals);
-          var existing = myLogOn(vals.date);
-          function attempt(rowObj) {
-            if (existing) return c.from('daily_logs').update(rowObj).eq('id', existing.id);
-            var r2 = {}; for (var k in rowObj) r2[k] = rowObj[k];
+          var existing = editId ? logs.filter(function (x) { return x.id === editId; })[0] : null;
+          function row(withVis, withPhotos) {
+            var r = { person: vals.person, log_date: vals.date, diary: vals.text || null };
+            if (withVis) r.visibility = vals.vis;
+            else if (vals.vis === 'private') r.diary = PRIV_MARK + '\n' + (vals.text || '');
+            if (withPhotos) r.photos = vals.photos;
+            return r;
+          }
+          function attempt(rw) {
+            if (existing) return c.from('daily_logs').update(rw).eq('id', existing.id);
+            var r2 = {}; for (var k in rw) r2[k] = rw[k];
             r2.user_id = myUid;
             return c.from('daily_logs').insert(r2);
           }
-          var first = extOK === false ? attempt(rows.base) : attempt(rows.full);
-          return first.then(function (r) {
-            if (!r.error) { if (extOK === null) extOK = true; return { ok: true, fallback: extOK === false }; }
-            if (extOK === false) return { ok: false, err: r.error };
-            if (/work_start|work_end|tired|visibility|column/i.test((r.error && r.error.message) || '')) {
-              extOK = false;
-              return attempt(rows.base).then(function (r2) { return r2.error ? { ok: false, err: r2.error } : { ok: true, fallback: true }; });
-            }
-            return { ok: false, err: r.error };
-          });
+          /* 新列（visibility / photos）还没建时，报错就逐个降级重试，
+             保证文字一定能存上；降级情况在返回里标明，界面上如实提示。 */
+          function trySave(withVis, withPhotos) {
+            return attempt(row(withVis, withPhotos)).then(function (r) {
+              if (!r.error) {
+                if (withVis) extOK = true;
+                if (withPhotos) photoOK = true;
+                return { ok: true, photoLost: !withPhotos && vals.photos.length > 0, visFallback: !withVis };
+              }
+              var em = (r.error && r.error.message) || '';
+              if (withPhotos && /photos/.test(em)) { photoOK = false; return trySave(withVis, false); }
+              if (withVis && /visibility/.test(em)) { extOK = false; return trySave(false, withPhotos); }
+              if (withVis && /column|schema cache/i.test(em)) { extOK = false; return trySave(false, withPhotos); }
+              if (withPhotos && /column|schema cache/i.test(em)) { photoOK = false; return trySave(withVis, false); }
+              return { ok: false, err: r.error };
+            });
+          }
+          return trySave(extOK !== false, photoOK !== false);
         }
         function gardenPing(person, date, hasDiary) {
           var c = client(); if (!c) return;
@@ -12323,7 +12300,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (!c || !m || !m.name) return;
           var old = btn.textContent;
           btn.disabled = true;
-          c.from('messages').insert({ sender: m.name, content: '📔 今天的日记还没写哦——心情、上下班、累不累、吃了啥，随便记一笔，我在这边能看到。' }).then(function (r) {
+          c.from('messages').insert({ sender: m.name, content: '📔 今天的日记还没写哦——随便记一笔，带张照片也行，我在这边能看到。' }).then(function (r) {
             btn.disabled = false;
             if (r.error) { btn.textContent = '没发出去（聊天表可能还没建好）'; setTimeout(function () { btn.textContent = old; }, 3000); return; }
             btn.textContent = '已通过聊天提醒 TA ✓';
@@ -12331,8 +12308,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
         }
 
+        /* ---------- 照片大图 ---------- */
+        function showLightbox(url) {
+          var box = $('diary-lightbox'), img = $('diary-lightbox-img');
+          if (!box || !img || !url) return;
+          img.src = url;
+          box.hidden = false;
+        }
+        function hideLightbox() {
+          var box = $('diary-lightbox'), img = $('diary-lightbox-img');
+          if (!box) return;
+          box.hidden = true;
+          if (img) img.removeAttribute('src');
+        }
+
         /* ---------- 事件绑定 ---------- */
         function onDiaryClick(ev) {
+          var pBtn = ev.target.closest ? ev.target.closest('[data-photo]') : null;
+          if (pBtn) { showLightbox(photoURLs[pBtn.getAttribute('data-photo')]); return; }
           var rBtn = ev.target.closest ? ev.target.closest('[data-react]') : null;
           if (rBtn) { toggleReact(rBtn.getAttribute('data-log'), rBtn.getAttribute('data-react')); return; }
           var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
@@ -12359,8 +12352,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!diaryActive()) {
               var nb = document.querySelector('.nav [data-view="diary"]');
               if (nb) nb.click();
-              setTimeout(function () { openWrite(l.log_date); }, 150);
-            } else openWrite(l.log_date);
+              setTimeout(function () { openWrite(l.log_date, l.id); }, 150);
+            } else openWrite(l.log_date, l.id);
           }
           else if (act === 'vis') toggleVis(l);
           else if (act === 'del') deleteDiary(l);
@@ -12388,61 +12381,76 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           el.addEventListener('input', onDiaryInput);
           el.addEventListener('submit', onDiarySubmit);
         });
-        document.querySelectorAll('#dj-moodpick [data-mood]').forEach(function (b) {
-          b.addEventListener('click', function () { var v = Number(b.getAttribute('data-mood')); setMood(v === selMood ? 0 : v); });
-        });
-        document.querySelectorAll('#dj-tiredpick [data-tired]').forEach(function (b) {
-          b.addEventListener('click', function () { var v = Number(b.getAttribute('data-tired')); setTired(v === selTired ? 0 : v); });
-        });
         document.querySelectorAll('[data-dj-vis]').forEach(function (b) {
           b.addEventListener('click', function () { setVis(b.getAttribute('data-dj-vis')); });
         });
-        document.querySelectorAll('#dj-foodtags [data-ftag]').forEach(function (b) {
-          b.addEventListener('click', function () { var t = b.getAttribute('data-ftag'); setTag(t, !selTags[t]); });
+        /* 照片：选图预览、逐张去掉；真正上传在点保存时做 */
+        var photoAddBtn = $('dj-photo-add'), photoInput = $('dj-photo-input'), photoPrev = $('dj-photo-previews');
+        if (photoAddBtn && photoInput) photoAddBtn.addEventListener('click', function () { photoInput.click(); });
+        if (photoInput) photoInput.addEventListener('change', function () {
+          var files = Array.prototype.slice.call(photoInput.files || []);
+          files.forEach(function (f) {
+            if (keptPhotos.length + newPhotos.length >= 4) return;
+            if (!/^image\//.test(f.type || '')) return;
+            newPhotos.push({ file: f, url: URL.createObjectURL(f) });
+          });
+          photoInput.value = '';
+          renderPhotoPreviews();
         });
-        var dxTimer = null;
-        $('dj-text').addEventListener('input', function () { clearTimeout(dxTimer); dxTimer = setTimeout(runExtract, 350); });
-        $('dj-date').addEventListener('change', function () { refill($('dj-date').value || TODAY); });
-        if ($('dj-date')) $('dj-date').max = TODAY;
+        if (photoPrev) photoPrev.addEventListener('click', function (ev) {
+          var kb = ev.target.closest ? ev.target.closest('[data-rm-kept]') : null;
+          if (kb) { keptPhotos.splice(Number(kb.getAttribute('data-rm-kept')), 1); renderPhotoPreviews(); return; }
+          var nb = ev.target.closest ? ev.target.closest('[data-rm-new]') : null;
+          if (nb) {
+            var gone = newPhotos.splice(Number(nb.getAttribute('data-rm-new')), 1)[0];
+            if (gone) { try { URL.revokeObjectURL(gone.url); } catch (e) {} }
+            renderPhotoPreviews();
+          }
+        });
+        var lbBox = $('diary-lightbox');
+        if (lbBox) lbBox.addEventListener('click', hideLightbox);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideLightbox(); });
         $('diary-form').addEventListener('submit', function (ev) {
           ev.preventDefault();
           var c = client(), m = me();
           if (!c || !m || !m.name) { setDjMsg('先登录才能保存到云端。', false); return; }
-          applyExtract();
-          var foodText = $('dj-food').value.trim();
-          var tagList = Object.keys(selTags);
-          if (tagList.length) foodText = [foodText, tagList.join('、')].filter(Boolean).join(' · ');
-          var vals = {
-            person: m.name,
-            date: $('dj-date').value || TODAY,
-            mood: selMood || null,
-            tired: selTired || null,
-            ws: $('dj-wstart').value || '',
-            we: $('dj-wend').value || '',
-            food: foodText,
-            text: $('dj-text').value.trim(),
-            vis: selVis
-          };
-          if (!vals.text && !vals.mood && !vals.food && !vals.tired && !vals.ws && !vals.we) { setDjMsg('至少写一句正文，或选个心情再保存。', false); return; }
+          var text = $('dj-text').value.trim();
+          if (!text && !keptPhotos.length && !newPhotos.length) { setDjMsg('写一句话，或者加一张照片再保存。', false); return; }
           var btn = $('dj-save');
           btn.disabled = true;
-          setDjMsg('正在保存到云端…', true);
-          saveDiary(vals).then(function (res) {
+          setDjMsg(newPhotos.length ? '正在上传照片…' : '正在保存到云端…', true);
+          var vals = null;
+          uploadNewPhotos().then(function (paths) {
+            vals = { person: m.name, date: formDate, text: text, vis: selVis, photos: keptPhotos.concat(paths) };
+            return saveDiary(vals);
+          }).then(function (res) {
             btn.disabled = false;
             if (!res.ok) { setDjMsg('保存失败：' + ((res.err && res.err.message) || '未知错误') + '。如果提示表不存在，去「云端后台」跑一次建表 SQL。', false); return; }
-            gardenPing(vals.person, vals.date, !!vals.text);
+            gardenPing(vals.person, vals.date, !!vals.text || vals.photos.length > 0);
             if (vals.vis !== 'private') { try { if (window.moziPushPartner) window.moziPushPartner('对方发了新日记'); } catch (e) {} }
-            setDjMsg(res.fallback
-              ? '已保存。（云端还没补新列，上下班 / 累 / 私密先借备注和正文存着；去云端后台跑一次「日记互动」那段 SQL 后自动改用新列。）'
-              : '已保存到云端' + (vals.vis === 'private' ? '，这篇是私密的，只有你自己看得到。' : '，对方打开就能看到。'), true);
+            var extra = '';
+            if (res.photoLost) extra = '（文字存好了，但照片还没存上：云端还差一个照片列和照片桶，补上后就能带照片了。）';
+            else if (res.visFallback) extra = '（私密标记先借正文存着，云端补上新列后自动改用新列。）';
+            setDjMsg('已保存到云端' + (vals.vis === 'private' ? '，这篇是私密的，只有你自己看得到。' : '，对方打开就能看到。') + extra, true);
+            /* 保存成功后表单复位成「写新的一篇」，刚写的会出现在下面列表里 */
+            editId = null; keptPhotos = []; clearNewPhotos();
+            formDate = todayOf(m.name);
+            $('dj-text').value = '';
+            setVis('public');
+            $('dj-save').textContent = '保存日记';
+            $('diary-write-title').textContent = '写今天的日记';
+            renderPhotoPreviews();
             loadedFor = null;
             loadDiary();
+          }).catch(function (err) {
+            btn.disabled = false;
+            setDjMsg('照片没传上去：' + ((err && err.message) || '请检查网络再试一次') + '。文字还没保存，照片和正文都还在，重新点保存就行。', false);
           });
         });
-        $('diary-open-write').addEventListener('click', function () { openWrite(TODAY); });
+        $('diary-open-write').addEventListener('click', function () { openWrite(); });
         $('dj-cancel').addEventListener('click', function () { $('diary-write-card').hidden = true; });
         var hdW = $('hd-write-btn');
-        if (hdW) hdW.addEventListener('click', function () { setTimeout(function () { openWrite(TODAY); }, 80); });
+        if (hdW) hdW.addEventListener('click', function () { setTimeout(function () { openWrite(); }, 80); });
         var drB = $('diary-remind'); if (drB) drB.addEventListener('click', function () { remind(drB); });
         var hrB = $('hd-remind'); if (hrB) hrB.addEventListener('click', function () { remind(hrB); });
 
@@ -12462,6 +12470,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         if (me() && me().name) loadDiary();
       })();
     </script>
+
+<div id="diary-lightbox" hidden role="dialog" aria-modal="true" aria-label="日记照片大图">
+      <img id="diary-lightbox-img" alt="日记照片大图" />
+      <button type="button" id="diary-lightbox-close" aria-label="关闭大图">×</button>
+    </div>
 
 <div id="mozi-confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="mozi-confirm-text">
       <div class="confirm-card">
