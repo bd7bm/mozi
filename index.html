@@ -718,21 +718,7 @@
       .gate-unbind { appearance: none; background: none; border: none; font: inherit; font-size: 13px; color: var(--mint-on-bg); text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 32px; margin-top: 8px; text-shadow: 0 1px 6px rgba(2, 24, 17, .5); }
       .gate-face-note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.6; }
       .gate .gate-face-note { color: var(--ink-2-on-bg); text-shadow: 0 1px 6px rgba(2, 24, 17, .5); }
-      /* 应用内刷脸入口（顶部身份条，挨着「退出」）与输密码确认弹层 */
-      .whoami-face-on { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--pine-text); font-weight: 600; }
-      .whoami-face-on[hidden] { display: none; }
-      /* 刷脸不可用时身份条里的小字原因提示（独占一行，不挤其他元素） */
       .whoami { flex-wrap: wrap; }
-      .whoami-face-note { flex: 1 1 100%; order: 5; font-size: 12px; line-height: 1.5; color: var(--ink-2-on-bg); white-space: normal; }
-      .whoami-face-note[hidden] { display: none; }
-      .whoami-face-unb { font: inherit; font-size: 12.5px; padding: 4px 10px; min-height: 30px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
-      .whoami-face-unb:hover { color: var(--ink); border-color: var(--pine); }
-      .face-pw-modal { position: fixed; inset: 0; z-index: 460; display: flex; align-items: flex-end; justify-content: center; background: rgba(3, 20, 14, .45); padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
-      .face-pw-modal[hidden] { display: none; }
-      .face-pw-card { width: min(440px, 94vw); background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); padding: 18px; }
-      .face-pw-card input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 11px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
-      .face-pw-card input:focus { outline: none; border-color: var(--pine); }
-      .face-pw-err { color: var(--bad); font-size: 13.5px; margin: 10px 0 0; line-height: 1.5; }
       .gate-form[hidden] { display: none; }
       .gate-form select { font: inherit; font-size: 16px; padding: 12px 4px; border: none; border-bottom: 1.5px solid color-mix(in srgb, var(--ink-2-on-bg) 55%, transparent); border-radius: 0; background: transparent; color: var(--ink-on-bg); width: 100%; }
       .gate-form select:focus { outline: none; border-bottom: 2px solid var(--mint-on-bg); }
@@ -1797,18 +1783,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       </div>
       <p class="gate-face-note" id="fbb-msg" hidden></p>
     </div>
-    <div class="face-pw-modal" id="face-pw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="fpw-title">
-      <div class="face-pw-card">
-        <p id="fpw-title" style="margin:0 0 6px;font-size:16px;font-weight:700;">开启刷脸登录</p>
-        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2);line-height:1.6;">输一次当前账号的密码确认身份，验证通过后按提示刷脸，把这台手机绑定到你的账号。凭据只存这台手机。</p>
-        <input type="password" id="fpw-input" autocomplete="current-password" placeholder="当前账号密码" />
-        <p class="face-pw-err" id="fpw-err" hidden></p>
-        <div style="display:flex;gap:10px;align-items:center;margin-top:14px;">
-          <button type="button" class="gate-bind-btn" id="fpw-yes" style="width:auto;flex:1;">验证并刷脸绑定</button>
-          <button type="button" class="gate-unbind" id="fpw-no" style="margin-top:0;">取消</button>
-        </div>
-      </div>
-    </div>
     <script>
       /* =====================================================================
          全站唯一登录：Supabase 账号（邮箱 + 密码），没有注册入口，账号由
@@ -2095,7 +2069,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           var unbBtn = document.getElementById('gate-unbind');
           if (unbBtn) unbBtn.addEventListener('click', function () {
-            fbClear(); refreshFaceZone(); refreshAppFace();
+            fbClear(); refreshFaceZone();
             showOk('已取消这台手机的刷脸绑定。');
           });
           /* 登录门「开启刷脸登录」（未绑定时显示）：先用表单里填的邮箱+密码验证登录，
@@ -2125,11 +2099,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 lastPw = creds;
                 if (pwIn) pwIn.value = '';
                 enter(r.data.session);
-                refreshFaceZone(); refreshAppFace();
+                refreshFaceZone();
                 if (bound) {
                   showFaceBarNote('刷脸已开启', '这台手机已绑定你的账号。下次打开点「刷脸登录」就能进，不用再输密码。', false);
                 } else {
-                  showFaceBarNote('登录成功，刷脸没绑上', faceBindErrText() + '可以点「开启刷脸」再试一次，或之后在页面顶部「开启刷脸登录」里绑定。', true);
+                  showFaceBarNote('登录成功，刷脸没绑上', faceBindErrText() + '可以点「开启刷脸」再试一次。', true);
                 }
               });
             }).catch(function () {
@@ -2198,7 +2172,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             createFaceBind(lastPw).then(function (ok) {
               if (ok) {
                 if (msg) { msg.hidden = false; msg.textContent = '已绑定。下次打开点「刷脸登录」就能进。'; }
-                refreshFaceZone(); refreshAppFace();
+                refreshFaceZone();
                 setTimeout(function () { var bar = document.getElementById('face-bind-bar'); if (bar) bar.hidden = true; fbbYes.disabled = false; }, 2600);
               } else {
                 fbbYes.disabled = false;
@@ -2211,77 +2185,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             var bar = document.getElementById('face-bind-bar');
             if (bar) bar.hidden = true;
           });
-
-          /* ---------- 应用内刷脸入口（顶部身份条，挨着「退出」） ----------
-             手机端、非微信、浏览器支持 WebAuthn 时：本机没绑当前账号 → 「开启刷脸登录」；
-             已绑 → 「刷脸已开启」+「取消绑定」。绑定前先输一次密码确认身份。
-             微信内 / 浏览器不支持 WebAuthn 时不完全消失，
-             改在身份条里显示一行同登录门的原因小字。 */
-          function refreshAppFace() {
-            var btn = document.getElementById('whoami-face');
-            var onWrap = document.getElementById('whoami-face-on');
-            var note = document.getElementById('whoami-face-note');
-            if (!btn || !onWrap) return;
-            function hideBoth() { btn.hidden = true; onWrap.hidden = true; if (note) note.hidden = true; }
-            function showNote(reason) { btn.hidden = true; onWrap.hidden = true; if (note) { note.textContent = reason; note.hidden = false; } }
-            if (!mySession || !mySession.user || !isMobileUA) { hideBoth(); return; }
-            var syncReason = faceSyncReason();
-            if (syncReason) { showNote(syncReason); return; }
-            /* 同登录门：不再用 platformOK() 拦显示，手机端 + 非微信 + 支持 WebAuthn 就亮入口 */
-            if (note) note.hidden = true;
-            var bind = fbLoad();
-            var mine = !!(bind && bind.email === mySession.user.email);
-            btn.hidden = mine;
-            onWrap.hidden = !mine;
-          }
-          var appFaceBtn = document.getElementById('whoami-face');
-          if (appFaceBtn) appFaceBtn.addEventListener('click', function () {
-            var modal = document.getElementById('face-pw-modal');
-            var input = document.getElementById('fpw-input');
-            var err = document.getElementById('fpw-err');
-            if (err) err.hidden = true;
-            if (input) input.value = '';
-            if (modal) modal.hidden = false;
-            if (input) setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
-          });
-          var appFaceUnb = document.getElementById('whoami-face-unb');
-          if (appFaceUnb) appFaceUnb.addEventListener('click', function () {
-            fbClear();
-            refreshAppFace(); refreshFaceZone();
-          });
-          var fpwModal = document.getElementById('face-pw-modal');
-          var fpwNo = document.getElementById('fpw-no');
-          if (fpwNo) fpwNo.addEventListener('click', function () { if (fpwModal) fpwModal.hidden = true; });
-          if (fpwModal) fpwModal.addEventListener('click', function (ev) { if (ev.target === fpwModal) fpwModal.hidden = true; });
-          var fpwYes = document.getElementById('fpw-yes');
-          if (fpwYes) fpwYes.addEventListener('click', function () {
-            var input = document.getElementById('fpw-input');
-            var err = document.getElementById('fpw-err');
-            function fpwErr(m) { if (err) { err.textContent = m; err.hidden = false; } }
-            if (!sb) { fpwErr('云端组件没加载出来（网络问题），刷新页面再试。'); return; }
-            if (!mySession || !mySession.user) { fpwErr('登录状态丢了，退出重新登录后再试。'); return; }
-            var pw = input ? (input.value || '') : '';
-            if (!pw) { fpwErr('先输入当前账号的密码。'); return; }
-            var email = mySession.user.email;
-            fpwYes.disabled = true;
-            if (err) err.hidden = true;
-            sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
-              if (r.error) { fpwYes.disabled = false; fpwErr(friendly(r.error)); return; }
-              createFaceBind({ email: email, pw: pw }).then(function (bound) {
-                fpwYes.disabled = false;
-                if (input) input.value = '';
-                if (!bound) { fpwErr('密码对了，但' + faceBindErrText() + '再点一次「验证并刷脸绑定」重试。'); return; }
-                if (fpwModal) fpwModal.hidden = true;
-                lastPw = { email: email, pw: pw };
-                refreshAppFace(); refreshFaceZone();
-                showFaceBarNote('刷脸已开启', '这台手机已绑定你的账号。下次打开点「刷脸登录」就能进，不用再输密码。', false);
-              });
-            }).catch(function () {
-              fpwYes.disabled = false;
-              fpwErr('网络有点问题，验证没完成，再试一次。');
-            });
-          });
-
 
           var outBtn = document.getElementById('whoami-logout');
           if (outBtn) outBtn.addEventListener('click', function () {
@@ -2308,7 +2211,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 mySession = s; myName = personFor(s.user);
                 renderWhoami(null); renderPresence(); startPresence();
               } else if (mySession) leave();
-              refreshAppFace();
             });
           });
 
@@ -2346,9 +2248,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="whoami" id="whoami" hidden>
           <span class="whoami-me">登录：<b id="whoami-name"></b></span>
           <span class="whoami-partner" id="whoami-partner" data-goto="chat" title="点一下，和对方聊天"></span><span class="unread-badge" id="chat-badge" hidden></span>
-          <button type="button" class="whoami-logout" id="whoami-face" hidden>开启刷脸登录</button>
-          <span class="whoami-face-on" id="whoami-face-on" hidden>刷脸已开启<button type="button" class="whoami-face-unb" id="whoami-face-unb">取消绑定</button></span>
-          <span class="whoami-face-note" id="whoami-face-note" hidden></span>
           <button type="button" class="whoami-logout" id="whoami-logout">退出</button>
         </div>
         <div class="topbar-date"><b>深圳 —</b>洛杉矶 —</div>
