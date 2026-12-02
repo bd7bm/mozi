@@ -1596,6 +1596,27 @@
 .wall-note p{margin:0 0 8px;font-size:16.5px;line-height:1.6}
 .wall-note .wn-meta{font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .wall-note .wn-del{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:2px 10px;font-size:12.5px;cursor:pointer;min-height:30px}
+/* 夸夸墙：精致紧凑 + 可回复（仅 praise，不影响感恩墙） */
+#praise-list{gap:8px}
+.praise-form-row{display:flex;gap:8px;align-items:stretch}
+.praise-form-row .tinput{flex:1;min-width:0;min-height:44px}
+.praise-form-row .btn{flex:none;min-height:44px;padding:8px 18px;white-space:nowrap}
+.wall-note.p-note{padding:8px 10px 8px 12px;border-radius:8px;border-left-width:4px}
+.wall-note.p-note>p{font-size:15px;line-height:1.5;margin:0 0 4px}
+.p-note .wn-meta{font-size:12px;line-height:1.4}
+.p-note .wn-tools{display:inline-flex;gap:6px;align-items:center;flex:none}
+.p-note .wn-del{min-height:24px;padding:1px 8px;font-size:11.5px}
+.wn-reply-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;padding:1px 8px;font-size:11.5px;cursor:pointer;min-height:24px;font:inherit;font-size:11.5px}
+.wn-replies{margin-top:6px;border-top:1px dashed var(--line);padding-top:5px;display:grid;gap:3px}
+.wn-rep{font-size:13px;line-height:1.5;color:var(--ink-2);padding-left:10px;border-left:2px solid var(--line);display:flex;gap:6px;align-items:baseline}
+.wn-rep .wn-rep-body{flex:1;min-width:0;color:var(--ink)}
+.wn-rep .wn-rep-who{font-weight:700;color:var(--ink);flex:none}
+.wn-rep .wn-rep-when{flex:none;font-size:11.5px}
+.wn-rep .wn-del{min-height:22px;padding:0 7px;font-size:11px;flex:none}
+.wn-rep-form{display:flex;gap:6px;margin-top:7px}
+.wn-rep-form[hidden]{display:none}
+.wn-rep-form .tinput{flex:1;min-width:0;min-height:36px;padding:6px 10px;font-size:14px;border-radius:8px}
+.wn-rep-form .btn{flex:none;min-height:36px;padding:5px 14px;font-size:13.5px;white-space:nowrap}
 .ds-big{font-size:26px;font-weight:800;line-height:1.4;margin:0 0 10px}
 .song-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
 .song-item .sg-title{font-size:18px;font-weight:800}
@@ -2889,12 +2910,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     
   </div>
   <div class="card">
-    <form class="tform" id="praise-form">
-      <div><label for="praise-text">夸对方一句</label><input class="tinput" id="praise-text" type="text" maxlength="80" placeholder="如 你上次教我的那个手机设置，我现在天天在用，太方便了" /></div>
-      <div class="row2">
-        <select class="tinput" id="praise-from" aria-label="夸人的人"><option value="李红军">李红军 夸 胡琨耀</option><option value="胡琨耀">胡琨耀 夸 李红军</option></select>
-        <button class="btn" type="submit">贴上墙</button>
-      </div>
+    <form class="tform praise-form-row" id="praise-form">
+      <input class="tinput" id="praise-text" type="text" maxlength="80" aria-label="夸对方一句" placeholder="夸对方一句，如 你上次教我的那个手机设置，我现在天天在用" />
+      <button class="btn" type="submit">贴上墙</button>
     </form>
     <div class="wall-grid" id="praise-list" style="margin-top:14px"></div>
   </div>
@@ -14446,7 +14464,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     save('mozi4-earn', e);
   }
   /* 我是谁：各表单的人选保持一致，登录后自动带入 */
-  var WHO_IDS = ['praise-from', 'gratitude-from', 'song-from', 'recipe-from', 'weekly-from'];
+  var WHO_IDS = ['gratitude-from', 'song-from', 'recipe-from', 'weekly-from'];
   var me = store('mozi4-me', '');
   try { var w = window.moziWhoami && window.moziWhoami(); if (w && (w.name === LI || w.name === HU)) me = w.name; } catch (e) {}
   if (me !== LI && me !== HU) me = LI;
@@ -14466,8 +14484,70 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     try { var w = window.moziWhoami && window.moziWhoami(); if (w && (w.name === LI || w.name === HU)) return w.name; } catch (e) {}
     return myName();
   }
+  /* 夸夸回复：表里没有父级列，回复以 [[R:原条id]] 标记存进正文（body），
+     同步/实时通道原样搬运正文，渲染时拆出来挂到原条下方；旧夸夸无标记，照常显示。 */
+  var REPLY_RE = /^\[\[R:(\d+)\]\]\s*/;
+  function replyParent(it) { var m = REPLY_RE.exec(String(it.text || '')); return m ? m[1] : null; }
+  function replyBody(it) { return String(it.text || '').replace(REPLY_RE, ''); }
+  function renderPraiseWall(host, list, mine) {
+    var tops = [], replies = {};
+    list.forEach(function (it) {
+      var p = replyParent(it);
+      if (p) { (replies[p] = replies[p] || []).push(it); } else { tops.push(it); }
+    });
+    if (!tops.length) { host.innerHTML = '<p style="margin:0">墙上还空着——第一句夸奖，由你来贴。</p>'; return; }
+    host.innerHTML = tops.slice().reverse().map(function (it) {
+      var reps = (replies[String(it.id)] || []).map(function (r) {
+        return '<div class="wn-rep"><span class="wn-rep-who">' + esc(r.from) + '</span><span class="wn-rep-body">' + esc(replyBody(r)) + '</span><span class="wn-rep-when">' + esc(r.date) + '</span>' + (r.from === mine ? '<button type="button" class="wn-del" data-rdel="' + r.id + '">删</button>' : '') + '</div>';
+      }).join('');
+      return '<div class="wall-note p-note"><p>' + esc(it.text) + '</p>' +
+        '<div class="wn-meta"><span>' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
+        '<span class="wn-tools"><button type="button" class="wn-reply-btn" data-reply="' + it.id + '">回复</button>' +
+        '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button></span></div>' +
+        (reps ? '<div class="wn-replies">' + reps + '</div>' : '') +
+        '<form class="wn-rep-form" data-repform="' + it.id + '" hidden><input class="tinput" type="text" maxlength="80" placeholder="回复一句…" aria-label="回复内容" /><button class="btn" type="submit">发送</button></form>' +
+        '</div>';
+    }).join('');
+    host.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = String(b.getAttribute('data-del'));
+        /* 删自己的夸夸时，连带删掉挂在它下面的全部回复 */
+        save('mozi4-praise', store('mozi4-praise', []).filter(function (x) { return String(x.id) !== id && replyParent(x) !== id; }));
+        renderWall('praise-list', 'mozi4-praise', 'praise');
+      });
+    });
+    host.querySelectorAll('[data-rdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = String(b.getAttribute('data-rdel'));
+        save('mozi4-praise', store('mozi4-praise', []).filter(function (x) { return String(x.id) !== id; }));
+        renderWall('praise-list', 'mozi4-praise', 'praise');
+      });
+    });
+    host.querySelectorAll('[data-reply]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = host.querySelector('[data-repform="' + b.getAttribute('data-reply') + '"]');
+        if (!f) return;
+        var willOpen = f.hidden;
+        host.querySelectorAll('.wn-rep-form').forEach(function (x) { x.hidden = true; });
+        f.hidden = !willOpen;
+        if (willOpen) { var inp = f.querySelector('input'); if (inp) inp.focus(); }
+      });
+    });
+    host.querySelectorAll('.wn-rep-form').forEach(function (f) {
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var inp = f.querySelector('input');
+        var t = inp.value.trim(); if (!t) { inp.focus(); return; }
+        var list2 = store('mozi4-praise', []);
+        list2.push({ id: Date.now(), from: wallMe(), text: '[[R:' + f.getAttribute('data-repform') + ']]' + t, date: TODAY });
+        save('mozi4-praise', list2);
+        renderWall('praise-list', 'mozi4-praise', 'praise');
+      });
+    });
+  }
   function renderWall(listId, key, kind) {
     var host = $(listId); if (!host) return;
+    if (kind === 'praise') { renderPraiseWall(host, store(key, []), wallMe()); return; }
     var list = store(key, []);
     if (!list.length) { host.innerHTML = '<p style="margin:0">' + (kind === 'praise' ? '墙上还空着——第一句夸奖，由你来贴。' : '还没有记录——今天的第一件小事，值得记下来。') + '</p>'; return; }
     var mine = wallMe();
@@ -14500,7 +14580,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       ev.preventDefault();
       var t = $(textId).value.trim(); if (!t) { $(textId).focus(); return; }
       var list = store(key, []);
-      var from = $(fromId).value;
+      var from = fromId ? $(fromId).value : wallMe();
       list.push({ id: Date.now(), from: from, text: t, date: TODAY });
       save(key, list);
       $(textId).value = '';
@@ -14508,7 +14588,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       renderWall(listId, key, kind);
     });
   }
-  bindWall('praise-form', 'praise-text', 'praise-from', 'mozi4-praise', 'praise-list', 'praise');
+  bindWall('praise-form', 'praise-text', null, 'mozi4-praise', 'praise-list', 'praise');
   bindWall('gratitude-form', 'gratitude-text', 'gratitude-from', 'mozi4-gratitude', 'gratitude-list', 'gratitude');
   renderWall('praise-list', 'mozi4-praise', 'praise');
   renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude');
