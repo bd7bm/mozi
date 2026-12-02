@@ -743,13 +743,13 @@
       .alert-banner { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 12px; padding: 9px 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.55; box-shadow: var(--shadow-soft); }
       .alert-banner[hidden] { display: none; }
       /* 天气警报横幅：有生效警报才显示，橙红高亮、大字，长辈一眼能看到 */
-      .wx-banner { background: linear-gradient(135deg, #C2410C 0%, #9A3412 58%, #7C2D12 100%); color: #FFF7ED; border-radius: 12px; padding: 10px 14px 7px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(124, 45, 18, .4); }
+      .wx-banner { background: linear-gradient(135deg, #C2410C 0%, #9A3412 58%, #7C2D12 100%); color: #FFF7ED; border-radius: 14px; padding: 15px 18px 12px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(124, 45, 18, .42); }
       .wx-banner[hidden] { display: none; }
-      .wx-banner .wxb-head { font-size: 15.5px; font-weight: 800; letter-spacing: .03em; margin-bottom: 4px; }
-      .wx-banner .wxb-item { padding: 6px 0; border-top: 1px solid rgba(255, 247, 237, .35); }
-      .wx-banner .wxb-type { font-size: 15px; font-weight: 800; line-height: 1.4; }
-      .wx-banner .wxb-until { font-size: 13px; font-weight: 700; margin-top: 1px; }
-      .wx-banner .wxb-desc { font-size: 13px; line-height: 1.5; margin-top: 1px; opacity: .94; }
+      .wx-banner .wxb-head { font-size: 18px; font-weight: 800; letter-spacing: .03em; margin-bottom: 5px; }
+      .wx-banner .wxb-item { padding: 8px 0; border-top: 1px solid rgba(255, 247, 237, .35); }
+      .wx-banner .wxb-type { font-size: 17px; font-weight: 800; line-height: 1.45; }
+      .wx-banner .wxb-until { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+      .wx-banner .wxb-desc { font-size: 14.5px; line-height: 1.55; margin-top: 2px; opacity: .94; }
       .alert-banner b { font-weight: 700; color: var(--bad); }
       .alert-banner a { color: var(--plum-text); text-decoration: underline; text-underline-offset: 3px; }
       .alert-card h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -2142,12 +2142,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .city-strip .cs-time { font-size: 15.5px; }
         .city-strip .cs-name { font-size: 13px; }
         /* 天气警报横幅：压成细条——标题与类型同行小字、说明小字紧随，不占屏；无警报仍不显示 */
-        .wx-banner { padding: 6px 10px 4px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(124, 45, 18, .32); }
-        .wx-banner .wxb-head { font-size: 12.5px; margin-bottom: 1px; letter-spacing: .02em; }
-        .wx-banner .wxb-item { padding: 3px 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-        .wx-banner .wxb-type { font-size: 12.5px; line-height: 1.35; }
-        .wx-banner .wxb-until { font-size: 11px; margin-top: 0; }
-        .wx-banner .wxb-desc { font-size: 11px; line-height: 1.4; margin-top: 0; flex: 1 1 100%; }
+        .wx-banner { padding: 11px 13px 9px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(124, 45, 18, .36); }
+        .wx-banner .wxb-head { font-size: 15.5px; margin-bottom: 2px; letter-spacing: .02em; }
+        .wx-banner .wxb-item { padding: 5px 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+        .wx-banner .wxb-type { font-size: 15px; line-height: 1.4; }
+        .wx-banner .wxb-until { font-size: 13px; margin-top: 0; }
+        .wx-banner .wxb-desc { font-size: 13px; line-height: 1.45; margin-top: 0; flex: 1 1 100%; }
         .alert-banner { padding: 6px 10px; font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; border-radius: 10px; }
       }
   </style>
@@ -2199,30 +2199,21 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       }
   </style>
   <style id="mozi-wx-live">
-      /* ===== 天气实时动画 + 未来几小时预报 + 恶劣天气弹窗 =====
-         动画只在天气卡内部的 canvas 上跑（绝对定位、pointer-events:none、
-         在文字下层），跟随 Open-Meteo 实时天气代码切换：
-         晴=太阳光晕/光线，雨=雨滴，雷暴=雨+闪电，雪=雪花，
-         多云/阴=云朵漂移，雾=雾带。面板底色随天气轻微着色，文字保持可读。 */
-      .cs-city, .clock-panel { position: relative; overflow: hidden; }
+      /* ===== 对方天气全页水印层 + 未来几小时预报 + 天气预警条 =====
+         天气卡保持静态（只显示时间、天气文字与逐小时预报）；动画只有
+         一处：全页水印层 #wx-overlay，一层 canvas 覆盖整个页面，
+         半透明、pointer-events:none 完全不挡点击和阅读，只画
+         「对方城市」的实时天气——登录后按当前账号判断，登录门上
+         按本机上次登录的账号判断（无记录默认深圳）。跟随
+         Open-Meteo 天气代码切换：晴=太阳光晕/光线，雨=雨滴，
+         雷暴=雨+闪电，雪=雪花，多云/阴=云朵漂移，雾=雾带，夜=星光。 */
       .city-strip { align-items: stretch; }
       .city-strip .cs-city { flex: 1 1 300px; align-content: flex-start; row-gap: 3px; border-radius: 10px; padding: 8px 10px; }
       .city-strip .cs-div { align-self: stretch; }
-      canvas.wx-anim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-      .cs-city > *:not(canvas), .clock-panel > *:not(canvas) { position: relative; z-index: 1; }
-      /* 面板按天气着色（半透明叠在原底色上，深浅色模式都保持文字对比） */
-      .wxc-sun { background: linear-gradient(155deg, color-mix(in srgb, #f2b63c 17%, var(--surface)) 0%, var(--surface) 78%); }
-      .clock-panel.wxc-sun { background: linear-gradient(155deg, color-mix(in srgb, #f2b63c 17%, var(--pine-tint)) 0%, var(--pine-tint) 78%); }
-      .wxc-rain { background: linear-gradient(155deg, color-mix(in srgb, #4d7ca8 20%, var(--surface)) 0%, var(--surface) 80%); }
-      .clock-panel.wxc-rain { background: linear-gradient(155deg, color-mix(in srgb, #4d7ca8 20%, var(--pine-tint)) 0%, var(--pine-tint) 80%); }
-      .wxc-storm { background: linear-gradient(155deg, color-mix(in srgb, #54507e 26%, var(--surface)) 0%, var(--surface) 82%); }
-      .clock-panel.wxc-storm { background: linear-gradient(155deg, color-mix(in srgb, #54507e 26%, var(--pine-tint)) 0%, var(--pine-tint) 82%); }
-      .wxc-snow { background: linear-gradient(155deg, color-mix(in srgb, #a9c6de 20%, var(--surface)) 0%, var(--surface) 80%); }
-      .clock-panel.wxc-snow { background: linear-gradient(155deg, color-mix(in srgb, #a9c6de 20%, var(--pine-tint)) 0%, var(--pine-tint) 80%); }
-      .wxc-cloud { background: linear-gradient(155deg, color-mix(in srgb, #8b98a3 15%, var(--surface)) 0%, var(--surface) 80%); }
-      .clock-panel.wxc-cloud { background: linear-gradient(155deg, color-mix(in srgb, #8b98a3 15%, var(--pine-tint)) 0%, var(--pine-tint) 80%); }
-      .wxc-night { background: linear-gradient(155deg, color-mix(in srgb, #3c4a7d 20%, var(--surface)) 0%, var(--surface) 80%); }
-      .clock-panel.wxc-night { background: linear-gradient(155deg, color-mix(in srgb, #3c4a7d 20%, var(--pine-tint)) 0%, var(--pine-tint) 80%); }
+      /* 全页水印层：浮在所有页面内容与登录门之上，确认框/人脸层之下 */
+      #wx-overlay { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 310; opacity: .55; }
+      #wx-overlay[hidden] { display: none; }
+      @media (prefers-reduced-motion: reduce) { #wx-overlay { opacity: .45; } }
       /* 未来几小时：一排 6 小格，格内不横滚、随面板宽度均分 */
       .wx-hours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; margin-top: 8px; }
       .wx-hours:empty { display: none; }
@@ -2235,20 +2226,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       .wx-hour .wh-pop { display: block; font-size: 10.5px; font-weight: 600; color: #2f6db3; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
       @media (prefers-color-scheme: dark) { .wx-hour .wh-pop { color: #8db9e8; } }
       .wx-hour .wh-pop.dry { color: var(--ink-3); font-weight: 500; }
-      /* 恶劣天气 / 预警主动弹窗 */
-      #wx-alert-modal { position: fixed; inset: 0; z-index: 500; background: rgba(30, 10, 4, .58); display: grid; place-items: center; padding: 18px; }
-      #wx-alert-modal[hidden] { display: none; }
-      .wxam-card { background: var(--surface); color: var(--ink); border-radius: 16px; border-top: 5px solid #C2410C; box-shadow: var(--shadow); padding: 20px 20px 16px; width: 100%; max-width: 430px; max-height: 82vh; overflow-y: auto; }
-      .wxam-head { font-size: 19px; font-weight: 800; color: #9A3412; margin: 0 0 6px; }
-      @media (prefers-color-scheme: dark) { .wxam-head { color: #fdba74; } }
-      .wxam-item { padding: 10px 0; border-top: 1px dashed var(--line); }
-      .wxam-item:first-of-type { border-top: 0; }
-      .wxam-type { font-size: 16.5px; font-weight: 800; line-height: 1.45; }
-      .wxam-until { font-size: 13.5px; font-weight: 700; color: #9A3412; margin-top: 2px; }
-      @media (prefers-color-scheme: dark) { .wxam-until { color: #fdba74; } }
-      .wxam-desc { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); margin-top: 3px; }
-      .wxam-close { width: 100%; min-height: 50px; margin-top: 12px; font-size: 16px; background: #C2410C; border-color: #C2410C; color: #FFF7ED; }
-      .wxam-close:hover { background: #9A3412; border-color: #9A3412; }
   </style>
   </head>
   <body class="locked">
@@ -2913,7 +2890,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <section class="block" id="citystrip" aria-label="双城此刻" style="margin-top:18px">
           <div class="city-strip" id="h-citystrip">
             <div class="cs-city" data-wx-city="sz">
-              <canvas class="wx-anim" data-wx-anim="sz" aria-hidden="true"></canvas>
               <span class="cs-name"><i class="cdot" id="city-dot-sz"></i>深圳</span>
               <span class="cs-time" id="home-clock-sz">--:--:--</span>
               <span class="cs-date" id="home-clock-sz-d">—</span>
@@ -2922,7 +2898,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             </div>
             <div class="cs-div" aria-hidden="true"></div>
             <div class="cs-city" data-wx-city="la">
-              <canvas class="wx-anim" data-wx-anim="la" aria-hidden="true"></canvas>
               <span class="cs-name"><i class="cdot" id="city-dot-la"></i>洛杉矶</span>
               <span class="cs-time" id="home-clock-la">--:--:--</span>
               <span class="cs-date" id="home-clock-la-d">—</span>
@@ -5138,7 +5113,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           <div class="card">
             <div class="clock-grid">
               <div class="clock-panel" data-wx-city="sz">
-                <canvas class="wx-anim" data-wx-anim="sz" aria-hidden="true"></canvas>
                 <div class="cp-top"><span class="cp-city">深圳 <span>· 李红军</span></span><span class="cp-live"><i></i>当地时间</span></div>
                 <p class="cp-time" id="clock-sz">--:--:--</p>
                 <p class="cp-date" id="clock-sz-d">—</p>
@@ -5146,7 +5120,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 <div class="wx-hours" data-wx-hours="sz" role="group" aria-label="深圳未来几小时预报"></div>
               </div>
               <div class="clock-panel" data-wx-city="la">
-                <canvas class="wx-anim" data-wx-anim="la" aria-hidden="true"></canvas>
                 <div class="cp-top"><span class="cp-city">洛杉矶 · 圣盖博 <span>· 胡琨耀</span></span><span class="cp-live"><i></i>当地时间</span></div>
                 <p class="cp-time" id="clock-la">--:--:--</p>
                 <p class="cp-date" id="clock-la-d">—</p>
@@ -9260,7 +9233,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           renderBanner();
           renderWxBanner();
-          maybeWxPopup();
         }
         function loadAlerts() {
           alertData = { sz: [], la: [] };
@@ -9308,11 +9280,14 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (wx) wx.textContent = txt;
         }
 
-        /* ---------------- 天气实时动画 + 逐小时预报 + 恶劣天气弹窗 ----------------
+        /* ---------------- 天气实时动画 + 逐小时预报 + 天气预警条 ----------------
            wxState[k]：每座城的实时状况（天气代码/类别/温度/阵风/时降水）。
-           动画引擎按类别在各天气卡的 canvas 上绘制（卡外不画、文字在上层）；
-           逐小时条与实时天气同一次 Open-Meteo 请求返回，按当地时区取
-           「现在起 6 小时」；弹窗判定见 maybeWxPopup()。 */
+           天气卡只静态显示时间和天气文字；动画引擎只画全页水印层
+           #wx-overlay（只画对方城市：登录后按当前账号判断，登录门上
+           按本机上次登录账号判断，无记录默认深圳）；逐小时条与实时
+           天气同一次 Open-Meteo 请求
+           返回，按当地时区取「现在起 6 小时」；天气预警不弹窗，
+           只走主界面顶部红色预警条（renderWxBanner）。 */
         var wxState = { sz: null, la: null };
         var WX_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         function wxKind(code, isDay) {
@@ -9366,11 +9341,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }
           boxes.forEach(function (b) { b.innerHTML = html; });
         }
-        /* ---- 动画引擎：一台 rAF 循环画所有可见天气卡，约 30fps 封顶 ---- */
-        var wxCanvases = [], wxRaf = null, wxLastDraw = 0;
+        /* ---- 动画引擎：一台 rAF 循环只画全页水印层，约 30fps 封顶 ---- */
+        var wxOv = null, wxRaf = null, wxLastDraw = 0;
         function wxSeedParts(rec) {
           var st = wxState[rec.k], kind = st ? st.kind : '';
           var n = kind === 'storm' ? 60 : kind === 'rain' ? 48 : kind === 'snow' ? 36 : kind === 'sun' ? 14 : kind === 'night' ? 20 : (kind === 'cloud' || kind === 'suncloud' || kind === 'fog') ? 6 : 0;
+          if (rec.big) n = Math.round(n * 2.6);
           rec.parts = [];
           for (var i = 0; i < n; i++) rec.parts.push({ x: Math.random(), y: Math.random(), s: .6 + Math.random() * .8, o: .25 + Math.random() * .55, ph: Math.random() * 6.283 });
         }
@@ -9388,6 +9364,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         function wxDraw(rec, kind, t) {
           var ctx = rec.ctx, w = rec.w, h = rec.h, P = rec.parts, i, p, x, y;
+          /* 尺寸系数：小卡上为 1（与旧版一致），全页层按画布大小放大图形 */
+          var u = Math.max(1, Math.min(2.4, Math.min(w, h) / 280));
           ctx.clearRect(0, 0, w, h);
           if (kind === 'sun' || kind === 'suncloud') {
             var sx = w * .8, sy = h * .3, R = Math.max(w, h) * .62;
@@ -9396,11 +9374,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             g.addColorStop(1, 'rgba(246,190,64,0)');
             ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
             ctx.save(); ctx.translate(sx, sy); ctx.rotate(t / 24000);
-            ctx.strokeStyle = 'rgba(238,178,58,.38)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-            for (i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(15 + (i % 2 ? 7 : 12), 0); ctx.stroke(); }
+            ctx.strokeStyle = 'rgba(238,178,58,.38)'; ctx.lineWidth = 2 * u; ctx.lineCap = 'round';
+            for (i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(15 * u, 0); ctx.lineTo((15 + (i % 2 ? 7 : 12)) * u, 0); ctx.stroke(); }
             ctx.restore();
             ctx.fillStyle = '#f6be40';
-            ctx.beginPath(); ctx.arc(sx, sy, 10, 0, 6.3); ctx.fill();
+            ctx.beginPath(); ctx.arc(sx, sy, 10 * u, 0, 6.3); ctx.fill();
             if (kind === 'sun') {
               ctx.fillStyle = 'rgba(246,200,90,.55)';
               for (i = 0; i < P.length; i++) {
@@ -9408,7 +9386,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 x = p.x * w + Math.sin(t / 1800 + p.ph) * 6;
                 y = (((p.y - t * .000012 * p.s) % 1) + 1) % 1 * h;
                 ctx.globalAlpha = p.o * .6;
-                ctx.beginPath(); ctx.arc(x, y, 1.4 * p.s, 0, 6.3); ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, 1.4 * p.s * u, 0, 6.3); ctx.fill();
               }
               ctx.globalAlpha = 1;
             }
@@ -9418,13 +9396,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             for (i = 0; i < P.length; i++) {
               p = P[i];
               ctx.globalAlpha = .3 + .5 * Math.abs(Math.sin(t / 900 + p.ph));
-              ctx.beginPath(); ctx.arc(p.x * w, p.y * h * .8, 1.2 * p.s, 0, 6.3); ctx.fill();
+              ctx.beginPath(); ctx.arc(p.x * w, p.y * h * .8, 1.2 * p.s * u, 0, 6.3); ctx.fill();
             }
             ctx.globalAlpha = 1;
             ctx.fillStyle = '#e6ecf9';
-            ctx.beginPath(); ctx.arc(w * .82, h * .26, 9, 0, 6.3); ctx.fill();
+            ctx.beginPath(); ctx.arc(w * .82, h * .26, 9 * u, 0, 6.3); ctx.fill();
             ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath(); ctx.arc(w * .82 + 4, h * .26 - 3, 8, 0, 6.3); ctx.fill();
+            ctx.beginPath(); ctx.arc(w * .82 + 4 * u, h * .26 - 3 * u, 8 * u, 0, 6.3); ctx.fill();
             ctx.globalCompositeOperation = 'source-over';
           }
           if (kind === 'cloud' || kind === 'suncloud' || kind === 'fog') {
@@ -9434,7 +9412,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 p = P[i];
                 x = (((p.x + t * .000008 * p.s) % 1.3) - .15) * w;
                 y = (.18 + p.y * .62) * h;
-                ctx.beginPath(); ctx.ellipse(x, y, 46 * p.s, 7 * p.s, 0, 0, 6.3); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(x, y, 46 * p.s * u, 7 * p.s * u, 0, 0, 6.3); ctx.fill();
               }
             } else {
               for (i = 0; i < P.length; i++) {
@@ -9443,9 +9421,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 y = (.14 + p.y * .5) * h;
                 ctx.fillStyle = 'rgba(255,255,255,' + (p.o * .34) + ')';
                 ctx.beginPath();
-                ctx.ellipse(x, y, 30 * p.s, 10 * p.s, 0, 0, 6.3);
-                ctx.ellipse(x - 16 * p.s, y + 2, 18 * p.s, 7 * p.s, 0, 0, 6.3);
-                ctx.ellipse(x + 17 * p.s, y + 2, 19 * p.s, 8 * p.s, 0, 0, 6.3);
+                ctx.ellipse(x, y, 30 * p.s * u, 10 * p.s * u, 0, 0, 6.3);
+                ctx.ellipse(x - 16 * p.s * u, y + 2 * u, 18 * p.s * u, 7 * p.s * u, 0, 0, 6.3);
+                ctx.ellipse(x + 17 * p.s * u, y + 2 * u, 19 * p.s * u, 8 * p.s * u, 0, 0, 6.3);
                 ctx.fill();
               }
             }
@@ -9465,8 +9443,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               y = (((p.y + t * (kind === 'storm' ? .00055 : .00042) * p.s) % 1) * (h + 24)) - 12;
               x = p.x * w + y * .1;
               ctx.globalAlpha = p.o;
-              ctx.lineWidth = 1.3 * p.s;
-              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 1.8, y + 11 * p.s); ctx.stroke();
+              ctx.lineWidth = 1.3 * p.s * Math.min(u, 1.6);
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 1.8 * Math.min(u, 1.8), y + 11 * p.s * Math.min(u, 1.8)); ctx.stroke();
             }
             ctx.globalAlpha = 1;
           }
@@ -9477,7 +9455,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               y = (((p.y + t * .000045 * p.s) % 1) * (h + 10)) - 5;
               x = p.x * w + Math.sin(t / 1400 + p.ph) * 9;
               ctx.globalAlpha = Math.min(1, p.o + .25);
-              ctx.beginPath(); ctx.arc(x, y, 1.1 + 1.5 * p.s, 0, 6.3); ctx.fill();
+              ctx.beginPath(); ctx.arc(x, y, (1.1 + 1.5 * p.s) * Math.min(u, 1.6), 0, 6.3); ctx.fill();
             }
             ctx.globalAlpha = 1;
           }
@@ -9486,94 +9464,47 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           wxRaf = requestAnimationFrame(wxLoop);
           if (document.hidden || t - wxLastDraw < 33) return;
           wxLastDraw = t;
-          wxCanvases.forEach(function (rec) {
-            var st = wxState[rec.k];
-            if (!st || !st.kind) { if (rec.w) rec.ctx.clearRect(0, 0, rec.w, rec.h); return; }
-            var r = rec.cv.getBoundingClientRect();
-            if (r.width < 10 || r.bottom < -40 || r.top > window.innerHeight + 40 || r.right < 0 || r.left > window.innerWidth) return;
-            if (wxSizeCanvas(rec)) wxDraw(rec, st.kind, t);
-          });
+          if (wxOv && !wxOv.cv.hidden) {
+            var ost = wxState[wxOv.k];
+            if (ost && ost.kind && wxSizeCanvas(wxOv)) wxDraw(wxOv, ost.kind, t);
+          }
         }
         function applyWxState(k) {
           var st = wxState[k]; if (!st) return;
-          var cls = st.kind === 'sun' || st.kind === 'suncloud' ? 'wxc-sun' : st.kind === 'night' ? 'wxc-night' : st.kind === 'rain' ? 'wxc-rain' : st.kind === 'storm' ? 'wxc-storm' : st.kind === 'snow' ? 'wxc-snow' : 'wxc-cloud';
-          document.querySelectorAll('[data-wx-city="' + k + '"]').forEach(function (el) {
-            el.classList.remove('wxc-sun', 'wxc-rain', 'wxc-storm', 'wxc-snow', 'wxc-cloud', 'wxc-night');
-            el.classList.add(cls);
-          });
-          wxCanvases.forEach(function (rec) {
-            if (rec.k !== k) return;
-            wxSeedParts(rec);
-            if (WX_REDUCED && wxSizeCanvas(rec)) wxDraw(rec, st.kind, 1200);
-          });
-          if (!WX_REDUCED && !wxRaf) wxRaf = requestAnimationFrame(wxLoop);
+          /* 天气卡静态显示，这里只负责把对方城市的天气同步给全页水印层 */
+          if (k === wxPartnerKey()) syncWxOverlay();
         }
-        document.querySelectorAll('canvas.wx-anim').forEach(function (cv) {
-          wxCanvases.push({ cv: cv, ctx: cv.getContext('2d'), k: cv.getAttribute('data-wx-anim'), parts: [], flash: 0, nextFlash: 1500 + Math.random() * 3500, w: 0, h: 0 });
+        /* ---- 全页水印层：只画对方城市的天气，登录门与主界面都在 ----
+           对方判断：登录后按当前账号（胡琨耀→深圳 / 李红军→圣盖博）；
+           未登录（登录门）按本机上次登录邮箱（登录成功时登录门脚本存
+           mozi-last-email），无记录默认深圳。层本身 pointer-events:none、
+           半透明，不挡任何点击与阅读；页面隐藏时 rAF 自动停摆。 */
+        function wxPartnerKey() {
+          var m = me(), email = (m && m.email) || '', name = (m && m.name) || '';
+          if (name === '胡琨耀' || email === 'kunyao.hu@gmail.com') return 'sz';
+          if (name === '李红军' || email === 'mozi.li@gmail.com') return 'la';
+          var last = '';
+          try { last = localStorage.getItem('mozi-last-email') || ''; } catch (e) {}
+          return last === 'mozi.li@gmail.com' ? 'la' : 'sz';
+        }
+        var wxOvEl = $('wx-overlay');
+        wxOv = wxOvEl ? { cv: wxOvEl, ctx: wxOvEl.getContext('2d'), k: '', parts: [], flash: 0, nextFlash: 1500 + Math.random() * 3500, w: 0, h: 0, big: true } : null;
+        function syncWxOverlay() {
+          if (!wxOv) return;
+          var pk = wxPartnerKey(), st = wxState[pk];
+          if (!st || !st.kind) { wxOv.cv.hidden = true; return; }
+          if (wxOv.k !== pk) { wxOv.k = pk; wxOv.w = 0; wxOv.h = 0; }
+          wxOv.cv.hidden = false;
+          wxSeedParts(wxOv);
+          if (WX_REDUCED) { if (wxSizeCanvas(wxOv)) wxDraw(wxOv, st.kind, 1200); }
+          else if (!wxRaf) wxRaf = requestAnimationFrame(wxLoop);
+        }
+        window.addEventListener('mozi-auth-changed', function () { syncWxOverlay(); });
+        window.addEventListener('resize', function () {
+          if (WX_REDUCED && wxOv && !wxOv.cv.hidden) { wxOv.w = 0; wxOv.h = 0; syncWxOverlay(); }
         });
-        /* ---- 恶劣天气 / 官方预警主动弹窗：同一预警同一天只弹一次 ---- */
-        var wxPopupShownKey = '';
-        function wxTodayStr() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-        function wxSeenMap() { try { return JSON.parse(localStorage.getItem('mozi-wx-popup-v1') || '{}'); } catch (e) { return {}; } }
-        function wxMarkSeen(ids) {
-          try {
-            var m = wxSeenMap(), today = wxTodayStr();
-            ids.forEach(function (id) { m[id] = today; });
-            Object.keys(m).forEach(function (id) { if (Date.now() - (Date.parse(m[id]) || 0) > 7 * 864e5) delete m[id]; });
-            localStorage.setItem('mozi-wx-popup-v1', JSON.stringify(m));
-          } catch (e) {}
-        }
-        function currentSevere(k) {
-          var st = wxState[k]; if (!st) return null;
-          var c = CITIES[k], day = wxTodayStr();
-          if (st.code >= 95) return { id: k + '|now|storm|' + day, city: c.city, title: '正在发生雷暴', desc: '雷电天气：尽量待在室内，别在树下和空旷处停留，收好阳台物品。', until: '' };
-          if (st.code === 82 || (st.precip != null && st.precip >= 15)) return { id: k + '|now|heavyrain|' + day, city: c.city, title: '正在下暴雨', desc: '雨势很大：尽量减少外出，别走低洼、涵洞和河边，开车遇到积水千万别硬冲。', until: '' };
-          if (st.gust != null && st.gust >= 75) return { id: k + '|now|wind|' + day, city: c.city, title: '正在刮大风（阵风 ' + Math.round(st.gust) + ' km/h）', desc: '收好阳台和院子里的杂物，出门避开大树和广告牌。', until: '' };
-          if (st.temp != null && st.temp >= 37) return { id: k + '|now|heat|' + day, city: c.city, title: '正在高温（' + Math.round(st.temp) + '°C）', desc: '多喝水，尽量待在阴凉或有空调的地方，正午别出门，觉得头晕心慌马上到阴凉处休息。', until: '' };
-          return null;
-        }
-        function maybeWxPopup() {
-          var modal = $('wx-alert-modal'), list = $('wxam-list');
-          if (!modal || !list || !modal.hidden) return;
-          var cands = [];
-          ['sz', 'la'].forEach(function (k) {
-            (alertData[k] || []).forEach(function (it) {
-              if (!it.wx || (it.lv !== 'bad' && it.lv !== 'warn')) return;
-              if (k === 'la') {
-                var zh = NWS_ZH[it.wxEvent] || [it.wxEvent || '天气预警', '留意官方消息，出门前先看一下路况和天气。'];
-                cands.push({ id: 'la|nws|' + (it.wxEvent || '') + '|' + String(it.wxEnds || '').slice(0, 10), city: '洛杉矶 · 圣盖博', title: zh[0], desc: zh[1] + '（美国国家气象局官方预警）', until: it.wxEnds ? '持续到 ' + fmtT(it.wxEnds, CITIES.la.tz) + '（当地时间）' : '' });
-              } else {
-                cands.push({ id: 'sz|wx|' + it.title, city: '深圳', title: it.title.replace(/^(今天|明天|后天)（[^）]*）/, '$1 · '), desc: szWxAdvice(it.title), until: '' });
-              }
-            });
-            var sev = currentSevere(k);
-            if (sev) cands.push(sev);
-          });
-          if (!cands.length) return;
-          var seen = wxSeenMap(), today = wxTodayStr();
-          var fresh = cands.filter(function (c) { return seen[c.id] !== today; });
-          if (!fresh.length) return;
-          var key = fresh.map(function (c) { return c.id; }).sort().join(';');
-          if (key === wxPopupShownKey) return;
-          wxPopupShownKey = key;
-          list.innerHTML = '';
-          fresh.slice(0, 4).forEach(function (c) {
-            var box = document.createElement('div'); box.className = 'wxam-item';
-            var t = document.createElement('div'); t.className = 'wxam-type'; t.textContent = c.city + '：' + c.title;
-            box.appendChild(t);
-            if (c.until) { var u = document.createElement('div'); u.className = 'wxam-until'; u.textContent = c.until; box.appendChild(u); }
-            var d = document.createElement('div'); d.className = 'wxam-desc'; d.textContent = c.desc;
-            box.appendChild(d);
-            list.appendChild(box);
-          });
-          wxMarkSeen(fresh.map(function (c) { return c.id; }));
-          modal.hidden = false;
-          var close = $('wxam-close'); if (close) close.focus();
-        }
-        (function () {
-          var close = $('wxam-close');
-          if (close) close.addEventListener('click', function () { var m = $('wx-alert-modal'); if (m) m.hidden = true; });
-        })();
+        /* 天气预警不再弹窗（Kenny 2026-12-01 定）：只保留主界面顶部
+           红色预警条 renderWxBanner() 与大事提醒列表。 */
 
         function loadCurrentWx() {
           [['sz', 22.55, 114.06, 'Asia/Shanghai', ['home-clock-sz', 'clock-sz']],
@@ -9597,7 +9528,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               };
               applyWxState(cfg[0]);
               renderWxHours(cfg[0], g);
-              maybeWxPopup();
             }).catch(function () {
               cfg[4].forEach(function (id) { fillWx(id, '天气：本次未抓到（网络问题），出门前请看当地预报'); });
             });
@@ -13754,13 +13684,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <button type="button" id="diary-lightbox-close" aria-label="关闭大图">×</button>
     </div>
 
-<div id="wx-alert-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="wxam-title">
-      <div class="wxam-card">
-        <p class="wxam-head" id="wxam-title">⚠ 天气提醒</p>
-        <div id="wxam-list"></div>
-        <button type="button" class="btn wxam-close" id="wxam-close">知道了</button>
-      </div>
-    </div>
+<canvas id="wx-overlay" hidden aria-hidden="true"></canvas>
 
 <div id="mozi-confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="mozi-confirm-text">
       <div class="confirm-card">
