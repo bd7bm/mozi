@@ -13401,13 +13401,45 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       (big ? '' : '<button type="button" class="wn-del" data-sdel="' + it.id + '" style="margin-left:auto">删除</button>') +
       '</div>';
   }
+  /* 每日点歌推荐池：页面内置只作兜底与首次上云的种子，登录后以云端
+     DAILY_SONGS 为准（见本模块末尾「每日内容上云」）。今天没人点歌时，
+     按日期轮换从池里推一首；有人点了歌，点歌优先。 */
+  var SONG_POOL = [
+    { title: '月亮代表我的心', artist: '邓丽君' },
+    { title: '朋友', artist: '周华健' },
+    { title: '光阴的故事', artist: '罗大佑' },
+    { title: '一生有你', artist: '水木年华' },
+    { title: '后来', artist: '刘若英' },
+    { title: '小幸运', artist: '田馥甄' },
+    { title: '稻香', artist: '周杰伦' },
+    { title: '平凡之路', artist: '朴树' },
+    { title: '城里的月光', artist: '许美静' },
+    { title: '至少还有你', artist: '林忆莲' },
+    { title: '红豆', artist: '王菲' },
+    { title: '传奇', artist: '王菲' },
+    { title: '遇见', artist: '孙燕姿' },
+    { title: '一路上有你', artist: '张学友' }
+  ];
+  var ACTIVE_SONGS = SONG_POOL;
+  function poolItem(it) {
+    return '<div class="song-today-card">' +
+      '<p class="fineprint" style="margin:0 0 6px">今日推荐</p>' +
+      '<span class="sg-title">《' + esc(it.title) + '》</span><span>' + esc(it.artist || '') + '</span>' +
+      '<a class="btn" href="' + esc(kugouLink(it)) + '" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">去酷狗听</a>' +
+      (it.msg ? '<p class="sg-msg">「' + esc(it.msg) + '」</p>' : '') +
+      '<span class="sg-meta">今天还没人点歌，先听这首；想点给 TA 的歌，用下面的表单点。</span>' +
+      '</div>';
+  }
   function renderSongs() {
     var list = store('mozi4-songs', []);
     var todayHost = $('song-today'), listHost = $('song-list');
     if (todayHost) {
       var t = list.filter(function (x) { return x.date === TODAY; });
-      var show = t.length ? t[t.length - 1] : (list.length ? list[list.length - 1] : null);
-      todayHost.innerHTML = show ? songItem(show, true) : '<div class="card"><p style="margin:0">今天还没人点歌——第一首，由你来点给对方。</p></div>';
+      var show = t.length ? t[t.length - 1] : null;
+      if (show) todayHost.innerHTML = songItem(show, true);
+      else if (ACTIVE_SONGS.length) todayHost.innerHTML = poolItem(ACTIVE_SONGS[dayIdx() % ACTIVE_SONGS.length]);
+      else if (list.length) todayHost.innerHTML = songItem(list[list.length - 1], true);
+      else todayHost.innerHTML = '<div class="card"><p style="margin:0">今天还没人点歌——第一首，由你来点给对方。</p></div>';
     }
     if (listHost) {
       listHost.innerHTML = list.length ? list.slice().reverse().map(function (it) { return songItem(it, false); }).join('') : '<p>歌单还空着，点下第一首歌就开始攒了。</p>';
@@ -13947,13 +13979,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     '对人真诚不套路，是最省力的相处之道。', '日子再远，心里有彼此就永远不会走散。', '把健康当回事，是对自己最基本的疼爱。', '真正的朋友，是愿意为你花时间的人。', '人这一生，求的就是一个问心无愧而已。'
   ];
   function dayIdx() { var d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
-  var li2 = LESSONS[dayIdx() % LESSONS.length];
-  if ($('lesson-cat')) $('lesson-cat').textContent = '今日 · ' + li2.c;
-  if ($('lesson-title')) $('lesson-title').textContent = li2.t;
-  if ($('lesson-body')) $('lesson-body').textContent = li2.b;
-  if ($('lesson-tip')) $('lesson-tip').textContent = li2.tip;
-  var mottoEl = $('ds-motto');
-  if (mottoEl) mottoEl.textContent = MOTTO365[dayIdx() % MOTTO365.length];
+  /* 正在用的内容：先用页面内置（未登录 / 断网兜底），登录后由云端
+     DAILY_LESSONS / DAILY_QUOTES 替换（见本模块末尾「每日内容上云」），
+     按日期轮换的算法不变。 */
+  var ACTIVE_LESSONS = LESSONS, ACTIVE_MOTTO = MOTTO365;
+  function renderLesson() {
+    if (!ACTIVE_LESSONS.length) return;
+    var li2 = ACTIVE_LESSONS[dayIdx() % ACTIVE_LESSONS.length];
+    if ($('lesson-cat')) $('lesson-cat').textContent = '今日 · ' + li2.c;
+    if ($('lesson-title')) $('lesson-title').textContent = li2.t;
+    if ($('lesson-body')) $('lesson-body').textContent = li2.b;
+    if ($('lesson-tip')) $('lesson-tip').textContent = li2.tip;
+  }
+  function renderMotto() {
+    var mottoEl = $('ds-motto');
+    if (mottoEl && ACTIVE_MOTTO.length) mottoEl.textContent = ACTIVE_MOTTO[dayIdx() % ACTIVE_MOTTO.length];
+  }
+  renderLesson();
+  renderMotto();
   var lessonBtn = $('lesson-done');
   if (lessonBtn) lessonBtn.addEventListener('click', function () {
     earnFlag('lesson', myName());
@@ -13980,13 +14023,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     { t: 'Good night, sleep well.', p: '古德 奈特，斯利普 威尔', m: '晚安，睡个好觉。睡前互道一句。' },
     { t: 'Thank you for everything.', p: '三克 尤 佛 艾瑞辛', m: '谢谢你所做的一切。心意最重的一句谢谢。' }
   ];
-  var di = dayIdx() % 7, y = YUE[di], en = EN[di];
-  if ($('ds-yue-text')) $('ds-yue-text').textContent = y.t;
-  if ($('ds-yue-ping')) $('ds-yue-ping').textContent = y.p;
-  if ($('ds-yue-mean')) $('ds-yue-mean').textContent = y.m;
-  if ($('ds-en-text')) $('ds-en-text').textContent = en.t;
-  if ($('ds-en-ping')) $('ds-en-ping').textContent = en.p;
-  if ($('ds-en-mean')) $('ds-en-mean').textContent = en.m;
+  var ACTIVE_YUE = YUE, ACTIVE_EN = EN;
+  var curYue = null, curEn = null;
+  function renderSentence() {
+    var di = dayIdx();
+    curYue = ACTIVE_YUE.length ? ACTIVE_YUE[di % ACTIVE_YUE.length] : null;
+    curEn = ACTIVE_EN.length ? ACTIVE_EN[di % ACTIVE_EN.length] : null;
+    if (curYue) {
+      if ($('ds-yue-text')) $('ds-yue-text').textContent = curYue.t;
+      if ($('ds-yue-ping')) $('ds-yue-ping').textContent = curYue.p;
+      if ($('ds-yue-mean')) $('ds-yue-mean').textContent = curYue.m;
+    }
+    if (curEn) {
+      if ($('ds-en-text')) $('ds-en-text').textContent = curEn.t;
+      if ($('ds-en-ping')) $('ds-en-ping').textContent = curEn.p;
+      if ($('ds-en-mean')) $('ds-en-mean').textContent = curEn.m;
+    }
+  }
+  renderSentence();
   function speak(text, lang, msgId) {
     var msg = $(msgId);
     try {
@@ -13998,8 +14052,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       if (msg) msg.textContent = '正在朗读，跟着念一遍试试。';
     } catch (e) { if (msg) msg.textContent = '朗读没成功，跟着读音提示念也一样。'; }
   }
-  var yl = $('ds-yue-listen'); if (yl) yl.addEventListener('click', function () { speak(y.t, 'yue-Hant-HK', 'ds-yue-msg'); });
-  var el2 = $('ds-en-listen'); if (el2) el2.addEventListener('click', function () { speak(en.t, 'en-US', 'ds-en-msg'); });
+  var yl = $('ds-yue-listen'); if (yl) yl.addEventListener('click', function () { if (curYue) speak(curYue.t, 'yue-Hant-HK', 'ds-yue-msg'); });
+  var el2 = $('ds-en-listen'); if (el2) el2.addEventListener('click', function () { if (curEn) speak(curEn.t, 'en-US', 'ds-en-msg'); });
   function bindRec(recId, playId, msgId) {
     var rec = $(recId), play = $(playId), msg = $(msgId);
     if (!rec) return;
@@ -14119,6 +14173,75 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     foldBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     foldBtn.textContent = open ? '收起更多 ▴' : '展开更多 ▾';
   });
+
+  /* ---------- 每日内容上云：DAILY_LESSONS / DAILY_QUOTES / DAILY_SONGS ----------
+     存 Supabase 表 health_archive_objects（与健康档案同一张表、同样的
+     select / upsert 读写方式，RLS 只允许登录的两人读写）。登录后优先读
+     云端：云端有内容就替换正在用的数组并重渲染，云端内容改了以后页面
+     刷新即显示新内容，不用重新部署；云端还没有的键，把页面内置内容
+     一次性 upsert 补齐（每个键每次打开最多补一次，补完以云端为准）。
+     未登录 / 读取失败时不做任何替换，继续用页面内置内容兜底显示，
+     按日期轮换的算法（dayIdx 取模）完全不变。
+     DAILY_QUOTES 的数据形状：{ motto: [365 句], yue: [粤语], en: [英语] }，
+     也兼容直接存 motto 数组。DAILY_SONGS 是推荐池 [{title, artist, msg?, url?}]，
+     只影响「今日点歌」没人点歌时的今日推荐，双人歌单本身不变。 */
+  var DAILY_KEYS = ['DAILY_LESSONS', 'DAILY_QUOTES', 'DAILY_SONGS'];
+  var dailyState = 'idle'; /* idle | loading | ready */
+  var dailyLastOk = 0;
+  var dailySeedTried = {};
+  function validLessons(v) { return !!(v && v.length && v[0] && typeof v[0].t === 'string' && typeof v[0].b === 'string'); }
+  function validSongs(v) { return !!(v && v.length && v[0] && typeof v[0].title === 'string'); }
+  function applyDailyQuotes(v) {
+    var motto = null, yue = null, en = null, changed = false;
+    if (v && v.length && typeof v[0] === 'string') motto = v;
+    else if (v) { motto = v.motto; yue = v.yue; en = v.en; }
+    if (motto && motto.length && typeof motto[0] === 'string') { ACTIVE_MOTTO = motto; changed = true; }
+    if (yue && yue.length && yue[0] && typeof yue[0].t === 'string') { ACTIVE_YUE = yue; changed = true; }
+    if (en && en.length && en[0] && typeof en[0].t === 'string') { ACTIVE_EN = en; changed = true; }
+    if (changed) { renderMotto(); renderSentence(); }
+    return changed;
+  }
+  function dailySeed(key) {
+    if (key === 'DAILY_LESSONS') return LESSONS;
+    if (key === 'DAILY_QUOTES') return { motto: MOTTO365, yue: YUE, en: EN };
+    return SONG_POOL;
+  }
+  function loadDailyCloud(force) {
+    if (dailyState === 'loading') return;
+    if (dailyState === 'ready' && !force) return;
+    if (force && dailyLastOk && (Date.now() - dailyLastOk) < 60000) return;
+    var c = window.__moziSB;
+    if (!c) return;
+    dailyState = 'loading';
+    c.auth.getSession().then(function (r) {
+      if (!r.data || !r.data.session) { dailyState = 'idle'; return; } /* 还没登录，等登录事件再拉 */
+      c.from('health_archive_objects').select('key,data').in('key', DAILY_KEYS).then(function (res) {
+        dailyState = 'ready';
+        if (res.error || !res.data) return;
+        dailyLastOk = Date.now();
+        var map = {};
+        res.data.forEach(function (row) { map[row.key] = row.data; });
+        if (validLessons(map.DAILY_LESSONS)) { ACTIVE_LESSONS = map.DAILY_LESSONS; renderLesson(); }
+        if (map.DAILY_QUOTES) applyDailyQuotes(map.DAILY_QUOTES);
+        if (validSongs(map.DAILY_SONGS)) { ACTIVE_SONGS = map.DAILY_SONGS; renderSongs(); }
+        /* 云端缺哪个键就补哪个：内置内容一次性上云，之后以云端为准 */
+        DAILY_KEYS.forEach(function (key) {
+          if ((key in map) || dailySeedTried[key]) return;
+          dailySeedTried[key] = 1;
+          try { c.from('health_archive_objects').upsert({ key: key, data: dailySeed(key) }, { onConflict: 'key' }).then(function () {}, function () {}); } catch (e) {}
+        });
+      }, function () { dailyState = 'idle'; });
+    }, function () { dailyState = 'idle'; });
+  }
+  window.addEventListener('mozi-auth-changed', function () { loadDailyCloud(true); });
+  window.addEventListener('mozi-cloud-pull', function () { loadDailyCloud(true); });
+  var dailyTries = 0;
+  var dailyIv = setInterval(function () {
+    dailyTries++;
+    if (dailyState === 'ready' || dailyTries > 40) { clearInterval(dailyIv); return; }
+    loadDailyCloud(false);
+  }, 1500);
+  loadDailyCloud(false);
 })();
 </script>
 
