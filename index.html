@@ -1945,30 +1945,76 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       #pwa-install-close { background: rgba(255, 255, 255, .10); color: #F2FBF5; border-color: var(--glass-line); }
 
       /* ===== 紧凑聊天（微信 / Telegram 式）：小头像、密气泡、合并时间、输入贴底 ===== */
-      .chat-msgs { gap: 1px; padding: 6px 2px 4px; max-height: 62vh; }
-      .chat-row { flex-direction: row; align-items: flex-start; gap: 6px; margin-top: 6px; }
-      .chat-row.grp { margin-top: 1px; }
+      .chat-msgs { gap: 1px; padding: 4px 2px 2px; max-height: 62vh; }
+      .chat-row { flex-direction: row; align-items: flex-start; gap: 5px; margin-top: 4px; }
+      .chat-row.grp { margin-top: 0; }
       .chat-row.me { justify-content: flex-end; }
       .chat-av {
-        flex: none; width: 24px; height: 24px; border-radius: 50%;
-        background: var(--rose); color: #fff; font-size: 11.5px; font-weight: 700;
+        flex: none; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--rose); color: #fff; font-size: 11px; font-weight: 700;
         display: grid; place-items: center; line-height: 1;
       }
       .chat-av.ghost { visibility: hidden; }
       .chat-bub {
-        max-width: 76%; font-size: 14px; line-height: 1.45;
-        padding: 5px 9px; border-radius: 12px; -webkit-touch-callout: none;
+        max-width: 76%; font-size: 14px; line-height: 1.4;
+        padding: 4px 8px; border-radius: 12px; -webkit-touch-callout: none;
       }
       .chat-time {
-        align-self: center; font-size: 11px; line-height: 1.4; color: var(--ink-3);
-        background: var(--surface-2); border-radius: 999px; padding: 1px 8px; margin: 4px 0 0;
+        align-self: center; font-size: 11px; line-height: 1.35; color: var(--ink-3);
+        background: var(--surface-2); border-radius: 999px; padding: 0 7px; margin: 2px 0 0;
       }
       .chat-form {
-        position: sticky; bottom: 0; margin-top: 6px; padding-top: 6px; gap: 8px;
+        position: sticky; bottom: 0; margin-top: 4px; padding-top: 4px; gap: 6px;
         border-top: 1px solid var(--line);
       }
-      .chat-form .tinput { min-height: 40px; padding: 7px 12px; }
-      .chat-form .btn { min-height: 40px; padding: 7px 18px; }
+      .chat-form .tinput { min-height: 38px; padding: 6px 12px; }
+      .chat-form .btn { min-height: 38px; padding: 6px 16px; }
+      /* 发照片 / 视频：＋钮、发送前预览条、气泡里的媒体与过期占位 */
+      .chat-add {
+        flex: none; width: 38px; height: 38px; border-radius: 50%; padding: 0;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+      }
+      .chat-add:active { background: var(--pine-tint); }
+      .chat-media-preview {
+        display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 7px 8px;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+      }
+      .chat-media-preview[hidden] { display: none; }
+      .cmp-thumb {
+        flex: none; width: 50px; height: 50px; border-radius: 8px; overflow: hidden;
+        background: #101613; display: grid; place-items: center; color: #fff; font-size: 11px;
+      }
+      .cmp-thumb img, .cmp-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .cmp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .cmp-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cmp-note { font-size: 11.5px; color: var(--ink-3); }
+      .cmp-x {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0;
+        background: rgba(127, 127, 127, .18); color: var(--ink-2); font-size: 16px; line-height: 1; cursor: pointer;
+      }
+      .chat-bub.has-media { padding: 4px; }
+      .chat-media-img {
+        display: block; width: 190px; max-width: 58vw; height: auto;
+        border-radius: 8px; cursor: zoom-in; background: var(--surface-2);
+      }
+      .chat-media-video { display: block; width: 210px; max-width: 62vw; border-radius: 8px; background: #000; }
+      .chat-cap { padding: 3px 5px 1px; white-space: pre-wrap; word-break: break-word; }
+      .chat-media-wait { padding: 12px 14px; font-size: 12.5px; color: var(--ink-3); }
+      .chat-media-gone {
+        padding: 9px 11px; font-size: 12.5px; color: var(--ink-3);
+        border: 1px dashed var(--line); border-radius: 8px;
+      }
+      #chat-lightbox {
+        position: fixed; inset: 0; z-index: 330; background: rgba(12, 18, 15, .9);
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+      }
+      #chat-lightbox[hidden] { display: none; }
+      #chat-lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+      #chat-lightbox-close {
+        position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%;
+        border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+      }
       .chat-menu {
         position: fixed; z-index: 320; background: rgba(4, 30, 21, .97);
         border: 1px solid var(--glass-line); border-radius: 10px;
@@ -1984,6 +2030,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       @media (max-width: 620px) {
         .chat-bub { max-width: 82%; }
         .chat-msgs { max-height: 66vh; }
+        .chat-media-img { width: 160px; }
+        .chat-media-video { width: 180px; }
       }
       /* 打印时回到白底深字，不打深色块 */
       @media print {
@@ -5228,7 +5276,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <div class="view" id="view-chat">
         <section class="block" aria-labelledby="h-chat" style="margin-top:8px">
           <div class="sec-head"><h2 id="h-chat">双人聊天</h2><span class="en">Just the Two of Us</span>
-            <p id="chat-sub">只有你们两个人。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。</p>
+            <p id="chat-sub">只有你们两个人。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。点输入框旁的＋还能发照片和视频，照片和视频只在云端保留 3 天。</p>
           </div>
           <div class="card" id="chat-diary-card" style="margin-bottom:16px" hidden>
             <h3 style="margin-top:0">对方最近的一篇日记</h3>
@@ -5237,11 +5285,26 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           </div>
           <div class="card">
             <div class="chat-msgs" id="chat-msgs"><p class="al-none" id="chat-empty">正在加载消息…</p></div>
+            <div class="chat-media-preview" id="chat-media-preview" hidden>
+              <span class="cmp-thumb" id="chat-media-thumb"></span>
+              <span class="cmp-info">
+                <span class="cmp-name" id="chat-media-name"></span>
+                <span class="cmp-note">发出去后只在云端保留 3 天，重要的先存到手机里</span>
+              </span>
+              <button class="btn" type="button" id="chat-media-send">发送</button>
+              <button class="cmp-x" type="button" id="chat-media-cancel" aria-label="取消，不发这个文件">×</button>
+            </div>
             <form class="chat-form" id="chat-form">
+              <button class="chat-add" type="button" id="chat-media-btn" aria-label="发照片或视频" title="发照片或视频">＋</button>
+              <input type="file" id="chat-media-input" accept="image/*,video/*" hidden />
               <input class="tinput" id="chat-input" type="text" maxlength="500" placeholder="写句话发给对方…" autocomplete="off" aria-label="消息内容" />
               <button class="btn" type="submit" id="chat-send">发送</button>
             </form>
             <p class="fineprint" id="chat-msg" style="margin-top:8px"></p>
+            <div id="chat-lightbox" hidden role="dialog" aria-modal="true" aria-label="聊天照片大图">
+              <img id="chat-lightbox-img" alt="聊天照片大图" />
+              <button type="button" id="chat-lightbox-close" aria-label="关闭大图">×</button>
+            </div>
           </div>
         </section>
       </div>
@@ -9159,6 +9222,84 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var md = (d.getMonth() + 1) + '月' + d.getDate() + '日';
           return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '年' : '') + md + ' ' + hm;
         }
+        /* ---------------- 聊天照片 / 视频 ----------------
+           文件传到私有桶 mozi-photos 的 chat/ 前缀下，消息行存路径与类型
+           （media_path / media_type 两列）；云端表还没加这两列时降级把
+           路径写进正文开头的〖媒体:类型:路径〗标记里，渲染时两种都认。
+           媒体只保留 3 天：打开聊天时自动删 chat/ 下超过 3 天的文件，
+           过期消息保留文字，媒体位置显示「已过期」占位。 */
+        var MEDIA_TTL = 3 * 24 * 3600 * 1000;
+        var MEDIA_MAX = 50 * 1024 * 1024;
+        var chatMediaURLs = {}, chatMediaReq = {}, chatMediaGone = {};
+        var pendingMedia = null, mediaCleanedAt = 0;
+        function mediaOf(msg) {
+          if (!msg) return null;
+          if (msg.media_path) return { path: String(msg.media_path), type: msg.media_type === 'video' ? 'video' : 'image' };
+          var mm = /^〖媒体:(image|video):([^〗]+)〗/.exec(msg.content || '');
+          return mm ? { path: mm[2], type: mm[1] } : null;
+        }
+        function captionOf(msg) {
+          var c = msg.content || '';
+          return /^〖媒体:/.test(c) ? c.replace(/^〖媒体:[^〗]+〗\s*/, '') : c;
+        }
+        function mediaExpired(msg) {
+          var ts = Date.parse(msg.created_at) || 0;
+          return !!ts && (Date.now() - ts > MEDIA_TTL);
+        }
+        function ensureChatMediaURLs() {
+          var client = sb(); if (!client) return;
+          var need = [];
+          chatMsgs.forEach(function (msg) {
+            var md = mediaOf(msg);
+            if (md && !mediaExpired(msg) && !chatMediaURLs[md.path] && !chatMediaReq[md.path] && !chatMediaGone[md.path]) {
+              chatMediaReq[md.path] = true; need.push(md.path);
+            }
+          });
+          if (!need.length) return;
+          client.storage.from('mozi-photos').createSignedUrls(need, 3600).then(function (r) {
+            var changed = false;
+            if (r && !r.error && r.data) {
+              r.data.forEach(function (x) { if (x && x.path && x.signedUrl) { chatMediaURLs[x.path] = x.signedUrl; changed = true; } });
+              /* 没拿到签名链接 = 文件已不在（被 3 天清理删掉）→ 显示过期占位 */
+              need.forEach(function (p) { if (!chatMediaURLs[p]) { chatMediaGone[p] = true; changed = true; } });
+            } else {
+              need.forEach(function (p) { delete chatMediaReq[p]; });
+            }
+            if (changed) renderChat();
+          }).catch(function () { need.forEach(function (p) { delete chatMediaReq[p]; }); });
+        }
+        /* 打开聊天时顺手清理：删掉 chat/ 下超过 3 天的文件本体，省空间。
+           10 分钟内只跑一次，失败静默（下次打开再试）。 */
+        function cleanupChatMedia() {
+          var client = sb(); if (!client) return;
+          var now = Date.now();
+          if (now - mediaCleanedAt < 10 * 60 * 1000) return;
+          mediaCleanedAt = now;
+          try {
+            client.storage.from('mozi-photos').list('chat', { limit: 200, sortBy: { column: 'created_at', order: 'asc' } }).then(function (r) {
+              if (r.error || !r.data) return;
+              var old = [];
+              r.data.forEach(function (o) {
+                if (!o || !o.name || o.id === null || o.id === undefined) return; /* 跳过子文件夹 */
+                var ts = Date.parse(o.created_at || '') || 0;
+                if (!ts) { var nm = /^(\d{13})-/.exec(o.name); if (nm) ts = Number(nm[1]); }
+                if (ts && now - ts > MEDIA_TTL) old.push('chat/' + o.name);
+              });
+              if (old.length) client.storage.from('mozi-photos').remove(old).then(function () {}, function () {});
+            }).catch(function () {});
+          } catch (e) {}
+        }
+        function showChatLightbox(url) {
+          var box = $('chat-lightbox'), img = $('chat-lightbox-img');
+          if (!box || !img || !url) return;
+          img.src = url; box.hidden = false;
+        }
+        function hideChatLightbox() {
+          var box = $('chat-lightbox'), img = $('chat-lightbox-img');
+          if (!box) return;
+          box.hidden = true;
+          if (img) img.removeAttribute('src');
+        }
         function renderChat() {
           var box = $('chat-msgs'); if (!box) return;
           var m = me(), myName = m && m.name;
@@ -9192,13 +9333,54 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               row.appendChild(av);
             }
             var bub = document.createElement('div'); bub.className = 'chat-bub';
-            bub.textContent = msg.content || '';
+            var md = mediaOf(msg);
+            if (md) {
+              bub.classList.add('has-media');
+              if (mediaExpired(msg) || chatMediaGone[md.path]) {
+                var gone = document.createElement('div'); gone.className = 'chat-media-gone';
+                gone.textContent = (md.type === 'video' ? '视频' : '照片') + '已过期 · 只保留 3 天';
+                bub.appendChild(gone);
+              } else if (md.type === 'video') {
+                var vurl = chatMediaURLs[md.path];
+                if (vurl) {
+                  var vid = document.createElement('video');
+                  vid.className = 'chat-media-video';
+                  vid.src = vurl; vid.controls = true; vid.preload = 'metadata'; vid.playsInline = true;
+                  vid.setAttribute('aria-label', '聊天视频');
+                  bub.appendChild(vid);
+                } else {
+                  var vw = document.createElement('div'); vw.className = 'chat-media-wait'; vw.textContent = '视频加载中…';
+                  bub.appendChild(vw);
+                }
+              } else {
+                var iurl = chatMediaURLs[md.path];
+                if (iurl) {
+                  var im = document.createElement('img');
+                  im.className = 'chat-media-img'; im.src = iurl; im.alt = '聊天照片'; im.loading = 'lazy';
+                  (function (u, p) {
+                    im.addEventListener('click', function () { showChatLightbox(u); });
+                    im.addEventListener('error', function () {
+                      if (!chatMediaGone[p]) { chatMediaGone[p] = true; renderChat(); }
+                    });
+                  })(iurl, md.path);
+                  bub.appendChild(im);
+                } else {
+                  var iw = document.createElement('div'); iw.className = 'chat-media-wait'; iw.textContent = '照片加载中…';
+                  bub.appendChild(iw);
+                }
+              }
+              var cap = captionOf(msg);
+              if (cap) { var cs = document.createElement('div'); cs.className = 'chat-cap'; cs.textContent = cap; bub.appendChild(cs); }
+            } else {
+              bub.textContent = msg.content || '';
+            }
             if (mineMsg) attachRecall(bub, msg);
             row.appendChild(bub);
             box.appendChild(row);
             prevTs = ts; prevSender = msg.sender;
           });
           box.scrollTop = box.scrollHeight;
+          ensureChatMediaURLs();
         }
         /* 撤回收进小菜单：长按或右键自己的气泡弹出，不占消息行 */
         var recallMenu = null, pressTimer = null;
@@ -9244,6 +9426,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!ok) return;
             client.from('messages').delete().eq('id', msg.id).then(function (r) {
               if (r.error) { chatError(r.error); return; }
+              var md = mediaOf(msg);
+              if (md) { try { client.storage.from('mozi-photos').remove([md.path]).then(function () {}, function () {}); } catch (e) {} }
               chatMsgs = chatMsgs.filter(function (x) { return x.id !== msg.id; });
               renderChat(); updateUnread();
               var msgEl = $('chat-msg'); if (msgEl) msgEl.textContent = '已撤回一条消息。';
@@ -9265,7 +9449,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             return;
           }
           var sub = $('chat-sub');
-          if (sub) sub.textContent = '你是' + m.name + '，正在和' + (partnerOf(m.name) || '对方') + '聊天。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。';
+          if (sub) sub.textContent = '你是' + m.name + '，正在和' + (partnerOf(m.name) || '对方') + '聊天。消息存在云端，对方一发，这边立刻就能看到；发送者就是登录的人，不用选名字。点＋可发照片和视频，只在云端保留 3 天。';
+          cleanupChatMedia();
           if (chatLoadedFor === m.name && chatCh) { renderChat(); updateUnread(); return; }
           chatLoadedFor = m.name;
           client.from('messages').select('*').order('created_at', { ascending: true }).limit(300).then(function (r) {
@@ -9305,6 +9490,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var client = sb(), m = me();
           var input = $('chat-input'), btn = $('chat-send'), msgEl = $('chat-msg');
           if (!client || !m || !m.name) { if (msgEl) msgEl.textContent = '先登录才能发消息。'; return; }
+          if (pendingMedia) { sendPendingMedia(); return; }
           var text = (input.value || '').trim();
           if (!text) return;
           btn.disabled = true;
@@ -9324,6 +9510,114 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             }, 1200);
           });
         });
+        /* ---------- 发照片 / 视频：选文件 → 预览 → 上传 → 写消息行 ---------- */
+        function fmtFileSize(n) {
+          if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+          if (n >= 1024) return Math.round(n / 1024) + ' KB';
+          return n + ' B';
+        }
+        function clearPendingMedia() {
+          if (pendingMedia && pendingMedia.url) { try { URL.revokeObjectURL(pendingMedia.url); } catch (e) {} }
+          pendingMedia = null;
+          var pv = $('chat-media-preview'); if (pv) pv.hidden = true;
+          var th = $('chat-media-thumb'); if (th) th.innerHTML = '';
+        }
+        function renderMediaPreview() {
+          var pv = $('chat-media-preview'); if (!pv || !pendingMedia) return;
+          var th = $('chat-media-thumb'), nm = $('chat-media-name');
+          th.innerHTML = '';
+          if (pendingMedia.kind === 'video') {
+            var v = document.createElement('video');
+            v.src = pendingMedia.url; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+            th.appendChild(v);
+          } else {
+            var im = document.createElement('img');
+            im.src = pendingMedia.url; im.alt = '待发送的照片';
+            th.appendChild(im);
+          }
+          if (nm) nm.textContent = (pendingMedia.kind === 'video' ? '视频 · ' : '照片 · ') + fmtFileSize(pendingMedia.file.size);
+          var sb2 = $('chat-media-send'); if (sb2) { sb2.disabled = false; sb2.textContent = '发送'; }
+          pv.hidden = false;
+        }
+        function finishMediaSend(r, path, kind) {
+          var msgEl = $('chat-msg'), input = $('chat-input');
+          var sb2 = $('chat-media-send'); if (sb2) { sb2.disabled = false; sb2.textContent = '发送'; }
+          if (r.error) { chatError(r.error); return; }
+          clearPendingMedia();
+          if (input) input.value = '';
+          if (msgEl) msgEl.textContent = '';
+          try { if (window.moziPushPartner) window.moziPushPartner(kind === 'video' ? '对方发来一段视频' : '对方发来一张照片'); } catch (e) {}
+          setTimeout(function () {
+            var has = chatMsgs.some(function (x) { var md = mediaOf(x); return md && md.path === path; });
+            if (!has) {
+              var client = sb();
+              if (client) client.from('messages').select('*').order('created_at', { ascending: true }).limit(300).then(function (r2) {
+                if (!r2.error) { chatMsgs = r2.data || []; renderChat(); if (chatActive()) markSeen(); }
+              });
+            }
+          }, 1200);
+        }
+        function insertMediaMsg(path, kind, caption, allowFallback) {
+          var client = sb(), m = me();
+          client.from('messages').insert({ sender: m.name, content: caption || '', media_path: path, media_type: kind }).then(function (r) {
+            if (r.error && allowFallback && /media_path|media_type|column|schema cache/i.test((r.error && r.error.message) || '')) {
+              /* 云端表还没加媒体列：路径写进正文标记，功能照常，之后加了列自动走列 */
+              client.from('messages').insert({ sender: m.name, content: '〖媒体:' + kind + ':' + path + '〗' + (caption ? ' ' + caption : '') }).then(function (r2) {
+                finishMediaSend(r2, path, kind);
+              });
+              return;
+            }
+            finishMediaSend(r, path, kind);
+          });
+        }
+        function sendPendingMedia() {
+          var client = sb(), m = me();
+          var msgEl = $('chat-msg'), input = $('chat-input');
+          if (!pendingMedia) return;
+          if (!client || !m || !m.name) { if (msgEl) msgEl.textContent = '先登录才能发。'; return; }
+          var pm = pendingMedia;
+          var sb2 = $('chat-media-send'); if (sb2) { sb2.disabled = true; sb2.textContent = '发送中…'; }
+          if (msgEl) msgEl.textContent = '正在上传' + (pm.kind === 'video' ? '视频' : '照片') + '…';
+          var ext = ((pm.file.name || '').split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (!ext || ext.length > 5) ext = pm.kind === 'video' ? 'mp4' : 'jpg';
+          var path = 'chat/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+          var caption = input ? (input.value || '').trim() : '';
+          client.storage.from('mozi-photos').upload(path, pm.file, { contentType: pm.file.type || (pm.kind === 'video' ? 'video/mp4' : 'image/jpeg'), upsert: false }).then(function (r) {
+            if (r.error) {
+              if (sb2) { sb2.disabled = false; sb2.textContent = '发送'; }
+              if (msgEl) msgEl.textContent = /bucket/i.test((r.error && r.error.message) || '')
+                ? '照片空间还没建好，暂时发不了照片和视频。'
+                : '上传失败：' + ((r.error && r.error.message) || '请检查网络再试');
+              return;
+            }
+            if (msgEl) msgEl.textContent = '';
+            insertMediaMsg(path, pm.kind, caption, true);
+          }).catch(function () {
+            if (sb2) { sb2.disabled = false; sb2.textContent = '发送'; }
+            if (msgEl) msgEl.textContent = '上传失败，请检查网络再试。';
+          });
+        }
+        var mediaBtn = $('chat-media-btn'), mediaInput = $('chat-media-input');
+        if (mediaBtn && mediaInput) mediaBtn.addEventListener('click', function () { mediaInput.click(); });
+        if (mediaInput) mediaInput.addEventListener('change', function () {
+          var f = mediaInput.files && mediaInput.files[0];
+          mediaInput.value = '';
+          if (!f) return;
+          var msgEl = $('chat-msg');
+          var isImg = /^image\//.test(f.type || ''), isVid = /^video\//.test(f.type || '');
+          if (!isImg && !isVid) { if (msgEl) msgEl.textContent = '只能发照片或视频，其他文件发不了。'; return; }
+          if (f.size > MEDIA_MAX) { if (msgEl) msgEl.textContent = '这个文件有 ' + fmtFileSize(f.size) + '，超过 50MB 上限，换一个小一点的。'; return; }
+          clearPendingMedia();
+          pendingMedia = { file: f, kind: isVid ? 'video' : 'image', url: URL.createObjectURL(f) };
+          if (msgEl) msgEl.textContent = '';
+          renderMediaPreview();
+        });
+        var mediaSendBtn = $('chat-media-send'), mediaCancelBtn = $('chat-media-cancel');
+        if (mediaSendBtn) mediaSendBtn.addEventListener('click', function () { sendPendingMedia(); });
+        if (mediaCancelBtn) mediaCancelBtn.addEventListener('click', function () { clearPendingMedia(); });
+        var chatLb = $('chat-lightbox');
+        if (chatLb) chatLb.addEventListener('click', hideChatLightbox);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideChatLightbox(); });
         var chatView = $('view-chat');
         if (chatView && 'MutationObserver' in window) {
           new MutationObserver(function () {
