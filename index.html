@@ -1719,6 +1719,19 @@
 .ps-crow.left .ps-mini{color:#4dffc3}
 .ps-crow.right .ps-mini{color:#ff6392}
 @media (prefers-reduced-motion:reduce){.ps-hud>.ps-beam,.ps-ring.r1,.ps-ring.r2,.ps-title::before,.ps-title::after,.ps-plus,.ps-num.roll{animation:none}.ps-plus{display:none}}
+/* 阳光积分：首页紧凑条 + 记分牌贡献行 + 发帖得分飘字 */
+.sun-strip{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow-soft);font-size:13.5px}
+.sun-strip .sun-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;color:var(--ink-2)}
+.sun-strip .sun-item b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sun-strip .sun-main{color:var(--ink);font-weight:700}
+.sun-strip .sun-main b{font-size:20px;color:#d99a16}
+.sun-strip .sun-ic{width:17px;height:17px;flex:none;align-self:center;color:#e8a91c}
+.sun-strip .sun-div{width:1px;align-self:stretch;background:var(--line);flex:none}
+@media (max-width:720px){.sun-strip{gap:6px 12px;padding:9px 12px;font-size:12.5px}.sun-strip .sun-div{display:none}}
+.ps-pts{font-size:11px;margin-top:1px;white-space:nowrap;color:#ffe9a8;text-shadow:0 0 8px rgba(255,226,89,.55);font-family:ui-monospace,Menlo,Consolas,monospace}
+.pts-float{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:999;background:rgba(4,32,22,.94);color:#ffe9a8;border:1px solid rgba(255,226,89,.65);border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:800;letter-spacing:.03em;box-shadow:0 0 18px rgba(255,200,60,.35),0 8px 24px rgba(0,0,0,.35);pointer-events:none;animation:ptsFloat 2.2s ease-out forwards;white-space:nowrap;max-width:92vw}
+@keyframes ptsFloat{0%{opacity:0;transform:translate(-50%,14px) scale(.92)}14%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pts-float{animation-duration:.01s}}
 .ds-big{font-size:26px;font-weight:800;line-height:1.4;margin:0 0 10px}
 .song-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
 .song-item .sg-title{font-size:18px;font-weight:800}
@@ -2993,6 +3006,16 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <span class="cs-date" id="home-clock-la-d">—</span>
               <span class="cp-wx cs-wx">天气：正在同步…</span>
             </div>
+          </div>
+        </section>
+        <section class="block" id="home-sun" aria-label="阳光积分与花园近况" style="margin-top:18px">
+          <div class="sun-strip">
+            <span class="sun-item sun-main"><svg class="sun-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>阳光积分 <b id="home-pts-balance">0</b> 分</span>
+            <span class="sun-div" aria-hidden="true"></span>
+            <span class="sun-item">今日已得 <b id="home-pts-today">0</b> 分</span>
+            <span class="sun-item">已开花 <b id="home-bloom-total">0</b> 朵</span>
+            <span class="sun-item">今日新开 <b id="home-bloom-today">0</b> 朵</span>
+            <span class="sun-item">花园健康值 <b id="home-hp">—</b></span>
           </div>
         </section>
         <section class="block" id="home-interact" aria-labelledby="h-hinteract" style="margin-top:28px">
@@ -7278,6 +7301,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (gimg && gimg.getAttribute('src') !== PLANT_IMGS[vis]) gimg.src = PLANT_IMGS[vis];
           if ($('plant-hp')) {
           $('plant-hp').textContent = hp;
+          if ($('home-hp')) $('home-hp').textContent = hp;
           var bar = $('plant-bar');
           bar.style.width = hp + '%';
           bar.style.background = hp >= 60 ? 'var(--pine)' : hp >= 35 ? 'var(--gold)' : 'var(--bad)';
@@ -7356,6 +7380,20 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (typeof renderGardenExtras === 'function') renderGardenExtras(G);
         }
         /* ---------- 阳光积分 · 开花计数 · 施肥兑换 ---------- */
+        /* 被夸 / 被感恩得分：直接按夸夸墙、感恩墙的现存记录算——发帖即入账、
+           删帖即扣回，墙数据经 wall_notes 同步，两台设备同一本账。
+           夸夸只算顶层（回复 [[R:…]] 不计分）：收到一条夸夸 +2、一条感恩 +3。
+           按 Kenny 定的规矩：不设每日上限，也不并入日常来源的 15 分日上限。 */
+        function kindnessByDate() {
+          var byDate = {};
+          function add(ds, pts) { if (ds) byDate[ds] = (byDate[ds] || 0) + pts; }
+          store('mozi4-praise', []).forEach(function (it) {
+            if (/^\[\[R:/.test(String(it.text || ''))) return;
+            add(it.date, 2);
+          });
+          store('mozi4-gratitude', []).forEach(function (it) { add(it.date, 3); });
+          return byDate;
+        }
         function earnTotals() {
           var act = store('mozi2-activity', {}), diary = diaryAll();
           var e4 = store('mozi4-earn', { d: {}, w: {} });
@@ -7380,6 +7418,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           Object.keys(e4.w || {}).forEach(function (wk) {
             var o = e4.w[wk] || {};
             ['李红军', '胡琨耀'].forEach(function (nm) { if (o[nm]) total += 5; });
+          });
+          /* 被夸被感恩的分在日常 15 分日上限之外另加（不限次） */
+          var kind = kindnessByDate();
+          Object.keys(kind).forEach(function (ds) {
+            byDate[ds] = (byDate[ds] || 0) + kind[ds];
+            total += kind[ds];
           });
           return { total: total, byDate: byDate };
         }
@@ -7431,7 +7475,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var et = earnTotals(), bal = et.total - store('mozi4-spent', []).reduce(function (s, x) { return s + x.cost; }, 0);
           balEl.textContent = bal;
           var todayEl = $('pts-today');
-          if (todayEl) todayEl.textContent = '今日已得 ' + (et.byDate[TODAY] || 0) + ' / 15 分';
+          if (todayEl) todayEl.textContent = '今日已得 ' + (et.byDate[TODAY] || 0) + ' 分（日常来源每日上限 15 分；被夸 +2、被感恩 +3 不限次）';
+          if ($('home-pts-balance')) $('home-pts-balance').textContent = bal;
+          if ($('home-pts-today')) $('home-pts-today').textContent = et.byDate[TODAY] || 0;
           var bt = bloomTotals();
           var btEl = $('bloom-total');
           if (btEl) btEl.textContent = bt.total;
@@ -7782,6 +7828,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         renderGarden();
         window.addEventListener('mozi-ha-ready', function () { try { renderGarden(); } catch (e) {} });
         window.addEventListener('mozi-cloud-pull', function () { try { renderGarden(); } catch (e) {} });
+        /* 夸夸 / 感恩发帖或删帖后，积分余额与首页积分条立刻重算 */
+        window.addEventListener('mozi-kindness-changed', function () { try { renderPointsBlooms(); } catch (e) {} });
 
         /* ---------- 年度小结计数（本机） ---------- */
         function renderYearBits() {
@@ -8704,6 +8752,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if ($('cl-hp-meta')) $('cl-hp-meta').textContent = '连续浇水 ' + res.streak + ' 天 · 上次浇水：' + (res.last ? (res.last.ago === 0 ? '就是今天' : res.last.ago === 1 ? '昨天（' + res.last.d + '）' : res.last.ago + ' 天前（' + res.last.d + '）') : '最近 60 天还没有云端记录');
           // 同步刷新首页花株的数字（SVG 花形仍由本机渲染函数负责，这里只改数值与文案）
           if ($('plant-hp')) $('plant-hp').textContent = hp;
+          if ($('home-hp')) $('home-hp').textContent = hp;
           if ($('plant-state')) $('plant-state').textContent = st + '（云端）';
           if ($('plant-bar')) { var pb = $('plant-bar'); pb.style.width = hp + '%'; pb.style.background = hp >= 60 ? 'var(--pine)' : hp >= 35 ? 'var(--gold)' : 'var(--bad)'; }
           if ($('plant-today-li')) $('plant-today-li').innerHTML = '<b>红军今天：</b>' + (res.personsToday['李红军'] ? '已浇水 ✓（云端有记录）' : '还没浇水——去「云端后台」记一笔就算');
@@ -14631,6 +14680,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       if (String(it.date || '').slice(0, 7) === month) st[recv].month++;
       st[recv].cat[praiseCat(it)]++;
     });
+    /* 各自靠被夸被感恩给共用阳光池贡献的分：夸夸每条 +2、感恩每条 +3，不限次 */
+    var gPts = {}; gPts[HU] = 0; gPts[LI] = 0;
+    store('mozi4-gratitude', []).forEach(function (it) { var r = other(it.from); if (gPts[r] != null) gPts[r] += 3; });
     var sum = st[HU].total + st[LI].total;
     var shareHU = sum ? Math.round(st[HU].total / sum * 100) : 0;
     var shareLI = sum ? 100 - shareHU : 0;
@@ -14639,7 +14691,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       var up = (psPrevTotals[p] != null && st[p].total > psPrevTotals[p]);
       return '<div class="ps-side ' + cls + '"><div class="ps-ava">' + esc(p.charAt(0)) + '</div>' +
         '<div class="ps-who"><div class="ps-name">' + esc(p) + (leader === p ? '<span class="ps-lead">' + CROWN_SVG + 'LEADING</span>' : '') + '</div>' +
-        '<div class="ps-month">本月收到 ' + st[p].month + ' 条</div></div>' +
+        '<div class="ps-month">本月收到 ' + st[p].month + ' 条</div>' +
+        '<div class="ps-pts">被夸被感恩 +' + (st[p].total * 2 + gPts[p]) + ' 阳光积分</div></div>' +
         '<span class="ps-numwrap"><span class="ps-num' + (up ? ' roll' : '') + '">' + st[p].total + '<small>条</small></span>' + (up ? '<span class="ps-plus">+1</span>' : '') + '</span></div>';
     }
     function catRow(p, cls) {
@@ -14712,6 +14765,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         /* 删自己的夸夸时，连带删掉挂在它下面的全部回复 */
         save('mozi4-praise', store('mozi4-praise', []).filter(function (x) { return String(x.id) !== id && replyParent(x) !== id; }));
         renderWall('praise-list', 'mozi4-praise', 'praise');
+        kindnessPing(); /* 删帖扣回对方那 +2 分 */
       });
     });
     host.querySelectorAll('[data-rdel]').forEach(function (b) {
@@ -14767,11 +14821,23 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         save(key, store(key, []).filter(function (x) { return String(x.id) !== String(id); }));
         renderWall(listId, key, kind);
-        if (kind === 'gratitude') renderGratitudeCount();
+        if (kind === 'gratitude') { renderGratitudeCount(); kindnessPing(); /* 删帖扣回对方那 +3 分 */ }
       });
     });
   }
   function renderGratitudeCount() { var c = $('gratitude-count'); if (c) c.textContent = '已攒 ' + store('mozi4-gratitude', []).length + ' 件'; }
+  /* 被夸 / 被感恩得分飘字：发帖成功后让发帖人知道对方得了多少分；
+     积分由花园账本按墙上现存记录自动算（发帖入账、删帖扣回），这里只广播重算 */
+  function floatPts(txt) {
+    try {
+      var el = document.createElement('div');
+      el.className = 'pts-float';
+      el.textContent = txt;
+      document.body.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2300);
+    } catch (e) {}
+  }
+  function kindnessPing() { try { window.dispatchEvent(new Event('mozi-kindness-changed')); } catch (e) {} }
   function bindWall(formId, textId, fromId, key, listId, kind) {
     var f = $(formId); if (!f) return;
     f.addEventListener('submit', function (ev) {
@@ -14782,7 +14848,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       list.push({ id: Date.now(), from: from, text: t, date: TODAY });
       save(key, list);
       $(textId).value = '';
-      if (kind === 'gratitude') { earnFlag('gratitude', from); renderGratitudeCount(); }
+      if (kind === 'gratitude') { earnFlag('gratitude', from); renderGratitudeCount(); floatPts(other(from) + ' +3 阳光积分'); kindnessPing(); }
       renderWall(listId, key, kind);
     });
   }
@@ -14809,10 +14875,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       var inp = $('praise-text');
       var t = inp.value.trim(); if (!t) { inp.focus(); return; }
       var list = store('mozi4-praise', []);
-      list.push({ id: Date.now(), from: wallMe(), text: '[[C:' + praiseCatSel + ']]' + t, date: TODAY });
+      var mePost = wallMe();
+      list.push({ id: Date.now(), from: mePost, text: '[[C:' + praiseCatSel + ']]' + t, date: TODAY });
       save('mozi4-praise', list);
       inp.value = '';
       renderWall('praise-list', 'mozi4-praise', 'praise');
+      floatPts(other(mePost) + ' +2 阳光积分');
+      kindnessPing();
     });
   })();
   bindWall('gratitude-form', 'gratitude-text', 'gratitude-from', 'mozi4-gratitude', 'gratitude-list', 'gratitude');
