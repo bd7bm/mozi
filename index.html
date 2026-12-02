@@ -2151,6 +2151,53 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .alert-banner { padding: 6px 10px; font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; border-radius: 10px; }
       }
   </style>
+  <style id="mozi-mobile-fit">
+      /* ===== 2026-12-01 手机端防左右滑动（Kenny：界面能左右动，要居中适配各种手机屏、不超出屏幕） =====
+         页面级横向溢出用 clip 切断（clip 不破坏顶栏 sticky；旧浏览器回退 hidden）；
+         桌面布局不变，尺寸收紧只在 ≤720px 生效，与底部标签栏断点一致。 */
+      html, body { max-width: 100vw; overflow-x: hidden; overflow-x: clip; }
+      body { min-height: 100vh; min-height: 100dvh; }
+      *, *::before, *::after { box-sizing: border-box; }
+      img, video, audio, iframe, canvas, table, pre { max-width: 100%; }
+      @media (max-width: 720px) {
+        html, body { width: 100%; overscroll-behavior-x: none; }
+        body { overflow-wrap: break-word; }
+        /* 顶栏 / 栏目条 / 主体 / 页脚：宽度严格等于屏幕，内容居中、两侧留 14px 安全边距 */
+        .topbar, .navwrap { width: 100%; max-width: 100vw; }
+        .topbar-in, .nav { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; }
+        main { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; }
+        body > footer { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; }
+        /* 底部标签栏 / 更多面板 / 全屏层：不超过屏幕宽 */
+        .tabbar, .more-sheet { left: 0; right: 0; width: 100%; max-width: 100vw; }
+        .tabbar button { min-width: 0; }
+        .sheet-backdrop, .gate, .lightbox, #diary-lightbox, #boot-splash, #bg-plant, #petal-drift { max-width: 100vw; }
+        #pwa-install-tip { max-width: calc(100vw - 24px); }
+        /* 网格 / 弹性子项允许收缩，长内容不再把页面撑宽 */
+        .grid > *, .tiles > *, .dash-grid > *, .facts > *, .plan-grid > *, .bz-palms > *, .bz-people > *, .quick-grid > *, .more-grid > *, .heat28 > *, .topo-wrap > *, .habit-grid > *, .tools-grid > *, .trend-alerts > * { min-width: 0; }
+        .dash-top > *, .rep-top > *, .chat-form > *, .push-compact > *, .city-strip > *, .topbar-in > *, .dday-head > *, .bar-row > * { min-width: 0; }
+        .brand, .whoami { min-width: 0; }
+        .whoami { flex-wrap: wrap; }
+        /* 卡片与大区块不超出容器 */
+        .hero, .garden-panel, .garden-blooms, .card, .dash-card, .chart-box, .deep-hero, .tablewrap { max-width: 100%; }
+        .hero-sprig { max-width: 40vw; }
+        /* 表格：容器内兜底滚动、单元格可换行，页面本身不横滚（多数表在小屏已堆叠） */
+        .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        td, th { overflow-wrap: break-word; }
+        /* 聊天与媒体：图片 / 视频 / 语音条不超出气泡与屏幕 */
+        .chat-msgs { overflow-x: hidden; max-width: 100%; }
+        .chat-row { max-width: 100%; }
+        .chat-bub { overflow-wrap: anywhere; }
+        .chat-bub img, .chat-bub video, .chat-bub audio { max-width: 100%; }
+        .chat-media-img, .chat-media-video { max-width: 100%; height: auto; }
+        .chat-bub audio, .dentry audio, .card audio { width: 100%; }
+        .mem-photo, .mem-preview, .rep-img, .album-photo, .plant-photo { max-width: 100%; height: auto; }
+        .topo-svgbox svg, .chart-box svg { max-width: 100%; height: auto; }
+        /* 表单与长文本：长单词 / 链接强制换行，不撑宽 */
+        input, select, textarea { max-width: 100%; }
+        a, .cloud-sql, .ha-slot dd { overflow-wrap: anywhere; }
+        .cloud-sql { max-width: 100%; }
+      }
+  </style>
   </head>
   <body class="locked">
     <div id="boot-splash" role="status" aria-label="正在加载">
