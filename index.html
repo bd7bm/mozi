@@ -1728,6 +1728,21 @@
 .sun-strip .sun-ic{width:17px;height:17px;flex:none;align-self:center;color:#e8a91c}
 .sun-strip .sun-div{width:1px;align-self:stretch;background:var(--line);flex:none}
 @media (max-width:720px){.sun-strip{gap:6px 12px;padding:9px 12px;font-size:12.5px}.sun-strip .sun-div{display:none}}
+/* 与你有关 · 统一提醒区（对方新日记 / 日记互动 / 夸夸 / 感恩 / 聊天未读汇总，点按直达） */
+.ka-wrap{background:var(--surface);border:1px solid var(--gold,#d99a16);border-radius:14px;padding:12px 16px 6px;box-shadow:var(--shadow-soft)}
+.ka-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.ka-dot{width:9px;height:9px;border-radius:50%;background:var(--bad,#d64545);flex:none;animation:kaPulse 1.6s ease-in-out infinite}
+@keyframes kaPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.45)}55%{box-shadow:0 0 0 6px rgba(214,69,69,0)}}
+.ka-row{display:flex;align-items:center;gap:10px;width:100%;appearance:none;background:none;border:none;border-top:1px dashed var(--line);padding:11px 2px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}
+.ka-row:first-of-type{border-top:none}
+.ka-label{font-weight:700;flex:none}
+.ka-count{color:var(--ink-2)}
+.ka-count b{color:var(--rose);font-size:16px;font-variant-numeric:tabular-nums}
+.ka-go{margin-left:auto;flex:none;color:var(--pine-text);font-weight:700;font-size:13.5px;white-space:nowrap}
+.ka-row:active .ka-go{text-decoration:underline}
+.mozi-hi{animation:moziHi 2.6s ease-out}
+@keyframes moziHi{0%,55%{box-shadow:0 0 0 3px var(--rose),0 0 22px rgba(217,108,143,.55)}100%{box-shadow:0 0 0 0 rgba(217,108,143,0)}}
+@media (prefers-reduced-motion:reduce){.ka-dot{animation:none}.mozi-hi{animation:none;outline:3px solid var(--rose);outline-offset:2px}}
 .ps-pts{font-size:11px;margin-top:1px;white-space:nowrap;color:#ffe9a8;text-shadow:0 0 8px rgba(255,226,89,.55);font-family:ui-monospace,Menlo,Consolas,monospace}
 .pts-float{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:999;background:rgba(4,32,22,.94);color:#ffe9a8;border:1px solid rgba(255,226,89,.65);border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:800;letter-spacing:.03em;box-shadow:0 0 18px rgba(255,200,60,.35),0 8px 24px rgba(0,0,0,.35);pointer-events:none;animation:ptsFloat 2.2s ease-out forwards;white-space:nowrap;max-width:92vw}
 @keyframes ptsFloat{0%{opacity:0;transform:translate(-50%,14px) scale(.92)}14%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
@@ -1885,6 +1900,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         color: var(--ink); cursor: pointer; text-align: left; box-shadow: var(--shadow-soft);
       }
       .quick-btn:active { border-color: var(--plum); }
+      .quick-btn { position: relative; }
+      .quick-btn .unread-badge { position: absolute; top: 6px; right: 6px; margin: 0; }
       .quick-btn .qic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--pine-tint); display: grid; place-items: center; }
       .quick-btn .qic svg { width: 19px; height: 19px; stroke: var(--pine-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       @media (max-width: 620px) {
@@ -1949,6 +1966,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         .more-grid button svg { width: 19px; height: 19px; stroke: var(--pine-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .more-grid button.active { border-color: var(--pine); color: var(--pine-text); }
+        .more-grid button { position: relative; }
+        .more-grid .unread-badge { position: absolute; top: 4px; right: 4px; margin: 0; }
       }
       @media print {
         .tabbar, .more-sheet, .sheet-backdrop, .search-toggle, .quick-grid { display: none !important; }
@@ -2989,6 +3008,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <button type="button" class="quick-btn" data-quick="tools"><span class="qic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg></span>小工具箱</button>
             <button type="button" class="quick-btn" data-quick="family"><span class="qic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
             <button type="button" class="quick-btn" data-quick="habits"><span class="qic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>习惯记录</button>
+            <button type="button" class="quick-btn" data-quick="praise"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>夸夸墙<span class="unread-badge" data-kb="praise" hidden></span></button>
+            <button type="button" class="quick-btn" data-quick="gratitude"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>感恩记录<span class="unread-badge" data-kb="gratitude" hidden></span></button>
           </div>
         </section>
         <section class="block" id="citystrip" aria-label="双城此刻" style="margin-top:18px">
@@ -3018,6 +3039,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <span class="sun-item">花园健康值 <b id="home-hp">—</b></span>
           </div>
         </section>
+        <section class="block" id="kind-alerts" aria-label="与你有关的新动态" style="margin-top:14px" hidden></section>
         <section class="block" id="home-interact" aria-labelledby="h-hinteract" style="margin-top:28px">
           <div class="sec-head"><h2 id="h-hinteract">每天互动 · 先看看对方</h2><span class="en">Everyday, Together</span>
             
@@ -9614,6 +9636,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; }
             else b.hidden = true;
           });
+          /* 同步给首页「与你有关」统一提醒区，数字与角标保持一致 */
+          window.__moziUnread = window.__moziUnread || {};
+          window.__moziUnread.chat = n;
+          try { window.dispatchEvent(new Event('mozi-unread')); } catch (e) {}
         }
         function updateUnread() {
           var m = me();
@@ -9952,6 +9978,19 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           el.classList.add('chat-flash');
           setTimeout(function () { el.classList.remove('chat-flash'); }, 1500);
         }
+        /* 首页统一提醒区点「双人聊天」：先记住第一条未读，进聊天页后定位高亮它 */
+        window.moziGotoChatUnread = function () {
+          var m = me(), targetId = null;
+          if (m && m.name) {
+            var seen = getSeen();
+            for (var i = 0; i < chatMsgs.length; i++) {
+              if (chatMsgs[i].sender !== m.name && chatMsgs[i].created_at > seen) { targetId = chatMsgs[i].id; break; }
+            }
+          }
+          var nb = document.querySelector('.nav [data-view="chat"]');
+          if (nb) nb.click();
+          if (targetId != null) setTimeout(function () { locateChatMsg(targetId); }, 500);
+        };
         /* ---------------- 语音条播放 ---------------- */
         var voiceAudio = null, voiceBtnEl = null;
         function stopVoicePlay() {
@@ -12651,7 +12690,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { key: 'mozi-chat-seen-' + LI, cloud: 'SEEN_chat_li' },
           { key: 'mozi-chat-seen-' + HU, cloud: 'SEEN_chat_hu' },
           { key: 'mozi-diary-seen-' + LI, cloud: 'SEEN_diary_li' },
-          { key: 'mozi-diary-seen-' + HU, cloud: 'SEEN_diary_hu' }
+          { key: 'mozi-diary-seen-' + HU, cloud: 'SEEN_diary_hu' },
+          { key: 'mozi-praise-seen-' + LI, cloud: 'SEEN_praise_li' },
+          { key: 'mozi-praise-seen-' + HU, cloud: 'SEEN_praise_hu' },
+          { key: 'mozi-gratitude-seen-' + LI, cloud: 'SEEN_gratitude_li' },
+          { key: 'mozi-gratitude-seen-' + HU, cloud: 'SEEN_gratitude_hu' },
+          { key: 'mozi-diarynew-seen-' + LI, cloud: 'SEEN_diarynew_li' },
+          { key: 'mozi-diarynew-seen-' + HU, cloud: 'SEEN_diarynew_hu' }
         ];
         function seenRaw(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
         function seenUpsert(cloudKey, v) {
@@ -13000,6 +13045,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; } else b.hidden = true;
           var note = $('diary-interact-note');
           if (note) { var u = unreadCount(); note.textContent = u > 0 ? '对方在你的日记下有 ' + u + ' 条新互动，点对应日记的「互动」就能看到。' : ''; }
+          /* 同步给首页「与你有关」统一提醒区，数字与角标保持一致 */
+          window.__moziUnread = window.__moziUnread || {};
+          window.__moziUnread.diaryReact = n;
+          try { window.dispatchEvent(new Event('mozi-unread')); } catch (e) {}
         }
         function markSeen() {
           var m = me(); if (!m || !m.name) return;
@@ -13011,6 +13060,65 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           try { localStorage.setItem(seenKey(), latest || new Date().toISOString()); } catch (e) {}
           updateBadge();
         }
+
+        /* ---------- 对方新日记提醒 ----------
+           已看位置存 mozi-diarynew-seen-<名字>，由同步引擎上云（SEEN_diarynew_*），
+           换设备不丢；进日记页看过即标记，没看的一直留着。 */
+        function dnSeenKey() { var m = me(); return 'mozi-diarynew-seen-' + ((m && m.name) || 'anon'); }
+        function dnGetSeen() { try { return localStorage.getItem(dnSeenKey()) || ''; } catch (e) { return ''; } }
+        function dnBaseline() {
+          /* 首次启用且云端也没有记录时，把现有日记设为已看基线，只提醒之后的新日记 */
+          if (dnGetSeen()) return;
+          var m = me(); if (!m || !m.name) return;
+          var latest = '';
+          logs.forEach(function (l) { if (l.person !== m.name && l.created_at && l.created_at > latest) latest = l.created_at; });
+          if (latest) { try { localStorage.setItem(dnSeenKey(), latest); } catch (e) {} }
+        }
+        function diaryNewCount() {
+          var m = me(); if (!m || !m.name) return 0;
+          var seen = dnGetSeen(), n = 0;
+          logs.forEach(function (l) { if (l.person !== m.name && l.created_at && l.created_at > seen) n++; });
+          return n;
+        }
+        function publishDiaryNew() {
+          window.__moziUnread = window.__moziUnread || {};
+          window.__moziUnread.diaryNew = diaryActive() ? 0 : diaryNewCount();
+          try { window.dispatchEvent(new Event('mozi-unread')); } catch (e) {}
+        }
+        function markDiaryNewSeen() {
+          var m = me(); if (!m || !m.name) return;
+          var latest = dnGetSeen();
+          logs.forEach(function (l) { if (l.person !== m.name && l.created_at && l.created_at > latest) latest = l.created_at; });
+          if (latest) { try { localStorage.setItem(dnSeenKey(), latest); } catch (e) {} }
+          publishDiaryNew();
+        }
+        /* 首页统一提醒区点日记类提醒：跳日记页并定位高亮对应那篇
+           mode='new' 最新一篇对方新日记；mode='react' 最近有新互动的我的日记 */
+        window.moziGotoDiary = function (mode) {
+          var m = me(); if (!m || !m.name) return;
+          var targetId = null;
+          if (mode === 'new') {
+            var seen = dnGetSeen(), best = null;
+            logs.forEach(function (l) { if (l.person !== m.name && l.created_at && l.created_at > seen && (!best || l.created_at > best.created_at)) best = l; });
+            targetId = best ? best.id : null;
+          } else {
+            var seen2 = getSeen(), bestTs = '';
+            logs.forEach(function (l) {
+              if (l.person !== m.name) return;
+              (reactions[l.id] || []).forEach(function (x) { if (x.reactor !== m.name && x.created_at > seen2 && x.created_at > bestTs) { bestTs = x.created_at; targetId = l.id; } });
+              (comments[l.id] || []).forEach(function (x) { if (x.author !== m.name && x.created_at > seen2 && x.created_at > bestTs) { bestTs = x.created_at; targetId = l.id; } });
+            });
+          }
+          var nb = document.querySelector('.nav [data-view="diary"]');
+          if (nb) nb.click();
+          if (targetId != null) setTimeout(function () {
+            var el = document.querySelector('#diary-list [data-log="' + targetId + '"]');
+            if (!el) return;
+            el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            el.classList.remove('mozi-hi'); void el.offsetWidth; el.classList.add('mozi-hi');
+            setTimeout(function () { el.classList.remove('mozi-hi'); }, 2700);
+          }, 550);
+        };
 
         /* ---------- 拉取云端 ---------- */
         var interRetryT = null;
@@ -13041,7 +13149,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             var onRemote = function () {
               Promise.all([loadInteractions(), ensurePhotoURLs()]).then(function () {
                 renderAll();
-                if (diaryActive()) markSeen(); else updateBadge();
+                if (diaryActive()) { markSeen(); markDiaryNewSeen(); } else { updateBadge(); publishDiaryNew(); }
               });
             };
             diaryCh.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'diary_comments' }, onRemote);
@@ -13071,7 +13179,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
 
         /* ---------- 渲染 ---------- */
-        function renderAll() { renderStatus(); renderList(); renderHome(); renderHomeRecent(); renderChatCard(); renderStats(); updateBadge(); }
+        function renderAll() { renderStatus(); renderList(); renderHome(); renderHomeRecent(); renderChatCard(); renderStats(); updateBadge(); dnBaseline(); publishDiaryNew(); }
         function renderStatus() {
           var m = me(), st = $('diary-streak'), pt = $('diary-partner-today'), rb = $('diary-remind');
           if (!m || !m.name) { if (st) st.textContent = '登录后这里会显示连续写日记的天数。'; if (rb) rb.hidden = true; return; }
@@ -13728,11 +13836,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         var dView = $('view-diary');
         if (dView && 'MutationObserver' in window) {
           new MutationObserver(function () {
-            if (diaryActive()) { loadDiary(); setTimeout(markSeen, 800); }
+            if (diaryActive()) { loadDiary(); setTimeout(markSeen, 800); setTimeout(markDiaryNewSeen, 800); }
           }).observe(dView, { attributes: true, attributeFilter: ['class'] });
         }
         /* 云端已读位置合并回本地后，红点按云端为准重算 */
-        window.addEventListener('mozi-cloud-pull', function () { updateBadge(); });
+        window.addEventListener('mozi-cloud-pull', function () { updateBadge(); publishDiaryNew(); });
         window.addEventListener('mozi-auth-changed', function () {
           loadedFor = null; logs = [];
           if (diaryCh && client()) { try { client().removeChannel(diaryCh); } catch (e) {} diaryCh = null; }
@@ -14744,14 +14852,14 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       var age = praiseAgeDays(it);
       if (age > 3) {
         /* 超过 3 天：只记数量与类别，文字和回复都收起来 */
-        return '<div class="wall-note p-note expired"><p>' + age + ' 天前的夸奖 · ' + esc(cat) + '</p>' +
+        return '<div class="wall-note p-note expired" data-wid="' + it.id + '"><p>' + age + ' 天前的夸奖 · ' + esc(cat) + '</p>' +
           '<div class="wn-meta"><span>' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
           '<span class="wn-tools"><button type="button" class="wn-del" data-del="' + it.id + '">删除</button></span></div></div>';
       }
       var reps = (replies[String(it.id)] || []).map(function (r) {
         return '<div class="wn-rep"><span class="wn-rep-who">' + esc(r.from) + '</span><span class="wn-rep-body">' + esc(replyBody(r)) + '</span><span class="wn-rep-when">' + esc(r.date) + '</span>' + (r.from === mine ? '<button type="button" class="wn-del" data-rdel="' + r.id + '">删</button>' : '') + '</div>';
       }).join('');
-      return '<div class="wall-note p-note"><p>' + esc(praiseBody(it)) + '</p>' +
+      return '<div class="wall-note p-note" data-wid="' + it.id + '"><p>' + esc(praiseBody(it)) + '</p>' +
         '<div class="wn-meta"><span><span class="wn-cat">' + esc(cat) + '</span> ' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
         '<span class="wn-tools"><button type="button" class="wn-reply-btn" data-reply="' + it.id + '">回复</button>' +
         '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button></span></div>' +
@@ -14805,7 +14913,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     var mine = wallMe();
     host.innerHTML = list.slice().reverse().map(function (it) {
       var canDel = kind === 'gratitude' ? it.from === mine : true;
-      return '<div class="wall-note' + (kind === 'gratitude' ? ' g-note' : '') + '"><p>' + esc(it.text) + '</p><div class="wn-meta"><span>' + esc(it.from) + (kind === 'gratitude' ? ' 感谢 ' : ' 夸 ') + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' + (canDel ? '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button>' : '') + '</div></div>';
+      return '<div class="wall-note' + (kind === 'gratitude' ? ' g-note' : '') + '" data-wid="' + it.id + '"><p>' + esc(it.text) + '</p><div class="wn-meta"><span>' + esc(it.from) + (kind === 'gratitude' ? ' 感谢 ' : ' 夸 ') + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' + (canDel ? '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button>' : '') + '</div></div>';
     }).join('');
     host.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -14888,8 +14996,139 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   renderWall('praise-list', 'mozi4-praise', 'praise');
   renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude');
   renderGratitudeCount();
-  window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); });
-  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderSongs(); renderRecipes(); renderWeekly(); } catch (e) {} });
+
+  /* ---------- 与你有关 · 统一提醒（夸夸 / 感恩已读跟踪 + 汇总区） ----------
+     触发：对方夸我、对方回复我的夸夸、对方感恩我——都算「被对方@」。
+     已看位置按人存 mozi-praise-seen-<名字> / mozi-gratitude-seen-<名字>，
+     由同步引擎上云（SEEN_praise_* / SEEN_gratitude_*），换设备不丢；
+     打开对应墙看过即标记已读、提醒消失，没看的一直留着；自己发的不提醒自己。 */
+  function kindSeenKey(kind) { return 'mozi-' + kind + '-seen-' + wallMe(); }
+  function kindSeen(kind) { try { return localStorage.getItem(kindSeenKey(kind)) || ''; } catch (e) { return ''; } }
+  function kindSetSeen(kind, v) { try { localStorage.setItem(kindSeenKey(kind), v); } catch (e) {} }
+  function praiseTargets() {
+    var meN = wallMe(), byId = {}, out = [];
+    var list = store('mozi4-praise', []);
+    list.forEach(function (it) { byId[String(it.id)] = it; });
+    list.forEach(function (it) {
+      var p = replyParent(it);
+      if (!p) { if (it.from !== meN) out.push(it); }
+      else if (it.from !== meN) { var par = byId[p]; if (par && par.from === meN) out.push(it); }
+    });
+    return out;
+  }
+  function gratitudeTargets() {
+    var meN = wallMe();
+    return store('mozi4-gratitude', []).filter(function (it) { return it.from !== meN; });
+  }
+  function kindTargets(kind) { return kind === 'praise' ? praiseTargets() : gratitudeTargets(); }
+  function kindUnread(kind) {
+    var items = kindTargets(kind);
+    var seen = kindSeen(kind);
+    if (!seen) {
+      /* 首次启用且云端也没有记录时，把现有内容设为已看基线，只提醒之后的新内容 */
+      var mx = 0;
+      items.forEach(function (it) { var n = +it.id || 0; if (n > mx) mx = n; });
+      if (mx) { kindSetSeen(kind, String(mx)); seen = String(mx); }
+    }
+    var sn = +seen || 0, n = 0;
+    items.forEach(function (it) { if ((+it.id || 0) > sn) n++; });
+    return n;
+  }
+  function kindMarkSeen(kind) {
+    var mx = +kindSeen(kind) || 0;
+    kindTargets(kind).forEach(function (it) { var n = +it.id || 0; if (n > mx) mx = n; });
+    if (mx) kindSetSeen(kind, String(mx));
+  }
+  function wallVisible(secId) {
+    var sec = $(secId); if (!sec) return false;
+    var hv = $('view-home'); if (hv && !hv.classList.contains('active')) return false;
+    var r = sec.getBoundingClientRect();
+    return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+  }
+  function setKindBadge(kind, n) {
+    document.querySelectorAll('[data-kb="' + kind + '"]').forEach(function (b) {
+      if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; }
+      else b.hidden = true;
+    });
+  }
+  function gotoWall(secId, kind) {
+    var hv = $('view-home');
+    if (hv && !hv.classList.contains('active')) {
+      var nb = document.querySelector('.nav [data-view="home"]');
+      if (nb) nb.click();
+    }
+    setTimeout(function () {
+      var sec = $(secId); if (!sec) return;
+      sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      /* 高亮最新一条未读（回复则高亮它挂着的那条夸夸） */
+      var seen = +kindSeen(kind) || 0, best = null;
+      kindTargets(kind).forEach(function (it) { if ((+it.id || 0) > seen && (!best || (+it.id) > (+best.id))) best = it; });
+      if (!best) return;
+      var target = best;
+      if (kind === 'praise') {
+        var p = replyParent(best);
+        if (p) { var par = null; store('mozi4-praise', []).forEach(function (x) { if (String(x.id) === p) par = x; }); if (par) target = par; }
+        if (praiseFilter && praiseCat(target) !== praiseFilter) { praiseFilter = null; renderWall('praise-list', 'mozi4-praise', 'praise'); }
+      }
+      setTimeout(function () {
+        var note = sec.querySelector('[data-wid="' + target.id + '"]');
+        if (!note) return;
+        note.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        note.classList.remove('mozi-hi'); void note.offsetWidth; note.classList.add('mozi-hi');
+        setTimeout(function () { note.classList.remove('mozi-hi'); }, 2700);
+      }, 350);
+    }, 90);
+  }
+  var ALERT_DEFS = [
+    { k: 'chat', label: '双人聊天', unit: '条新消息', go: function () { if (window.moziGotoChatUnread) window.moziGotoChatUnread(); else { var t = document.querySelector('.nav [data-view="chat"]'); if (t) t.click(); } } },
+    { k: 'diaryNew', label: '对方的日记', unit: '篇新日记', go: function () { if (window.moziGotoDiary) window.moziGotoDiary('new'); else { var t = document.querySelector('.nav [data-view="diary"]'); if (t) t.click(); } } },
+    { k: 'diaryReact', label: '我的日记', unit: '条新互动', go: function () { if (window.moziGotoDiary) window.moziGotoDiary('react'); else { var t = document.querySelector('.nav [data-view="diary"]'); if (t) t.click(); } } },
+    { k: 'praise', label: '夸夸墙', unit: '条新夸夸', go: function () { gotoWall('praise-wall', 'praise'); } },
+    { k: 'gratitude', label: '感恩记录', unit: '条新感恩', go: function () { gotoWall('gratitude-wall', 'gratitude'); } }
+  ];
+  function renderKindAlerts() {
+    var host = $('kind-alerts'); if (!host) return;
+    var U = window.__moziUnread || {};
+    var rows = ALERT_DEFS.filter(function (d) { return (U[d.k] || 0) > 0; });
+    if (!rows.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    host.innerHTML = '<div class="ka-wrap"><div class="ka-head"><span class="ka-dot" aria-hidden="true"></span>与你有关 · 新动态</div>' + rows.map(function (d) {
+      var n = U[d.k];
+      return '<button type="button" class="ka-row" data-ka="' + d.k + '"><span class="ka-label">' + d.label + '</span><span class="ka-count"><b>' + (n > 99 ? '99+' : n) + '</b> ' + d.unit + '</span><span class="ka-go">去看看 ›</span></button>';
+    }).join('') + '</div>';
+    host.querySelectorAll('[data-ka]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-ka');
+        ALERT_DEFS.forEach(function (d) { if (d.k === k) d.go(); });
+      });
+    });
+  }
+  function refreshKind() {
+    /* 正在看着对应墙时，新内容直接算已看，不再弹提醒（与聊天/日记同规则） */
+    if (wallVisible('praise-wall')) kindMarkSeen('praise');
+    if (wallVisible('gratitude-wall')) kindMarkSeen('gratitude');
+    window.__moziUnread = window.__moziUnread || {};
+    window.__moziUnread.praise = kindUnread('praise');
+    window.__moziUnread.gratitude = kindUnread('gratitude');
+    setKindBadge('praise', window.__moziUnread.praise);
+    setKindBadge('gratitude', window.__moziUnread.gratitude);
+    renderKindAlerts();
+  }
+  window.addEventListener('mozi-unread', function () { renderKindAlerts(); });
+  window.addEventListener('mozi-kindness-changed', function () { refreshKind(); });
+  /* 墙滚进视野 = 看过了：自动标记已读，提醒随之消失 */
+  if ('IntersectionObserver' in window) {
+    [['praise-wall', 'praise'], ['gratitude-wall', 'gratitude']].forEach(function (pr) {
+      var sec = $(pr[0]); if (!sec) return;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { kindMarkSeen(pr[1]); refreshKind(); } });
+      }, { threshold: 0.02 }).observe(sec);
+    });
+  }
+  refreshKind();
+
+  window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); refreshKind(); });
+  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderSongs(); renderRecipes(); renderWeekly(); refreshKind(); } catch (e) {} });
 
   /* ---------- 每日点歌 + 双人歌单 ---------- */
   function kugouLink(it) {
@@ -16179,6 +16418,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <div class="more-sheet" id="more-sheet" hidden role="dialog" aria-label="全部功能">
       <div class="more-sheet-head"><b>全部功能</b><button type="button" id="more-sheet-close">关闭</button></div>
       <div class="more-grid">
+        <button type="button" data-tab="praise"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>夸夸墙<span class="unread-badge" data-kb="praise" hidden></span></button>
+        <button type="button" data-tab="gratitude"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>感恩记录<span class="unread-badge" data-kb="gratitude" hidden></span></button>
         <button type="button" data-tab="habits"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>习惯记录</button>
         <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>健康档案</button>
         <button type="button" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg>小工具箱</button>
@@ -16217,8 +16458,17 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 60);
         }
+        function gotoSection(id) {
+          gotoView('home');
+          setTimeout(function () {
+            var el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        }
         function handle(name) {
           if (name === 'music') gotoMusic();
+          else if (name === 'praise') gotoSection('praise-wall');
+          else if (name === 'gratitude') gotoSection('gratitude-wall');
           else gotoView(name);
         }
         document.querySelectorAll('[data-quick]').forEach(function (b) {
