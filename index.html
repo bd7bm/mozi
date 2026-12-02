@@ -2763,34 +2763,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="gen-row"><button class="btn ghost" type="button" data-goto="diary">去日记页看全部</button></div>
           </div>
         </section>
-        <section class="block" id="plant" aria-labelledby="h-plant">
-          <div class="sec-head"><h2 id="h-plant">三角梅养成 · 浇水施肥它就长</h2><span class="en">Bougainvillea Care</span>
-            <p>它就长在这一页上：从左下角的土里长出、没有盆，藤沿页面四边爬，整页背景就是它。自带 15 朵花，之后记日志、写日记给它浇水攒分，养得越久爬得越满。</p>
-          </div>
-          <div class="card plant-stage" id="plant-stage">
-            <span class="plant-glow" aria-hidden="true"></span>
-            <span class="plant-drops" id="plant-drops" aria-hidden="true"></span>
-            <div>
-                <div class="plant-health"><span>健康值</span><b id="plant-hp">—</b><span class="plant-state" id="plant-state">正在按记录回放…</span></div>
-                <div class="bar-track" style="height:12px"><div class="bar-fill" id="plant-bar" style="width:0%"></div></div>
-                <ul class="plain plant-facts">
-                  <li id="plant-today-li">红军今天：—</li>
-                  <li id="plant-today-hu">琨耀今天：—</li>
-                  <li id="plant-streak">连续浇水：—</li>
-                  <li id="plant-last">上次浇水：—</li>
-                </ul>
-                <div id="plant-together" style="margin-top:12px"></div>
-                <div class="bloom-stats"><span>已共同开花 <span class="bloom-big" id="home-bloom-total">0</span> 朵</span><span>今日新开 <b id="home-bloom-today">0</b> 朵</span><span>本周新开 <b id="home-bloom-week">0</b> 朵</span></div>
-                <div class="gen-row"><button class="btn" type="button" id="plant-garden-link">进三角梅花园 · 施肥 / 积分 / 装饰 / 相册</button></div>
-                <div class="gen-row">
-                  <button class="btn" type="button" data-goto="together">去记日记 · 浇水攒分</button>
-                  <button class="btn ghost" type="button" id="plant-water-btn">看浇水动画</button>
-                </div>
-                <p class="fineprint">健康值：每天 −5；记日志/打卡 +15；写日记再 +8；连浇满 3 天起每天 +3。施肥去花园页兑换，须两人当天都打卡。</p>
-                <p class="fineprint" id="plant-revive" style="margin-top:6px"></p>
-            </div>
-          </div>
-        </section>
         <section class="block" id="praise-wall" aria-labelledby="h-praise" style="margin-top:36px">
   <div class="sec-head"><h2 id="h-praise">夸夸墙 · 好话不嫌多</h2><span class="en">Praise Wall</span>
     <p>随手一句夸奖贴上墙，对方一打开网站就先看到好话。夸得具体最好：夸 TA 做的一件小事，比一百句「你真棒」都暖。</p>
@@ -6177,7 +6149,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { t: '双人聊天 · 给对方发消息', w: '双人聊天', view: 'chat', k: '聊天 发消息 留言 说话 未读 对方 私聊' },
           { t: '日记互动 · 写正文 带照片 同一天放一起', w: '日记互动', view: 'diary', k: '日记 互动 点赞 笑脸 点评 评论 私密 连续 打卡 照片 写日记 riji' },
           { t: '当前状态（推测）· 手表判断', w: '首页', view: 'home', anchor: 'watch-data', k: '当前状态 推测 睡觉 跑单 运动 刚起床 夜里醒着 手表 判断 依据' },
-          { t: '三角梅养成 · 浇水施肥', w: '首页', view: 'home', anchor: 'plant', k: '三角梅 养成 浇水 施肥 健康值 枯萎 复活 花株 打卡' },
+          { t: '三角梅养成 · 浇水施肥', w: '三角梅花园', view: 'garden', k: '三角梅 养成 浇水 施肥 健康值 枯萎 复活 花株 打卡' },
           { t: '置顶关注指标 · 复查倒计时', w: '首页', view: 'home', anchor: 'pinned', k: '置顶 指标 倒计时 复查 迷你趋势 尿酸 抗体' },
           { t: '亚健康风险清单 · 透明版', w: '首页', view: 'home', anchor: 'risk-list', k: '风险 清单 亚健康 因素 证据 怎么降' },
           { t: '习惯关联与双人互提醒', w: '首页', view: 'home', anchor: 'corr-mutual', k: '关联 习惯 互提醒 互相盯着 体重 脂肪肝' },
@@ -7088,7 +7060,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           return s;
         }
         function renderPlant() {
-          if (!$('plant-hp')) return;
+          /* 首页养成卡已下线：本函数仍负责花园成长图、整页藤蔓与开花统计；首页卡元素不存在时跳过其写入（见下方 if ($('plant-hp')) 段） */
           var act = store('mozi2-activity', {});
           var diary = diaryAll();
           var boost = store('mozi4-boost', {});
@@ -7124,6 +7096,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           window.__plantVis = vis;
           var gimg = $('garden-plant-img');
           if (gimg && gimg.getAttribute('src') !== PLANT_IMGS[vis]) gimg.src = PLANT_IMGS[vis];
+          if ($('plant-hp')) {
           $('plant-hp').textContent = hp;
           var bar = $('plant-bar');
           bar.style.width = hp + '%';
@@ -7160,6 +7133,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 b.addEventListener('click', function () { var t = document.querySelector('[data-view="' + b.getAttribute('data-goto') + '"]'); if (t) t.click(); });
               });
             }
+          }
           }
           /* 成长进度 */
           var gName = $('plant-stage-name'), gMeta = $('plant-growth-meta'), gFill = $('plant-growth-fill'), gCol = $('plant-colors');
