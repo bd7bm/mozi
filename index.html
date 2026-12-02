@@ -1617,6 +1617,108 @@
 .wn-rep-form[hidden]{display:none}
 .wn-rep-form .tinput{flex:1;min-width:0;min-height:36px;padding:6px 10px;font-size:14px;border-radius:8px}
 .wn-rep-form .btn{flex:none;min-height:36px;padding:5px 14px;font-size:13.5px;white-space:nowrap}
+/* 夸夸分类 + 比赛记分牌 + 3 天文字规则 */
+.praise-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcat{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer;min-height:30px}
+.pcat.on{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.wn-cat{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:11px;line-height:1.7;color:var(--ink-2);background:var(--surface);white-space:nowrap}
+.p-note.expired{opacity:.78}
+.p-note.expired>p{color:var(--ink-3);font-size:13.5px;font-style:italic}
+/* 双人对决 HUD 记分牌 */
+.praise-score{margin-bottom:12px}
+.ps-hud{position:relative;overflow:hidden;border:1px solid rgba(95,255,205,.45);border-radius:12px;padding:12px 12px 10px;color:#eafff5;background:linear-gradient(155deg,#04150f 0%,#07382a 55%,#0a4a38 100%);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 22px rgba(64,255,190,.14) inset,0 6px 18px rgba(0,0,0,.25)}
+.ps-hud::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(120,255,210,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,210,.06) 1px,transparent 1px);background-size:22px 22px}
+.ps-hud::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+.ps-hud>*{position:relative;z-index:1}
+.ps-top{display:flex;align-items:flex-start;gap:8px}
+.ps-side{flex:1;min-width:0;display:flex;gap:8px;align-items:center}
+.ps-side.right{flex-direction:row-reverse;text-align:right}
+.ps-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:#03130d}
+.ps-side.left .ps-ava{background:#4fd8ff;box-shadow:0 0 12px rgba(79,216,255,.75)}
+.ps-side.right .ps-ava{background:#4dffc3;box-shadow:0 0 12px rgba(77,255,195,.75)}
+.ps-who{min-width:0}
+.ps-name{font-size:14.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.ps-lead{display:inline-block;margin-left:5px;padding:0 6px;border-radius:4px;font-size:9.5px;font-weight:900;letter-spacing:.12em;vertical-align:2px;color:#04150f;background:#ffe259;box-shadow:0 0 10px rgba(255,226,89,.85)}
+.ps-month{font-size:11px;color:rgba(210,255,235,.75);margin-top:1px;white-space:nowrap}
+.ps-num{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:30px;font-weight:800;line-height:1;letter-spacing:.03em}
+.ps-side.left .ps-num{color:#8fe8ff;text-shadow:0 0 14px rgba(79,216,255,.9)}
+.ps-side.right .ps-num{color:#9dffdd;text-shadow:0 0 14px rgba(77,255,195,.9)}
+.ps-num.bump{animation:psBump .55s ease}
+@keyframes psBump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+.ps-num small{font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.8;margin-left:2px}
+.ps-tie{text-align:center;font-size:11.5px;letter-spacing:.34em;color:#ffe9a8;text-shadow:0 0 10px rgba(255,226,89,.7);margin-top:2px}
+.ps-bars{display:flex;align-items:center;gap:8px;margin-top:10px}
+.ps-bar{flex:1;height:16px;border-radius:3px;background:rgba(255,255,255,.07);border:1px solid rgba(140,255,215,.3);overflow:hidden;position:relative}
+.ps-fill{height:100%;width:0;transition:width .8s cubic-bezier(.22,.9,.3,1);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.34) 0 6px,transparent 6px 12px);background-size:200% 100%;animation:psScan 1.6s linear infinite}
+.ps-bar.left .ps-fill{float:left;background-color:#19b6e8;box-shadow:0 0 14px rgba(79,216,255,.55)}
+.ps-bar.right .ps-fill{float:right;background-color:#17d894;box-shadow:0 0 14px rgba(77,255,195,.55)}
+.ps-bar.win .ps-fill{animation:psScan 1.1s linear infinite,psPulse 1.8s ease-in-out infinite}
+@keyframes psScan{from{background-position:0 0}to{background-position:-34px 0}}
+@keyframes psPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+.ps-vs{flex:none;width:34px;height:34px;transform:rotate(45deg);border:1px solid rgba(255,226,89,.8);background:rgba(4,21,15,.85);box-shadow:0 0 12px rgba(255,226,89,.45);display:flex;align-items:center;justify-content:center}
+.ps-vs span{transform:rotate(-45deg);font-size:11px;font-weight:900;letter-spacing:.06em;color:#ffe259}
+.ps-cats{display:grid;gap:5px;margin-top:10px}
+.ps-crow{display:flex;align-items:center;gap:5px}
+.ps-crow .ps-cwho{flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#03130d}
+.ps-crow.left .ps-cwho{background:#4fd8ff}
+.ps-crow.right .ps-cwho{background:#4dffc3}
+.ps-chip{appearance:none;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:6px;border:1px solid rgba(140,255,215,.35);background:rgba(10,60,45,.55);color:#d9fff0;font:inherit;font-size:10.5px;cursor:pointer;min-height:28px}
+.ps-chip svg{width:13px;height:13px;flex:none}
+.ps-chip .ps-cname{white-space:nowrap;overflow:hidden}
+.ps-chip .ps-cnum{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:12px;color:#aef7ff;text-shadow:0 0 8px rgba(120,230,255,.9)}
+.ps-crow.right .ps-chip .ps-cnum{color:#b6ffdf;text-shadow:0 0 8px rgba(77,255,195,.9)}
+.ps-chip.on{border-color:#ffe259;color:#fff;background:rgba(90,70,5,.5);box-shadow:0 0 10px rgba(255,226,89,.5)}
+.ps-filter-note{margin-top:7px;text-align:center;font-size:11px;color:rgba(220,255,240,.8)}
+.ps-filter-note button{appearance:none;background:none;border:none;color:#ffe259;font:inherit;font-size:11px;cursor:pointer;text-decoration:underline;padding:2px 4px}
+@media (prefers-reduced-motion:reduce){.ps-fill,.ps-bar.win .ps-fill,.ps-num.bump{animation:none}.ps-fill{transition:none}}
+/* 全息对决 HUD 升级：角标框 / 扫描光束 / 雷达环 / 故障标题 / 分段能量条 / 左薄荷绿右玫红 */
+.pcat svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+.ps-cor{position:absolute;width:15px;height:15px;border:0 solid rgba(125,238,255,.95);z-index:2;pointer-events:none;filter:drop-shadow(0 0 4px rgba(79,216,255,.85))}
+.ps-cor.tl{top:5px;left:5px;border-top-width:2px;border-left-width:2px}
+.ps-cor.tr{top:5px;right:5px;border-top-width:2px;border-right-width:2px}
+.ps-cor.bl{bottom:5px;left:5px;border-bottom-width:2px;border-left-width:2px}
+.ps-cor.br{bottom:5px;right:5px;border-bottom-width:2px;border-right-width:2px}
+.ps-hud>.ps-beam{position:absolute;left:0;right:0;top:-22%;height:52px;z-index:0;background:linear-gradient(180deg,transparent,rgba(125,255,230,.12),transparent);animation:psBeam 9s linear infinite;pointer-events:none}
+@keyframes psBeam{0%{top:-22%}100%{top:112%}}
+.ps-title{position:relative;text-align:center;font-weight:900;letter-spacing:.42em;text-indent:.42em;font-size:13px;color:#d8ffee;margin-bottom:1px}
+.ps-title::before,.ps-title::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.ps-title::before{color:#ff6392;animation:psGlitch 7s linear infinite}
+.ps-title::after{color:#4fd8ff;animation:psGlitch 7s linear infinite reverse}
+@keyframes psGlitch{0%,92.9%,100%{opacity:0;transform:none}93%{opacity:.85;transform:translate(-2px,1px)}95.5%{opacity:.85;transform:translate(2px,-1px)}97.5%{opacity:0;transform:none}}
+.ps-title-en{text-align:center;font-size:9px;letter-spacing:.34em;text-indent:.34em;color:rgba(125,238,255,.75);margin-bottom:8px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ps-side.left .ps-ava{background:#4dffc3;box-shadow:0 0 12px rgba(77,255,195,.75)}
+.ps-side.right .ps-ava{background:#ff6392;box-shadow:0 0 12px rgba(255,99,146,.8);color:#20030d}
+.ps-side.left .ps-num{color:#9dffdd;text-shadow:0 0 14px rgba(77,255,195,.9)}
+.ps-side.right .ps-num{color:#ffb9cf;text-shadow:0 0 14px rgba(255,99,146,.9)}
+.ps-bar.left .ps-fill{background-color:#17d894;box-shadow:0 0 14px rgba(77,255,195,.55)}
+.ps-bar.right .ps-fill{background-color:#f43f7f;box-shadow:0 0 14px rgba(255,99,146,.6)}
+.ps-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(2,14,9,.68) 9px 11px);pointer-events:none}
+.ps-crow.left .ps-cwho{background:#4dffc3}
+.ps-crow.right .ps-cwho{background:#ff6392;color:#20030d}
+.ps-crow.left .ps-chip .ps-cnum{color:#b6ffdf;text-shadow:0 0 8px rgba(77,255,195,.9)}
+.ps-crow.right .ps-chip .ps-cnum{color:#ffd3e1;text-shadow:0 0 8px rgba(255,99,146,.9)}
+.ps-lead{display:inline-flex;align-items:center;gap:3px}
+.ps-lead svg{width:11px;height:11px;flex:none}
+.ps-numwrap{position:relative;display:inline-block}
+.ps-num.roll{animation:psRoll .5s ease}
+@keyframes psRoll{0%{transform:translateY(48%);opacity:.15}100%{transform:translateY(0);opacity:1}}
+.ps-plus{position:absolute;top:-6px;right:-18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:800;color:#ffe259;text-shadow:0 0 9px rgba(255,226,89,.95);animation:psPlus 1.15s ease-out forwards;pointer-events:none}
+@keyframes psPlus{0%{opacity:0;transform:translateY(7px)}22%{opacity:1}100%{opacity:0;transform:translateY(-17px)}}
+.ps-vs-wrap{position:relative;flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
+.ps-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ps-ring.r1{animation:psSpin 16s linear infinite}
+.ps-ring.r2{animation:psSpinR 24s linear infinite}
+@keyframes psSpin{to{transform:rotate(360deg)}}
+@keyframes psSpinR{to{transform:rotate(-360deg)}}
+.ps-chip{flex-direction:column;gap:1px;padding:4px 2px 5px}
+.ps-chead{display:flex;align-items:center;gap:2px;min-width:0;max-width:100%;overflow:hidden}
+.ps-chead em{font-style:normal;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(217,255,240,.85)}
+.ps-chip .ps-cnum{font-size:12.5px;line-height:1.15}
+.ps-mini{display:block;width:100%;max-width:32px;height:5px}
+.ps-mini i{display:block;height:100%;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 7px)}
+.ps-crow.left .ps-mini{color:#4dffc3}
+.ps-crow.right .ps-mini{color:#ff6392}
+@media (prefers-reduced-motion:reduce){.ps-hud>.ps-beam,.ps-ring.r1,.ps-ring.r2,.ps-title::before,.ps-title::after,.ps-plus,.ps-num.roll{animation:none}.ps-plus{display:none}}
 .ds-big{font-size:26px;font-weight:800;line-height:1.4;margin:0 0 10px}
 .song-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
 .song-item .sg-title{font-size:18px;font-weight:800}
@@ -2910,9 +3012,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     
   </div>
   <div class="card">
-    <form class="tform praise-form-row" id="praise-form">
-      <input class="tinput" id="praise-text" type="text" maxlength="80" aria-label="夸对方一句" placeholder="夸对方一句，如 你上次教我的那个手机设置，我现在天天在用" />
-      <button class="btn" type="submit">贴上墙</button>
+    <div id="praise-score"></div>
+    <form class="tform" id="praise-form">
+      <div class="praise-form-row">
+        <input class="tinput" id="praise-text" type="text" maxlength="80" aria-label="夸对方一句" placeholder="夸对方一句，如 你上次教我的那个手机设置，我现在天天在用" />
+        <button class="btn" type="submit">贴上墙</button>
+      </div>
+      <div class="praise-cats" id="praise-cats" role="group" aria-label="夸奖分类"></div>
     </form>
     <div class="wall-grid" id="praise-list" style="margin-top:14px"></div>
   </div>
@@ -14489,19 +14595,111 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   var REPLY_RE = /^\[\[R:(\d+)\]\]\s*/;
   function replyParent(it) { var m = REPLY_RE.exec(String(it.text || '')); return m ? m[1] : null; }
   function replyBody(it) { return String(it.text || '').replace(REPLY_RE, ''); }
+  /* 夸夸分类：正文前加 [[C:类别]] 标记存云端，不改表结构；旧夸夸无标记归「随口夸」。
+     文字只留 3 天：超过 3 天卡片只记数量与类别，文字与回复一并隐藏，记分牌照常统计。 */
+  var PRAISE_CATS = ['生活照顾', '贴心陪伴', '本事帮忙', '好看好听', '随口夸'];
+  var CAT_RE = /^\[\[C:([^\]]{1,12})\]\]\s*/;
+  var CAT_ICONS = {
+    '生活照顾': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    '贴心陪伴': '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    '本事帮忙': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    '好看好听': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    '随口夸': '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>'
+  };
+  function catIcon(c) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (CAT_ICONS[c] || CAT_ICONS['随口夸']) + '</svg>'; }
+  function praiseCat(it) { var m = CAT_RE.exec(String(it.text || '')); return (m && PRAISE_CATS.indexOf(m[1]) >= 0) ? m[1] : '随口夸'; }
+  function praiseBody(it) { return String(it.text || '').replace(REPLY_RE, '').replace(CAT_RE, ''); }
+  function praiseAgeDays(it) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(it.date || ''));
+    if (!m) return 0;
+    var then = new Date(+m[1], +m[2] - 1, +m[3]);
+    var now = new Date(); var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((today0 - then) / 86400000);
+  }
+  var praiseFilter = null;   /* 记分牌分类筛选：null = 全部 */
+  var praiseCatSel = '随口夸'; /* 发帖选中的分类 */
+  var psPrevTotals = {};
+  var CROWN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.2 7.6 12 12 5.4 16.4 12 21 8.2 19.4 18H4.6L3 8.2z"/></svg>';
+  function renderPraiseScore(tops) {
+    var host = $('praise-score'); if (!host) return;
+    var month = TODAY.slice(0, 7);
+    var st = {};
+    [HU, LI].forEach(function (p) { st[p] = { total: 0, month: 0, cat: {} }; PRAISE_CATS.forEach(function (c) { st[p].cat[c] = 0; }); });
+    tops.forEach(function (it) {
+      var recv = other(it.from); if (!st[recv]) return;
+      st[recv].total++;
+      if (String(it.date || '').slice(0, 7) === month) st[recv].month++;
+      st[recv].cat[praiseCat(it)]++;
+    });
+    var sum = st[HU].total + st[LI].total;
+    var shareHU = sum ? Math.round(st[HU].total / sum * 100) : 0;
+    var shareLI = sum ? 100 - shareHU : 0;
+    var leader = st[HU].total === st[LI].total ? null : (st[HU].total > st[LI].total ? HU : LI);
+    function side(p, cls) {
+      var up = (psPrevTotals[p] != null && st[p].total > psPrevTotals[p]);
+      return '<div class="ps-side ' + cls + '"><div class="ps-ava">' + esc(p.charAt(0)) + '</div>' +
+        '<div class="ps-who"><div class="ps-name">' + esc(p) + (leader === p ? '<span class="ps-lead">' + CROWN_SVG + 'LEADING</span>' : '') + '</div>' +
+        '<div class="ps-month">本月收到 ' + st[p].month + ' 条</div></div>' +
+        '<span class="ps-numwrap"><span class="ps-num' + (up ? ' roll' : '') + '">' + st[p].total + '<small>条</small></span>' + (up ? '<span class="ps-plus">+1</span>' : '') + '</span></div>';
+    }
+    function catRow(p, cls) {
+      var mx = 0; PRAISE_CATS.forEach(function (c) { if (st[p].cat[c] > mx) mx = st[p].cat[c]; });
+      return '<div class="ps-crow ' + cls + '"><span class="ps-cwho">' + esc(p.charAt(0)) + '</span>' + PRAISE_CATS.map(function (c) {
+        var n = st[p].cat[c];
+        var pct = mx ? Math.round(n / mx * 100) : 0;
+        return '<button type="button" class="ps-chip' + (praiseFilter === c ? ' on' : '') + '" data-pscat="' + c + '" aria-pressed="' + (praiseFilter === c) + '" title="' + esc(p) + ' · ' + c + ' ' + n + ' 条"><span class="ps-chead">' + catIcon(c) + '<em>' + c + '</em></span><span class="ps-cnum">' + n + '</span><span class="ps-mini"><i style="width:' + pct + '%"></i></span></button>';
+      }).join('') + '</div>';
+    }
+    host.innerHTML = '<div class="ps-hud">' +
+      '<i class="ps-cor tl"></i><i class="ps-cor tr"></i><i class="ps-cor bl"></i><i class="ps-cor br"></i><i class="ps-beam"></i>' +
+      '<div class="ps-title" data-text="夸夸对决">夸夸对决</div><div class="ps-title-en">PRAISE DUEL · LIVE</div>' +
+      '<div class="ps-top">' + side(HU, 'left') + side(LI, 'right') + '</div>' +
+      (leader === null && sum > 0 ? '<div class="ps-tie">势 均 力 敌</div>' : '') +
+      '<div class="ps-bars"><div class="ps-bar left' + (leader === HU ? ' win' : '') + '"><div class="ps-fill" data-w="' + shareHU + '"></div></div>' +
+      '<div class="ps-vs-wrap"><svg class="ps-ring r1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(125,238,255,.55)" stroke-width="2" stroke-dasharray="10 14"/></svg><svg class="ps-ring r2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="rgba(77,255,195,.5)" stroke-width="2" stroke-dasharray="4 9"/></svg><div class="ps-vs"><span>VS</span></div></div>' +
+      '<div class="ps-bar right' + (leader === LI ? ' win' : '') + '"><div class="ps-fill" data-w="' + shareLI + '"></div></div></div>' +
+      '<div class="ps-cats">' + catRow(HU, 'left') + catRow(LI, 'right') + '</div>' +
+      (praiseFilter ? '<div class="ps-filter-note">正在只看「' + esc(praiseFilter) + '」类夸夸 <button type="button" data-psclear="1">看全部</button></div>' : '') +
+      '</div>';
+    psPrevTotals[HU] = st[HU].total; psPrevTotals[LI] = st[LI].total;
+    host.querySelectorAll('.ps-fill').forEach(function (el) {
+      var w = el.getAttribute('data-w');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.width = w + '%'; }); });
+    });
+    host.querySelectorAll('[data-pscat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.getAttribute('data-pscat');
+        praiseFilter = (praiseFilter === c) ? null : c;
+        renderWall('praise-list', 'mozi4-praise', 'praise');
+      });
+    });
+    var clr = host.querySelector('[data-psclear]');
+    if (clr) clr.addEventListener('click', function () { praiseFilter = null; renderWall('praise-list', 'mozi4-praise', 'praise'); });
+  }
   function renderPraiseWall(host, list, mine) {
     var tops = [], replies = {};
     list.forEach(function (it) {
       var p = replyParent(it);
       if (p) { (replies[p] = replies[p] || []).push(it); } else { tops.push(it); }
     });
+    renderPraiseScore(tops);
     if (!tops.length) { host.innerHTML = '<p style="margin:0">墙上还空着——第一句夸奖，由你来贴。</p>'; return; }
-    host.innerHTML = tops.slice().reverse().map(function (it) {
+    var shown = praiseFilter ? tops.filter(function (it) { return praiseCat(it) === praiseFilter; }) : tops;
+    if (!shown.length) { host.innerHTML = '<p style="margin:0">「' + esc(praiseFilter) + '」类还没有夸夸——贴一条，给对方充能。</p>'; return; }
+    host.innerHTML = shown.slice().reverse().map(function (it) {
+      var cat = praiseCat(it);
+      var age = praiseAgeDays(it);
+      if (age > 3) {
+        /* 超过 3 天：只记数量与类别，文字和回复都收起来 */
+        return '<div class="wall-note p-note expired"><p>' + age + ' 天前的夸奖 · ' + esc(cat) + '</p>' +
+          '<div class="wn-meta"><span>' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
+          '<span class="wn-tools"><button type="button" class="wn-del" data-del="' + it.id + '">删除</button></span></div></div>';
+      }
       var reps = (replies[String(it.id)] || []).map(function (r) {
         return '<div class="wn-rep"><span class="wn-rep-who">' + esc(r.from) + '</span><span class="wn-rep-body">' + esc(replyBody(r)) + '</span><span class="wn-rep-when">' + esc(r.date) + '</span>' + (r.from === mine ? '<button type="button" class="wn-del" data-rdel="' + r.id + '">删</button>' : '') + '</div>';
       }).join('');
-      return '<div class="wall-note p-note"><p>' + esc(it.text) + '</p>' +
-        '<div class="wn-meta"><span>' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
+      return '<div class="wall-note p-note"><p>' + esc(praiseBody(it)) + '</p>' +
+        '<div class="wn-meta"><span><span class="wn-cat">' + esc(cat) + '</span> ' + esc(it.from) + ' 夸 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
         '<span class="wn-tools"><button type="button" class="wn-reply-btn" data-reply="' + it.id + '">回复</button>' +
         '<button type="button" class="wn-del" data-del="' + it.id + '">删除</button></span></div>' +
         (reps ? '<div class="wn-replies">' + reps + '</div>' : '') +
@@ -14588,7 +14786,35 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       renderWall(listId, key, kind);
     });
   }
-  bindWall('praise-form', 'praise-text', null, 'mozi4-praise', 'praise-list', 'praise');
+  /* 夸夸发帖：先点分类小标签（默认随口夸），分类以 [[C:类别]] 标记随正文上云 */
+  (function initPraiseForm() {
+    var cats = $('praise-cats');
+    if (cats) {
+      cats.innerHTML = PRAISE_CATS.map(function (c) {
+        return '<button type="button" class="pcat' + (c === praiseCatSel ? ' on' : '') + '" data-pcat="' + c + '" aria-pressed="' + (c === praiseCatSel) + '">' + catIcon(c) + c + '</button>';
+      }).join('');
+      cats.querySelectorAll('[data-pcat]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          praiseCatSel = b.getAttribute('data-pcat');
+          cats.querySelectorAll('[data-pcat]').forEach(function (x) {
+            var on = x.getAttribute('data-pcat') === praiseCatSel;
+            x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+          });
+        });
+      });
+    }
+    var f = $('praise-form'); if (!f) return;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var inp = $('praise-text');
+      var t = inp.value.trim(); if (!t) { inp.focus(); return; }
+      var list = store('mozi4-praise', []);
+      list.push({ id: Date.now(), from: wallMe(), text: '[[C:' + praiseCatSel + ']]' + t, date: TODAY });
+      save('mozi4-praise', list);
+      inp.value = '';
+      renderWall('praise-list', 'mozi4-praise', 'praise');
+    });
+  })();
   bindWall('gratitude-form', 'gratitude-text', 'gratitude-from', 'mozi4-gratitude', 'gratitude-list', 'gratitude');
   renderWall('praise-list', 'mozi4-praise', 'praise');
   renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude');
