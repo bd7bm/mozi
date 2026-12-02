@@ -1833,6 +1833,151 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .tabbar, .more-sheet, .sheet-backdrop, .search-toggle, .quick-grid { display: none !important; }
       }
     </style>
+  <style id="mozi-glass">
+      /* ===== 2026-12 全站玻璃化统一 + 紧凑聊天 =====
+         纯白/米白大卡片全部换成与深绿底一体的半透明玻璃面板：深色半透明底、
+         细边框、轻模糊，整页三角梅背景透出来；面板内局部重映射文字/填充变量，
+         保证所有内嵌组件（输入框、标签、表格、按钮）自动变亮字、对比达标。
+         登录门、底部标签栏、主按钮渐变不在此列，保持原样。 */
+      :root {
+        --glass: rgba(5, 40, 28, .87);
+        --glass-soft: rgba(5, 40, 28, .72);
+        --glass-line: rgba(168, 226, 199, .30);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --glass: rgba(7, 36, 26, .90); --glass-soft: rgba(7, 36, 26, .78); --glass-line: rgba(143, 227, 203, .26); }
+      }
+      .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
+      .sum-box, .plan-day, .arch-item, .prio, .song-item, .song-today-card, .np-card,
+      .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
+      .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
+      .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
+        background: var(--glass);
+        border: 1px solid var(--glass-line);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(2, 20, 14, .38);
+        backdrop-filter: blur(12px) saturate(1.2);
+        -webkit-backdrop-filter: blur(12px) saturate(1.2);
+        color: #F2FBF5;
+        --ink: #F2FBF5;
+        --ink-2: #CDEBDA;
+        --ink-3: #A9DCC0;
+        --surface: rgba(9, 52, 37, .94);
+        --surface-2: rgba(255, 255, 255, .09);
+        --line: rgba(168, 226, 199, .30);
+        --line-strong: rgba(143, 227, 203, .55);
+        --plum-text: #DCCBF7;
+        --plum-tint: rgba(142, 107, 190, .30);
+        --pine-text: #8FE3CB;
+        --pine-tint: rgba(79, 194, 168, .24);
+        --gold-text: #EFD9A7;
+        --gold-tint: rgba(212, 175, 124, .20);
+        --good: #34D399;
+        --good-tint: rgba(52, 211, 153, .16);
+        --warn: #FBBF24;
+        --bad: #F87171;
+        --bad-tint: rgba(248, 113, 113, .18);
+        --rose-tint: rgba(217, 108, 143, .18);
+        --shadow: 0 1px 2px rgba(2, 20, 14, .30), 0 10px 28px rgba(2, 20, 14, .36);
+        --shadow-soft: 0 1px 2px rgba(2, 20, 14, .24), 0 4px 14px rgba(2, 20, 14, .30);
+      }
+      /* 强调边框保留各自的强调色，只换底与字 */
+      .ecard { border: 2px solid var(--plum); }
+      .song-today-card { border: 2px solid var(--rose); }
+      .celebrate { border: 2px solid var(--gold); }
+      .alert-banner { border-left: 4px solid var(--bad); }
+      .wall-note { border-left: 5px solid var(--rose); }
+      .wall-note.g-note { border-left-color: var(--gold); }
+      .switcher { border-radius: 999px; }
+      #view-home .clock-panel, #view-home .clock-panel:nth-child(2) { background: var(--glass); }
+      /* 坐在深绿底上的独立控件，同步玻璃化 */
+      .nav button {
+        background: var(--glass-soft); color: #EAF7EF; border-color: var(--glass-line);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .nav button[aria-selected="true"] { background: var(--plum-deep); border-color: transparent; color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .nav button[aria-selected="true"] { background: linear-gradient(180deg, #63D9B6 0%, #4FC2A8 100%); border-color: #8FF0C0; color: #04231A; }
+      }
+      #nav-more-btn[aria-expanded="true"] { background: var(--glass); color: #fff; border-color: var(--glass-line); }
+      .btn.ghost { background: var(--glass-soft); color: #8FE3CB; border-color: var(--glass-line); }
+      .whoami-logout { background: rgba(255, 255, 255, .08); color: var(--ink-2-on-bg); border-color: var(--glass-line); }
+      .searchbox input { background: var(--glass-soft); color: #F2FBF5; border-color: var(--glass-line); }
+      .searchbox input::placeholder { color: rgba(205, 235, 218, .55); }
+      .tinput { background: rgba(6, 38, 27, .88); color: #F2FBF5; border-color: var(--glass-line); }
+      .tinput::placeholder { color: rgba(205, 235, 218, .55); }
+      .ls-note { background: rgba(255, 255, 255, .07); }
+      .search-toggle { background: var(--glass-soft); color: #EAF7EF; border-color: var(--glass-line); }
+      .more-sheet {
+        background: rgba(5, 40, 28, .97); color: #F2FBF5;
+        --ink: #F2FBF5; --ink-2: #CDEBDA;
+        --surface: rgba(9, 52, 37, .94); --surface-2: rgba(255, 255, 255, .09);
+        --line: rgba(168, 226, 199, .30);
+      }
+      .more-grid button { background: rgba(255, 255, 255, .07); color: #EAF7EF; border-color: var(--glass-line); }
+      .more-grid button svg { stroke: #8FE3CB; }
+      .more-grid button.active { border-color: #8FE3CB; color: #8FE3CB; }
+      #pwa-install-tip {
+        background: var(--glass); color: #F2FBF5; border-color: var(--glass-line);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        --ink: #F2FBF5; --ink-3: #A9DCC0;
+      }
+      #pwa-install-tip .tip-text b { color: var(--mint-on-bg); }
+      #pwa-install-close { background: rgba(255, 255, 255, .10); color: #F2FBF5; border-color: var(--glass-line); }
+
+      /* ===== 紧凑聊天（微信 / Telegram 式）：小头像、密气泡、合并时间、输入贴底 ===== */
+      .chat-msgs { gap: 2px; padding: 10px 2px 6px; max-height: 60vh; }
+      .chat-row { flex-direction: row; align-items: flex-start; gap: 7px; margin-top: 10px; }
+      .chat-row.grp { margin-top: 2px; }
+      .chat-row.me { justify-content: flex-end; }
+      .chat-av {
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--rose); color: #fff; font-size: 13px; font-weight: 700;
+        display: grid; place-items: center; line-height: 1;
+      }
+      .chat-av.ghost { visibility: hidden; }
+      .chat-bub {
+        max-width: 76%; font-size: 14.5px; line-height: 1.55;
+        padding: 7px 11px; border-radius: 14px; -webkit-touch-callout: none;
+      }
+      .chat-time {
+        align-self: center; font-size: 11.5px; line-height: 1.5; color: var(--ink-3);
+        background: var(--surface-2); border-radius: 999px; padding: 2px 10px; margin: 6px 0 0;
+      }
+      .chat-form {
+        position: sticky; bottom: 0; margin-top: 8px; padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .chat-menu {
+        position: fixed; z-index: 320; background: rgba(4, 30, 21, .97);
+        border: 1px solid var(--glass-line); border-radius: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .42); padding: 4px;
+      }
+      .chat-menu button {
+        appearance: none; border: 0; background: none; color: #F2FBF5;
+        font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+        padding: 8px 14px; min-height: 38px; border-radius: 7px;
+        display: block; width: 100%; text-align: left;
+      }
+      .chat-menu button:hover { background: rgba(255, 255, 255, .10); color: #FCA5A5; }
+      @media (max-width: 620px) {
+        .chat-bub { max-width: 82%; }
+        .chat-msgs { max-height: 64vh; }
+      }
+      /* 打印时回到白底深字，不打深色块 */
+      @media print {
+        .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
+        .sum-box, .plan-day, .arch-item, .prio, .song-item, .song-today-card, .np-card,
+        .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
+        .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
+        .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
+          background: #fff; color: #0A2B20; backdrop-filter: none; -webkit-backdrop-filter: none;
+          --ink: #0A2B20; --ink-2: #1D4734; --ink-3: #3A6350;
+          --surface: #fff; --surface-2: #EFF6F1; --line: #B9CFC2;
+          --plum-text: #4B2E83; --pine-text: #0B4D3A;
+        }
+      }
+  </style>
   </head>
   <body class="locked">
     <div id="boot-splash" role="status" aria-label="正在加载">
@@ -2589,7 +2734,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       </div>
     </form>
     <div class="wall-grid" id="gratitude-list" style="margin-top:14px"></div>
-    <p class="ls-note">感恩记录只保存在这台设备的浏览器里。</p>
+    <p class="ls-note">感恩记录存在云端，两个人登录后都能看到，换设备也不会丢。</p>
   </div>
 </section>
         <section class="block" id="cityalerts" aria-labelledby="h-alerts" style="margin-top:36px">
@@ -7860,9 +8005,17 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           $('bz-truesolar').setAttribute('aria-pressed', f.useTrueSolar ? 'true' : 'false');
           $('bz-palm-note').value = f.palmNote || '';
           markShichen();
-          $('bz-person-hint').textContent = curPerson === '胡琨耀'
-            ? '已按确认过的命盘（戊午 甲子 戊申 己未）反推填了未时 14:00；确切出生时刻知道后随时改。'
-            : '已知农历 1987 年二月十九（公历 1987-03-18）；出生时辰还没确认，先留空也能看年月日三柱，时柱与起运按午时估算、仅供参考。';
+          /* 提示文字不写死个人日期：优先用云端档案 DEFAULTS 里的 hint，
+             没有 hint 时按当前档案（登录后由云端 DEFAULTS 注入）现拼。 */
+          var defs = DEFAULTS[curPerson] || {};
+          var hint = defs.hint || '';
+          if (!hint && curPerson === '胡琨耀') hint = '已按确认过的命盘（戊午 甲子 戊申 己未）反推填了未时 14:00；确切出生时刻知道后随时改。';
+          if (!hint && f.birthDate) {
+            hint = '已按档案填入' + (f.calendar === 'solar' ? '公历' : '农历') + ' ' + f.birthDate
+              + (f.birthTime ? ' ' + f.birthTime + '，如有出入随时改。'
+                : '；出生时辰还没确认，先留空也能看年月日三柱，时柱与起运按午时估算、仅供参考。');
+          }
+          $('bz-person-hint').textContent = hint;
         }
         function syncDateInput() {
           var cal = $('bz-calendar').value;
@@ -8525,7 +8678,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
          大风/雷暴，并如实标注非官方预警）、GDACS 全球灾害预警。抓不到
          就如实显示「暂无」，不编造。有红色大事时首页顶部亮横幅。
          双人聊天：消息存 Supabase messages 表，Realtime 实时推送，
-         发送者由登录账号自动带入；未读数只存本机（看过即清零）。
+         发送者由登录账号自动带入；已读位置按人同步存云端，
+         换设备登录也显示已读、不重复提醒（本地只作缓存）。
          ===================================================================== */
       (function () {
         'use strict';
@@ -8948,6 +9102,18 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (chatMsgs.length) setSeen(chatMsgs[chatMsgs.length - 1].created_at);
           setBadges(0);
         }
+        /* 紧凑时间分隔：同一天只显示时分，昨天 / 更早带日期 */
+        function fmtChatTime(ts) {
+          var d = new Date(ts), now = new Date(), hm = '';
+          try { hm = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(d); }
+          catch (e) { hm = d.toLocaleTimeString('zh-CN'); }
+          function dayKey(x) { return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
+          if (dayKey(d) === dayKey(now)) return hm;
+          var y = new Date(now); y.setDate(now.getDate() - 1);
+          if (dayKey(d) === dayKey(y)) return '昨天 ' + hm;
+          var md = (d.getMonth() + 1) + '月' + d.getDate() + '日';
+          return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '年' : '') + md + ' ' + hm;
+        }
         function renderChat() {
           var box = $('chat-msgs'); if (!box) return;
           var m = me(), myName = m && m.name;
@@ -8958,25 +9124,72 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             box.appendChild(p);
             return;
           }
+          var prevTs = 0, prevSender = null;
           chatMsgs.forEach(function (msg) {
+            var ts = Date.parse(msg.created_at) || 0;
+            var newBlock = !prevTs || (ts - prevTs > 5 * 60 * 1000)
+              || new Date(ts).toDateString() !== new Date(prevTs).toDateString();
+            if (newBlock) {
+              var t = document.createElement('div'); t.className = 'chat-time';
+              t.textContent = fmtChatTime(ts);
+              box.appendChild(t);
+              prevSender = null;
+            }
             var mineMsg = msg.sender === myName;
+            var grouped = prevSender === msg.sender;
             var row = document.createElement('div');
-            row.className = 'chat-row' + (mineMsg ? ' me' : '');
-            var who = document.createElement('p'); who.className = 'chat-who';
-            who.textContent = (mineMsg ? '我' : msg.sender) + ' · ' + fmtLocal(Date.parse(msg.created_at));
+            row.className = 'chat-row' + (mineMsg ? ' me' : '') + (grouped ? ' grp' : '');
+            if (!mineMsg) {
+              var av = document.createElement('span');
+              av.className = 'chat-av' + (grouped ? ' ghost' : '');
+              av.setAttribute('aria-hidden', 'true');
+              av.textContent = grouped ? '' : String(msg.sender || '对').slice(0, 1);
+              row.appendChild(av);
+            }
             var bub = document.createElement('div'); bub.className = 'chat-bub';
             bub.textContent = msg.content || '';
-            row.appendChild(who); row.appendChild(bub);
-            if (mineMsg) {
-              var del = document.createElement('button');
-              del.type = 'button'; del.className = 'chat-del'; del.textContent = '撤回';
-              del.setAttribute('aria-label', '撤回这条消息');
-              del.addEventListener('click', function () { deleteChatMsg(msg); });
-              row.appendChild(del);
-            }
+            if (mineMsg) attachRecall(bub, msg);
+            row.appendChild(bub);
             box.appendChild(row);
+            prevTs = ts; prevSender = msg.sender;
           });
           box.scrollTop = box.scrollHeight;
+        }
+        /* 撤回收进小菜单：长按或右键自己的气泡弹出，不占消息行 */
+        var recallMenu = null, pressTimer = null;
+        function closeRecall() {
+          if (recallMenu && recallMenu.parentNode) recallMenu.parentNode.removeChild(recallMenu);
+          recallMenu = null;
+        }
+        function openRecall(anchor, msg) {
+          closeRecall();
+          recallMenu = document.createElement('div');
+          recallMenu.className = 'chat-menu';
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = '撤回这条消息';
+          b.setAttribute('aria-label', '撤回这条消息');
+          b.addEventListener('click', function () { closeRecall(); deleteChatMsg(msg); });
+          recallMenu.appendChild(b);
+          document.body.appendChild(recallMenu);
+          var r = anchor.getBoundingClientRect();
+          var w = recallMenu.offsetWidth || 140, h = recallMenu.offsetHeight || 48;
+          recallMenu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
+          recallMenu.style.top = Math.max(8, r.top - h - 6) + 'px';
+          setTimeout(function () {
+            document.addEventListener('click', closeRecall, { once: true });
+            document.addEventListener('scroll', closeRecall, { once: true, passive: true });
+          }, 0);
+        }
+        function attachRecall(bub, msg) {
+          bub.title = '长按或右键可撤回';
+          bub.addEventListener('contextmenu', function (ev) { ev.preventDefault(); openRecall(bub, msg); });
+          bub.addEventListener('pointerdown', function () {
+            clearTimeout(pressTimer);
+            pressTimer = setTimeout(function () { openRecall(bub, msg); }, 550);
+          });
+          ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(function (t) {
+            bub.addEventListener(t, function () { clearTimeout(pressTimer); });
+          });
         }
         function deleteChatMsg(msg) {
           var client = sb(), m = me();
@@ -9085,6 +9298,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           renderBanner();
         }
         window.addEventListener('mozi-auth-changed', onAuth);
+        /* 云端已读位置合并回本地后，角标按云端为准重算 */
+        window.addEventListener('mozi-cloud-pull', function () { updateUnread(); });
 
         /* ---------------- 启动 ---------------- */
         var rbtn = $('alert-refresh');
@@ -11108,6 +11323,51 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }
         });
 
+        /* 已读状态跨设备同步：聊天 / 日记的已读位置按人存
+           health_archive_objects 专用键（SEEN_chat_li 等），本地只作缓存，
+           登录后云端与本地取较新的一边，手机看过、电脑登录也显示已读。 */
+        var SEEN_DEFS = [
+          { key: 'mozi-chat-seen-' + LI, cloud: 'SEEN_chat_li' },
+          { key: 'mozi-chat-seen-' + HU, cloud: 'SEEN_chat_hu' },
+          { key: 'mozi-diary-seen-' + LI, cloud: 'SEEN_diary_li' },
+          { key: 'mozi-diary-seen-' + HU, cloud: 'SEEN_diary_hu' }
+        ];
+        function seenRaw(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+        function seenUpsert(cloudKey, v) {
+          return sb().from('health_archive_objects').upsert({ key: cloudKey, data: { seen: v } }, { onConflict: 'key' }).then(function () {}).catch(function () {});
+        }
+        tasks.push({
+          keys: SEEN_DEFS.map(function (d) { return d.key; }),
+          run: function () {
+            var ckeys = SEEN_DEFS.map(function (d) { return d.cloud; });
+            return sb().from('health_archive_objects').select('key,data').in('key', ckeys).then(function (res) {
+              if (res.error) throw res.error;
+              var cloud = {};
+              (res.data || []).forEach(function (r) { cloud[r.key] = (r.data && r.data.seen) || ''; });
+              var changed = false, ups = [];
+              SEEN_DEFS.forEach(function (d) {
+                var local = seenRaw(d.key), cv = cloud[d.cloud] || '';
+                var best = local > cv ? local : cv;
+                if (best && best !== local) {
+                  suppress = true;
+                  try { rawSet.call(localStorage, d.key, best); } catch (e) {}
+                  suppress = false;
+                  changed = true;
+                }
+                if (best && best !== cv) ups.push(seenUpsert(d.cloud, best));
+              });
+              return Promise.all(ups).then(function () { return changed; });
+            }).catch(function () { return false; });
+          },
+          pushKey: function (k) {
+            var def = null;
+            SEEN_DEFS.forEach(function (d) { if (d.key === k) def = d; });
+            if (!def) return null;
+            var v = seenRaw(def.key);
+            return v ? seenUpsert(def.cloud, v) : null;
+          }
+        });
+
         /* ---------- 写入拦截：本地写 → 同步上云（防抖） ---------- */
         var AKEYS = {};
         tasks.forEach(function (t) { t.keys.forEach(function (k) { AKEYS[k] = t; }); });
@@ -12030,6 +12290,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (diaryActive()) { loadDiary(); setTimeout(markSeen, 800); }
           }).observe(dView, { attributes: true, attributeFilter: ['class'] });
         }
+        /* 云端已读位置合并回本地后，红点按云端为准重算 */
+        window.addEventListener('mozi-cloud-pull', function () { updateBadge(); });
         window.addEventListener('mozi-auth-changed', function () {
           loadedFor = null; logs = [];
           if (diaryCh && client()) { try { client().removeChannel(diaryCh); } catch (e) {} diaryCh = null; }
