@@ -2014,6 +2014,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
           var isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
           function hasWebAuthn() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get && navigator.credentials.create); }
+          /* 注意：isUserVerifyingPlatformAuthenticatorAvailable() 在部分 iOS 版本上不可靠
+             （面容 ID 明明已设置也返回 false），所以 platformOK() 仅作参考，
+             任何入口都不再用它的结果决定按钮是否显示。 */
           function platformOK() {
             if (!hasWebAuthn() || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
             return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
@@ -2021,7 +2024,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           /* 刷脸不可用时的原因小字（登录门与登录后身份条共用，不再静默隐藏） */
           var FACE_REASON_WECHAT = '微信里用不了刷脸，请用 Safari 打开';
           var FACE_REASON_NO_WA = '这个浏览器不支持刷脸，请用 Safari 打开';
-          var FACE_REASON_NO_PLATFORM = '这台手机暂未开放刷脸，请确认已设置面容 ID 和锁屏密码，或用 Safari 打开本页';
           function faceSyncReason() {
             if (isWeChat) return FACE_REASON_WECHAT;
             if (!hasWebAuthn()) return FACE_REASON_NO_WA;
@@ -2046,23 +2048,23 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             }
             var syncReason = faceSyncReason();
             if (syncReason) { showFaceUnavailable(syncReason); return; }
-            platformOK().then(function (ok) {
-              if (!ok) { showFaceUnavailable(FACE_REASON_NO_PLATFORM); return; }
-              zone.hidden = false;
-              if (bind) {
-                /* 已绑定：原来的「刷脸登录」+「取消本机刷脸绑定」 */
-                if (btn) btn.style.display = '';
-                if (bindBtn) bindBtn.style.display = 'none';
-                if (unb) unb.style.display = '';
-                if (hint) hint.hidden = true;
-              } else {
-                /* 还没绑定：直接给「开启刷脸登录」入口，不用等登录后的那次提示 */
-                if (btn) btn.style.display = 'none';
-                if (bindBtn) bindBtn.style.display = '';
-                if (unb) unb.style.display = 'none';
-                if (hint) { hint.hidden = false; hint.textContent = '这台手机还没绑定刷脸：先在上面填好邮箱和密码，再点「开启刷脸登录」，验证通过后刷一次脸就行。'; }
-              }
-            });
+            /* platformOK() 在部分 iOS 版本上不可靠（面容 ID 已设置也会返回 false），
+               不再拿它决定按钮显不显示：只要手机端、非微信、浏览器支持 WebAuthn 就亮出入口，
+               点绑定时直接尝试创建凭据，失败再在页面上说明原因。 */
+            zone.hidden = false;
+            if (bind) {
+              /* 已绑定：原来的「刷脸登录」+「取消本机刷脸绑定」 */
+              if (btn) btn.style.display = '';
+              if (bindBtn) bindBtn.style.display = 'none';
+              if (unb) unb.style.display = '';
+              if (hint) hint.hidden = true;
+            } else {
+              /* 还没绑定：直接给「开启刷脸登录」入口，不用等登录后的那次提示 */
+              if (btn) btn.style.display = 'none';
+              if (bindBtn) bindBtn.style.display = '';
+              if (unb) unb.style.display = 'none';
+              if (hint) { hint.hidden = false; hint.textContent = '这台手机还没绑定刷脸：先在上面填好邮箱和密码，再点「开启刷脸登录」，验证通过后刷一次脸就行。'; }
+            }
           }
           var faceBtn = document.getElementById('gate-face-btn');
           if (faceBtn) faceBtn.addEventListener('click', function () {
@@ -2127,7 +2129,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 if (bound) {
                   showFaceBarNote('刷脸已开启', '这台手机已绑定你的账号。下次打开点「刷脸登录」就能进，不用再输密码。', false);
                 } else {
-                  showFaceBarNote('登录成功，刷脸没绑上', '可能取消了刷脸。点「开启刷脸」再试一次，或之后在页面顶部「开启刷脸登录」里绑定。', true);
+                  showFaceBarNote('登录成功，刷脸没绑上', faceBindErrText() + '可以点「开启刷脸」再试一次，或之后在页面顶部「开启刷脸登录」里绑定。', true);
                 }
               });
             }).catch(function () {
@@ -2135,8 +2137,20 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               showErr('网络有点问题，验证没完成，再试一次。');
             });
           });
-          /* 创建平台凭据并把绑定存本机（凭据 + 账号 + 密码，仅本机）；成功返回 true */
+          /* 最近一次创建凭据失败的错误（供页面上把原因说清楚，不再含糊带过） */
+          var lastFaceErr = null;
+          function faceBindErrText() {
+            var name = lastFaceErr && lastFaceErr.name;
+            if (name === 'NotAllowedError') return '刷脸未完成，请重试；如仍失败，请确认 iCloud『密码与钥匙串』已开启，并确认已设置面容 ID 和锁屏密码。';
+            if (name === 'NotSupportedError') return '这台手机不支持刷脸绑定，请继续用密码登录。';
+            if (name === 'SecurityError') return '当前打开方式不支持刷脸，请用 Safari 打开本页再试。';
+            if (name === 'InvalidStateError') return '这台手机上已经有刷脸凭据了，请先取消旧绑定再重新开启。';
+            return '刷脸没完成，请重试；如仍失败，请确认 iCloud『密码与钥匙串』已开启。';
+          }
+          /* 创建平台凭据并把绑定存本机（凭据 + 账号 + 密码，仅本机）；成功返回 true，
+             失败返回 false 并把错误记在 lastFaceErr 里 */
           function createFaceBind(creds) {
+            lastFaceErr = null;
             return navigator.credentials.create({ publicKey: {
               challenge: randChallenge(),
               rp: { name: '木子时光' },
@@ -2147,7 +2161,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             } }).then(function (cred) {
               fbSave({ credId: b64url(cred.rawId), email: creds.email, pw: creds.pw });
               return true;
-            }).catch(function () { return false; });
+            }).catch(function (err) { lastFaceErr = err || null; return false; });
           }
           /* 底部提示条恢复成「是否开启刷脸」的默认样子 */
           function resetFaceBar() {
@@ -2172,11 +2186,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!lastPw || !isMobileUA || isWeChat || !hasWebAuthn()) return;
             var bind = fbLoad();
             if (bind && bind.email === lastPw.email) return;
-            platformOK().then(function (ok) {
-              if (!ok) return;
-              var bar = document.getElementById('face-bind-bar');
-              if (bar) { resetFaceBar(); bar.hidden = false; }
-            });
+            /* 不再用 platformOK() 决定要不要弹这个绑定提示（理由同上，部分 iOS 检测不可靠） */
+            var bar = document.getElementById('face-bind-bar');
+            if (bar) { resetFaceBar(); bar.hidden = false; }
           }
           var fbbYes = document.getElementById('fbb-yes');
           if (fbbYes) fbbYes.addEventListener('click', function () {
@@ -2190,7 +2202,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 setTimeout(function () { var bar = document.getElementById('face-bind-bar'); if (bar) bar.hidden = true; fbbYes.disabled = false; }, 2600);
               } else {
                 fbbYes.disabled = false;
-                if (msg) { msg.hidden = false; msg.textContent = '没绑定成功（可能取消了刷脸），下次登录还能再开。'; }
+                if (msg) { msg.hidden = false; msg.textContent = '没绑定成功：' + faceBindErrText(); }
               }
             });
           });
@@ -2201,9 +2213,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
 
           /* ---------- 应用内刷脸入口（顶部身份条，挨着「退出」） ----------
-             平台认证器可用时：本机没绑当前账号 → 「开启刷脸登录」；
+             手机端、非微信、浏览器支持 WebAuthn 时：本机没绑当前账号 → 「开启刷脸登录」；
              已绑 → 「刷脸已开启」+「取消绑定」。绑定前先输一次密码确认身份。
-             刷脸不可用时（微信 / 浏览器不支持 / 平台认证器不可用）不完全消失，
+             微信内 / 浏览器不支持 WebAuthn 时不完全消失，
              改在身份条里显示一行同登录门的原因小字。 */
           function refreshAppFace() {
             var btn = document.getElementById('whoami-face');
@@ -2215,15 +2227,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (!mySession || !mySession.user || !isMobileUA) { hideBoth(); return; }
             var syncReason = faceSyncReason();
             if (syncReason) { showNote(syncReason); return; }
-            platformOK().then(function (ok) {
-              if (!mySession || !mySession.user) { hideBoth(); return; }
-              if (!ok) { showNote(FACE_REASON_NO_PLATFORM); return; }
-              if (note) note.hidden = true;
-              var bind = fbLoad();
-              var mine = !!(bind && bind.email === mySession.user.email);
-              btn.hidden = mine;
-              onWrap.hidden = !mine;
-            });
+            /* 同登录门：不再用 platformOK() 拦显示，手机端 + 非微信 + 支持 WebAuthn 就亮入口 */
+            if (note) note.hidden = true;
+            var bind = fbLoad();
+            var mine = !!(bind && bind.email === mySession.user.email);
+            btn.hidden = mine;
+            onWrap.hidden = !mine;
           }
           var appFaceBtn = document.getElementById('whoami-face');
           if (appFaceBtn) appFaceBtn.addEventListener('click', function () {
@@ -2261,7 +2270,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               createFaceBind({ email: email, pw: pw }).then(function (bound) {
                 fpwYes.disabled = false;
                 if (input) input.value = '';
-                if (!bound) { fpwErr('密码对了，但刷脸没完成（可能取消了）。再点一次「验证并刷脸绑定」重试。'); return; }
+                if (!bound) { fpwErr('密码对了，但' + faceBindErrText() + '再点一次「验证并刷脸绑定」重试。'); return; }
                 if (fpwModal) fpwModal.hidden = true;
                 lastPw = { email: email, pw: pw };
                 refreshAppFace(); refreshFaceZone();
