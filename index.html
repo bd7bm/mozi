@@ -2199,8 +2199,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       }
   </style>
   <style id="mozi-wx-live">
-      /* ===== 对方天气全页水印层 + 未来几小时预报 + 天气预警条 =====
-         天气卡保持静态（只显示时间、天气文字与逐小时预报）；动画只有
+      /* ===== 对方天气全页水印层 + 天气预警条 =====
+         天气卡保持静态（只显示时间、天气文字与日出日落）；动画只有
          一处：全页水印层 #wx-overlay，一层 canvas 覆盖整个页面，
          半透明、pointer-events:none 完全不挡点击和阅读，只画
          「对方城市」的实时天气——登录后按当前账号判断，登录门上
@@ -2214,18 +2214,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       #wx-overlay { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 310; opacity: .55; }
       #wx-overlay[hidden] { display: none; }
       @media (prefers-reduced-motion: reduce) { #wx-overlay { opacity: .45; } }
-      /* 未来几小时：一排 6 小格，格内不横滚、随面板宽度均分 */
-      .wx-hours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; margin-top: 8px; }
-      .wx-hours:empty { display: none; }
-      .wx-hour { min-width: 0; text-align: center; border: 1px solid var(--line); border-radius: 9px; padding: 5px 1px 4px; background: color-mix(in srgb, var(--surface) 76%, transparent); }
-      .clock-panel .wx-hour { background: color-mix(in srgb, var(--surface) 68%, transparent); }
-      .wx-hour .wh-t { display: block; font-size: 11px; font-weight: 600; color: var(--ink-2); white-space: nowrap; line-height: 1.3; }
-      .wx-hour .wh-ic { display: block; height: 21px; margin: 1px 0; }
-      .wx-hour .wh-ic svg { width: 20px; height: 20px; }
-      .wx-hour .wh-temp { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-      .wx-hour .wh-pop { display: block; font-size: 10.5px; font-weight: 600; color: #2f6db3; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
-      @media (prefers-color-scheme: dark) { .wx-hour .wh-pop { color: #8db9e8; } }
-      .wx-hour .wh-pop.dry { color: var(--ink-3); font-weight: 500; }
   </style>
   </head>
   <body class="locked">
@@ -2894,7 +2882,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <span class="cs-time" id="home-clock-sz">--:--:--</span>
               <span class="cs-date" id="home-clock-sz-d">—</span>
               <span class="cp-wx cs-wx">天气：正在同步…</span>
-              <div class="wx-hours" data-wx-hours="sz" role="group" aria-label="深圳未来几小时预报"></div>
             </div>
             <div class="cs-div" aria-hidden="true"></div>
             <div class="cs-city" data-wx-city="la">
@@ -2902,7 +2889,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <span class="cs-time" id="home-clock-la">--:--:--</span>
               <span class="cs-date" id="home-clock-la-d">—</span>
               <span class="cp-wx cs-wx">天气：正在同步…</span>
-              <div class="wx-hours" data-wx-hours="la" role="group" aria-label="圣盖博未来几小时预报"></div>
             </div>
           </div>
         </section>
@@ -5117,14 +5103,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 <p class="cp-time" id="clock-sz">--:--:--</p>
                 <p class="cp-date" id="clock-sz-d">—</p>
                 <p class="cp-wx">天气：正在同步…</p>
-                <div class="wx-hours" data-wx-hours="sz" role="group" aria-label="深圳未来几小时预报"></div>
               </div>
               <div class="clock-panel" data-wx-city="la">
                 <div class="cp-top"><span class="cp-city">洛杉矶 · 圣盖博 <span>· 胡琨耀</span></span><span class="cp-live"><i></i>当地时间</span></div>
                 <p class="cp-time" id="clock-la">--:--:--</p>
                 <p class="cp-date" id="clock-la-d">—</p>
                 <p class="cp-wx">天气：正在同步…</p>
-                <div class="wx-hours" data-wx-hours="la" role="group" aria-label="圣盖博未来几小时预报"></div>
               </div>
             </div>
             <p class="fineprint" style="margin-top:12px" id="city-diff">时钟按两地时区秒级走字；洛杉矶有夏令时，时差会自动变化。面板里的「现在在做什么」是按当地时间推测的作息，仅供参考。</p>
@@ -9280,13 +9264,14 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (wx) wx.textContent = txt;
         }
 
-        /* ---------------- 天气实时动画 + 逐小时预报 + 天气预警条 ----------------
+        /* ---------------- 天气实时动画 + 天气预警条 ----------------
            wxState[k]：每座城的实时状况（天气代码/类别/温度/阵风/时降水）。
-           天气卡只静态显示时间和天气文字；动画引擎只画全页水印层
+           天气卡只静态显示时间、天气文字与日出日落（Kenny 2026-12-01
+           定：简单点，不要逐小时预报条）；动画引擎只画全页水印层
            #wx-overlay（只画对方城市：登录后按当前账号判断，登录门上
-           按本机上次登录账号判断，无记录默认深圳）；逐小时条与实时
-           天气同一次 Open-Meteo 请求
-           返回，按当地时区取「现在起 6 小时」；天气预警不弹窗，
+           按本机上次登录账号判断，无记录默认深圳）；日出日落与实时
+           天气同一次 Open-Meteo 请求返回（daily sunrise/sunset，
+           当地时区）；天气预警不弹窗，
            只走主界面顶部红色预警条（renderWxBanner）。 */
         var wxState = { sz: null, la: null };
         var WX_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -9299,47 +9284,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (code === 0) return isDay ? 'sun' : 'night';
           if (code === 1 || code === 2) return isDay ? 'suncloud' : 'cloud';
           return 'cloud';
-        }
-        function wxIcon(kind) {
-          var cloud = '<path d="M6.6 18.6a4.3 4.3 0 0 1-.4-8.58 6 6 0 0 1 11.5 1.1 3.9 3.9 0 0 1-1.2 7.48z" fill="#93a3b1"/>';
-          var inner = '';
-          if (kind === 'sun') inner = '<circle cx="12" cy="12" r="4.4" fill="#eda93a"/><g stroke="#eda93a" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></g>';
-          else if (kind === 'night') inner = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#8fa3cc"/>';
-          else if (kind === 'suncloud') inner = '<circle cx="8" cy="8" r="3.1" fill="#eda93a"/><g stroke="#eda93a" stroke-width="1.6" stroke-linecap="round"><path d="M8 2.4v1.8M2.4 8h1.8M4 4l1.3 1.3M12 4l-1.3 1.3"/></g><g transform="translate(2.5 4.5) scale(.88)">' + cloud + '</g>';
-          else if (kind === 'fog') inner = '<g transform="translate(0 -2.5) scale(.96)">' + cloud + '</g><g stroke="#93a3b1" stroke-width="1.7" stroke-linecap="round"><path d="M5 20.5h14M7.5 23h9"/></g>';
-          else if (kind === 'rain') inner = cloud + '<g stroke="#2f6db3" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 20l-1 2.4M12.8 20l-1 2.4M17 20l-1 2.4"/></g>';
-          else if (kind === 'storm') inner = cloud + '<path d="M13.2 15.5 10 20.6h2.6l-1.1 3 4.6-5.9h-2.8l1.5-2.2z" fill="#eda93a"/>';
-          else if (kind === 'snow') inner = cloud + '<g fill="#7aa7cc"><circle cx="8.5" cy="20.8" r="1.3"/><circle cx="12.8" cy="21.6" r="1.3"/><circle cx="17" cy="20.8" r="1.3"/></g>';
-          else inner = cloud;
-          return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + inner + '</svg>';
-        }
-        function renderWxHours(k, g) {
-          var boxes = document.querySelectorAll('[data-wx-hours="' + k + '"]');
-          if (!boxes.length) return;
-          var hr = g.hourly || {}, times = hr.time || [];
-          if (!times.length) return;
-          var curT = (g.current && g.current.time) || '';
-          var start = 0, i;
-          if (curT) { var ch = curT.slice(0, 13); for (i = 0; i < times.length; i++) { if (times[i].slice(0, 13) >= ch) { start = i; break; } } }
-          var drop = '<svg viewBox="0 0 24 24" style="width:8px;height:8px;vertical-align:-1px" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 10.5A6 6 0 0 1 6 13.5C6 10.6 8.5 7.2 12 3z" fill="#2f6db3"/></svg>';
-          var html = '';
-          for (var j = 0; j < 6; j++) {
-            var idx = start + j;
-            if (idx >= times.length) break;
-            var code = hr.weather_code ? hr.weather_code[idx] : null;
-            var kind = wxKind(code, hr.is_day ? hr.is_day[idx] !== 0 : true);
-            var temp = hr.temperature_2m ? hr.temperature_2m[idx] : null;
-            var pop = hr.precipitation_probability ? hr.precipitation_probability[idx] : null;
-            var hh = parseInt(times[idx].slice(11, 13), 10);
-            html += '<div class="wx-hour"><span class="wh-t">' + (j === 0 ? '现在' : hh + '时') + '</span>'
-              + '<span class="wh-ic">' + wxIcon(kind || 'cloud') + '</span>'
-              + '<span class="wh-temp">' + (temp != null ? Math.round(temp) + '°' : '—') + '</span>'
-              + (pop != null
-                ? '<span class="wh-pop' + (pop < 20 ? ' dry' : '') + '">' + drop + ' ' + Math.round(pop) + '%</span>'
-                : '<span class="wh-pop dry">—</span>')
-              + '</div>';
-          }
-          boxes.forEach(function (b) { b.innerHTML = html; });
         }
         /* ---- 动画引擎：一台 rAF 循环只画全页水印层，约 30fps 封顶 ---- */
         var wxOv = null, wxRaf = null, wxLastDraw = 0;
@@ -9511,13 +9455,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
            ['la', 34.082, -118.087, 'America/Los_Angeles', ['home-clock-la', 'clock-la']]].forEach(function (cfg) {
             var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + cfg[1] + '&longitude=' + cfg[2]
               + '&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_gusts_10m,precipitation'
-              + '&hourly=temperature_2m,weather_code,precipitation_probability,is_day'
-              + '&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=' + encodeURIComponent(cfg[3]);
+              + '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=2&timezone=' + encodeURIComponent(cfg[3]);
             fetchJSON(url, 12000).then(function (g) {
               var cur = g.current || {}, d = g.daily || {};
               if (cur.temperature_2m == null) return;
               var txt = '天气：' + wxText(cur.weather_code) + ' ' + Math.round(cur.temperature_2m) + '°C'
                 + (d.temperature_2m_max && d.temperature_2m_max[0] != null ? ' · 今天 ' + Math.round(d.temperature_2m_min[0]) + '–' + Math.round(d.temperature_2m_max[0]) + '°C' : '')
+                + (d.sunrise && d.sunrise[0] && d.sunset && d.sunset[0] ? ' · 日出 ' + String(d.sunrise[0]).slice(11, 16) + ' · 日落 ' + String(d.sunset[0]).slice(11, 16) : '')
                 + '（Open-Meteo 实时数据）';
               cfg[4].forEach(function (id) { fillWx(id, txt); });
               wxState[cfg[0]] = {
@@ -9527,7 +9471,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 gust: cur.wind_gusts_10m, precip: cur.precipitation
               };
               applyWxState(cfg[0]);
-              renderWxHours(cfg[0], g);
             }).catch(function () {
               cfg[4].forEach(function (id) { fillWx(id, '天气：本次未抓到（网络问题），出门前请看当地预报'); });
             });
