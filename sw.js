@@ -1,5 +1,5 @@
 // 木子时光 Service Worker：Web Push + 页面缓存（仓库根目录，作用域 /mozi/）
-var CACHE = 'mozi-v3';
+var CACHE = 'mozi-v4';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', './index.html']); }).then(function () { return self.skipWaiting(); }));
 });
