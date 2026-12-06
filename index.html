@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https://*.mzstatic.com; media-src 'self' data: blob: https://*.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://earthquake.usgs.gov https://api.weather.gov https://api.open-meteo.com https://api.allorigins.win https://api.rss2json.com https://translate.googleapis.com https://api.mymemory.translated.net https://open.er-api.com https://v1.hitokoto.cn https://zh.wikipedia.org https://api.wikimedia.org; worker-src 'self' blob:; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https://*.mzstatic.com https://photo-r2-gateway.kunyao-hu.workers.dev; media-src 'self' data: blob: https://*.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://photo-r2-gateway.kunyao-hu.workers.dev https://earthquake.usgs.gov https://api.weather.gov https://api.open-meteo.com https://api.allorigins.win https://api.rss2json.com https://translate.googleapis.com https://api.mymemory.translated.net https://open.er-api.com https://v1.hitokoto.cn https://zh.wikipedia.org https://api.wikimedia.org; worker-src 'self' blob:; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- 私人双人站点：禁止搜索引擎收录与缓存摘录（Kenny 2026-12-02 升级指令第七条按隐私定位修正） -->
@@ -13047,14 +13047,48 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         var photoURLs = {}, photoReq = {}, photoOK = null;
         var formDate = TODAY, editId = null, keptPhotos = [], newPhotos = [];
         function photosOf(l) { return (l && Array.isArray(l.photos)) ? l.photos.filter(function (p) { return typeof p === 'string' && p; }) : []; }
+        /* R2 照片通道：胡琨耀上传的日记照片走 Cloudflare R2（网关签名直传），
+           路径在 daily_logs.photos 里以 "r2:" 前缀标记；李红军的照片不进 R2，
+           仍走原 Supabase 存储。 */
+        var R2GW = 'https://photo-r2-gateway.kunyao-hu.workers.dev';
+        function r2Jwt() {
+          var c = client(); if (!c) return Promise.resolve(null);
+          return c.auth.getSession().then(function (r) {
+            var s = r && r.data && r.data.session;
+            return s ? s.access_token : null;
+          }).catch(function () { return null; });
+        }
+        function isKenny() {
+          var m = me();
+          return !!(m && (m.email === 'kunyao.hu@gmail.com' || m.name === '胡琨耀'));
+        }
         function ensurePhotoURLs() {
           var c = client(); if (!c) return Promise.resolve();
-          var need = [];
-          logs.forEach(function (l) { photosOf(l).forEach(function (p) { if (!photoURLs[p] && !photoReq[p]) { photoReq[p] = true; need.push(p); } }); });
-          if (!need.length) return Promise.resolve();
-          return c.storage.from('mozi-photos').createSignedUrls(need, 3600).then(function (r) {
-            (r.data || []).forEach(function (x) { if (x && x.signedUrl && x.path) photoURLs[x.path] = x.signedUrl; });
-          }).catch(function () { /* 桶还没建时静默：缩略图位置会显示占位，文字不受影响 */ });
+          var need = [], needR2 = [];
+          logs.forEach(function (l) { photosOf(l).forEach(function (p) {
+            if (photoURLs[p] || photoReq[p]) return;
+            photoReq[p] = true;
+            if (p.indexOf('r2:') === 0) needR2.push(p); else need.push(p);
+          }); });
+          var jobs = [];
+          if (need.length) {
+            jobs.push(c.storage.from('mozi-photos').createSignedUrls(need, 3600).then(function (r) {
+              (r.data || []).forEach(function (x) { if (x && x.signedUrl && x.path) photoURLs[x.path] = x.signedUrl; });
+            }).catch(function () { /* 桶还没建时静默：缩略图位置会显示占位，文字不受影响 */ }));
+          }
+          if (needR2.length) {
+            jobs.push(r2Jwt().then(function (jwt) {
+              if (!jwt) return null;
+              return fetch(R2GW + '/sign-get', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+                body: JSON.stringify({ site: 'mozi', keys: needR2.map(function (p) { return p.slice(3); }) })
+              }).then(function (resp) { return resp.ok ? resp.json() : null; }).then(function (j) {
+                if (j && j.urls) Object.keys(j.urls).forEach(function (k) { if (j.urls[k]) photoURLs['r2:' + k] = j.urls[k]; });
+              });
+            }).catch(function () { /* R2 换链失败时静默：缩略图位置会显示占位，文字不受影响 */ }));
+          }
+          return Promise.all(jobs);
         }
 
         /* ---------- 私密与字段容错 ---------- */
@@ -13562,10 +13596,39 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var waits = newPhotos.map(function (np) { return np.ready || Promise.resolve(); });
           return Promise.all(waits).then(function () {
             var uid = myUid || 'anon';
-            var jobs = newPhotos.map(function (np, i) {
+            function fileName(np, i) {
               var ext = ((np.file.name || '').split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
               if (!ext || ext.length > 5) ext = 'jpg';
-              var path = 'diary/' + uid + '/' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+              return Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+            }
+            /* 胡琨耀上传：走 R2 网关签名直传，存回的路径带 "r2:" 前缀 */
+            if (isKenny()) {
+              return r2Jwt().then(function (jwt) {
+                if (!jwt) throw new Error('R2 上传需要先登录');
+                var jobs = newPhotos.map(function (np, i) {
+                  var key = 'diary/' + uid + '/' + fileName(np, i);
+                  var ct = np.file.type || 'image/jpeg';
+                  return fetch(R2GW + '/sign-upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+                    body: JSON.stringify({ site: 'mozi', key: key, contentType: ct })
+                  }).then(function (resp) {
+                    if (!resp.ok) throw new Error('R2 签名失败（' + resp.status + '）');
+                    return resp.json();
+                  }).then(function (j) {
+                    if (!j || !j.url) throw new Error('R2 签名返回异常');
+                    return fetch(j.url, { method: 'PUT', headers: { 'Content-Type': ct }, body: np.file });
+                  }).then(function (resp) {
+                    if (!resp.ok) throw new Error('R2 上传失败（' + resp.status + '）');
+                    return 'r2:' + key;
+                  });
+                });
+                return Promise.all(jobs);
+              });
+            }
+            /* 李红军上传：保持原 Supabase 存储通道（她的照片不进 R2） */
+            var jobs = newPhotos.map(function (np, i) {
+              var path = 'diary/' + uid + '/' + fileName(np, i);
               return c.storage.from('mozi-photos').upload(path, np.file, { contentType: np.file.type || 'image/jpeg', upsert: false }).then(function (r) {
                 if (r.error) throw r.error;
                 return path;
