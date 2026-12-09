@@ -12972,8 +12972,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
          日记互动（后加模块）
          日记存云端 daily_logs：只写正文，发送时间用 created_at 自动记录，
          不再填心情 / 上下班 / 累不累 / 吃了啥（旧日记里的这些数据保留在
-         库里，列表里不再展示）。可带照片：上传到 Supabase Storage 私有桶
-         mozi-photos，路径存 daily_logs.photos（jsonb 数组）；桶和列还没建
+         库里，列表里不再展示）。可带照片：上传到 Cloudflare R2（经 photo-r2-gateway
+         网关签名直传），路径以 "r2:" 前缀存 daily_logs.photos（jsonb 数组）；桶和列还没建
          时文字照常保存、照片自动降级并给出提示。公开/私密开关（visibility
          列；列还没建时借正文开头的标记存，对方列表里照样不出现）。
          列表按「天」分组：一张日卡收同一天的多条（卡内按时间先后），
@@ -13052,9 +13052,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         var photoURLs = {}, photoReq = {}, photoOK = null;
         var formDate = TODAY, editId = null, keptPhotos = [], newPhotos = [];
         function photosOf(l) { return (l && Array.isArray(l.photos)) ? l.photos.filter(function (p) { return typeof p === 'string' && p; }) : []; }
-        /* R2 照片通道：胡琨耀上传的日记照片走 Cloudflare R2（网关签名直传），
-           路径在 daily_logs.photos 里以 "r2:" 前缀标记；李红军的照片不进 R2，
-           仍走原 Supabase 存储。 */
+        /* R2 照片通道：两人上传的日记照片都走 Cloudflare R2（网关签名直传），
+           路径在 daily_logs.photos 里以 "r2:" 前缀标记（Kenny 2026-12-08 定）；
+           旧的无前缀路径仍走 Supabase 签名读，双读兼容。 */
         var R2GW = 'https://photo-r2-gateway.kunyao-hu.workers.dev';
         function r2Jwt() {
           var c = client(); if (!c) return Promise.resolve(null);
@@ -13062,10 +13062,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             var s = r && r.data && r.data.session;
             return s ? s.access_token : null;
           }).catch(function () { return null; });
-        }
-        function isKenny() {
-          var m = me();
-          return !!(m && (m.email === 'kunyao.hu@gmail.com' || m.name === '胡琨耀'));
         }
         function ensurePhotoURLs() {
           var c = client(); if (!c) return Promise.resolve();
@@ -13595,7 +13591,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         function uploadNewPhotos() {
-          var c = client();
           if (!newPhotos.length) return Promise.resolve([]);
           /* 先等每张照片在本地压缩完，上传的都是压过的版本 */
           var waits = newPhotos.map(function (np) { return np.ready || Promise.resolve(); });
@@ -13606,40 +13601,29 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               if (!ext || ext.length > 5) ext = 'jpg';
               return Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
             }
-            /* 胡琨耀上传：走 R2 网关签名直传，存回的路径带 "r2:" 前缀 */
-            if (isKenny()) {
-              return r2Jwt().then(function (jwt) {
-                if (!jwt) throw new Error('R2 上传需要先登录');
-                var jobs = newPhotos.map(function (np, i) {
-                  var key = 'diary/' + uid + '/' + fileName(np, i);
-                  var ct = np.file.type || 'image/jpeg';
-                  return fetch(R2GW + '/sign-upload', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
-                    body: JSON.stringify({ site: 'mozi', key: key, contentType: ct })
-                  }).then(function (resp) {
-                    if (!resp.ok) throw new Error('R2 签名失败（' + resp.status + '）');
-                    return resp.json();
-                  }).then(function (j) {
-                    if (!j || !j.url) throw new Error('R2 签名返回异常');
-                    return fetch(j.url, { method: 'PUT', headers: { 'Content-Type': ct }, body: np.file });
-                  }).then(function (resp) {
-                    if (!resp.ok) throw new Error('R2 上传失败（' + resp.status + '）');
-                    return 'r2:' + key;
-                  });
+            /* 两人上传都走 R2 网关签名直传，存回的路径带 "r2:" 前缀（Kenny 2026-12-08 定） */
+            return r2Jwt().then(function (jwt) {
+              if (!jwt) throw new Error('R2 上传需要先登录');
+              var jobs = newPhotos.map(function (np, i) {
+                var key = 'diary/' + uid + '/' + fileName(np, i);
+                var ct = np.file.type || 'image/jpeg';
+                return fetch(R2GW + '/sign-upload', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+                  body: JSON.stringify({ site: 'mozi', key: key, contentType: ct })
+                }).then(function (resp) {
+                  if (!resp.ok) throw new Error('R2 签名失败（' + resp.status + '）');
+                  return resp.json();
+                }).then(function (j) {
+                  if (!j || !j.url) throw new Error('R2 签名返回异常');
+                  return fetch(j.url, { method: 'PUT', headers: { 'Content-Type': ct }, body: np.file });
+                }).then(function (resp) {
+                  if (!resp.ok) throw new Error('R2 上传失败（' + resp.status + '）');
+                  return 'r2:' + key;
                 });
-                return Promise.all(jobs);
               });
-            }
-            /* 李红军上传：保持原 Supabase 存储通道（她的照片不进 R2） */
-            var jobs = newPhotos.map(function (np, i) {
-              var path = 'diary/' + uid + '/' + fileName(np, i);
-              return c.storage.from('mozi-photos').upload(path, np.file, { contentType: np.file.type || 'image/jpeg', upsert: false }).then(function (r) {
-                if (r.error) throw r.error;
-                return path;
-              });
+              return Promise.all(jobs);
             });
-            return Promise.all(jobs);
           });
         }
         function saveDiary(vals) {
