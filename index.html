@@ -13209,14 +13209,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               subscribeWalls();
               subscribeLive();
               try { window.dispatchEvent(new Event('mozi-cloud-pull')); } catch (e) {}
-              if (anyChanged) {
-                var done = false;
-                try { done = !!sessionStorage.getItem('mozi-cloud-reloaded'); } catch (e) {}
-                if (!done) {
-                  try { sessionStorage.setItem('mozi-cloud-reloaded', '1'); } catch (e) {}
-                  setTimeout(function () { location.reload(); }, 350);
-                }
-              }
             });
           }, function () {});
         }
