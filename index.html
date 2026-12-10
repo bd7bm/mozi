@@ -5908,6 +5908,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="tform2" style="grid-template-columns:1fr"><div><label for="stat-metric-select">选一个指标</label><select id="stat-metric-select"></select></div></div>
             <div id="stat-chart" style="margin-top:10px"></div>
             <p class="fineprint" id="stat-chart-note" style="margin-top:6px"></p>
+            <div id="stat-start-latest" style="margin-top:10px"><p class="fineprint" style="margin:0">登录后自动计算起点 → 最新。</p></div>
           </div>
           <div class="card">
             <h3>习惯热力 · 近 28 天</h3>
@@ -6443,6 +6444,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             lip.forEach(function (s) { if (s.abn) allOk = false; if (s.prevAbn) wasBad = true; });
             if (allOk && wasBad) assoc.push('血脂这次全回正常了，是代谢在改善；和抗体升高是两回事，别混在一起担心。');
           }
+          /* 肾功能 / 代谢联动（现算，见 buildStatsAnalysis；只写有数据支撑的） */
+          try {
+            var _m2 = (window.__haMap && window.__haMap.METRICS) || METRICS;
+            var _c2 = (window.__haMap && window.__haMap.CMP) || CMP;
+            var _sa = window.buildStatsAnalysis ? window.buildStatsAnalysis(_m2, _c2) : null;
+            if (_sa) _sa.assoc.forEach(function (a) { assoc.push(a.text); });
+          } catch (e) {}
           /* 数据过期：点名最差的两项，提醒约体检 */
           [li, hu].forEach(function (s) {
             if (!s || s.ageDays == null || s.ageDays <= 365) return;
@@ -6466,6 +6474,111 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           line.textContent = s.line;
           if (assoc) assoc.textContent = s.assoc;
         }
+
+        /* ================= 统计分析 · 纯函数（现算，不写死） =================
+           数据源就是 METRICS + CMP（去重后）。collectStatSeries 把两组数据按
+           (人，指标名) 合并成一条时间序列；buildStatsAnalysis 返回 { rows, assoc, summaries }：
+           rows 是每个 ≥2 点指标的起点→最新、变化量与百分比、趋势、状态；
+           assoc 是跨指标关联句（只写有数据支撑的）；summaries 是两人各一段总评。
+           渲染在现有统计分析区块里（renderStats 的起点→最新表、renderAdvice 的建议句、
+           buildHealthSummary 的关联句），这里不碰 DOM。
+           注意：个人基线（本人历史均值±1 标准差，≥3 点才算）与趋势预测是下一步另做的，
+           这里不发明公式；只保证序列按日期排好、日期统一 YYYY-MM-DD、不缺日期。 */
+        var STAT_ALIAS = { '总胆固醇（TC）': '总胆固醇', '抗甲状腺过氧化物酶抗体': '抗TPO抗体', '促甲状腺激素': 'TSH', '游离甲状腺素': 'FT4', '游离三碘甲状腺原氨酸': 'FT3', '抗甲状腺球蛋白抗体': '抗甲状腺球蛋白抗体', '甲状腺素': 'T4', '三碘甲状腺原氨酸': 'T3' };
+        function collectStatSeries(metrics, cmp) {
+          var S = {};
+          function skey(person, name) { return person + '|' + name; }
+          (metrics || []).forEach(function (m) {
+            var k = skey(m.who, m.name);
+            var e = S[k] || (S[k] = { person: m.who, name: m.name, pts: [], dir: m.dir, limit: m.limit, lo: null, hi: null, unit: m.unit });
+            (m.vals || []).forEach(function (v) { e.pts.push([v[0], v[1]]); });
+          });
+          ['li', 'hu'].forEach(function (pk) {
+            var person = pk === 'li' ? '李红军' : '胡琨耀';
+            ((cmp || {})[pk] || []).forEach(function (r) {
+              var nm = STAT_ALIAS[r.name] || r.name;
+              var k = skey(person, nm);
+              var e = S[k] || (S[k] = { person: person, name: nm, pts: [], dir: null, limit: null, lo: r.cn.lo, hi: r.cn.hi, unit: r.unit });
+              if (e.lo == null && e.hi == null) { e.lo = r.cn.lo; e.hi = r.cn.hi; }
+              (r.vals || []).forEach(function (v) { e.pts.push([v[0], v[1]]); });
+            });
+          });
+          Object.keys(S).forEach(function (k) {
+            var e = S[k], seen = {}, ded = [];
+            e.pts.forEach(function (v) { var kk = v[0] + '|' + v[1]; if (!seen[kk]) { seen[kk] = 1; ded.push(v); } });
+            ded.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+            e.pts = ded;
+          });
+          return S;
+        }
+        function statAbn(e, v) {
+          if (e.lo != null || e.hi != null) return (e.lo != null && v < e.lo) || (e.hi != null && v > e.hi);
+          if (e.dir != null && e.limit != null) return e.dir < 0 ? v > e.limit : v < e.limit;
+          return false;
+        }
+        function statDir(e) {
+          if (!e.pts.length) return 0;
+          var d = e.pts[e.pts.length - 1][1] - e.pts[0][1];
+          return d > 0 ? 1 : d < 0 ? -1 : 0;
+        }
+        function buildStatsAnalysis(metrics, cmp) {
+          var S = collectStatSeries(metrics, cmp);
+          var rows = [], assoc = [];
+          Object.keys(S).forEach(function (k) {
+            var e = S[k];
+            if (e.pts.length < 2) return;
+            var first = e.pts[0], last = e.pts[e.pts.length - 1];
+            var chg = Math.round((last[1] - first[1]) * 1000) / 1000;
+            var pct = first[1] ? Math.round((last[1] - first[1]) / Math.abs(first[1]) * 1000) / 10 : null;
+            var nz = [];
+            for (var i = 0; i < e.pts.length - 1; i++) { var d = e.pts[i + 1][1] - e.pts[i][1]; if (d !== 0) nz.push(d); }
+            var trend = !nz.length ? '平稳' : nz.every(function (d) { return d > 0; }) ? '上升' : nz.every(function (d) { return d < 0; }) ? '下降' : '波动';
+            var pa = statAbn(e, first[1]), la = statAbn(e, last[1]);
+            var status = (pa && !la) ? '已回正常' : (!pa && la) ? '新超标' : (pa && la) ? '仍超标' : '一直正常';
+            rows.push({ person: e.person, name: e.name, unit: e.unit, first: first, last: last, chg: chg, pct: pct, trend: trend, status: status });
+          });
+          function series(person, name) { return S[person + '|' + name]; }
+          /* 关联句：只写有数据支撑的。抗体/血脂两条已在 buildHealthSummary 里，这里只补肾功能与代谢两条。 */
+          var ua = series('李红军', '尿酸'), cr = series('李红军', '肌酐'), ur = series('李红军', '尿素');
+          if (ua && ua.pts.length >= 2 && ((cr && cr.pts.length >= 2) || (ur && ur.pts.length >= 2))) {
+            var uaD = statDir(ua), crD = (cr && cr.pts.length >= 2) ? statDir(cr) : 0, urD = (ur && ur.pts.length >= 2) ? statDir(ur) : 0;
+            var same = [];
+            if (uaD !== 0 && uaD === crD) same.push('肌酐');
+            if (uaD !== 0 && uaD === urD) same.push('尿素');
+            if (same.length) assoc.push({ kind: 'kidney', text: '尿酸和' + same.join('、') + '往同一个方向走（尿酸 ' + ua.pts[0][1] + '→' + ua.pts[ua.pts.length - 1][1] + '），都在正常内，肾功能联动上暂无异常信号。' });
+          }
+          var wt = series('李红军', '体重'), bmi = series('李红军', 'BMI');
+          var lip = ['总胆固醇', '甘油三酯', '低密度脂蛋白'].map(function (n) { return series('李红军', n); }).filter(function (e) { return e && e.pts.length >= 2; });
+          var wD = 0;
+          if (wt && wt.pts.length >= 2) wD = statDir(wt);
+          else if (bmi && bmi.pts.length >= 2) wD = statDir(bmi);
+          var lipD = 0, lipN = 0;
+          lip.forEach(function (e) { var d = statDir(e); if (d !== 0) { lipN++; lipD += d; } });
+          if (wD !== 0 && lipN && ((lipD > 0 && wD > 0) || (lipD < 0 && wD < 0))) {
+            assoc.push({ kind: 'metabolic', text: '体重/BMI 和血脂往同一个方向走，代谢联动上值得注意：体重下来，血脂通常会跟着改善。' });
+          }
+          /* 两人总评：好转/变差/单点新发现/缺数据提醒（口径与 personSummary 一致） */
+          var summaries = {};
+          ['李红军', '胡琨耀'].forEach(function (person) {
+            var imp = 0, wor = 0, single = 0, lastDate = null;
+            Object.keys(S).forEach(function (k) {
+              var e = S[k];
+              if (e.person !== person) return;
+              e.pts.forEach(function (v) { if (!lastDate || v[0] > lastDate) lastDate = v[0]; });
+              if (e.pts.length >= 2) {
+                var r = null;
+                rows.forEach(function (x) { if (x.person === person && x.name === e.name) r = x; });
+                if (r && r.status === '已回正常') imp++;
+                if (r && r.status === '新超标') wor++;
+              } else if (e.pts.length === 1 && statAbn(e, e.pts[0][1])) single++;
+            });
+            var ageDays = lastDate ? Math.round((today - new Date(lastDate + 'T12:00:00')) / 86400000) : null;
+            summaries[person] = { person: person, imp: imp, wor: wor, single: single, lastDate: lastDate, ageDays: ageDays };
+          });
+          return { rows: rows, assoc: assoc, summaries: summaries };
+        }
+        window.buildStatsAnalysis = buildStatsAnalysis;
+        window.collectStatSeries = collectStatSeries;
 
         /* ================= 体检报告 OCR 导入 =================
            流程：选照片或 PDF → 逐页识别（中文 chi_sim+eng）→ 正则抽指标
@@ -6531,7 +6644,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             cervix: flat.indexOf('纳氏囊肿') >= 0,
             breast: flat.indexOf('小叶增生') >= 0 || (flat.indexOf('乳腺') >= 0 && flat.indexOf('囊肿') >= 0),
             thyroid: flat.indexOf('回声不均匀') >= 0,
-            carotid: flat.indexOf('颈动脉') >= 0
+            carotid: flat.indexOf('颈动脉') >= 0,
+            /* 拓扑 flag 用：尿镜检结晶未见 → 左肾结晶可回 norm；肝实质回声均匀 → 脂肪肝趋势可回 norm。
+               只认报告原文写明的肯定表述，没写就不动。 */
+            kidneyClear: flat.indexOf('结晶未见') >= 0 || flat.indexOf('未见结晶') >= 0,
+            liverClear: flat.indexOf('实质回声分布均匀') >= 0 || flat.indexOf('实质回声均匀') >= 0
           };
         }
         /* 从 OCR 文本抽指标。先把空白全去掉再匹配（OCR 常在中文之间
@@ -6642,7 +6759,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             NOTE_CARDS: JSON.parse(JSON.stringify(cur.NOTE_CARDS || [])),
             REMIND: JSON.parse(JSON.stringify(cur.REMIND || [])),
             CMP: JSON.parse(JSON.stringify(cur.CMP || { li: [], hu: [] })),
-            BZ_METRICS: JSON.parse(JSON.stringify(cur.BZ_METRICS || []))
+            BZ_METRICS: JSON.parse(JSON.stringify(cur.BZ_METRICS || [])),
+            TOPO: cur.TOPO ? JSON.parse(JSON.stringify(cur.TOPO)) : null
           };
           var changes = [];
           var byKey = {};
@@ -6842,6 +6960,29 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             out.NOTE_CARDS.push({ sev: f.sev, who: person, name: f.name, tag: f.tag, big: f.big, body: f.body.replace('{d}', reportDate) });
             changes.push('新增情况卡：' + f.name);
           });
+          /* --- TOPO：只改有明确证据的节点 flag；只改本次体检人那一侧（li/hu），另一侧原样保留。
+             升级单向（norm→warn→bad）；左肾结晶/脂肪肝是“本次未见异常”才回 norm；证据不足的不动。 --- */
+          if (out.TOPO) {
+            var topoD = out.TOPO[personKey];
+            if (topoD && topoD.metrics) {
+              var topoRank = { norm: 0, warn: 1, bad: 2 };
+              function setTopoFlag(nodeName, flag, escalateOnly) {
+                topoD.metrics.forEach(function (tm) {
+                  if (tm.n !== nodeName) return;
+                  if (escalateOnly) {
+                    if ((topoRank[flag] || 0) > (topoRank[tm.s] || 0)) { tm.s = flag; changes.push('拓扑节点 ' + nodeName + ' → ' + flag); }
+                  } else if (tm.s !== flag) { tm.s = flag; changes.push('拓扑节点 ' + nodeName + ' → ' + flag); }
+                });
+              }
+              if (findings) {
+                if (findings.spine) setTopoFlag('颈椎退变', 'bad', true);
+                if (findings.breast) { setTopoFlag('乳腺囊肿', 'warn', true); setTopoFlag('小叶增生', 'warn', true); }
+                if (findings.thyroid) setTopoFlag('甲状腺结节', 'warn', true);
+                if (findings.kidneyClear) setTopoFlag('左肾结晶', 'norm', false);
+                if (findings.liverClear) setTopoFlag('脂肪肝趋势', 'norm', false);
+              }
+            }
+          }
           return { data: out, changes: changes };
         }
 
@@ -7087,6 +7228,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (!items.length) { if (msg) msg.textContent = '一项都没勾选，勾上要入库的指标再确认。'; return; }
           var built = buildHealthImport(map, items, date, st.person, st.parsed.findings);
           var keys = ['METRICS', 'NOTE_CARDS', 'REMIND', 'CMP', 'BZ_METRICS'];
+          if (built.data.TOPO) keys.push('TOPO'); /* 有 TOPO 才写，没有就跳过，别把 null 写进库 */
           var btn = $('importConfirmBtn');
           if (btn) btn.disabled = true;
           if (msg) msg.textContent = '正在写进健康档案…';
@@ -7116,6 +7258,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             try { if (window.__haSetCore) window.__haSetCore({ METRICS: built.data.METRICS, NOTE_CARDS: built.data.NOTE_CARDS, REMIND: built.data.REMIND }); } catch (e) {}
             try { if (window.__haSetCmp) window.__haSetCmp(built.data.CMP); } catch (e) {}
             try { if (window.__haSetBz) window.__haSetBz(built.data.BZ_METRICS, newMap.DEFAULTS); } catch (e) {}
+            try { if (built.data.TOPO && window.__haSetTopo) window.__haSetTopo(built.data.TOPO); } catch (e) {}
             if (msg) msg.textContent = '已入库（' + date + '）：' + built.changes.join('；') + '。';
             var conf = $('importConfirm');
             if (conf) conf.innerHTML = '';
@@ -11637,19 +11780,81 @@ body.night-soft .plant-stage{filter:brightness(.93)}
 
         /* ---------- 拓扑图数据（全部来自本页档案已有记录） ---------- */
         var TOPO = null; /* 数据登录后从云端注入，见 __haSetTopo */
+        /* 拓扑兼容：云端 TOPO 目前是旧形状（每个 metric 只有 n/x/y/s，s 是 norm/warn/bad
+           状态词，没有 vals/unit/cn/us，也没有系统归属）；新形状是 {n, s: 系统名, vals, unit, cn, us, note, st?}。
+           topoSysName 抹平两种形状；metricStatus 优先用数值判定，无数值时用旧 s 状态词。 */
+        var TOPO_SYS = { '总胆固醇': '代谢', '甘油三酯': '代谢', '空腹血糖': '代谢', '糖化血红蛋白': '代谢', '血沉': '代谢', '抗TPO抗体': '甲状腺', '抗Tg抗体': '甲状腺', 'TSH': '甲状腺', '甲状腺结节': '甲状腺', '尿酸': '泌尿', '肌酐': '泌尿', '左肾结晶': '泌尿', '血压': '心脑血管', '心电图T波': '心脑血管', '乳腺囊肿': '乳腺', '小叶增生': '乳腺', '颈椎退变': '骨骼', '骨密度': '骨骼', '脂肪肝趋势': '消化', '幽门螺杆菌': '消化', 'HPV': '消化' };
+        function topoSysName(m) {
+          if (m.s && m.s !== 'norm' && m.s !== 'warn' && m.s !== 'bad') return m.s; /* 新形状：s 就是系统名 */
+          return TOPO_SYS[m.n] || null;
+        }
         function metricStatus(m) {
           if (m.st) return m.st;
           if (m.vals && m.vals.length) return statusOfVal(m.vals[m.vals.length - 1][1], m.cn || m.us);
+          if (m.s === 'norm') return 'ok';
+          if (m.s === 'warn') return 'warn';
+          if (m.s === 'bad') return 'bad';
           return 'na';
+        }
+        /* 云端指标名 → 拓扑节点名的别名表（mergedVals 用） */
+        var TOPO_ALIAS = { '抗Tg抗体': ['抗甲状腺球蛋白抗体'], 'TSH': ['促甲状腺激素'], '抗TPO抗体': ['抗甲状腺过氧化物酶抗体'], '血糖': ['空腹血糖'], '血压': ['收缩压'] };
+        function cloudValsFor(person, topoName) {
+          var map = window.__haMap || {};
+          var names = [topoName].concat(TOPO_ALIAS[topoName] || []);
+          var out = [];
+          (map.METRICS || []).forEach(function (e) {
+            if (e.who !== NAMES[person]) return;
+            if (names.indexOf(e.name) < 0) return;
+            (e.vals || []).forEach(function (v) { out.push([v[0], v[1]]); });
+          });
+          var cmpRows = (map.CMP || {})[person] || [];
+          cmpRows.forEach(function (r) { if (names.indexOf(r.name) >= 0) (r.vals || []).forEach(function (v) { out.push([v[0], v[1]]); }); });
+          (map.BZ_METRICS || []).forEach(function (b) {
+            if (b.person !== NAMES[person]) return;
+            if (names.indexOf(b.name) < 0) return;
+            out.push([b.date, b.value]);
+          });
+          return out;
+        }
+        /* 拓扑节点取单位 / 参考范围：先找 METRICS，再找 CMP，再找 BZ_METRICS */
+        function topoUnit(person, name) {
+          var map = window.__haMap || {};
+          var names = [name].concat(TOPO_ALIAS[name] || []);
+          var hit = null;
+          (map.METRICS || []).forEach(function (e) { if (!hit && e.who === NAMES[person] && names.indexOf(e.name) >= 0) hit = e.unit; });
+          if (hit) return hit;
+          ((map.CMP || {})[person] || []).forEach(function (r) { if (!hit && names.indexOf(r.name) >= 0) hit = r.unit; });
+          if (hit) return hit;
+          (map.BZ_METRICS || []).forEach(function (b) { if (!hit && b.person === NAMES[person] && names.indexOf(b.name) >= 0) hit = b.unit; });
+          return hit;
+        }
+        function topoRef(person, name) {
+          var map = window.__haMap || {};
+          var names = [name].concat(TOPO_ALIAS[name] || []);
+          var ref = null;
+          ((map.CMP || {})[person] || []).forEach(function (r) { if (!ref && names.indexOf(r.name) >= 0) ref = r.cn || r.us; });
+          if (ref) return ref;
+          (map.METRICS || []).forEach(function (e) {
+            if (ref || e.who !== NAMES[person] || names.indexOf(e.name) < 0) return;
+            ref = e.dir < 0 ? { lo: null, hi: e.limit } : { lo: e.limit, hi: null };
+          });
+          return ref;
         }
         function mergedVals(person, m) {
           var out = (m.vals || []).slice();
+          /* 云端值优先：先拼云端（METRICS/CMP/BZ_METRICS），再拼本地报告向导记录
+             （本地有 2025-11-19 的一批值是云端没有的，保留）。 */
+          cloudValsFor(person, m.n).forEach(function (v) { out.push(v); });
           var reps = store('mozi3-reports', []);
           reps.forEach(function (r) {
             if (r.person !== NAMES[person]) return;
             r.items.forEach(function (it) { if (it.name === m.n && typeof it.value === 'number') out.push([r.date, it.value]); });
           });
-          return out;
+          /* 同月同值去重（日期取前 7 位 YYYY-MM + 值），云端在前所以云端优先保留；按日期升序 */
+          var seen = {}, ded = [];
+          out.forEach(function (v) { var k = String(v[0]).slice(0, 7) + '|' + v[1]; if (!seen[k]) { seen[k] = 1; ded.push(v); } });
+          ded.sort(function (a, b) { return String(a[0]) < String(b[0]) ? -1 : String(a[0]) > String(b[0]) ? 1 : 0; });
+          return ded;
         }
         function sparkSVG(vals, ref, w, h) {
           w = w || 260; h = h || 84;
@@ -11678,7 +11883,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         /* ---------- 拓扑图渲染 ---------- */
         var topoPerson = 'li';
         function sysStatus(person, sysName) {
-          var ms = TOPO[person].metrics.filter(function (m) { return m.s === sysName; });
+          var ms = TOPO[person].metrics.filter(function (m) { return topoSysName(m) === sysName; });
           var rank = { ok: 0, na: 0, warn: 1, bad: 2 }, worst = 'ok';
           ms.forEach(function (m) { if (rank[metricStatus(m)] > rank[worst]) worst = metricStatus(m); });
           return worst;
@@ -11689,8 +11894,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var D = TOPO[topoPerson], cx = D.cx, cy = D.cy;
           var sysPos = {}; D.systems.forEach(function (s) { sysPos[s.n] = s; });
           var pos = {};
+          /* 旧形状的 metric 自带 x/y（云端手工排好的布局），直接用；没有 x/y 的才按系统扇形展开 */
+          D.metrics.forEach(function (m) { if (typeof m.x === 'number' && typeof m.y === 'number') pos[m.n] = { x: m.x, y: m.y }; });
           D.systems.forEach(function (s) {
-            var ms = D.metrics.filter(function (m) { return m.s === s.n; });
+            var ms = D.metrics.filter(function (m) { return topoSysName(m) === s.n && !(typeof m.x === 'number' && typeof m.y === 'number'); });
             var base = Math.atan2(s.y - cy, s.x - cx);
             ms.forEach(function (m, i) {
               /* 扇形张角加大、半径交错，避免同组小标签挤成一团 */
@@ -11738,7 +11945,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           })();
           var out = '';
           D.systems.forEach(function (s) { out += '<line class="tlink" x1="' + cx + '" y1="' + cy + '" x2="' + s.x + '" y2="' + s.y + '"/>'; });
-          D.metrics.forEach(function (m) { var p = pos[m.n], s = sysPos[m.s]; out += '<line class="tlink" x1="' + s.x + '" y1="' + s.y + '" x2="' + p.x + '" y2="' + p.y + '"/>'; });
+          D.metrics.forEach(function (m) { var p = pos[m.n], s = sysPos[topoSysName(m)]; if (!p || !s) return; out += '<line class="tlink" x1="' + s.x + '" y1="' + s.y + '" x2="' + p.x + '" y2="' + p.y + '"/>'; });
           D.links.forEach(function (L) {
             var a = pos[L[0]], b = pos[L[1]]; if (!a || !b) return;
             var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 26;
@@ -11750,15 +11957,19 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             out += '<g class="tnode tsys" data-kind="sys" data-name="' + esc(s.n) + '" tabindex="0" role="button" aria-label="系统 ' + esc(s.n) + '"><circle class="core" cx="' + s.x + '" cy="' + s.y + '" r="31" fill="var(--pine-deep)"/><circle cx="' + (s.x + 24) + '" cy="' + (s.y - 24) + '" r="8" fill="' + STC[st] + '" stroke="var(--surface)" stroke-width="2"/><text class="tname tsys-label" x="' + s.x + '" y="' + (s.y + 52) + '" text-anchor="middle">' + esc(s.n) + '</text></g>';
           });
           D.metrics.forEach(function (m) {
-            var p = pos[m.n], st = metricStatus(m);
+            var p = pos[m.n]; if (!p) return;
+            var st = metricStatus(m);
             out += '<g class="tnode" data-kind="metric" data-name="' + esc(m.n) + '" tabindex="0" role="button" aria-label="指标 ' + esc(m.n) + '"><circle class="core" cx="' + p.x + '" cy="' + p.y + '" r="16" fill="' + STC[st] + '"/></g>';
           });
           var topoLbl = '';
           D.metrics.forEach(function (m) {
             var p = pos[m.n];
-            var last = m.vals && m.vals.length ? m.vals[m.vals.length - 1][1] : null;
+            if (!p) return;
+            var mv = mergedVals(topoPerson, m);
+            var last = mv.length ? mv[mv.length - 1][1] : null;
+            var unit = m.unit || topoUnit(topoPerson, m.n);
             topoLbl += '<g class="tnode" data-kind="metric" data-name="' + esc(m.n) + '" tabindex="0" role="button" aria-label="指标 ' + esc(m.n) + '"><text class="tname" x="' + p.x + '" y="' + (p.y + 31) + '" text-anchor="middle">' + esc(m.n) + '</text>' +
-              (last != null ? '<text class="tval" x="' + p.x + '" y="' + (p.y + 46) + '" text-anchor="middle">' + last + (m.unit ? ' ' + esc(m.unit) : '') + '</text>' : '') + '</g>';
+              (last != null ? '<text class="tval" x="' + p.x + '" y="' + (p.y + 46) + '" text-anchor="middle">' + last + (unit ? ' ' + esc(unit) : '') + '</text>' : '') + '</g>';
           });
           out += topoLbl;
           svg.innerHTML = out;
@@ -11776,23 +11987,23 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var D = TOPO[topoPerson];
           if (kind === 'sys') {
             title.textContent = name + '系统 · ' + NAMES[topoPerson];
-            var ms = D.metrics.filter(function (m) { return m.s === name; });
+            var ms = D.metrics.filter(function (m) { return topoSysName(m) === name; });
             box.innerHTML = '<ul class="td-rows">' + ms.map(function (m) {
-              var st = metricStatus(m), last = m.vals && m.vals.length ? m.vals[m.vals.length - 1][1] + (m.unit ? ' ' + m.unit : '') : '—';
+              var st = metricStatus(m), mv = mergedVals(topoPerson, m), last = mv.length ? mv[mv.length - 1][1] + ((m.unit || topoUnit(topoPerson, m.n)) ? ' ' + (m.unit || topoUnit(topoPerson, m.n)) : '') : '—';
               return '<li><span>' + esc(m.n) + '</span><span><b>' + esc(last) + '</b> ' + chip(st) + '</span></li>';
             }).join('') + '</ul><p class="fineprint" style="margin-top:8px">点任意小圆看这个指标的历年趋势。</p>';
             return;
           }
           var m = null; D.metrics.forEach(function (x) { if (x.n === name) m = x; });
           if (!m) return;
-          var st = metricStatus(m), vals = mergedVals(topoPerson, m);
-          title.textContent = m.n + ' · ' + m.s + '系统';
+          var st = metricStatus(m), vals = mergedVals(topoPerson, m), mUnit = m.unit || topoUnit(topoPerson, m.n);
+          title.textContent = m.n + ' · ' + (topoSysName(m) || '未分组') + '系统';
           var h = '';
           if (vals.length) {
-            h += '<ul class="td-rows">' + vals.map(function (v) { return '<li><span>' + esc(v[0]) + '</span><b>' + v[1] + (m.unit ? ' ' + esc(m.unit) : '') + '</b></li>'; }).join('') + '</ul>';
-            h += sparkSVG(vals, m.cn || m.us, 280, 92);
+            h += '<ul class="td-rows">' + vals.map(function (v) { return '<li><span>' + esc(v[0]) + '</span><b>' + v[1] + (mUnit ? ' ' + esc(mUnit) : '') + '</b></li>'; }).join('') + '</ul>';
+            h += sparkSVG(vals, m.cn || m.us || topoRef(topoPerson, m.n), 280, 92);
             var last = vals[vals.length - 1][1];
-            h += '<p style="margin:6px 0 0">最新判定：中国标准 ' + chip(statusOfVal(last, m.cn)) + ' · 美国标准 ' + chip(statusOfVal(last, m.us)) + '</p>';
+            h += '<p style="margin:6px 0 0">最新判定：中国标准 ' + chip(statusOfVal(last, m.cn || topoRef(topoPerson, m.n))) + ' · 美国标准 ' + chip(statusOfVal(last, m.us || topoRef(topoPerson, m.n))) + '</p>';
           } else {
             h += '<p style="margin:0">状态：' + chip(st) + '</p>';
           }
@@ -12193,10 +12404,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           $('stat-ring-num').textContent = pct + '%';
           $('stat-counts').innerHTML = '已测 ' + denom + ' 项：<br><span class="chip ok">正常 ' + counts.ok + '</span> <span class="chip warn">留意 ' + counts.warn + '</span> <span class="chip bad">异常 ' + counts.bad + '</span>' + (counts.na ? '<br><span class="chip na">未测 ' + counts.na + ' 项</span>' : '');
           var sysNames = [];
-          D.metrics.forEach(function (m) { if (sysNames.indexOf(m.s) < 0) sysNames.push(m.s); });
+          D.metrics.forEach(function (m) { var sn = topoSysName(m); if (sn && sysNames.indexOf(sn) < 0) sysNames.push(sn); });
           $('stat-systems').innerHTML = sysNames.map(function (sn) {
             var c = { ok: 0, warn: 0, bad: 0, na: 0 };
-            D.metrics.filter(function (m) { return m.s === sn; }).forEach(function (m) { c[metricStatus(m)]++; });
+            D.metrics.filter(function (m) { return topoSysName(m) === sn; }).forEach(function (m) { c[metricStatus(m)]++; });
             var t = c.ok + c.warn + c.bad + c.na;
             function seg(n, col) { return n ? '<i style="width:' + (n / t * 100) + '%;background:' + col + '"></i>' : ''; }
             return '<div class="stat-row"><span>' + esc(sn) + '</span><span class="stat-track">' + seg(c.ok, 'var(--st-ok)') + seg(c.warn, 'var(--st-warn)') + seg(c.bad, 'var(--st-bad)') + seg(c.na, 'var(--line-strong)') + '</span><span>' + (c.ok + c.warn + c.bad + c.na) + ' 项</span></div>';
@@ -12212,6 +12423,30 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             $('stat-chart').innerHTML = sparkSVG(vals, m.cn || m.us, 520, 170);
             var last = vals[vals.length - 1], prev = vals[vals.length - 2];
             $('stat-chart-note').textContent = '最新 ' + last[0] + '：' + last[1] + (m.unit ? ' ' + m.unit : '') + (prev ? '，上次 ' + prev[1] + '，变化 ' + (Math.round((last[1] - prev[1]) * 100) / 100) : '') + '。浅绿带 = 中国标准参考区。';
+          }
+          /* 起点 → 最新：每个有 ≥2 个点的指标一行，METRICS + CMP 去重后现算（buildStatsAnalysis），
+             放在单指标趋势图下面；≥3 点的以后还能算个人基线，点数不够的这里也看得见。 */
+          var slBox = $('stat-start-latest');
+          if (slBox) {
+            var _map = window.__haMap || {};
+            var _sa = (window.buildStatsAnalysis && _map.METRICS && _map.CMP) ? window.buildStatsAnalysis(_map.METRICS, _map.CMP) : null;
+            if (_sa) {
+              var _rows = _sa.rows.filter(function (r) { return r.person === statPerson; });
+              var _ord = { '新超标': 0, '仍超标': 1, '已回正常': 2, '一直正常': 3 };
+              _rows.sort(function (a, b) { return (_ord[a.status] - _ord[b.status]) || (a.name < b.name ? -1 : 1); });
+              if (_rows.length) {
+                slBox.innerHTML = '<p style="margin:0 0 6px;font-weight:700;font-size:14px">起点 → 最新（共 ' + _rows.length + ' 项有两次以上记录）</p>' +
+                  '<div class="tablewrap" style="max-height:340px;overflow:auto"><table class="stack-table"><thead><tr><th>指标</th><th>起点</th><th>最新</th><th>变化</th><th>趋势</th><th>状态</th></tr></thead><tbody>' +
+                  _rows.map(function (r) {
+                    var chg = (r.chg > 0 ? '+' : '') + r.chg + (r.pct != null ? '（' + (r.pct > 0 ? '+' : '') + r.pct + '%）' : '');
+                    var stCls = (r.status === '新超标' || r.status === '仍超标') ? 'bad' : 'ok';
+                    return '<tr><td>' + esc(r.name) + '</td><td>' + r.first[1] + '<br><span class="fineprint">' + esc(r.first[0]) + '</span></td><td>' + r.last[1] + '<br><span class="fineprint">' + esc(r.last[0]) + '</span></td><td>' + esc(chg) + '</td><td>' + esc(r.trend) + '</td><td><span class="chip ' + stCls + '">' + esc(r.status) + '</span></td></tr>';
+                  }).join('') + '</tbody></table></div>' +
+                  '<p class="fineprint" style="margin:6px 0 0">变化 = 最新 − 起点；括号里是百分比。状态按起点与最新值是否在参考内判定。</p>';
+              } else {
+                slBox.innerHTML = '<p class="fineprint" style="margin:0">这个人还没有两次以上的指标记录。</p>';
+              }
+            }
           }
           var all = habitsAll(), mine = all[statPerson] || {}, cells = '';
           for (var i = 27; i >= 0; i--) {
@@ -12241,6 +12476,39 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           if (has('BMI', 'bad') || has('BMI', 'warn')) adv.push({ lv: 'warn', t: '<b>体重超标：</b>定小目标——每月减 1–2 斤就够，晚餐七分饱、饭后散步 15 分钟。体重下来，尿酸和血脂通常会跟着改善。' });
           if (has('抗TPO抗体', 'bad')) adv.push({ lv: 'warn', t: '<b>甲状腺抗体偏高：</b>不用自己补碘或吃偏方，按医生节奏半年复查一次甲功 + 抗体；作息规律、少熬夜，情绪别长期紧绷。' });
           if (has('颈动脉狭窄', 'bad')) adv.push({ lv: 'bad', t: '<b>颈动脉狭窄随访：</b>超声年检别落下；戒烟限酒、血压血脂一起管，突然出现说话不清、单侧肢体无力要立刻就医。' });
+          /* 新补指标的建议（只在最新值异常时给一句，通用建议）：查云端 METRICS/CMP 的最新值，
+             再用 BZ_METRICS 的参考下限补一刀（心率偏慢就是靠下限发现的）；这些指标大多不在拓扑图上，不走 has()。 */
+          function hasCloud(name) {
+            var map = window.__haMap || {}, who = NAMES[statPerson], v = null, abn = false;
+            (map.METRICS || []).forEach(function (m) {
+              if (m.who !== who || m.name !== name || !m.vals || !m.vals.length) return;
+              v = m.vals[m.vals.length - 1][1];
+              abn = m.dir < 0 ? v > m.limit : v < m.limit;
+            });
+            if (v == null) {
+              ((map.CMP || {})[statPerson] || []).forEach(function (r) {
+                if (r.name !== name || !r.vals || !r.vals.length) return;
+                v = r.vals[r.vals.length - 1][1];
+                var ref = r.cn || r.us;
+                if (ref) abn = (ref.hi != null && v > ref.hi) || (ref.lo != null && v < ref.lo);
+              });
+            }
+            if (v != null) {
+              (map.BZ_METRICS || []).forEach(function (b) {
+                if (b.person !== who || b.name !== name) return;
+                if (b.refLow != null && v < b.refLow) abn = true;
+                if (b.refHigh != null && v > b.refHigh) abn = true;
+              });
+            }
+            return v != null && abn;
+          }
+          if (hasCloud('肌酐')) adv.push({ lv: 'bad', t: '<b>肌酐偏高：</b>肾功能可能受影响，别自己吃止痛药和偏方，多喝水、清淡饮食，尽快复查肾功能并把结果给医生看。' });
+          if (hasCloud('尿素')) adv.push({ lv: 'warn', t: '<b>尿素偏高：</b>结合肌酐一起看；少吃太咸太油，复查肾功能。' });
+          if (hasCloud('同型半胱氨酸')) adv.push({ lv: 'warn', t: '<b>同型半胱氨酸偏高：</b>心血管风险因素之一，多吃绿叶菜、豆类（天然叶酸），复查时和血脂一起看。' });
+          if (hasCloud('白细胞')) adv.push({ lv: 'warn', t: '<b>白细胞偏高：</b>可能和感染或炎症有关，有发烧不舒服及时就医，没有症状就复查一次血常规。' });
+          if (hasCloud('血小板')) adv.push({ lv: 'warn', t: '<b>血小板偏高：</b>先复查一次血常规确认，数值持续走高要看医生。' });
+          if (hasCloud('丙氨酸氨基转移酶')) adv.push({ lv: 'warn', t: '<b>转氨酶偏高：</b>肝脏有点累，戒酒、别熬夜、别乱吃药和保健品，复查肝功能。' });
+          if (hasCloud('心率')) adv.push({ lv: 'warn', t: '<b>心率偏慢：</b>平时没有头晕乏力就定期观察；有头晕、眼前发黑、胸闷，尽快就医。' });
           var sl = (tools.sleep[statPerson] || []).slice(-7);
           if (sl.length >= 3) {
             var avg = sl.reduce(function (a, e) { return a + e.hrs; }, 0) / sl.length;
@@ -12622,8 +12890,26 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
         });
 
+        /* 把云端数值并进拓扑 metric（旧形状没有 vals/unit/cn 时补上），让 renderTopo /
+           topoDetail / renderStats / renderTrendAlerts 能直接用 m.vals/m.unit/m.cn 显示数值与趋势；
+           没有数值对应项保持原样，状态走旧 s 状态词。TOPO 每次注入（登录加载、导入成功）都重算一次。 */
+        function enrichTopoMetrics() {
+          if (!TOPO) return;
+          ['li', 'hu'].forEach(function (person) {
+            var D = TOPO[person]; if (!D || !D.metrics) return;
+            D.metrics.forEach(function (m) {
+              var mv = mergedVals(person, m);
+              if (mv.length) {
+                m.vals = mv;
+                if (!m.unit) m.unit = topoUnit(person, m.n);
+                if (!m.cn && !m.us) { var r = topoRef(person, m.n); if (r) m.cn = r; }
+              }
+            });
+          });
+        }
+
         /* 健康档案数据由云端加载器登录后注入（原 TOPO 明文已迁入 Supabase） */
-        window.__haSetTopo = function (d) { if (d) TOPO = d; renderTopo(); renderStats(); };
+        window.__haSetTopo = function (d) { if (d) TOPO = d; enrichTopoMetrics(); renderTopo(); renderStats(); };
 
         /* ================= 初始化 ================= */
         var tbEl = document.querySelector('.topbar-date');
