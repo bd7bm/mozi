@@ -458,6 +458,27 @@
 
       /* ---------- v9 easy-read: summary / traffic lights / range bars / body map / story ---------- */
       #view-health .switcher button { font-size: 16.5px; padding: 12px 26px; }
+
+      /* ---------- Phase 5 P0：健康区直达跳转 + 关联句字号 + 拓扑列表 + 起点表 ---------- */
+      .view-jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+      .view-jump button { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 10px 16px; min-height: 44px; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+      .view-jump button[aria-current="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+      #healthSummaryAssoc { font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+      .stack-table thead th { position: sticky; top: 0; background: var(--surface-2); z-index: 2; }
+      #topo-list { display: none; padding: 12px 16px; }
+      #topo-list .tl-sys { font-size: 16px; font-weight: 800; margin: 14px 0 4px; }
+      #topo-list .tl-sys:first-child { margin-top: 0; }
+      #topo-list .tl-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 16px; line-height: 1.5; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 4px; min-height: 48px; cursor: pointer; color: var(--ink); }
+      #topo-list .tl-name { font-weight: 700; }
+      #topo-list .tl-val { margin-left: auto; font-weight: 700; white-space: nowrap; }
+      #topo-list .tl-date { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+      @media (max-width: 900px) {
+        #topo-list { display: block; }
+        .topo-svg-details > summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 12px 4px; min-height: 44px; }
+      }
+      @media (min-width: 901px) {
+        .topo-svg-details > summary { display: none; }
+      }
       .easy-sec { margin-top: 30px; scroll-margin-top: 150px; }
       .easy-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
       .easy-head h3 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 23px; margin: 0; line-height: 1.35; }
@@ -1055,90 +1076,6 @@
       .plant-health b { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 34px; line-height: 1.1; }
       .plant-health .plant-state { font-weight: 800; font-size: 16px; color: var(--plum-text); }
 
-      /* ---------- bazi health channel (synced from app edition) ---------- */
-      .bz-people { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-      @media (max-width: 620px) { .bz-people { grid-template-columns: 1fr; } }
-      .bz-person {
-        appearance: none; text-align: left; font: inherit; cursor: pointer; min-height: 76px;
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow-soft);
-        transition: border-color .25s ease, background .25s ease, color .25s ease;
-      }
-      .bz-person b { display: block; font-size: 20px; font-family: "Noto Serif SC", serif; font-weight: 900; }
-      .bz-person span { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
-      .bz-person[aria-pressed="true"] { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
-      .bz-person[aria-pressed="true"] span { color: #ddd3fa; }
-      @media (prefers-color-scheme: dark) { .bz-person[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #22103f; } .bz-person[aria-pressed="true"] span { color: #22103f; } }
-      .bz-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      @media (max-width: 620px) { .bz-form { grid-template-columns: 1fr; } }
-      .bz-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
-      .bz-field input, .bz-field select, .bz-field textarea {
-        width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: var(--surface);
-        border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; min-height: 48px;
-      }
-      .bz-field textarea { min-height: 64px; resize: vertical; }
-      .bz-field input:focus, .bz-field select:focus, .bz-field textarea:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pine) 15%, transparent); }
-      .bz-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-      .bz-chip {
-        appearance: none; font: inherit; font-size: 14px; cursor: pointer; min-height: 38px;
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 999px; padding: 6px 14px;
-      }
-      .bz-chip[aria-pressed="true"] { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; font-weight: 700; }
-      @media (prefers-color-scheme: dark) { .bz-chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #22103f; } }
-      .bz-toggle {
-        appearance: none; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; min-height: 48px;
-        border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
-        border-radius: 999px; padding: 9px 18px; display: inline-flex; align-items: center; gap: 8px;
-      }
-      .bz-toggle i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
-      .bz-toggle[aria-pressed="true"] { background: var(--pine-tint); border-color: var(--pine); color: var(--pine-text); }
-      .bz-toggle[aria-pressed="true"] i { background: var(--pine); }
-      .bz-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-      @media (max-width: 620px) { .bz-pillars { grid-template-columns: repeat(2, 1fr); } }
-      .bz-pillar { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px 12px; text-align: center; }
-      .bz-pillar .bp-k { font-size: 12px; color: var(--ink-2); font-weight: 600; letter-spacing: .08em; }
-      .bz-pillar .bp-v { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 30px; line-height: 1.25; margin: 2px 0; }
-      .bz-pillar .bp-god { font-size: 13.5px; font-weight: 700; }
-      .bz-pillar .bp-hide { font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 7px; line-height: 1.55; }
-      .bz-ebar { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 7px 0; }
-      .bz-ebar .be-name { width: 22px; flex: none; font-weight: 800; font-size: 15px; }
-      .bz-ebar .be-track { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
-      .bz-ebar .be-fill { height: 100%; border-radius: 6px; }
-      .bz-ebar .be-pct { width: 44px; flex: none; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-      .bz-verdict { display: inline-block; background: var(--pine-deep); color: #fff; border-radius: 999px; padding: 7px 18px; font-size: 17px; font-weight: 800; }
-      @media (prefers-color-scheme: dark) { .bz-verdict { background: var(--pine); color: #22103f; } }
-      .bz-finding { border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; margin-bottom: 12px; background: var(--surface); }
-      .bz-finding .bf-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-      .bz-finding .bf-dot { width: 36px; height: 36px; flex: none; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 16px; }
-      .bz-finding .bf-kind { font-weight: 800; font-size: 16px; }
-      .bz-finding p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
-      .bz-finding p b { color: var(--ink); }
-      .bz-yun { display: flex; flex-wrap: wrap; gap: 9px; }
-      .bz-yun-item { border: 1px solid var(--line); border-radius: 14px; padding: 10px 13px; text-align: center; min-width: 78px; background: var(--surface); }
-      .bz-yun-item .by-v { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 20px; line-height: 1.3; }
-      .bz-yun-item .by-s { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
-      .bz-yun-item.cur { background: var(--plum-deep); border-color: var(--plum-deep); color: #fff; }
-      .bz-yun-item.cur .by-s { color: #e9d5ff; }
-      .bz-cross { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; background: var(--surface); }
-      .bz-cross .bc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
-      .bz-cross .bc-sys { font-size: 17px; font-weight: 800; }
-      .bz-cross .bc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-      @media (max-width: 620px) { .bz-cross .bc-cols { grid-template-columns: 1fr; } }
-      .bz-cross .bc-col { background: var(--surface-2); border-radius: 10px; padding: 10px 13px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
-      .bz-cross .bc-col b { color: var(--ink); }
-      .bz-cross > p { margin: 0; font-size: 15px; line-height: 1.7; }
-      .bz-gate { color: var(--warn); font-weight: 700; }
-      .bz-palms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-      @media (max-width: 820px) { .bz-palms { grid-template-columns: repeat(2, 1fr); } }
-      .bz-palm { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); margin: 0; }
-      .bz-palm .bp-img { aspect-ratio: 3 / 4; display: grid; place-items: center; color: var(--ink-3); font-size: 13.5px; text-align: center; padding: 10px; }
-      .bz-palm img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-      .bz-palm figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; font-size: 12.5px; color: var(--ink-2); background: var(--surface); }
-      .bz-palm .bp-del { appearance: none; border: 0; background: none; font: inherit; font-size: 13px; color: var(--bad); cursor: pointer; padding: 4px 2px; min-height: 32px; font-weight: 700; }
-      .bz-upload { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--pine-text); border-radius: 999px; padding: 10px 20px; min-height: 48px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
-      .bz-upload:hover { border-color: var(--pine); }
-      .bz-err { color: var(--bad); font-weight: 600; font-size: 14.5px; }
 
       /* ---------- cloud backend (Supabase) ---------- */
       .cloud-status { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
@@ -3803,6 +3740,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="sec-head"><h2>健康档案</h2><span class="en">Health Records</span>
           
         </div>
+        <div class="view-jump" role="navigation" aria-label="健康区直达">
+          <button type="button" data-goto="health" aria-current="true">健康档案</button>
+          <button type="button" data-goto="stats">统计分析</button>
+          <button type="button" data-goto="care">就诊工具</button>
+          <button type="button" data-goto="home">回首页</button>
+        </div>
 
         <section class="block" id="health-summary-block" aria-labelledby="h-hsummary" style="margin-top:8px">
           <div class="card" style="border-left:6px solid var(--pine)">
@@ -3838,7 +3781,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <button role="tab" data-topo-person="hu" aria-selected="false">胡琨耀的拓扑图</button>
           </div>
           <div class="card topo-wrap">
-            <div class="topo-svgbox"><svg id="topo-svg" viewBox="-16 -20 952 700" role="img" aria-label="健康关系拓扑图"></svg></div>
+            <div id="topo-list" aria-label="指标列表"></div>
+            <details class="topo-svg-details" id="topo-svg-details">
+              <summary>看全身图</summary>
+              <div class="topo-svgbox"><svg id="topo-svg" viewBox="-16 -20 952 700" role="img" aria-label="健康关系拓扑图"></svg></div>
+            </details>
             <div class="topo-side">
               <h3 id="topo-detail-title">点一个圆看看</h3>
               <div id="topo-detail"><p style="margin:0">大圆是身体系统，小圆是指标。点指标看历年趋势，点系统看它名下全部指标的状态。</p></div>
@@ -3879,80 +3826,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           <p class="fineprint" style="margin-top:10px" id="cmp-note"></p>
         </section>
 
-        <!-- ===== 八字健康通道（与 App 版同步） ===== -->
-        <section class="block" id="bazi-health" aria-labelledby="h-bazi" style="margin-top:44px">
-          <div class="sec-head"><h2 id="h-bazi">☯ 八字健康</h2><span class="en">Bazi · Body · Checkup</span>
-            <div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="2"></div>
-          </div>
-
-          <div class="card" style="margin-bottom:18px">
-            <div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="3,4"></div>
-            <div class="bz-people" role="group" aria-label="选择成员">
-              <button type="button" class="bz-person" id="bz-pick-li" aria-pressed="true"><b>李红军</b><span id="bz-pick-li-sub">点开看自己的盘</span></button>
-              <button type="button" class="bz-person" id="bz-pick-hu" aria-pressed="false"><b>胡琨耀</b><span id="bz-pick-hu-sub">点开看自己的盘</span></button>
-            </div>
-            
-          </div>
-
-          <div class="card" style="margin-bottom:18px">
-            <h3><span id="bz-profile-name">李红军</span> · 出生档案 <button type="button" class="btn ghost" id="bz-edit-toggle" style="margin-left:auto;padding:7px 16px;min-height:40px;font-size:14px" hidden>修改出生信息</button></h3>
-            <div id="bz-profile-view"></div>
-            <div id="bz-profile-form" hidden>
-              <div class="bz-form">
-                <div class="bz-field">
-                  <label for="bz-gender">性别（定大运顺逆）</label>
-                  <select id="bz-gender"><option value="女">女</option><option value="男">男</option></select>
-                </div>
-                <div class="bz-field">
-                  <label for="bz-calendar">历法</label>
-                  <select id="bz-calendar"><option value="solar">公历</option><option value="lunar">农历</option><option value="lunar_leap">农历 · 闰月出生</option></select>
-                </div>
-                <div class="bz-field">
-                  <label for="bz-date" id="bz-date-label">出生日期（公历）</label>
-                  <input id="bz-date" type="date" />
-                </div>
-                <div class="bz-field">
-                  <label for="bz-time">出生时间（不知道可留空）</label>
-                  <input id="bz-time" type="time" />
-                </div>
-                <div class="bz-field">
-                  <label for="bz-place">出生地</label>
-                  <select id="bz-place"><option value="">未填 / 自定义</option></select>
-                </div>
-                <div class="bz-field">
-                  <label for="bz-lon">出生地经度（真太阳时用，东经为正）</label>
-                  <input id="bz-lon" type="number" step="0.01" placeholder="如 114.06" />
-                </div>
-              </div>
-              <div style="margin-top:14px">
-                <div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="6"></div>
-                <div class="bz-chips" id="bz-shichen"></div>
-                <p class="fineprint" id="bz-person-hint" style="margin-top:8px"></p>
-              </div>
-              <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-                <button type="button" class="bz-toggle" id="bz-truesolar" aria-pressed="false"><i></i>用真太阳时校正（按经度与东经 120° 的差，每度 4 分钟）</button>
-              </div>
-              <p class="bz-err" id="bz-form-err" hidden></p>
-              <div style="margin-top:16px"><button type="button" class="btn" id="bz-save">保存并排盘</button></div>
-            </div>
-          </div>
-
-          <div id="bz-result"></div>
-
-          <div class="card" style="margin-top:18px">
-            <h3>手相 · <span id="bz-palm-name"></span> <span class="tag info">最多 4 张 · 仅存本机</span></h3>
-            
-            <div class="bz-palms" id="bz-palms"></div>
-            <p class="bz-err" id="bz-palm-err" hidden></p>
-            <label class="bz-upload">＋ 上传 / 更新手相照片<input type="file" id="bz-palm-file" accept="image/jpeg,image/png,image/webp" hidden aria-label="上传手相照片" /></label>
-            <div class="bz-field" style="margin-top:16px;max-width:640px">
-              <label for="bz-palm-note">手相自记备注（自己看手相的心得、要核对的点，随出生档案一起只存本机）</label>
-              <textarea id="bz-palm-note" rows="2" placeholder="如：生命线中段有个小岛纹，待核对 40 岁前后那段记录"></textarea>
-            </div>
-            <div style="margin-top:10px"><button type="button" class="btn ghost" id="bz-palm-note-save">保存备注</button> <span class="fineprint" id="bz-palm-note-msg"></span></div>
-            
-          </div>
-        </section>
 
         <div class="switcher" role="tablist" aria-label="选择成员">
           <button role="tab" data-person="li" aria-selected="true">李红军 · 木子</button>
@@ -3961,12 +3834,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
 
         <!-- 李红军 -->
         <div class="person active" id="person-li">
-          <div class="facts">
-            <div class="fact"><div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="10,11"></div></div>
-            <div class="fact"><div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="12,13"></div></div>
-            <div class="fact"><div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="14,15"></div></div>
-            <div class="fact"><div class="ha-slot" data-ha-key="bazi_profile_static" data-ha-blocks="16,17"></div></div>
-          </div>
 
           <!-- ===== 长辈易读版 · 李红军 ===== -->
           <section class="easy-sec" id="li-summary" aria-label="李红军智能总结" style="margin-top:4px">
@@ -4784,6 +4651,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       <div class="view" id="view-care">
         <div class="sec-head"><h2>就诊工具</h2><span class="en">Emergency · Visit · Medicine · Archive</span>
           <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="20"></div>
+        </div>
+        <div class="view-jump" role="navigation" aria-label="健康区直达">
+          <button type="button" data-goto="health">健康档案</button>
+          <button type="button" data-goto="stats">统计分析</button>
+          <button type="button" data-goto="care" aria-current="true">就诊工具</button>
+          <button type="button" data-goto="home">回首页</button>
         </div>
 
         <section class="block" id="emergency" aria-labelledby="h-ecard" style="margin-top:8px">
@@ -5882,6 +5755,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="sec-head"><h2>统计分析 · 数据集中看</h2><span class="en">Analytics</span>
           
         </div>
+        <div class="view-jump" role="navigation" aria-label="健康区直达">
+          <button type="button" data-goto="health">健康档案</button>
+          <button type="button" data-goto="stats" aria-current="true">统计分析</button>
+          <button type="button" data-goto="care">就诊工具</button>
+          <button type="button" data-goto="home">回首页</button>
+        </div>
         <div class="switcher" role="tablist" aria-label="统计对象" style="margin-bottom:14px">
           <button role="tab" data-stat-person="li" aria-selected="true">李红军</button>
           <button role="tab" data-stat-person="hu" aria-selected="false">胡琨耀</button>
@@ -6293,7 +6172,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         /* ===== 健康智能化升级 2026-12-09：评分自动算 + 一句话总结 + 体检报告 OCR 导入 · 开始 =====
            说明：这一段只加新功能，不改已有的 renderHealthCore 趋势/分级、
-           REMIND 排序、CMP 对比表、八字对照。纯函数（calcHealthScore、
+           REMIND 排序、CMP 对比表。纯函数（calcHealthScore、
            buildHealthSummary、parseCheckupReport、buildHealthImport）不碰
            DOM，可单独抽出来用真实数据跑测试。 */
 
@@ -8955,780 +8834,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     </script>
     <script>
       /* =====================================================================
-         八字健康通道（与 App 版同步）：纯前端排盘 + 综合断语 + 体检对照。
-         口径：多体系综合，不点任何门派与师傅名号，以八字看身体健康为主；
-         医学结论永远以体检数据为准。出生信息只存本机 localStorage，
-         手相照片只存本机 IndexedDB，不上传、不进网站文件。
-         ===================================================================== */
-      (function () {
-        'use strict';
-        var $ = function (id) { return document.getElementById(id); };
-        if (!$('bazi-health')) return;
-
-        /* ---------------- 基础表 ---------------- */
-        var STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-        var BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-        var ELEMENTS = ['木','火','土','金','水'];
-        var STEM_ELEMENT = ['木','木','火','火','土','土','金','金','水','水'];
-        var BRANCH_ELEMENT = ['水','土','木','木','土','火','火','土','金','金','土','水'];
-        var HIDDEN = [[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
-        var ELEM_COLOR = { '木':'#5d8a4f', '火':'#c05a3a', '土':'#a67c3d', '金':'#a8892f', '水':'#4a7ba6' };
-        var GEN = { '木':'火', '火':'土', '土':'金', '金':'水', '水':'木' };
-        var CTL = { '木':'土', '土':'水', '水':'火', '火':'金', '金':'木' };
-        function stemElement(i) { return STEM_ELEMENT[i] || '土'; }
-        function branchElement(i) { return BRANCH_ELEMENT[i] || '土'; }
-        function elemRel(a, b) {
-          if (a === b) return 'same';
-          if (GEN[a] === b) return 'gen';
-          if (CTL[a] === b) return 'ctl';
-          if (GEN[b] === a) return 'genBy';
-          return 'ctlBy';
-        }
-        function tenGod(dayStem, targetStem) {
-          var de = stemElement(dayStem), te = stemElement(targetStem);
-          var samePol = dayStem % 2 === targetStem % 2;
-          var rel = elemRel(de, te);
-          if (rel === 'same') return samePol ? '比肩' : '劫财';
-          if (rel === 'genBy') return samePol ? '偏印' : '正印';
-          if (rel === 'gen') return samePol ? '食神' : '伤官';
-          if (rel === 'ctl') return samePol ? '偏财' : '正财';
-          return samePol ? '七杀' : '正官';
-        }
-
-        /* ---------------- 农历换算（1900–2100 标准编码表） ---------------- */
-        var LUNAR_INFO = [
-          0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
-          0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
-          0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
-          0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
-          0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
-          0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
-          0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
-          0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
-          0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
-          0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
-          0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
-          0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
-          0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
-          0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
-          0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
-          0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
-          0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
-          0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
-          0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
-          0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
-          0x0d520
-        ];
-        function lunarLeapMonth(y) { return (LUNAR_INFO[y - 1900] || 0) & 0xf; }
-        function lunarLeapDays(y) { if (lunarLeapMonth(y) === 0) return 0; return (LUNAR_INFO[y - 1900] || 0) & 0x10000 ? 30 : 29; }
-        function lunarMonthDays(y, m) { return (LUNAR_INFO[y - 1900] || 0) & (0x10000 >> m) ? 30 : 29; }
-        function lunarYearDays(y) { var s = 348, info = LUNAR_INFO[y - 1900] || 0, i; for (i = 0x8000; i > 0x8; i >>= 1) s += info & i ? 1 : 0; return s + lunarLeapDays(y); }
-        function daysFromCivil(y, m, d) {
-          var yy = m <= 2 ? y - 1 : y, era = Math.floor(yy / 400), yoe = yy - era * 400;
-          var mp = (m + 9) % 12, doy = Math.floor((153 * mp + 2) / 5) + d - 1;
-          var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
-          return era * 146097 + doe - 719468;
-        }
-        function civilFromDays(z) {
-          var zz = z + 719468, era = Math.floor(zz / 146097), doe = zz - era * 146097;
-          var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
-          var y = yoe + era * 400, doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
-          var mp = Math.floor((5 * doy + 2) / 153), d = doy - Math.floor((153 * mp + 2) / 5) + 1;
-          var m = mp < 10 ? mp + 3 : mp - 9;
-          return { y: m <= 2 ? y + 1 : y, m: m, d: d };
-        }
-        var LUNAR_EPOCH = daysFromCivil(1900, 1, 31);
-        function lunarToSolar(year, month, day, leap) {
-          if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 30) return null;
-          if (leap && lunarLeapMonth(year) !== month) return null;
-          if (!leap && day > lunarMonthDays(year, month)) return null;
-          if (leap && day > lunarLeapDays(year)) return null;
-          var offset = 0, y, m;
-          for (y = 1900; y < year; y++) offset += lunarYearDays(y);
-          for (m = 1; m < month; m++) { offset += lunarMonthDays(year, m); if (lunarLeapMonth(year) === m) offset += lunarLeapDays(year); }
-          if (leap) offset += lunarMonthDays(year, month);
-          offset += day - 1;
-          return civilFromDays(LUNAR_EPOCH + offset);
-        }
-        function solarToLunar(s) {
-          var offset = daysFromCivil(s.y, s.m, s.d) - LUNAR_EPOCH;
-          if (offset < 0) return null;
-          var year = 1900;
-          while (year <= 2100 && offset >= lunarYearDays(year)) { offset -= lunarYearDays(year); year++; }
-          if (year > 2100) return null;
-          for (var month = 1; month <= 12; month++) {
-            var md = lunarMonthDays(year, month);
-            if (offset < md) return { year: year, month: month, day: offset + 1, leap: false };
-            offset -= md;
-            if (lunarLeapMonth(year) === month) {
-              var ld = lunarLeapDays(year);
-              if (offset < ld) return { year: year, month: month, day: offset + 1, leap: true };
-              offset -= ld;
-            }
-          }
-          return { year: year, month: 12, day: offset + 1, leap: false };
-        }
-
-        /* ---------------- 节气（太阳黄经交点求解） ---------------- */
-        function sunLongitude(jd) {
-          var n = jd - 2451545.0, L = 280.460 + 0.9856474 * n;
-          var g = ((357.528 + 0.9856003 * n) % 360) * (Math.PI / 180);
-          var lambda = L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g);
-          return ((lambda % 360) + 360) % 360;
-        }
-        function jdFromCivil(y, m, d, hourUTC) { return daysFromCivil(y, m, d) + 2440587.5 + (hourUTC || 0) / 24; }
-        function termJD(target, startJD) {
-          function diff(jd) { var x = (sunLongitude(jd) - target) % 360; if (x > 180) x -= 360; if (x < -180) x += 360; return x; }
-          var lo = startJD, hi = startJD + 40, prev = diff(lo), found = false, t;
-          for (t = lo + 1; t <= hi; t += 1) { var cur = diff(t); if (prev < 0 && cur >= 0) { lo = t - 1; hi = t; found = true; break; } prev = cur; }
-          if (!found) return startJD;
-          for (var i = 0; i < 40; i++) { var mid = (lo + hi) / 2; if (diff(mid) < 0) lo = mid; else hi = mid; }
-          return (lo + hi) / 2;
-        }
-        var JIE = [
-          { lon: 285, branch: 1, name: '小寒', approx: [1, 5] }, { lon: 315, branch: 2, name: '立春', approx: [2, 4] },
-          { lon: 345, branch: 3, name: '惊蛰', approx: [3, 5] }, { lon: 15, branch: 4, name: '清明', approx: [4, 4] },
-          { lon: 45, branch: 5, name: '立夏', approx: [5, 5] }, { lon: 75, branch: 6, name: '芒种', approx: [6, 5] },
-          { lon: 105, branch: 7, name: '小暑', approx: [7, 7] }, { lon: 135, branch: 8, name: '立秋', approx: [8, 7] },
-          { lon: 165, branch: 9, name: '白露', approx: [9, 7] }, { lon: 195, branch: 10, name: '寒露', approx: [10, 8] },
-          { lon: 225, branch: 11, name: '立冬', approx: [11, 7] }, { lon: 255, branch: 0, name: '大雪', approx: [12, 7] }
-        ];
-        function jieOfYear(year) {
-          return JIE.map(function (j) {
-            var start = jdFromCivil(year, j.approx[0], j.approx[1]) - 10;
-            return { name: j.name, branch: j.branch, jd: termJD(j.lon, start) };
-          });
-        }
-
-        /* ---------------- 排盘 ---------------- */
-        function ganzhi(idx) { return { stem: ((idx % 10) + 10) % 10, branch: ((idx % 12) + 12) % 12 }; }
-        function pillarOf(stem, branch, dayStem, isDay) {
-          var hidden = HIDDEN[branch] || [];
-          return { stem: stem, branch: branch, label: STEMS[stem] + BRANCHES[branch], hidden: hidden,
-            hiddenGods: hidden.map(function (h) { return tenGod(dayStem, h); }), god: isDay ? '日主' : tenGod(dayStem, stem) };
-        }
-        function monthGanzhiIndex(stem, branch) { for (var i = 0; i < 60; i++) { if (i % 10 === stem && i % 12 === branch) return i; } return 0; }
-        function buildChart(input, gender) {
-          var solar = input.solar, hour = input.hour;
-          var birthJD = jdFromCivil(solar.y, solar.m, solar.d) + (hour - 8 + input.minute / 60) / 24;
-          var jies = jieOfYear(solar.y - 1).concat(jieOfYear(solar.y), jieOfYear(solar.y + 1)).sort(function (a, b) { return a.jd - b.jd; });
-          var lichun = null, i, j;
-          for (i = 0; i < jies.length; i++) { if (jies[i].name === '立春' && Math.abs(jies[i].jd - jdFromCivil(solar.y, 2, 4)) < 40) { lichun = jies[i]; break; } }
-          var lichunJD = lichun ? lichun.jd : jdFromCivil(solar.y, 2, 4);
-          var pillarYear = birthJD >= lichunJD ? solar.y : solar.y - 1;
-          var yearIdx = (((pillarYear - 4) % 60) + 60) % 60;
-          var yg = ganzhi(yearIdx);
-          var curJie = null, nextJie = null;
-          for (i = 0; i < jies.length; i++) { j = jies[i]; if (j.jd <= birthJD) curJie = j; if (j.jd > birthJD) { nextJie = j; break; } }
-          var monthBranch = curJie ? curJie.branch : 0;
-          var tigerStart = [2, 4, 6, 8, 0][yg.stem % 5];
-          var monthOffset = (monthBranch - 2 + 12) % 12;
-          var monthStem = (tigerStart + monthOffset) % 10;
-          var eff = hour >= 23 ? civilFromDays(daysFromCivil(solar.y, solar.m, solar.d) + 1) : solar;
-          var dayDiff = daysFromCivil(eff.y, eff.m, eff.d) - daysFromCivil(2000, 1, 1);
-          var dayIdx = (((54 + dayDiff) % 60) + 60) % 60;
-          var dg = ganzhi(dayIdx);
-          var hourBranch = Math.floor(((hour + 1) % 24) / 2) % 12;
-          var ratStart = [0, 2, 4, 6, 8][dg.stem % 5];
-          var hourStem = (ratStart + hourBranch) % 10;
-          var pillars = [pillarOf(yg.stem, yg.branch, dg.stem), pillarOf(monthStem, monthBranch, dg.stem), pillarOf(dg.stem, dg.branch, dg.stem, true), pillarOf(hourStem, hourBranch, dg.stem)];
-          var yearYang = yg.stem % 2 === 0;
-          var forward = yearYang === (gender === '男');
-          var boundaryJD = forward ? (nextJie ? nextJie.jd : birthJD + 30) : (curJie ? curJie.jd : birthJD - 30);
-          var startDays = Math.abs(boundaryJD - birthJD);
-          var startAge = startDays / 3;
-          var startAgeYears = Math.floor(startAge);
-          var startAgeMonths = Math.round((startAge - startAgeYears) * 12);
-          var monthIdx = monthGanzhiIndex(monthStem, monthBranch);
-          var dayun = [];
-          for (var k = 1; k <= 8; k++) {
-            var idx = (((monthIdx + (forward ? k : -k)) % 60) + 60) % 60;
-            var g = ganzhi(idx);
-            var mainHidden = (HIDDEN[g.branch] || [g.branch])[0];
-            dayun.push({ stem: g.stem, branch: g.branch, label: STEMS[g.stem] + BRANCHES[g.branch],
-              god: tenGod(dg.stem, mainHidden), stemGod: tenGod(dg.stem, g.stem),
-              startAge: Math.round((startAge + (k - 1) * 10) * 10) / 10, startYear: solar.y + Math.floor(startAge) + (k - 1) * 10 });
-          }
-          var now = new Date();
-          var exactAge = (now.getTime() - new Date(solar.y, solar.m - 1, solar.d).getTime()) / (365.25 * 86400000);
-          var currentDayunIndex = -1;
-          for (k = 0; k < dayun.length; k++) { if (exactAge >= dayun[k].startAge) currentDayunIndex = k; }
-          var scores = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
-          pillars.forEach(function (p) {
-            scores[stemElement(p.stem)] += 1;
-            p.hidden.forEach(function (h, hi) { scores[stemElement(h)] += hi === 0 ? 1 : hi === 1 ? 0.5 : 0.3; });
-          });
-          var total = ELEMENTS.reduce(function (a, e) { return a + scores[e]; }, 0) || 1;
-          var shares = {};
-          ELEMENTS.forEach(function (e) { shares[e] = scores[e] / total; });
-          var lunar = solarToLunar(solar);
-          return { pillars: pillars, dayStem: dg.stem, monthBranch: monthBranch,
-            solarText: solar.y + '年' + solar.m + '月' + solar.d + '日',
-            lunarText: lunar ? '农历' + lunar.year + '年' + (lunar.leap ? '闰' : '') + lunar.month + '月' + lunar.day + '日' : '',
-            jieName: curJie ? curJie.name : '', dayun: dayun, dayunForward: forward,
-            startAgeYears: startAgeYears, startAgeMonths: startAgeMonths, currentDayunIndex: currentDayunIndex,
-            elementScores: scores, elementShares: shares };
-        }
-        function yearPillar(year) { var idx = (((year - 4) % 60) + 60) % 60; var g = ganzhi(idx); return { stem: g.stem, branch: g.branch, label: STEMS[g.stem] + BRANCHES[g.branch] }; }
-        var CHONG_PAIRS = { 0: 6, 6: 0, 1: 7, 7: 1, 2: 8, 8: 2, 3: 9, 9: 3, 4: 10, 10: 4, 5: 11, 11: 5 };
-        function branchesClash(a, b) { return CHONG_PAIRS[a] === b; }
-        function yearGateNote(chart, year) {
-          var yp = yearPillar(year);
-          var dayBranch = chart.pillars[2] ? chart.pillars[2].branch : -1;
-          var monthBranch = chart.pillars[1] ? chart.pillars[1].branch : -1;
-          var notes = [];
-          if (branchesClash(yp.branch, dayBranch)) {
-            notes.push('流年' + BRANCHES[yp.branch] + '冲日支' + BRANCHES[dayBranch] + '，引动自身坐下——传统说法里的身体关口年：把这一年的体检提前，旧疾复查别拖，作息别乱、别硬扛');
-          } else if (yp.branch === dayBranch) {
-            notes.push('流年' + BRANCHES[yp.branch] + '与日支伏吟，传统说法主自身层面反复多思——睡眠与情绪多留意，心里不痛快别憋着');
-          }
-          if (branchesClash(yp.branch, monthBranch)) {
-            notes.push('流年' + BRANCHES[yp.branch] + '又冲月支' + BRANCHES[monthBranch] + '（月令是原局标尺），整局被引动——环境与身体一起动的年份，重要决定放缓、保养权重调高');
-          }
-          return notes.join('；');
-        }
-
-        /* ---------------- 旺衰 / 喜忌（综合判断） ---------------- */
-        function analyzeStrength(chart) {
-          var dayElem = stemElement(chart.dayStem), basis = [], help = 0, drain = 0;
-          function tally(elem, w, what) {
-            var rel = elemRel(elem, dayElem);
-            if (rel === 'same' || rel === 'gen') { help += w; basis.push(what + '（' + elem + '）扶身 +' + w); }
-            else { drain += w; basis.push(what + '（' + elem + '）耗克 −' + w); }
-          }
-          chart.pillars.forEach(function (p, i) {
-            if (i !== 2) tally(stemElement(p.stem), 1, ['年','月','日','时'][i] + '干' + STEMS[p.stem]);
-            var main = (HIDDEN[p.branch] || [])[0];
-            if (main != null) tally(stemElement(main), i === 1 ? 3 : 1, ['年','月','日','时'][i] + '支' + BRANCHES[p.branch] + '本气');
-          });
-          var ratio = help / Math.max(1, help + drain), verdict;
-          if (ratio >= 0.58) verdict = '身强'; else if (ratio <= 0.42) verdict = '身弱'; else verdict = ratio >= 0.5 ? '中和偏强' : '中和偏弱';
-          basis.push('扶身 ' + help + ' : 耗克 ' + drain + '（月支本气按标尺 ×3 计）→ ' + verdict);
-          var genMe = ELEMENTS.filter(function (e) { return GEN[e] === dayElem; })[0] || dayElem;
-          var iGen = GEN[dayElem], iCtl = CTL[dayElem];
-          var ctlMe = ELEMENTS.filter(function (e) { return CTL[e] === dayElem; })[0] || dayElem;
-          var yongShen, jiShen;
-          if (verdict === '身弱' || verdict === '中和偏弱') { yongShen = [genMe, dayElem]; jiShen = [ctlMe, iCtl]; }
-          else { yongShen = [iCtl, ctlMe, iGen]; jiShen = [genMe, dayElem]; }
-          var tiaohou = null, tiaohouNote = '';
-          if ([11, 0, 1].indexOf(chart.monthBranch) >= 0) { tiaohou = '火'; tiaohouNote = '生于寒冬（亥子丑月），体质底色偏寒，调候先取火暖局——与扶抑喜用不一致时，旺衰喜忌仍以扶抑与当前大运的标尺为准，调候只作保养方向参考（喜温、护阳气）。'; }
-          else if ([5, 6, 7].indexOf(chart.monthBranch) >= 0) { tiaohou = '水'; tiaohouNote = '生于炎夏（巳午未月），体质底色偏热，调候先取水润局——与扶抑喜用不一致时，旺衰喜忌仍以扶抑与当前大运的标尺为准，调候只作保养方向参考（喜润、护津液）。'; }
-          return { verdict: verdict, helpScore: help, drainScore: drain, basis: basis, yongShen: yongShen, jiShen: jiShen, tiaohou: tiaohou, tiaohouNote: tiaohouNote };
-        }
-
-        /* ---------------- 五行 ↔ 传统脏腑 ---------------- */
-        var ELEMENT_HEALTH = {
-          '木': { organs: '肝、胆、筋、目（甲状腺在传统说法里也多从肝气郁结论）', weakTip: '木主疏泄：多拉伸舒展、保持心情疏畅；少熬夜（夜里 23–3 点传统上是胆肝当令时段），用眼多时记得远眺放松。', strongTip: '木气偏旺易急躁、易上火：少辛辣少动怒，晚饭后散步疏泄，遇事慢三分钟再开口。' },
-          '火': { organs: '心、小肠、血脉、舌', weakTip: '火主温煦：注意手脚与胸腹保暖，规律作息养心神，午间可小憩 20 分钟。', strongTip: '火旺易心烦、睡不沉：晚间少刺激少浓茶咖啡，睡前泡脚收心，血压心率更要按体检节奏盯。' },
-          '土': { organs: '脾、胃、肌肉、口', weakTip: '土主运化：三餐规律、细嚼慢咽，少生冷甜腻，饭后散步百步助消化；胃不舒服别硬扛，及时看医生。', strongTip: '土重易困重、易生痰湿：饮食清淡、少油腻甜食，多活动出汗，体重与血脂跟着体检走。' },
-          '金': { organs: '肺、大肠、皮毛、鼻', weakTip: '金主肃降：注意呼吸道保暖、避烟尘，多做深呼吸与扩胸运动，皮肤干燥多润护。', strongTip: '金旺易燥：多喝水润燥，注意皮肤与肠道通畅，秋燥时节更明显。' },
-          '水': { organs: '肾、膀胱、骨、耳', weakTip: '水主封藏：避免长期熬夜耗损，注意腰膝保暖，劳力与房事不过度（传统说法），多喝水不憋尿。', strongTip: '水旺易寒湿：少贪凉饮冷，注意腰腹与下肢保暖，尿酸、肾功能按体检节奏复查。' }
-        };
-        function bodyFindings(chart, strength) {
-          var out = [];
-          var sorted = ELEMENTS.slice().sort(function (a, b) { return chart.elementShares[a] - chart.elementShares[b]; });
-          var weakest = sorted[0];
-          ELEMENTS.forEach(function (e) {
-            var share = chart.elementShares[e], info = ELEMENT_HEALTH[e];
-            if (chart.elementScores[e] === 0) out.push({ element: e, kind: '缺席', text: e + ' 行在命局里缺席（传统对应：' + info.organs + '）。' + info.weakTip });
-            else if (e === weakest) out.push({ element: e, kind: '偏弱', text: e + ' 行相对最弱（占比 ' + (share * 100).toFixed(0) + '%，传统对应：' + info.organs + '）。' + info.weakTip });
-            else if (share >= 0.32 && strength.jiShen.indexOf(e) >= 0) out.push({ element: e, kind: '偏旺为忌', text: e + ' 行偏旺（占比 ' + (share * 100).toFixed(0) + '%）且为扶抑法忌神（传统对应：' + info.organs + '）。' + info.strongTip });
-            else if (share >= 0.32) out.push({ element: e, kind: '偏旺', text: e + ' 行偏旺（占比 ' + (share * 100).toFixed(0) + '%，传统对应：' + info.organs + '）。' + info.strongTip });
-          });
-          if (out.length === 0) out.push({ element: stemElement(chart.dayStem), kind: '平和', text: '五行分布相对均衡，没有明显偏枯——传统说法里这叫气机较平和，日常保养按体检节奏走即可。' });
-          return out;
-        }
-
-        /* ---------------- 综合断语（多体系融合，重心在身体） ---------------- */
-        function comprehensiveReadings(chart, strength) {
-          var dayElem = stemElement(chart.dayStem), shares = chart.elementShares;
-          var sorted = ELEMENTS.slice().sort(function (a, b) { return shares[b] - shares[a]; });
-          var strongest = sorted[0] || dayElem, weakest = sorted[sorted.length - 1] || dayElem;
-          var missing = ELEMENTS.filter(function (e) { return chart.elementScores[e] === 0; });
-          var branches = chart.pillars.map(function (p) { return p.branch; });
-          function hasPair(x, y) { return branches.indexOf(x) >= 0 && branches.indexOf(y) >= 0; }
-          var dt = [];
-          if (shares[strongest] >= 0.4) dt.push(strongest + ' 行占比 ' + (shares[strongest] * 100).toFixed(0) + '%，气势偏于一端。综合断语：偏旺之局贵在顺势流通，不宜强逆其势；落到身体上，' + strongest + ' 行所主的' + ELEMENT_HEALTH[strongest].organs + '负担相对重，是日常保养的头一站。');
-          else if (missing.length === 0) dt.push('五行俱全、无一行独旺，气势较流通——中和为贵的底子，身体底子相对均衡，按体检节奏保养即可。');
-          else dt.push('五行分布尚算均衡，最旺为' + strongest + '（' + (shares[strongest] * 100).toFixed(0) + '%），最弱为' + weakest + '（' + (shares[weakest] * 100).toFixed(0) + '%）——弱的那一路所主的脏腑先天底子薄一些，保养时多分一点心。');
-          if (missing.length > 0) dt.push(missing.join('、') + ' 行缺席，气势在此有断口：岁运补齐之年这类事容易被引动，身体上留意' + missing.map(function (e) { return e + '所主的' + ELEMENT_HEALTH[e].organs; }).join('；') + '。');
-          if (strength.tiaohou === '火') dt.push('体质底色：生于寒冬、局中寒气重，底子偏寒——喜温恶凉，护阳气、少贪冷饮冷食，腰腹与手脚保暖比什么都实在。');
-          else if (strength.tiaohou === '水') dt.push('体质底色：生于炎夏、局中火气盛，底子偏热偏燥——喜润恶燥，多补水、少熬夜上火，心烦睡不沉时先把作息往回收。');
-          var relDS = elemRel(strongest, dayElem);
-          dt.push(relDS === 'gen' ? '体用看：最旺之' + strongest + '生身（印势旺），日主得气——主受庇护、恢复力不差，但也易依赖、易懒动，保养重点是把运动习惯立起来。'
-            : relDS === 'same' ? '体用看：最旺之' + strongest + '与日主同气（比劫势旺），自我驱动强、精力来得快去得也快；身体上怕的是逞强透支，累了要真歇，别硬扛。'
-            : relDS === 'ctl' ? '体用看：最旺之' + strongest + '克身（官杀势旺），压力感强——体用相停、身能担才为贵；担不动时先补印比，落到生活里就是先睡好、吃好，再谈拼。'
-            : relDS === 'genBy' ? '体用看：日主生最旺之' + strongest + '（食伤势旺），输出型体质，想法多、消耗也多，注意别泄过头伤身——熬夜与连轴转最伤这一路。'
-            : '体用看：日主克最旺之' + strongest + '（财势旺），财为养命之源也为耗身之物，担不担得起看身强弱——回上方旺衰结论：身弱时为财奔波最耗身，节奏要主动放缓。');
-          strength.jiShen.forEach(function (e) { if (shares[e] >= 0.28) dt.push('忌神' + e + '行偏旺（占比 ' + (shares[e] * 100).toFixed(0) + '%）：传统对应' + ELEMENT_HEALTH[e].organs + '——这一路是体检时值得多看一眼的方向，八字只作提醒、指标为准。'); });
-          strength.yongShen.forEach(function (e) { if (chart.elementScores[e] > 0 && shares[e] <= 0.12) dt.push('喜用' + e + '行偏弱（占比 ' + (shares[e] * 100).toFixed(0) + '%）：传统对应' + ELEMENT_HEALTH[e].organs + '——底子薄又正需要它，日常保养有意往这一路补（作息、饮食、运动的侧重看下方身体情况）。'); });
-          var mp = [];
-          var HE = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
-          var posName = ['年','月','日','时'], didWork = false, i, j;
-          for (i = 0; i < 4; i++) for (j = i + 1; j < 4; j++) {
-            var a = branches[i] || 0, b = branches[j] || 0, inMain = i >= 2 || j >= 2;
-            if (HE[a] === b) { mp.push(posName[i] + '支' + BRANCHES[a] + '与' + posName[j] + '支' + BRANCHES[b] + '六合' + (inMain ? '——合到主位（日时），是自家在做功、事多经自己手；身体上主黏连与积累，代谢类指标（血脂、尿酸）值得常盯' : '——合在客位（年月），多为外部环境与长辈平台的牵合，身体上多表现为受环境与作息牵动') + '。'); didWork = true; }
-            if (CHONG_PAIRS[a] === b) { mp.push(posName[i] + '支' + BRANCHES[a] + '与' + posName[j] + '支' + BRANCHES[b] + '相冲' + (inMain ? '——冲到主位（日时为自身坐下），变动直达自身：作息易乱、旧疾易动，岁运再引动这一冲的年份就是身体关口，复查提前别拖' : '——冲在客位（年月），多为外部环境的变动信号，身体上多是被奔波与环境变化带着走，注意别累积疲劳') + '。'); didWork = true; }
-          }
-          if (hasPair(2, 8) || hasPair(3, 9)) mp.push('金木交战之象：传统断语主肝胆、筋骨与四肢不舒，情绪也易急、易绷——多拉伸舒展、少熬夜动怒，开车久坐后记得活动筋骨。');
-          if (hasPair(0, 6)) mp.push('水火交战之象（子午冲）：传统断语主心肾不交——睡眠、心率与血压这一路最容易有感，睡前收心、少熬夜，血压按体检节奏盯紧。');
-          if (hasPair(5, 11)) mp.push('水火相冲之象（巳亥冲）：传统断语主寒热往来、代谢与内分泌易波动——作息规律、少贪凉，甲状腺与血糖这类指标跟着体检走。');
-          if (hasPair(1, 7) || hasPair(4, 10)) mp.push('土土相冲之象：传统断语主脾胃运化不稳、易胀易滞——三餐规律、细嚼慢咽，胃肠不舒服别硬扛。');
-          if (hasPair(2, 7) || hasPair(3, 8)) mp.push('木土相战之象：传统断语主肝气犯脾胃——压力大时先坏胃口与消化，情绪和肠胃是一根绳，疏肝与养胃要一起来。');
-          if (!didWork) mp.push('四支未见明显合冲做功，象法上格局较「静」：身体没有先天的交战之象，保养重点回到五行偏枯与喜忌那两节。');
-          return [
-            { title: '综合断语 · 气势与体质倾向', lines: dt },
-            { title: '综合断语 · 合冲象法看身体', lines: mp }
-          ];
-        }
-
-        /* ---------------- 与体检综合分析（数据取自本站健康档案） ---------------- */
-        var BZ_METRICS = []; /* 数据登录后从云端注入，见 __haSetBz */
-        var BZ_SYSTEMS = [
-          { system: '甲状腺 · 内分泌', element: '木', metrics: ['抗过氧化物酶抗体', '抗甲状腺球蛋白抗体', 'TSH', '促甲状腺激素'] },
-          { system: '血脂 · 代谢', element: '土', metrics: ['甘油三酯', '总胆固醇', '低密度脂蛋白', '高密度脂蛋白'] },
-          { system: '肾功能 · 尿酸', element: '水', metrics: ['尿酸', '肌酐', '尿素'] },
-          { system: '血压 · 心率', element: '火', metrics: ['收缩压', '舒张压', '心率'] },
-          { system: '血糖', element: '土', metrics: ['空腹血糖', '糖化血红蛋白', '血糖'] }
-        ];
-        function crossAnalysis(person, chart, findings) {
-          var rows = [];
-          BZ_SYSTEMS.forEach(function (sys) {
-            var mine = BZ_METRICS.filter(function (m) { return m.person === person && sys.metrics.indexOf(m.name) >= 0; });
-            if (mine.length === 0) return;
-            var latest = {};
-            mine.forEach(function (m) { var cur = latest[m.name]; if (!cur || m.date > cur.date) latest[m.name] = m; });
-            var items = Object.keys(latest).map(function (k) { return latest[k]; });
-            var abnormal = items.filter(function (m) { return (m.refHigh != null && m.value > m.refHigh) || (m.refLow != null && m.value < m.refLow); });
-            var examSide = items.map(function (m) { return m.name + ' ' + m.value + ' ' + m.unit + '（' + m.date + (abnormal.indexOf(m) >= 0 ? '，超参考范围' : '') + '）'; }).join('；');
-            var finding = null;
-            findings.forEach(function (f) { if (f.element === sys.element && !finding) finding = f; });
-            var baziFlags = finding != null && finding.kind !== '平和';
-            var baziSide = finding ? sys.element + ' 行' + finding.kind + '（传统对应 ' + ELEMENT_HEALTH[sys.element].organs + '）'
-              : sys.element + ' 行在命局中相对平和（占比 ' + (chart.elementShares[sys.element] * 100).toFixed(0) + '%）';
-            var verdict, text;
-            if (abnormal.length > 0 && baziFlags) { verdict = '一致·都要留意'; text = '八字传统说法与体检数据方向一致：' + abnormal.map(function (m) { return m.name; }).join('、') + '已超参考范围，' + sys.element + '行在命局里也正' + (finding ? finding.kind : '') + '。以体检为准、按医生节奏复查随访；八字这边只作日常保养提醒。'; }
-            else if (abnormal.length > 0) { verdict = '体检为主'; text = '体检有异常（' + abnormal.map(function (m) { return m.name; }).join('、') + '），八字传统说法这边没有特别提示——八字看不出 ≠ 身体没事，一切以体检和医生意见为准。'; }
-            else if (baziFlags) { verdict = '仅传统提醒'; text = '体检这一项目前都在参考范围内，八字传统说法提示' + sys.element + '行' + (finding ? finding.kind : '') + '——不用紧张，当作日常保养提醒即可，体检节奏保持不变。'; }
-            else { verdict = '两边平稳'; text = '体检在参考范围内，八字传统说法也没有特别提示，这一项两边都平稳。'; }
-            rows.push({ system: sys.system, baziSide: baziSide, examSide: examSide, verdict: verdict, text: text });
-          });
-          return rows;
-        }
-        function trueSolarAdjust(hour, minute, longitude) {
-          var deltaMin = Math.round((longitude - 120) * 4);
-          var total = hour * 60 + minute + deltaMin;
-          total = ((total % 1440) + 1440) % 1440;
-          return { hour: Math.floor(total / 60), minute: total % 60, deltaMin: deltaMin };
-        }
-        var BIRTHPLACES = [
-          { name: '深圳', lon: 114.06 }, { name: '长沙', lon: 112.94 }, { name: '广州', lon: 113.26 }, { name: '香港', lon: 114.17 },
-          { name: '北京', lon: 116.41 }, { name: '上海', lon: 121.47 }, { name: '武汉', lon: 114.30 }, { name: '成都', lon: 104.07 },
-          { name: '西安', lon: 108.94 }, { name: '洛杉矶', lon: -118.24 }
-        ];
-
-        /* ---------------- 档案（只存本机） ---------------- */
-        var PEOPLE = ['李红军', '胡琨耀'];
-        var DEFAULTS = {
-          '李红军': { gender: '', calendar: 'solar', birthDate: '', birthTime: '', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' },
-          '胡琨耀': { gender: '', calendar: 'solar', birthDate: '', birthTime: '', birthPlace: '', longitude: '', useTrueSolar: false, palmNote: '' }
-        };
-        var LS_KEY = 'mozi-bazi-profiles-v1';
-        function loadProfiles() { try { var v = localStorage.getItem(LS_KEY); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
-        function saveProfiles(p) { try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch (e) {} }
-        function effectiveProfile(person) {
-          var saved = loadProfiles()[person];
-          var defs = DEFAULTS[person] || {};
-          var base = saved || defs;
-          var out = {}, k;
-          for (k in defs) out[k] = base[k] != null ? base[k] : defs[k];
-          return out;
-        }
-        function resolveBirth(f) {
-          var parts = String(f.birthDate || '').split('-').map(Number);
-          var y = parts[0] || 0, m = parts[1] || 0, d = parts[2] || 0;
-          if (!y || !m || !d) return null;
-          var solar = { y: y, m: m, d: d };
-          if (f.calendar !== 'solar') { solar = lunarToSolar(y, m, d, f.calendar === 'lunar_leap'); if (!solar) return null; }
-          var timeKnown = /^\d{2}:\d{2}$/.test(f.birthTime || '');
-          var hour = timeKnown ? Number(String(f.birthTime).slice(0, 2)) : 12;
-          var minute = timeKnown ? Number(String(f.birthTime).slice(3, 5)) : 0;
-          var solarNote = '';
-          var lon = String(f.longitude == null ? '' : f.longitude).trim() === '' ? null : Number(f.longitude);
-          if (f.useTrueSolar && lon != null && isFinite(lon) && timeKnown) {
-            var adj = trueSolarAdjust(hour, minute, lon);
-            hour = adj.hour; minute = adj.minute;
-            solarNote = '真太阳时校正 ' + (adj.deltaMin >= 0 ? '+' : '') + adj.deltaMin + ' 分钟（经度 ' + lon + '°）';
-          }
-          return { solar: solar, hour: hour, minute: minute, timeKnown: timeKnown, solarNote: solarNote };
-        }
-        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-        /* ---------------- 界面状态 ---------------- */
-        var curPerson = '李红军';
-        var editing = false;
-        var form = null;
-        function readForm() {
-          return { gender: $('bz-gender').value, calendar: $('bz-calendar').value, birthDate: $('bz-date').value,
-            birthTime: $('bz-time').value, birthPlace: $('bz-place').value, longitude: $('bz-lon').value,
-            useTrueSolar: $('bz-truesolar').getAttribute('aria-pressed') === 'true',
-            palmNote: form ? form.palmNote : '' };
-        }
-        function fillForm(f) {
-          form = {};
-          for (var k in f) form[k] = f[k];
-          $('bz-gender').value = f.gender;
-          $('bz-calendar').value = f.calendar;
-          syncDateInput();
-          $('bz-date').value = f.birthDate;
-          $('bz-time').value = f.birthTime || '';
-          $('bz-place').value = f.birthPlace || '';
-          $('bz-lon').value = f.longitude == null ? '' : f.longitude;
-          $('bz-truesolar').setAttribute('aria-pressed', f.useTrueSolar ? 'true' : 'false');
-          $('bz-palm-note').value = f.palmNote || '';
-          markShichen();
-          /* 提示文字不写死个人日期：优先用云端档案 DEFAULTS 里的 hint，
-             没有 hint 时按当前档案（登录后由云端 DEFAULTS 注入）现拼。 */
-          var defs = DEFAULTS[curPerson] || {};
-          var hint = defs.hint || '';
-          if (!hint && curPerson === '胡琨耀') hint = '已按确认过的命盘（戊午 甲子 戊申 己未）反推填了未时 14:00；确切出生时刻知道后随时改。';
-          if (!hint && f.birthDate) {
-            hint = '已按档案填入' + (f.calendar === 'solar' ? '公历' : '农历') + ' ' + f.birthDate
-              + (f.birthTime ? ' ' + f.birthTime + '，如有出入随时改。'
-                : '；出生时辰还没确认，先留空也能看年月日三柱，时柱与起运按午时估算、仅供参考。');
-          }
-          $('bz-person-hint').textContent = hint;
-        }
-        function syncDateInput() {
-          var cal = $('bz-calendar').value;
-          var inp = $('bz-date');
-          inp.type = cal === 'solar' ? 'date' : 'text';
-          inp.placeholder = cal === 'solar' ? '' : '如 1987-02-19';
-          $('bz-date-label').textContent = cal === 'solar' ? '出生日期（公历）' : '出生日期（农历，格式 年-月-日）';
-        }
-        var SHICHEN = [['子','00:30'],['丑','02:00'],['寅','04:00'],['卯','06:00'],['辰','08:00'],['巳','10:00'],['午','12:00'],['未','14:00'],['申','16:00'],['酉','18:00'],['戌','20:00'],['亥','22:00']];
-        function markShichen() {
-          var t = $('bz-time').value;
-          Array.prototype.forEach.call($('bz-shichen').children, function (btn, i) {
-            btn.setAttribute('aria-pressed', SHICHEN[i][1] === t ? 'true' : 'false');
-          });
-        }
-        (function buildFormBits() {
-          var placeSel = $('bz-place');
-          BIRTHPLACES.forEach(function (b) {
-            var o = document.createElement('option');
-            o.value = b.name; o.textContent = b.name + '（经度 ' + b.lon + '°）';
-            placeSel.appendChild(o);
-          });
-          var wrap = $('bz-shichen');
-          SHICHEN.forEach(function (sc) {
-            var btn = document.createElement('button');
-            btn.type = 'button'; btn.className = 'bz-chip'; btn.textContent = sc[0] + '时';
-            btn.setAttribute('aria-label', '选' + sc[0] + '时'); btn.setAttribute('aria-pressed', 'false');
-            btn.addEventListener('click', function () { $('bz-time').value = sc[1]; markShichen(); });
-            wrap.appendChild(btn);
-          });
-        })();
-
-        function render() {
-          var profiles = loadProfiles();
-          var saved = profiles[curPerson] || null;
-          var eff = effectiveProfile(curPerson);
-          PEOPLE.forEach(function (p, i) {
-            var btn = $(i === 0 ? 'bz-pick-li' : 'bz-pick-hu');
-            btn.setAttribute('aria-pressed', p === curPerson ? 'true' : 'false');
-            $(i === 0 ? 'bz-pick-li-sub' : 'bz-pick-hu-sub').textContent = profiles[p] ? '已建档 · 点开看自己的盘' : '待建档 · 先确认出生信息';
-          });
-          $('bz-profile-name').textContent = curPerson;
-          $('bz-palm-name').textContent = curPerson;
-          var showForm = !saved || editing;
-          $('bz-profile-form').hidden = !showForm;
-          $('bz-edit-toggle').hidden = !saved || editing;
-          if (showForm) { if (!form || form.__person !== curPerson) { fillForm(eff); form.__person = curPerson; } }
-          else {
-            var r = resolveBirth(eff);
-            $('bz-profile-view').innerHTML =
-              '<p style="margin:0 0 6px;font-size:16px">' + (eff.calendar === 'solar' ? '公历' : eff.calendar === 'lunar_leap' ? '农历（闰月）' : '农历') + ' ' + esc(eff.birthDate) +
-              (eff.birthTime ? ' ' + esc(eff.birthTime) : '（时辰未填，时柱按午时估算）') +
-              (r ? ' → 公历 ' + r.solar.y + '年' + r.solar.m + '月' + r.solar.d + '日' : '') + '</p>' +
-              '<p class="fineprint" style="margin:0">性别 ' + esc(eff.gender) +
-              (eff.birthPlace ? ' · 出生地 ' + esc(eff.birthPlace) : '') +
-              (String(eff.longitude).trim() !== '' ? ' · 经度 ' + esc(eff.longitude) + '°' : '') +
-              (eff.useTrueSolar ? ' · 已启用真太阳时校正' : '') +
-              (r && r.solarNote ? ' · ' + esc(r.solarNote) : '') +
-              (saved && saved.updatedAt ? ' · 更新于 ' + esc(saved.updatedAt) : '') + ' · 只存本机</p>';
-          }
-          if (!showForm) $('bz-profile-view').style.display = ''; else $('bz-profile-view').style.display = 'none';
-          renderResults(eff);
-          renderPalms();
-        }
-
-        function renderResults(eff) {
-          var box = $('bz-result');
-          var resolved = resolveBirth(eff);
-          var chart = null;
-          if (resolved) { try { chart = buildChart({ solar: resolved.solar, hour: resolved.hour, minute: resolved.minute }, eff.gender); } catch (e) { chart = null; } }
-          if (!chart) {
-            box.innerHTML = '<div class="card"><p style="margin:0">出生日期换算不出公历，请检查年月日与历法（农历闰月请选「农历 · 闰月」，日期别超过当月天数）。</p></div>';
-            return;
-          }
-          var strength = analyzeStrength(chart);
-          var findings = bodyFindings(chart, strength);
-          var cross = crossAnalysis(curPerson, chart, findings);
-          var readings = comprehensiveReadings(chart, strength);
-          var nowYear = new Date().getFullYear();
-          var curYun = chart.currentDayunIndex >= 0 ? chart.dayun[chart.currentDayunIndex] : null;
-          var dayElem = stemElement(chart.dayStem);
-          var html = '';
-
-          /* 四柱 */
-          html += '<div class="card" style="margin-bottom:18px"><h3>四柱命盘 · ' + esc(curPerson) + '</h3>' +
-            '<p style="margin-top:0">公历 ' + chart.solarText + ' · ' + chart.lunarText + ' · 出生于' + chart.jieName + '之后' +
-            (!resolved.timeKnown ? ' · 时辰未填，时柱按午时估算' : '') +
-            ' · 约 ' + chart.startAgeYears + ' 岁 ' + chart.startAgeMonths + ' 个月起运（' + (chart.dayunForward ? '顺行' : '逆行') + '）</p>' +
-            '<div class="bz-pillars">';
-          chart.pillars.forEach(function (p, i) {
-            html += '<div class="bz-pillar"><div class="bp-k">' + ['年柱','月柱','日柱','时柱'][i] + '</div>' +
-              '<div class="bp-v">' + p.label + '</div>' +
-              '<div class="bp-god" style="color:' + ELEM_COLOR[stemElement(p.stem)] + '">' + p.god + '</div>' +
-              '<div class="bp-hide">藏 ' + p.hidden.map(function (h, j) { return STEMS[h] + '(' + (p.hiddenGods[j] || '') + ')'; }).join(' ') + '<br>支属' + branchElement(p.branch) + '行</div></div>';
-          });
-          html += '</div><div style="margin-top:16px" aria-label="五行力量占比">';
-          ELEMENTS.forEach(function (e) {
-            html += '<div class="bz-ebar"><span class="be-name" style="color:' + ELEM_COLOR[e] + '">' + e + '</span>' +
-              '<span class="be-track"><span class="be-fill" style="display:block;width:' + Math.max(2, chart.elementShares[e] * 100) + '%;background:' + ELEM_COLOR[e] + '"></span></span>' +
-              '<span class="be-pct">' + (chart.elementShares[e] * 100).toFixed(0) + '%</span></div>';
-          });
-          html += '</div><p class="fineprint" style="margin-bottom:0">五行力量占比：天干 ×1、地支藏干本气 ×1 / 中气 ×0.5 / 余气 ×0.3，换成占比便于横向看偏枯；下方的旺衰与喜忌是综合判断，占比只是其中一个角度，角度之间不一致时并列标明、不硬凑。</p></div>';
-
-          /* 旺衰喜忌 */
-          html += '<div class="card" style="margin-bottom:18px"><h3>综合判断 · 旺衰与喜忌</h3>' +
-            '<p style="margin-top:0"><span class="bz-verdict">日主' + dayElem + ' · ' + strength.verdict + '</span></p>' +
-            '<p>喜用：' + strength.yongShen.map(function (e) { return '<b style="color:' + ELEM_COLOR[e] + '">' + e + '</b>'; }).join(' ') +
-            ' · 忌神：' + strength.jiShen.map(function (e) { return '<b style="color:' + ELEM_COLOR[e] + '">' + e + '</b>'; }).join(' ') + '</p>' +
-            '<ul class="plain">' + strength.basis.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-            '<p>口径：以出生月令为原局旺衰的主要标尺（月支本气 ×3 计），再结合全局气势与寒暖调候综合判断；上运之后每步大运由运支主导、用神随运可变。喜用之行是身体的「靠山」，忌神之行偏旺或被运年引动时，对应脏腑先留意。</p>';
-          if (strength.tiaohou) {
-            html += '<div class="note-box">两种角度并存：按寒暖调候先取 <b>' + strength.tiaohou + '</b> 行' +
-              (strength.yongShen.indexOf(strength.tiaohou) >= 0 ? '，与扶抑喜用一致。' : '，与扶抑喜用不一致——两个角度都列出来，不硬凑成一个。') + esc(strength.tiaohouNote) + '</div>';
-          }
-          if (curYun) {
-            var rel = elemRel(branchElement(curYun.branch), dayElem);
-            var yunText = rel === 'gen' || rel === 'same' ? '运支扶身，这十年日主比原局更能担事，身体底子也相对稳。'
-              : rel === 'ctl' ? '运支克身，这十年压力感偏强，身体关口多在这一步运里——凡事留余地、保养优先，复查节奏别松。'
-              : '运支泄耗日主，这十年输出多、消耗大，注意别透支，累了及时收。';
-            html += '<p style="margin-bottom:0">当前大运 <b>' + curYun.label + '</b>（运支主事：' + curYun.god + '）：运支属' + branchElement(curYun.branch) + '行，是这十年的主导之气——' + yunText +
-              (strength.jiShen.indexOf(branchElement(curYun.branch)) >= 0 ? ' 运支又正落在忌神之行上：这十年把对应脏腑的体检盯紧一点（见下方身体情况与综合断语）。' : '') + '</p>';
-          }
-          html += '</div>';
-
-          /* 身体情况 */
-          html += '<div class="card" style="margin-bottom:18px"><h3>八字里的身体情况（传统说法）</h3>';
-          findings.forEach(function (f) {
-            html += '<div class="bz-finding"><div class="bf-top"><span class="bf-dot" style="background:' + ELEM_COLOR[f.element] + '">' + f.element + '</span><span class="bf-kind">' + f.kind + '</span></div><p>' + esc(f.text) + '</p></div>';
-          });
-          html += '<p class="fineprint" style="margin-bottom:0">以上是按五行偏枯对传统脏腑的对应说法，只作生活提醒，不作任何医学判断；身体不舒服请看医生，指标以体检为准。</p></div>';
-
-          /* 大运流年 */
-          html += '<div class="card" style="margin-bottom:18px"><h3>大运 · 流年（身体关口看引动）</h3><div class="bz-yun">';
-          chart.dayun.forEach(function (dy, i) {
-            html += '<div class="bz-yun-item' + (i === chart.currentDayunIndex ? ' cur' : '') + '"><div class="by-v">' + dy.label + '</div>' +
-              '<div class="by-s">' + dy.startYear + ' 年起 · ' + dy.startAge + ' 岁<br>运支' + dy.god + '主事' + (i === chart.currentDayunIndex ? '<br><b>← 当前</b>' : '') + '</div></div>';
-          });
-          html += '</div><div style="margin-top:14px">';
-          [nowYear, nowYear + 1].forEach(function (yy) {
-            var yp = yearPillar(yy);
-            var isYong = strength.yongShen.indexOf(stemElement(yp.stem)) >= 0;
-            var isJi = strength.jiShen.indexOf(stemElement(yp.stem)) >= 0;
-            var gate = yearGateNote(chart, yy);
-            html += '<p><b>' + yy + ' ' + yp.label + '年</b>：流年天干属' + stemElement(yp.stem) + '行' +
-              (isYong ? '，为喜用之气——传统说法里这类年份做事较顺势，身体也少折腾。' : isJi ? '，为忌神之气——传统说法里这类年份宜守不宜攻，保养与复查别拖。' : '，五行上不喜不忌，平平常常过。') +
-              (gate ? ' <span class="bz-gate">⚠ ' + esc(gate) + '。</span>' : '') + '</p>';
-          });
-          html += '<p class="fineprint" style="margin-bottom:0">身体关口主要看「引动」：流年冲到日支、月支的年份，传统说法里身体感受最直接，这类年份把体检提前、旧疾复查别拖；其余年份只给五行喜忌的大方向，不下具体吉凶断语。</p></div></div>';
-
-          /* 综合断语 */
-          html += '<div class="card" style="margin-bottom:18px"><h3>综合断语 · 多角度看身体</h3>' +
-            '<p style="margin-top:0">下面两组断语融合了气势、体用、做功、象法等多个传统体系的说法，统一按综合口径呈现，不标出处，只谈身体与保养。</p>';
-          readings.forEach(function (s) {
-            html += '<p style="font-weight:800;margin:16px 0 6px">' + esc(s.title) + '</p><ul class="plain">' +
-              s.lines.map(function (line) { return '<li>' + esc(line) + '</li>'; }).join('') + '</ul>';
-          });
-          html += '</div>';
-
-          /* 综合分析 */
-          html += '<div class="card"><h3>综合分析 · 八字 × ' + esc(curPerson) + '的体检</h3>';
-          if (cross.length === 0) {
-            html += '<p style="margin:0">本站健康档案里暂时没有' + esc(curPerson) + '可对照的体检指标（甲状腺 / 血脂 / 肾功 / 血压 / 血糖）。</p>';
-          } else {
-            cross.forEach(function (row) {
-              var tagCls = row.verdict === '一致·都要留意' ? 'bad' : row.verdict === '体检为主' ? 'warn' : 'good';
-              html += '<div class="bz-cross"><div class="bc-top"><span class="bc-sys">' + esc(row.system) + '</span><span class="tag ' + tagCls + '">' + esc(row.verdict) + '</span></div>' +
-                '<div class="bc-cols"><p class="bc-col" style="margin:0"><b>八字这边：</b>' + esc(row.baziSide) + '</p>' +
-                '<p class="bc-col" style="margin:0"><b>体检这边（最近一次）：</b>' + esc(row.examSide) + '</p></div>' +
-                '<p>' + esc(row.text) + '</p></div>';
-            });
-          }
-          html += '<p class="fineprint" style="margin-bottom:0">对照口径：体检取本站健康档案中' + esc(curPerson) + '本人的真实指标（每项最近一次，日期已标注）；两边一致时一起留意、矛盾时以体检为准——八字只是传统文化角度的提醒。</p></div>';
-
-          box.innerHTML = html;
-        }
-
-        /* ---------------- 手相（IndexedDB，仅本机） ---------------- */
-        var palmUrls = [];
-        function idbOpen() {
-          return new Promise(function (res, rej) {
-            var req = indexedDB.open('mozi-palm-db', 1);
-            req.onupgradeneeded = function () {
-              var db = req.result;
-              if (!db.objectStoreNames.contains('photos')) {
-                var st = db.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
-                st.createIndex('person', 'person', { unique: false });
-              }
-            };
-            req.onsuccess = function () { res(req.result); };
-            req.onerror = function () { rej(req.error); };
-          });
-        }
-        function idbList(person) {
-          return idbOpen().then(function (db) {
-            return new Promise(function (res, rej) {
-              var out = [];
-              var tx = db.transaction('photos', 'readonly');
-              var idx = tx.objectStore('photos').index('person');
-              var rq = idx.openCursor(IDBKeyRange.only(person));
-              rq.onsuccess = function () { var c = rq.result; if (c) { out.push(c.value); c.continue(); } else res(out); };
-              rq.onerror = function () { rej(rq.error); };
-            });
-          });
-        }
-        function idbAdd(rec) {
-          return idbOpen().then(function (db) {
-            return new Promise(function (res, rej) {
-              var tx = db.transaction('photos', 'readwrite');
-              tx.objectStore('photos').add(rec);
-              tx.oncomplete = function () { res(); };
-              tx.onerror = function () { rej(tx.error); };
-            });
-          });
-        }
-        function idbDelete(id) {
-          return idbOpen().then(function (db) {
-            return new Promise(function (res, rej) {
-              var tx = db.transaction('photos', 'readwrite');
-              tx.objectStore('photos').delete(id);
-              tx.oncomplete = function () { res(); };
-              tx.onerror = function () { rej(tx.error); };
-            });
-          });
-        }
-        function renderPalms() {
-          var wrap = $('bz-palms');
-          palmUrls.forEach(function (u) { URL.revokeObjectURL(u); });
-          palmUrls = [];
-          if (!('indexedDB' in window)) {
-            wrap.innerHTML = '<p class="fineprint" style="grid-column:1/-1;margin:0">这台设备的浏览器不支持本地数据库，手相照片存不了；出生信息仍可正常保存使用。</p>';
-            return;
-          }
-          idbList(curPerson).then(function (photos) {
-            photos.sort(function (a, b) { return a.id - b.id; });
-            if (photos.length === 0) {
-              wrap.innerHTML = '<p class="fineprint" style="grid-column:1/-1;margin:0">' + esc(curPerson) + '还没有手相照片。拍一张手掌正面照（光线足、五指自然张开）上传，照片只存在这台设备里。</p>';
-              return;
-            }
-            wrap.innerHTML = '';
-            photos.slice(0, 4).forEach(function (p) {
-              var url = URL.createObjectURL(p.blob);
-              palmUrls.push(url);
-              var fig = document.createElement('figure');
-              fig.className = 'bz-palm';
-              var img = document.createElement('img');
-              img.src = url; img.alt = p.caption || '手相照片'; img.loading = 'lazy';
-              var cap = document.createElement('figcaption');
-              var span = document.createElement('span');
-              span.textContent = p.caption || '手相照片';
-              var del = document.createElement('button');
-              del.type = 'button'; del.className = 'bp-del'; del.textContent = '删除';
-              del.setAttribute('aria-label', '删除这张手相照片');
-              del.addEventListener('click', function () { idbDelete(p.id).then(renderPalms).catch(function () { renderPalms(); }); });
-              cap.appendChild(span); cap.appendChild(del);
-              fig.appendChild(img); fig.appendChild(cap);
-              wrap.appendChild(fig);
-            });
-          }).catch(function () {
-            wrap.innerHTML = '<p class="fineprint" style="grid-column:1/-1;margin:0">本地照片读取失败（浏览器可能处于无痕模式）；不影响排盘功能。</p>';
-          });
-        }
-        $('bz-palm-file').addEventListener('change', function () {
-          var file = this.files && this.files[0];
-          this.value = '';
-          if (!file) return;
-          var err = $('bz-palm-err');
-          err.hidden = true;
-          if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { err.textContent = '只支持 JPG、PNG 或 WebP 照片。'; err.hidden = false; return; }
-          var today = new Date();
-          var dateText = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-          idbList(curPerson).then(function (photos) {
-            photos.sort(function (a, b) { return a.id - b.id; });
-            var chain = Promise.resolve();
-            if (photos.length >= 4) chain = idbDelete(photos[0].id);
-            return chain.then(function () {
-              return idbAdd({ person: curPerson, blob: file, caption: curPerson + '手相 · ' + dateText, dateText: dateText });
-            });
-          }).then(function () { renderPalms(); }).catch(function () {
-            err.textContent = '照片保存失败，请重试（无痕模式下浏览器不给本地存储）。';
-            err.hidden = false;
-          });
-        });
-
-        /* ---------------- 事件 ---------------- */
-        $('bz-pick-li').addEventListener('click', function () { curPerson = '李红军'; editing = false; form = null; render(); });
-        $('bz-pick-hu').addEventListener('click', function () { curPerson = '胡琨耀'; editing = false; form = null; render(); });
-        $('bz-edit-toggle').addEventListener('click', function () { editing = true; form = null; render(); });
-        $('bz-calendar').addEventListener('change', syncDateInput);
-        $('bz-time').addEventListener('change', markShichen);
-        $('bz-place').addEventListener('change', function () {
-          var found = null;
-          BIRTHPLACES.forEach(function (b) { if (b.name === this.value) found = b; });
-          if (found) $('bz-lon').value = found.lon;
-        });
-        $('bz-truesolar').addEventListener('click', function () {
-          this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        });
-        $('bz-save').addEventListener('click', function () {
-          var f = readForm();
-          var err = $('bz-form-err');
-          var lonText = String(f.longitude == null ? '' : f.longitude).trim();
-          if (lonText !== '' && !isFinite(Number(lonText))) { err.textContent = '经度请填数字（东经为正、西经为负），或留空不用真太阳时。'; err.hidden = false; return; }
-          if (!resolveBirth(f)) { err.textContent = '出生日期换算不出公历：请检查年月日（农历闰月请选「农历·闰月」，日期别超过当月天数）。'; err.hidden = false; return; }
-          err.hidden = true;
-          f.palmNote = $('bz-palm-note').value;
-          var now = new Date();
-          f.updatedAt = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-          var profiles = loadProfiles();
-          profiles[curPerson] = f;
-          saveProfiles(profiles);
-          editing = false; form = null;
-          render();
-        });
-        $('bz-palm-note-save').addEventListener('click', function () {
-          var eff = effectiveProfile(curPerson);
-          eff.palmNote = $('bz-palm-note').value;
-          var profiles = loadProfiles();
-          profiles[curPerson] = eff;
-          saveProfiles(profiles);
-          $('bz-palm-note-msg').textContent = '已保存（只存本机）。';
-          render();
-        });
-
-        /* 健康档案数据由云端加载器登录后注入（BZ_METRICS / DEFAULTS 明文已迁入 Supabase） */
-        window.__haSetBz = function (bz, defs) { if (bz) BZ_METRICS = bz; if (defs) DEFAULTS = defs; form = null; render(); };
-
-        render();
-      })();
-    </script>
-    <script>
-      /* =====================================================================
          云端后台（GitHub Pages + Supabase）：邮箱登录、每日日志、打卡浇水、
          体检指标都存云端，两人共享。RLS 只允许 authenticated 读写。
          三角梅健康值：登录且云端有记录时，按 garden_events + daily_logs
@@ -11890,6 +10995,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         function renderTopo() {
           var svg = $('topo-svg'); if (!svg) return;
+          renderTopoList();
           if (!TOPO) { svg.innerHTML = '<text x="460" y="330" text-anchor="middle" font-size="20" fill="var(--ink-3)">' + (window.__haMsg || '健康档案加载中…') + '</text>'; return; }
           var D = TOPO[topoPerson], cx = D.cx, cy = D.cy;
           var sysPos = {}; D.systems.forEach(function (s) { sysPos[s.n] = s; });
@@ -11980,6 +11086,28 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           renderTrendAlerts();
         }
+        /* 手机拓扑列表优先（Phase 5 P0-2）：≤900px 时默认看列表，图收进 details；
+           桌面仍默认看图。列表按系统分组，每行指标名 + 最新值 + 日期 + 状态 chip，点行看详情。 */
+        function renderTopoList() {
+          var box = $('topo-list'); if (!box) return;
+          if (!TOPO) { box.innerHTML = '<p style="margin:0">' + esc(window.__haMsg || '健康档案加载中…') + '</p>'; return; }
+          var D = TOPO[topoPerson], h = '';
+          D.systems.forEach(function (s) {
+            var ms = D.metrics.filter(function (m) { return topoSysName(m) === s.n; });
+            if (!ms.length) return;
+            h += '<h4 class="tl-sys">' + esc(s.n) + '系统</h4>';
+            ms.forEach(function (m) {
+              var st = metricStatus(m), mv = mergedVals(topoPerson, m), last = mv.length ? mv[mv.length - 1] : null;
+              var unit = m.unit || topoUnit(topoPerson, m.n);
+              var val = last ? (last[1] + (unit ? ' ' + unit : '')) : '—';
+              h += '<button type="button" class="tl-row" data-tl-name="' + esc(m.n) + '"><span class="tl-name">' + esc(m.n) + '</span><span class="tl-val">' + esc(val) + '</span><span class="tl-date">' + esc(last ? last[0] : '') + '</span>' + chip(st) + '</button>';
+            });
+          });
+          box.innerHTML = h || '<p style="margin:0">这个人还没有拓扑指标。</p>';
+          box.querySelectorAll('.tl-row').forEach(function (b) {
+            b.addEventListener('click', function () { topoDetail('metric', b.getAttribute('data-tl-name')); });
+          });
+        }
         function chip(st) { return '<span class="chip ' + st + '">' + STT[st] + '</span>'; }
         function topoDetail(kind, name) {
           if (!TOPO) return;
@@ -12045,6 +11173,14 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             $('topo-detail').innerHTML = '<p style="margin:0">大圆是身体系统，小圆是指标。点指标看历年趋势，点系统看它名下全部指标的状态。</p>';
           });
         });
+
+        /* 手机拓扑默认列表、桌面默认展开全身图（Phase 5 P0-2） */
+        (function () {
+          var d = $('topo-svg-details'); if (!d) return;
+          function sync() { d.open = !window.matchMedia('(max-width: 900px)').matches; }
+          sync();
+          if (window.matchMedia) window.matchMedia('(max-width: 900px)').addEventListener('change', sync);
+        })();
 
         /* ---------- 导航：更多 / 锚点 ---------- */
         var moreBtn = $('nav-more-btn'), moreBox = $('nav-more');
@@ -12436,13 +11572,20 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               _rows.sort(function (a, b) { return (_ord[a.status] - _ord[b.status]) || (a.name < b.name ? -1 : 1); });
               if (_rows.length) {
                 slBox.innerHTML = '<p style="margin:0 0 6px;font-weight:700;font-size:14px">起点 → 最新（共 ' + _rows.length + ' 项有两次以上记录）</p>' +
-                  '<div class="tablewrap" style="max-height:340px;overflow:auto"><table class="stack-table"><thead><tr><th>指标</th><th>起点</th><th>最新</th><th>变化</th><th>趋势</th><th>状态</th></tr></thead><tbody>' +
+                  '<div class="tablewrap sl-wrap" style="max-height:340px;overflow:auto"><table class="stack-table"><thead><tr><th>指标</th><th>起点</th><th>最新</th><th>变化</th><th>趋势</th><th>状态</th></tr></thead><tbody>' +
                   _rows.map(function (r) {
                     var chg = (r.chg > 0 ? '+' : '') + r.chg + (r.pct != null ? '（' + (r.pct > 0 ? '+' : '') + r.pct + '%）' : '');
                     var stCls = (r.status === '新超标' || r.status === '仍超标') ? 'bad' : 'ok';
-                    return '<tr><td>' + esc(r.name) + '</td><td>' + r.first[1] + '<br><span class="fineprint">' + esc(r.first[0]) + '</span></td><td>' + r.last[1] + '<br><span class="fineprint">' + esc(r.last[0]) + '</span></td><td>' + esc(chg) + '</td><td>' + esc(r.trend) + '</td><td><span class="chip ' + stCls + '">' + esc(r.status) + '</span></td></tr>';
+                    return '<tr><td class="head-cell">' + esc(r.name) + '</td><td data-k="起点">' + r.first[1] + '<br><span class="fineprint">' + esc(r.first[0]) + '</span></td><td data-k="最新">' + r.last[1] + '<br><span class="fineprint">' + esc(r.last[0]) + '</span></td><td data-k="变化">' + esc(chg) + '</td><td data-k="趋势">' + esc(r.trend) + '</td><td data-k="状态"><span class="chip ' + stCls + '">' + esc(r.status) + '</span></td></tr>';
                   }).join('') + '</tbody></table></div>' +
+                  '<button type="button" class="btn ghost sl-toggle" style="margin-top:8px">展开全部（' + _rows.length + ' 项）</button>' +
                   '<p class="fineprint" style="margin:6px 0 0">变化 = 最新 − 起点；括号里是百分比。状态按起点与最新值是否在参考内判定。</p>';
+                var _slT = slBox.querySelector('.sl-toggle'), _slW = slBox.querySelector('.sl-wrap');
+                if (_slT && _slW) _slT.addEventListener('click', function () {
+                  var open = _slW.style.maxHeight === 'none';
+                  _slW.style.maxHeight = open ? '340px' : 'none';
+                  _slT.textContent = open ? '展开全部（' + _rows.length + ' 项）' : '收起';
+                });
               } else {
                 slBox.innerHTML = '<p class="fineprint" style="margin:0">这个人还没有两次以上的指标记录。</p>';
               }
@@ -13756,40 +12899,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             }).catch(function () { return false; });
           },
           pushKey: function (k) { return GARDEN_STATE_KEYS.indexOf(k) >= 0 ? pushGardenState() : null; }
-        });
-
-        /* 八字档案（按人 upsert） */
-        tasks.push({
-          keys: ['mozi-bazi-profiles-v1'],
-          run: function () {
-            return sb().from('bazi_profiles').select('*').then(function (res) {
-              if (res.error) throw res.error;
-              var local = lsGet('mozi-bazi-profiles-v1', {});
-              var merged = {};
-              Object.keys(local).forEach(function (p) { merged[p] = local[p]; });
-              (res.data || []).forEach(function (r) {
-                merged[r.person] = { gender: r.gender || '', calendar: r.calendar || '', birthDate: r.birth_date || '', birthTime: r.birth_time || '', birthPlace: r.birth_place || '', longitude: r.longitude || '', useTrueSolar: !!r.use_true_solar, palmNote: r.palm_note || '' };
-              });
-              var changed = JSON.stringify(local) !== JSON.stringify(merged);
-              if (changed) { suppress = true; lsSet('mozi-bazi-profiles-v1', merged); suppress = false; }
-              var rows = Object.keys(merged).map(function (p) {
-                var v = merged[p];
-                return { person: p, gender: v.gender || null, calendar: v.calendar || null, birth_date: v.birthDate || null, birth_time: v.birthTime || null, birth_place: v.birthPlace || null, longitude: v.longitude || null, use_true_solar: !!v.useTrueSolar, palm_note: v.palmNote || null };
-              });
-              var pr = rows.length ? sb().from('bazi_profiles').upsert(rows, { onConflict: 'person' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
-              return pr.then(function () { return changed; });
-            }).catch(function () { return false; });
-          },
-          pushKey: function (k) {
-            if (k !== 'mozi-bazi-profiles-v1') return null;
-            var local = lsGet('mozi-bazi-profiles-v1', {});
-            var rows = Object.keys(local).map(function (p) {
-              var v = local[p];
-              return { person: p, gender: v.gender || null, calendar: v.calendar || null, birth_date: v.birthDate || null, birth_time: v.birthTime || null, birth_place: v.birthPlace || null, longitude: v.longitude || null, use_true_solar: !!v.useTrueSolar, palm_note: v.palmNote || null };
-            });
-            if (!rows.length) return null;
-            return sb().from('bazi_profiles').upsert(rows, { onConflict: 'person' }).then(function () {}).catch(function () {});
-          }
         });
 
         /* 本地日记 → daily_logs 合流（云端已有行只补空字段） */
@@ -17719,8 +16828,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     </div>
     <nav class="tabbar" id="tabbar" aria-label="快捷导航">
       <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>首页</span></button>
+      <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>健康档案</span></button>
       <button type="button" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg><span>双人聊天</span><span class="unread-badge" id="chat-badge-tab" hidden></span></button>
-      <button type="button" data-tab="diary"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg><span>日记互动</span><span class="unread-badge" id="diary-badge-tab" hidden></span></button>
       <button type="button" data-tab="garden"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 1-10 5-14M12 21c0-5-1-8-5-11M12 12c2-1 4-3 4-6-3 0-5 1-6 3M12 15c-2-1-4-3-4-6 3 0 5 1 6 3"/></svg><span>三角梅花园</span></button>
       <button type="button" id="tab-more-btn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>更多</span></button>
     </nav>
