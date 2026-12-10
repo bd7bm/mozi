@@ -3428,11 +3428,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="dash-card">
               <div class="dash-top">
                 <div class="ring-wrap">
-                  <svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="李红军健康评分 80 分">
+                  <svg id="scoreRingLi" width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="李红军健康评分 80 分">
                     <circle cx="59" cy="59" r="52" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
-                    <circle cx="59" cy="59" r="52" fill="none" stroke="var(--pine)" stroke-width="10" stroke-linecap="round" stroke-dasharray="261.4 326.7" transform="rotate(-90 59 59)"/>
-                    <text x="59" y="60" text-anchor="middle" class="ring-num" fill="var(--ink)" font-size="30">80</text>
-                    <text x="59" y="80" text-anchor="middle" font-size="11" fill="var(--ink-2)">达标 8 / 10 项</text>
+                    <circle id="scoreArcLi" cx="59" cy="59" r="52" fill="none" stroke="var(--pine)" stroke-width="10" stroke-linecap="round" stroke-dasharray="261.4 326.7" transform="rotate(-90 59 59)"/>
+                    <text id="scoreNumLi" x="59" y="60" text-anchor="middle" class="ring-num" fill="var(--ink)" font-size="30">80</text>
+                    <text id="scoreSubLi" x="59" y="80" text-anchor="middle" font-size="11" fill="var(--ink-2)">达标 8 / 10 项</text>
                   </svg>
                   <div class="ha-slot" data-ha-key="health_dashboard_text" data-ha-blocks="3"></div>
                 </div>
@@ -3470,11 +3470,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="dash-card">
               <div class="dash-top">
                 <div class="ring-wrap">
-                  <svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="胡琨耀健康评分 20 分">
+                  <svg id="scoreRingHu" width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="胡琨耀健康评分 20 分">
                     <circle cx="59" cy="59" r="52" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
-                    <circle cx="59" cy="59" r="52" fill="none" stroke="var(--bad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="65.3 326.7" transform="rotate(-90 59 59)"/>
-                    <text x="59" y="60" text-anchor="middle" class="ring-num" fill="var(--ink)" font-size="30">20</text>
-                    <text x="59" y="80" text-anchor="middle" font-size="11" fill="var(--ink-2)">达标 1 / 5 项</text>
+                    <circle id="scoreArcHu" cx="59" cy="59" r="52" fill="none" stroke="var(--bad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="65.3 326.7" transform="rotate(-90 59 59)"/>
+                    <text id="scoreNumHu" x="59" y="60" text-anchor="middle" class="ring-num" fill="var(--ink)" font-size="30">20</text>
+                    <text id="scoreSubHu" x="59" y="80" text-anchor="middle" font-size="11" fill="var(--ink-2)">达标 1 / 5 项</text>
                   </svg>
                   <div class="ha-slot" data-ha-key="health_dashboard_text" data-ha-blocks="20"></div>
                 </div>
@@ -3518,6 +3518,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="prio amber"><span class="dot amber"></span><div class="ha-slot" data-ha-key="health_dashboard_text" data-ha-blocks="41"></div></div>
             <div class="prio green"><span class="dot green"></span><div class="ha-slot" data-ha-key="health_dashboard_text" data-ha-blocks="42"></div></div>
           </div>
+          <p class="fineprint" id="scoreFormula" style="margin-top:12px">评分规则（自动算，数据一变分数跟着变）：每项指标按最新值打分——正常且向好 100 分，正常（只有一次记录）90 分，正常但变差 75 分，仍超标但向好 60 分，超标（只有一次记录）50 分，超标且变差 30 分；两人分数是各指标分的平均分；再扣非指标类新发现——红色情况卡每张 5 分、黄色每张 2 分，最多扣 10 分。分数只作提醒，不作诊断。</p>
         </section>
         <section class="block" aria-labelledby="h-snap">
           <div class="sec-head"><h2 id="h-snap">两人健康速览</h2><span class="en">At a Glance</span></div>
@@ -3803,6 +3804,30 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           
         </div>
 
+        <section class="block" id="health-summary-block" aria-labelledby="h-hsummary" style="margin-top:8px">
+          <div class="card" style="border-left:6px solid var(--pine)">
+            <h2 id="h-hsummary" style="font-size:19px;margin:0 0 6px">一句话总结 <span class="tag info">自动算</span></h2>
+            <p id="healthSummaryLine" style="font-size:17px;font-weight:700;margin:0 0 6px">登录后读取健康档案，这里会出一句话总结。</p>
+            <p id="healthSummaryAssoc" class="fineprint" style="margin:0"></p>
+          </div>
+        </section>
+
+        <section class="block" id="health-import" aria-labelledby="h-import" style="margin-top:8px">
+          <div class="sec-head"><h2 id="h-import">上传体检报告 · 自动识别入库</h2><span class="en">Import Checkup Report</span></div>
+          <div class="card">
+            <p class="fineprint" style="margin-top:0">拍体检报告的每一页（或直接传 PDF），自动认出指标数字。对照表确认后才写进健康档案，确认前不写任何数据；认错的数字可以在表里直接改。报告文件本身不会上传到网站，只在你的浏览器里识别。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <label style="font-size:14px">体检人
+                <select id="importPerson"><option value="李红军">李红军</option><option value="胡琨耀">胡琨耀</option></select>
+              </label>
+              <label style="font-size:14px">体检日期 <input id="importDate" type="date"></label>
+              <label class="btn small" style="cursor:pointer">选择报告照片 / PDF<input id="importFiles" type="file" accept="image/*,.pdf,application/pdf" multiple hidden></label>
+            </div>
+            <div id="importProg" style="margin-top:10px"></div>
+            <div id="importMsg" class="fineprint" style="margin-top:8px"></div>
+            <div id="importConfirm" style="margin-top:10px"></div>
+          </div>
+        </section>
 
         <section class="block" id="topo" aria-labelledby="h-topo" style="margin-top:8px">
           <div class="sec-head"><h2 id="h-topo">健康关系拓扑图 · 一张图看懂全身</h2><span class="en">Body Systems Topology</span>
@@ -6262,7 +6287,854 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         fill('act-now', buckets.now, '暂无逾期事项');
         fill('act-week', buckets.week, '本周暂无安排');
         fill('act-month', buckets.month, '本月暂无跟进项');
+        renderHealthScore();
+        renderHealthSummary();
         }
+        /* ===== 健康智能化升级 2026-12-09：评分自动算 + 一句话总结 + 体检报告 OCR 导入 · 开始 =====
+           说明：这一段只加新功能，不改已有的 renderHealthCore 趋势/分级、
+           REMIND 排序、CMP 对比表、八字对照。纯函数（calcHealthScore、
+           buildHealthSummary、parseCheckupReport、buildHealthImport）不碰
+           DOM，可单独抽出来用真实数据跑测试。 */
+
+        /* ================= 健康评分自动算 =================
+           指标分（按最新值与上次比）：
+             正常且向好 100；正常（只有一次记录）90；正常但变差 75；
+             仍超标但向好 60；超标（只有一次记录）50；超标且变差 30。
+           个人分 = 各指标分平均（四舍五入）。
+           再扣非指标类情况卡：红色卡（sev 3）每张 5 分，黄色卡（sev 2）
+           每张 2 分，最多扣 10 分；0–100 封顶。指标类卡（如甲状腺抗体
+           波动、尿酸升高）已在指标分里算过，不重复扣。
+           「达标 X / Y」= 最新值在参考内的指标数 / 指标总数。 */
+        var CARD_TO_METRIC = { '甲状腺抗体波动': '抗TPO抗体', '尿酸升高': '尿酸', '血脂未达标': '甘油三酯' };
+        function healthItemState(m) {
+          var last = m.vals[m.vals.length - 1];
+          var prev = m.vals.length > 1 ? m.vals[m.vals.length - 2] : null;
+          var abn = m.dir < 0 ? last[1] > m.limit : last[1] < m.limit;
+          var prevAbn = false, better = false, worse = false;
+          if (prev) {
+            var diff = last[1] - prev[1];
+            better = (m.dir < 0 && diff < 0) || (m.dir > 0 && diff > 0);
+            worse = !better && diff !== 0;
+            prevAbn = m.dir < 0 ? prev[1] > m.limit : prev[1] < m.limit;
+          }
+          var score;
+          if (!abn && prev && better) score = 100;
+          else if (!abn && !prev) score = 90;
+          else if (!abn && prev && worse) score = 75;
+          else if (!abn) score = 90;
+          else if (abn && prev && better) score = 60;
+          else if (abn && !prev) score = 50;
+          else score = 30;
+          return { abn: abn, prevAbn: prevAbn, better: better, worse: worse, hasPrev: !!prev, score: score, last: last, prev: prev };
+        }
+        function calcHealthScore(person) {
+          var items = METRICS.filter(function (m) { return m.who === person; });
+          if (!items.length) return { score: null, ok: 0, total: 0 };
+          var sum = 0, ok = 0, names = {};
+          items.forEach(function (m) {
+            var st = healthItemState(m);
+            sum += st.score;
+            if (!st.abn) ok++;
+            names[m.name] = true;
+          });
+          var score = Math.round(sum / items.length);
+          var ded = 0;
+          NOTE_CARDS.forEach(function (n) {
+            if (n.who !== person) return;
+            if (names[n.name] || CARD_TO_METRIC[n.name]) return;
+            if (n.sev === 3) ded += 5;
+            else if (n.sev === 2) ded += 2;
+          });
+          if (ded > 10) ded = 10;
+          score -= ded;
+          if (score < 0) score = 0;
+          if (score > 100) score = 100;
+          return { score: score, ok: ok, total: items.length };
+        }
+        function renderHealthScore() {
+          var circ = 2 * Math.PI * 52; /* r=52 的圆周长 ≈ 326.7 */
+          var conf = [
+            { person: '李红军', arc: 'scoreArcLi', num: 'scoreNumLi', sub: 'scoreSubLi', svg: 'scoreRingLi' },
+            { person: '胡琨耀', arc: 'scoreArcHu', num: 'scoreNumHu', sub: 'scoreSubHu', svg: 'scoreRingHu' }
+          ];
+          conf.forEach(function (c) {
+            var r = calcHealthScore(c.person);
+            var svg = $(c.svg), arc = $(c.arc), num = $(c.num), sub = $(c.sub);
+            if (!svg || !arc || !num || !sub) return;
+            if (r.score == null) {
+              num.textContent = '–';
+              sub.textContent = '登录后自动计算';
+              svg.setAttribute('aria-label', c.person + '健康评分：登录后自动计算');
+              arc.setAttribute('stroke-dasharray', '0 ' + circ.toFixed(1));
+              return;
+            }
+            var color = r.score >= 80 ? 'var(--pine)' : r.score >= 60 ? 'var(--gold)' : 'var(--bad)';
+            arc.setAttribute('stroke', color);
+            arc.setAttribute('stroke-dasharray', (circ * r.score / 100).toFixed(1) + ' ' + circ.toFixed(1));
+            num.textContent = String(r.score);
+            sub.textContent = '达标 ' + r.ok + ' / ' + r.total + ' 项';
+            svg.setAttribute('aria-label', c.person + '健康评分 ' + r.score + ' 分');
+          });
+        }
+
+        /* ================= 健康一句话总结 =================
+           全部现算不写死：每人取最新体检日期，好转/变差/新发现待复查
+           的项数现数；再加一句跨指标关联（抗体与甲功、血脂与抗体、
+           数据过期提醒），有关联才写，没有就写一句平稳的话。 */
+        function metricState(person, name) {
+          var found = null;
+          METRICS.forEach(function (m) { if (m.who === person && m.name === name) found = m; });
+          return found ? healthItemState(found) : null;
+        }
+        function cmpLatest(personKey, rowName) {
+          var haMap = (typeof window !== 'undefined' && window.__haMap) || null;
+          if (!haMap || !haMap.CMP || !haMap.CMP[personKey]) return null;
+          var row = null;
+          haMap.CMP[personKey].forEach(function (r) { if (r.name === rowName) row = r; });
+          if (!row || !row.vals || !row.vals.length) return null;
+          var last = row.vals[row.vals.length - 1];
+          var ref = row.cn || {};
+          return { value: last[1], date: last[0], lo: ref.lo, hi: ref.hi };
+        }
+        function personSummary(person) {
+          var items = METRICS.filter(function (m) { return m.who === person; });
+          if (!items.length) return null;
+          var lastDate = '';
+          items.forEach(function (m) {
+            var d = m.vals[m.vals.length - 1][0];
+            if (d > lastDate) lastDate = d;
+          });
+          var imp = 0, wor = 0, single = 0;
+          items.forEach(function (m) {
+            var st = healthItemState(m);
+            if (st.abn && !st.hasPrev) single++;
+            else if (st.better) imp++;
+            else if (st.worse) wor++;
+          });
+          var ageDays = lastDate ? Math.round((today - new Date(lastDate + 'T12:00:00')) / 86400000) : null;
+          return { person: person, lastDate: lastDate, imp: imp, wor: wor, single: single, total: items.length, ageDays: ageDays };
+        }
+        function buildHealthSummary() {
+          if (!METRICS.length) return { line: '登录后读取健康档案，这里会出一句话总结。', assoc: '' };
+          var li = personSummary('李红军'), hu = personSummary('胡琨耀');
+          var parts = [];
+          [li, hu].forEach(function (s) {
+            if (!s) return;
+            var p = s.person + '（' + s.lastDate + '）：' + s.imp + ' 项好转、' + s.wor + ' 项变差、' + s.single + ' 项新发现待复查';
+            if (s.ageDays != null && s.ageDays > 365) p += '，数据已 ' + Math.round(s.ageDays / 30) + ' 个月没更新';
+            parts.push(p);
+          });
+          var assoc = [];
+          /* 抗体升、甲功正常 → 免疫活跃、功能未受影响（甲功取 CMP 的 TSH/FT4，取不到就不下结论） */
+          var tpo = metricState('李红军', '抗TPO抗体');
+          if (tpo && tpo.abn) {
+            var tsh = cmpLatest('li', '促甲状腺激素'), ft4 = cmpLatest('li', '游离甲状腺素');
+            var tshOk = tsh && tsh.lo != null && tsh.hi != null && tsh.value >= tsh.lo && tsh.value <= tsh.hi;
+            var ft4Ok = ft4 && ft4.lo != null && ft4.hi != null && ft4.value >= ft4.lo && ft4.value <= ft4.hi;
+            if (tshOk && ft4Ok) assoc.push('甲状腺抗体又升了，但甲功（TSH、FT4）还正常——免疫活跃、功能暂时没受影响，内分泌科 3–6 个月复查就行。');
+            else if (tsh && ft4 && (!tshOk || !ft4Ok)) assoc.push('甲状腺抗体升了，甲功也有异常，以内分泌科医生的意见为准。');
+          }
+          /* 血脂全回正常、且以前超标过 → 代谢改善，和抗体是两回事 */
+          var lipNames = ['总胆固醇', '甘油三酯', '低密度脂蛋白'];
+          var lip = [];
+          lipNames.forEach(function (n) { var s = metricState('李红军', n); if (s) lip.push(s); });
+          if (lip.length >= 2) {
+            var allOk = true, wasBad = false;
+            lip.forEach(function (s) { if (s.abn) allOk = false; if (s.prevAbn) wasBad = true; });
+            if (allOk && wasBad) assoc.push('血脂这次全回正常了，是代谢在改善；和抗体升高是两回事，别混在一起担心。');
+          }
+          /* 数据过期：点名最差的两项，提醒约体检 */
+          [li, hu].forEach(function (s) {
+            if (!s || s.ageDays == null || s.ageDays <= 365) return;
+            var bad = [];
+            METRICS.forEach(function (m) {
+              if (m.who !== s.person) return;
+              var st = healthItemState(m);
+              if (st.abn) bad.push({ name: m.name, value: st.last[1], unit: m.unit, score: st.score });
+            });
+            bad.sort(function (a, b) { return a.score - b.score; });
+            var bits = bad.slice(0, 2).map(function (b) { return b.name + ' ' + b.value + b.unit; }).join('、');
+            assoc.push(s.person + '上次体检还是 ' + s.lastDate + '，' + (bits ? bits + '一直没复查过' : '一直没复查过') + '，该约一次了。');
+          });
+          if (!assoc.length) assoc.push('这次没有需要特别关联的，继续按提醒复查就行。');
+          return { line: parts.join('；') + '。', assoc: assoc.join('') };
+        }
+        function renderHealthSummary() {
+          var line = $('healthSummaryLine'), assoc = $('healthSummaryAssoc');
+          if (!line) return;
+          var s = buildHealthSummary();
+          line.textContent = s.line;
+          if (assoc) assoc.textContent = s.assoc;
+        }
+
+        /* ================= 体检报告 OCR 导入 =================
+           流程：选照片或 PDF → 逐页识别（中文 chi_sim+eng）→ 正则抽指标
+           → 对照表逐项确认（可改值、可取消勾选）→ 确认后才写库。
+           确认前不写任何数据。写库复用站内已有的 health_archive_objects
+           upsert（onConflict: 'key'），只动 METRICS / NOTE_CARDS /
+           REMIND / CMP / BZ_METRICS 五组键，形状与现有 JSON 完全一致。
+           数字认错是医疗隐患：识别完必须先对表确认；数值超出合理
+           范围的直接丢弃并在表下注明，不静默入库。 */
+        /* key：内部键；names：报告里可能出现的写法（按优先顺序）；
+           unit：库里用的单位；dir/limit：METRICS 的方向与参考上限；
+           refLo/refHi：CMP 对照表的参考范围；metricName/cmpName/bzName：
+           三组数据里的名字（没有就不写那组）；cardName：已有的情况卡名；
+           guidance：写进建议里的通用指导（不含具体数字）；
+           range：解析时的合理范围，超出就丢弃。 */
+        var CHECKUP_METRICS = [
+          { key: 'tpoab', names: ['抗甲状腺过氧化物酶抗体', '抗过氧化物酶抗体', 'TPO-Ab', 'TPOAb'], unit: 'IU/mL', dir: -1, limit: 34, refLo: 0, refHi: 34, metricName: '抗TPO抗体', cmpName: '抗甲状腺过氧化物酶抗体', bzName: '抗过氧化物酶抗体', cardName: '甲状腺抗体波动', disp: true, guidance: '甲功目前正常的话，内分泌科 3–6 个月复查甲功与抗体，避免熬夜。', range: [0, 5000] },
+          { key: 'tgab', names: ['抗甲状腺球蛋白抗体', 'TG-Ab', 'TGAb'], unit: 'KIU/L', dir: -1, limit: 4, refLo: 0, refHi: 4, metricName: '抗甲状腺球蛋白抗体', cmpName: '抗甲状腺球蛋白抗体', bzName: '抗甲状腺球蛋白抗体', cardName: null, guidance: '与 TPO-Ab 一同提示甲状腺自身免疫活跃；甲功正常，内分泌科随诊。', range: [0, 5000] },
+          { key: 'tsh', names: ['促甲状腺激素', 'TSH'], unit: 'mIU/L', dir: -1, limit: 5.1, refLo: 0.35, refHi: 5.1, metricName: 'TSH', cmpName: '促甲状腺激素', bzName: 'TSH', cardName: null, guidance: '结合 FT4 一起看，内分泌科定期复查。', range: [0.01, 100] },
+          { key: 'ft4', names: ['游离甲状腺素', 'FT4'], unit: 'pmol/L', dir: -1, limit: 23.81, refLo: 11.2, refHi: 23.81, metricName: 'FT4', cmpName: '游离甲状腺素', bzName: null, cardName: null, guidance: '结合 TSH 一起看，内分泌科定期复查。', range: [1, 100] },
+          { key: 'ft3', names: ['游离三碘甲状腺原氨酸', 'FT3'], unit: 'pmol/L', dir: -1, limit: 6.45, refLo: 2.76, refHi: 6.45, metricName: 'FT3', cmpName: '游离三碘甲状腺原氨酸', bzName: null, cardName: null, guidance: '结合 TSH、FT4 一起看，内分泌科定期复查。', range: [0.5, 30] },
+          { key: 'tc', names: ['总胆固醇', 'TC'], unit: 'mmol/L', dir: -1, limit: 5.17, refLo: 3.4, refHi: 5.17, metricName: '总胆固醇', cmpName: '总胆固醇（TC）', bzName: '总胆固醇', cardName: '血脂未达标', guidance: '低脂饮食、增加运动，复查血脂。', range: [1, 15] },
+          { key: 'tg', names: ['甘油三酯', 'TG'], unit: 'mmol/L', dir: -1, limit: 1.7, refLo: 0.56, refHi: 1.7, metricName: '甘油三酯', cmpName: '甘油三酯', bzName: '甘油三酯', cardName: '血脂未达标', guidance: '控制饮食、戒酒、少油少糖；复查血脂四项。', range: [0.05, 30] },
+          { key: 'ldl', names: ['低密度脂蛋白胆固醇', '低密度脂蛋白', 'LDL'], unit: 'mmol/L', dir: -1, limit: 3.1, refLo: 1.7, refHi: 3.1, metricName: '低密度脂蛋白', cmpName: '低密度脂蛋白', bzName: '低密度脂蛋白', cardName: '血脂未达标', guidance: '低脂饮食、增加运动，复查血脂。', range: [0.1, 12] },
+          { key: 'hdl', names: ['高密度脂蛋白胆固醇', '高密度脂蛋白', 'HDL'], unit: 'mmol/L', dir: 1, limit: 1.04, refLo: 1.04, refHi: null, metricName: '高密度脂蛋白', cmpName: '高密度脂蛋白', bzName: '高密度脂蛋白', cardName: null, guidance: '适量运动、戒烟限酒，复查血脂。', range: [0.2, 5] },
+          { key: 'apoa1', names: ['载脂蛋白A1', 'ApoA1', 'ApoAl'], unit: 'g/L', dir: -1, limit: 1.8, refLo: 1.2, refHi: 1.8, metricName: '载脂蛋白A1', cmpName: '载脂蛋白A1', bzName: null, cardName: null, guidance: '略高于上限，轻度偏离；清淡饮食、适量运动，复查血脂时顺带看。', range: [0.5, 3.5] },
+          { key: 'apob', names: ['载脂蛋白B', 'ApoB', 'ApoBl'], unit: 'g/L', dir: 1, limit: 0.6, refLo: 0.6, refHi: 1.14, metricName: '载脂蛋白B', cmpName: '载脂蛋白B', bzName: null, cardName: null, guidance: '略低于下限，轻度偏低；结合其他血脂指标一起看，复查时顺带看。', range: [0.2, 2.5] },
+          { key: 'fbg', names: ['空腹血糖', '葡萄糖', '血糖'], unit: 'mmol/L', dir: -1, limit: 6.1, refLo: 3.9, refHi: 6.1, metricName: '空腹血糖', cmpName: '空腹血糖', bzName: '空腹血糖', cardName: null, guidance: '控制主食与甜食，复查血糖。', range: [2, 30] },
+          { key: 'hba1c', names: ['糖化血红蛋白', 'HbA1c', 'HbAlc'], unit: '%', dir: -1, limit: 6.0, refLo: 4.0, refHi: 6.0, metricName: '糖化血红蛋白', cmpName: '糖化血红蛋白', bzName: '糖化血红蛋白', cardName: null, guidance: '血糖控制良好；偏高则控制饮食、复查。', range: [3, 16] },
+          { key: 'esr', names: ['红细胞沉降率', '血沉', 'ESR'], unit: 'mm/h', dir: -1, limit: 20, refLo: 0, refHi: 20, metricName: '血沉', cmpName: '血沉', bzName: null, cardName: null, guidance: '血沉回落就好；偏高结合其他指标看，复查。', range: [0, 160] },
+          { key: 'ua', names: ['尿酸', 'UA'], unit: 'μmol/L', dir: -1, limit: 357, refLo: 155, refHi: 357, bzHuHi: 420, metricName: '尿酸', cmpName: '尿酸', bzName: '尿酸', cardName: '尿酸升高', guidance: '戒酒、每天饮水 2000 mL 以上、低嘌呤饮食，复查尿酸与肾功能。', range: [50, 1200] },
+          { key: 'cr', names: ['血肌酐', '肌酐'], unit: 'μmol/L', dir: -1, limit: 81, refLo: 41, refHi: 81, metricName: '肌酐', cmpName: '肌酐', bzName: '肌酐', cardName: null, guidance: '肌酐在参考内；偏高复查肾功能。', range: [20, 1500] },
+          { key: 'sbp', names: [], unit: 'mmHg', dir: -1, limit: 140, refLo: null, refHi: 140, metricName: '收缩压', cmpName: '收缩压', bzName: '收缩压', cardName: null, guidance: '血压在参考内；偏高注意低盐、规律作息，复查血压。', range: [70, 220] },
+          { key: 'dbp', names: [], unit: 'mmHg', dir: -1, limit: 90, refLo: null, refHi: 90, metricName: '舒张压', cmpName: '舒张压', bzName: '舒张压', cardName: null, guidance: '血压在参考内；偏高注意低盐、规律作息，复查血压。', range: [30, 140] },
+          { key: 'hr', names: ['心率'], unit: '次/分', dir: -1, limit: 100, refLo: 60, refHi: 100, metricName: '心率', cmpName: '心率', bzName: '心率', cardName: null, guidance: '心率偏慢是窦性心动过缓，平时没有头晕乏力就定期观察；有不舒服及时就诊。', range: [30, 200] },
+          { key: 'bmi', names: ['体质指数', 'BMI'], unit: 'kg/m²', dir: -1, limit: 24, refLo: 18.5, refHi: 24, metricName: 'BMI', cmpName: 'BMI', bzName: null, cardName: null, guidance: 'BMI 在参考内；超重就控制饮食、增加运动。', range: [10, 60] },
+          { key: 'weight', names: ['体重'], unit: 'kg', dir: -1, limit: 200, refLo: null, refHi: null, metricName: '体重', cmpName: null, bzName: null, cardName: null, guidance: '体重只看趋势不看单次；结合 BMI 一起看。', range: [20, 200] }
+        ];
+        function checkupEntryFor(key) {
+          for (var i = 0; i < CHECKUP_METRICS.length; i++) if (CHECKUP_METRICS[i].key === key) return CHECKUP_METRICS[i];
+          return null;
+        }
+        function fmtISODate(d) {
+          return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        }
+        function addMonthsISO(iso, n) {
+          var p = iso.split('-');
+          var t = new Date(+p[0], +p[1] - 1 + n, 1);
+          var dim = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+          var dd = +p[2] > dim ? dim : +p[2];
+          return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + dd).slice(-2);
+        }
+        function addDaysISO(iso, n) {
+          var p = iso.split('-');
+          var t = new Date(+p[0], +p[1] - 1, +p[2] + n);
+          return fmtISODate(t);
+        }
+        function checkupFindings(flat) {
+          return {
+            spine: flat.indexOf('椎间盘突出') >= 0,
+            ovary: flat.indexOf('卵巢未显示') >= 0 || flat.indexOf('卵巢未见显示') >= 0,
+            mitral: flat.indexOf('二尖瓣') >= 0 && flat.indexOf('返流') >= 0,
+            cervix: flat.indexOf('纳氏囊肿') >= 0,
+            breast: flat.indexOf('小叶增生') >= 0 || (flat.indexOf('乳腺') >= 0 && flat.indexOf('囊肿') >= 0),
+            thyroid: flat.indexOf('回声不均匀') >= 0,
+            carotid: flat.indexOf('颈动脉') >= 0
+          };
+        }
+        /* 从 OCR 文本抽指标。先把空白全去掉再匹配（OCR 常在中文之间
+           加空格或断行）；指标名后 24 个字符内找第一个数字，瑞慈报告
+           里结果值总在参考值前面；已用过的名字和数字不重复用，避免
+           “游离甲状腺素”被“甲状腺素”误认、同一数被两个指标抢走。 */
+        function parseCheckupReport(rawText) {
+          var flat = String(rawText || '').replace(/[\s　]+/g, '');
+          var used = [];
+          function isUsed(s, e) {
+            for (var i = 0; i < used.length; i++) if (s < used[i][1] && used[i][0] < e) return true;
+            return false;
+          }
+          function findNum(from, gap) {
+            var sub = flat.slice(from, from + gap);
+            var m = sub.match(/(\d+(?:[.,，。.]\d+)?)/);
+            if (!m) return null;
+            var tok = m[1].replace(/，/g, '.').replace(/。/g, '.').replace(/,/g, '.');
+            tok = tok.replace(/[Oo]/g, '0').replace(/[lI]/g, '1');
+            var v = parseFloat(tok);
+            if (isNaN(v)) return null;
+            return { value: v, start: from + m.index, end: from + m.index + m[0].length };
+          }
+          function findMetric(e) {
+            for (var n = 0; n < e.names.length; n++) {
+              var name = e.names[n];
+              var idx = 0;
+              while (true) {
+                var at = flat.indexOf(name, idx);
+                if (at < 0) break;
+                idx = at + 1;
+                var nameEnd = at + name.length;
+                if (isUsed(at, nameEnd)) continue;
+                var num = findNum(nameEnd, 24);
+                if (!num) continue;
+                if (isUsed(num.start, num.end)) continue;
+                if (e.range && (num.value < e.range[0] || num.value > e.range[1])) continue;
+                used.push([at, num.end]);
+                return num.value;
+              }
+            }
+            return null;
+          }
+          function findHeartRate() {
+            var m = flat.match(/窦性心动过缓[^0-9]{0,10}(\d{2,3})/);
+            if (m) {
+              var v = parseInt(m[1], 10);
+              if (v >= 30 && v <= 200) return v;
+            }
+            return findMetric(checkupEntryFor('hr'));
+          }
+          function findBP() {
+            var m1 = flat.match(/收缩压[^0-9]{0,12}(\d{2,3})[^0-9]{0,12}舒张压[^0-9]{0,12}(\d{2,3})/);
+            if (m1 && +m1[1] >= 70 && +m1[1] <= 220 && +m1[2] >= 30 && +m1[2] <= 140 && +m1[1] > +m1[2]) return [+m1[1], +m1[2]];
+            var m2 = flat.match(/血压[^0-9]{0,12}(\d{2,3})[/／](\d{2,3})/);
+            if (m2 && +m2[1] >= 70 && +m2[1] <= 220 && +m2[2] >= 30 && +m2[2] <= 140 && +m2[1] > +m2[2]) return [+m2[1], +m2[2]];
+            var m3 = flat.match(/(\d{2,3})\/(\d{2,3})mmHg/);
+            if (m3 && +m3[1] >= 70 && +m3[1] <= 220 && +m3[2] >= 30 && +m3[2] <= 140 && +m3[1] > +m3[2]) return [+m3[1], +m3[2]];
+            return null;
+          }
+          var items = [];
+          CHECKUP_METRICS.forEach(function (e) {
+            if (e.key === 'sbp' || e.key === 'dbp') return;
+            var v = e.key === 'hr' ? findHeartRate() : findMetric(e);
+            if (v != null) items.push({ key: e.key, value: v });
+          });
+          var bp = findBP();
+          if (bp) { items.push({ key: 'sbp', value: bp[0] }); items.push({ key: 'dbp', value: bp[1] }); }
+          var date = null;
+          var dm = flat.match(/(体检日期|检查日期|报告日期|体检时间)[^0-9]{0,6}(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);
+          if (!dm) dm = flat.match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);
+          if (dm) {
+            var y = dm[dm.length - 3], mo = dm[dm.length - 2], da = dm[dm.length - 1];
+            date = y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + da).slice(-2);
+          }
+          return { date: date, items: items, findings: checkupFindings(flat), text: String(rawText || '') };
+        }
+        /* REMIND 推进规则：复查日期按报告建议从体检日往后推（甲状腺
+           3–6 个月取 3 个月、乳腺 6–12 个月取 6 个月、年度取 12 个月、
+           尽快复查的取 14 天），只往后推不往前推；没认出的项目不动。 */
+        var REMIND_RULES = [
+          { item: '甲状腺功能 + 抗 TPO 抗体复查', months: 3, any: ['tpoab', 'tsh'], note: 'thyroid' },
+          { item: '空腹血脂 + 血糖年度复查', months: 12, any: ['tc', 'tg', 'fbg'], note: 'lipids' },
+          { item: '乳腺超声年检', months: 6, finding: 'breast', note: 'date' },
+          { item: '甲状腺彩超年检', months: 3, any: ['tpoab'], note: 'date' },
+          { item: '颈椎骨科（脊柱外科）就诊', days: 14, finding: 'spine', note: 'date' },
+          { item: '左侧卵巢复查超声（膀胱充盈后）', days: 14, finding: 'ovary', note: 'date' },
+          { item: '二尖瓣返流心内科随诊', months: 6, finding: 'mitral', note: 'date' },
+          { item: '宫颈纳氏囊肿妇科复查', months: 6, finding: 'cervix', note: 'date' },
+          { item: '下次全面体检', months: 12, always: true, note: 'checkup' },
+          { item: '尿酸 + 肾功能复查', months: 3, any: ['ua'], note: 'ua' },
+          { item: '血脂四项复查', months: 3, any: ['tg', 'tc'], note: 'lipidsHu' },
+          { item: '颈动脉超声年检', months: 12, finding: 'carotid', note: 'date' }
+        ];
+        var FINDING_CARDS = [
+          { flag: 'spine', name: '颈椎间盘突出', sev: 3, tag: ['异常 · 新发现', 'bad'], big: '椎间盘突出 <small>颈椎 MRI</small>', body: '{d} 颈椎 MRI 提示椎间盘突出。骨科（脊柱外科）就诊评估，日常避免长时间低头、颈部保暖、适度练颈背肌、枕头高度适宜。' },
+          { flag: 'ovary', name: '左侧卵巢未显示', sev: 2, tag: ['待复查', 'warn'], big: '待复查 <small>盆腔超声</small>', body: '{d} 妇科超声受肠道气体干扰，左侧卵巢未显示（非病变结论）。膀胱充盈后复查盆腔超声；如仍不清再做盆腔 CT；出现下腹痛、异常出血或月经异常及时就诊。' },
+          { flag: 'mitral', name: '二尖瓣轻度返流', sev: 2, tag: ['定期观察', 'warn'], big: '轻度返流 <small>心脏彩超</small>', body: '{d} 心脏彩超：二尖瓣轻度返流。心内科随诊，规律作息、适度运动、避免过度劳累。' },
+          { flag: 'cervix', name: '宫颈纳氏囊肿', sev: 0, tag: ['观察为主', 'good'], big: '纳氏囊肿 <small>妇科超声</small>', body: '{d} 妇科超声：宫颈纳氏囊肿可能，体积小以观察为主；妇科定期复查，注意个人卫生。' },
+          { flag: 'breast', name: '乳腺结节随访', sev: 2, tag: ['定期复查', 'warn'], big: 'BI-RADS 2 <small>类</small>', body: '{d} 乳腺超声：双侧小叶增生，囊肿可能，BI-RADS 2 类良性表现；乳腺外科 6–12 个月复查一次。' }
+        ];
+        /* 纯函数：由确认后的指标生成新的五组数据（不写库、不碰 DOM）。
+           cur：当前五组数据；items：确认后的 [{key, value}]；
+           reportDate：体检日期 ISO；person：体检人；findings：关键词。 */
+        function buildHealthImport(cur, items, reportDate, person, findings) {
+          var out = {
+            METRICS: JSON.parse(JSON.stringify(cur.METRICS || [])),
+            NOTE_CARDS: JSON.parse(JSON.stringify(cur.NOTE_CARDS || [])),
+            REMIND: JSON.parse(JSON.stringify(cur.REMIND || [])),
+            CMP: JSON.parse(JSON.stringify(cur.CMP || { li: [], hu: [] })),
+            BZ_METRICS: JSON.parse(JSON.stringify(cur.BZ_METRICS || []))
+          };
+          var changes = [];
+          var byKey = {};
+          items.forEach(function (it) { byKey[it.key] = it.value; });
+          var personKey = person === '胡琨耀' ? 'hu' : 'li';
+          function prevVal(list, name) {
+            var found = null;
+            list.forEach(function (m) { if (m.who === person && m.name === name && m.vals.length) found = m.vals[m.vals.length - 1]; });
+            return found;
+          }
+          function prevBefore(vals, date) {
+            var p = null;
+            vals.forEach(function (v) { if (v[0] < date && (!p || v[0] > p[0])) p = v; });
+            return p;
+          }
+          function upsertVal(vals, date, value) {
+            for (var i = 0; i < vals.length; i++) if (vals[i][0] === date) { vals[i][1] = value; return 'replace'; }
+            var at = vals.length;
+            for (var j = 0; j < vals.length; j++) { if (vals[j][0] > date) { at = j; break; } }
+            vals.splice(at, 0, [date, value]);
+            return 'add';
+          }
+          function upsertMetric(m, date, value) {
+            var act = upsertVal(m.vals, date, value);
+            if (m.disp) {
+              var di = -1;
+              for (var i = 0; i < m.vals.length; i++) if (m.vals[i][0] === date) di = i;
+              if (act === 'replace') { if (di >= 0) m.disp[di] = String(value); }
+              else if (di >= 0) m.disp.splice(di, 0, String(value));
+            }
+            return act;
+          }
+          function metricAdvice(e, value, prev) {
+            var trend;
+            if (!prev) trend = '本次新查';
+            else if (value === prev[1]) trend = '与上次（' + prev[0] + '）持平';
+            else {
+              var better = (e.dir < 0 && value < prev[1]) || (e.dir > 0 && value > prev[1]);
+              trend = '较上次（' + prev[0] + '）' + prev[1] + ' → ' + value + '，' + (better ? '向好' : '变差');
+            }
+            return '本次 ' + reportDate + ' ' + value + e.unit + '（' + trend + '）。' + e.guidance;
+          }
+          function findMetricEntry(list, name) {
+            var found = null;
+            list.forEach(function (m) { if (m.who === person && m.name === name) found = m; });
+            return found;
+          }
+          function findCard(name) {
+            var found = null;
+            out.NOTE_CARDS.forEach(function (n) { if (n.who === person && n.name === name) found = n; });
+            return found;
+          }
+          items.forEach(function (it) {
+            var e = checkupEntryFor(it.key);
+            if (!e) return;
+            /* --- METRICS：同日期覆盖，不同日期按日期排序插入 --- */
+            var m = findMetricEntry(out.METRICS, e.metricName);
+            if (m) {
+              var prev = prevBefore(m.vals, reportDate);
+              var act = upsertMetric(m, reportDate, it.value);
+              m.advice = metricAdvice(e, it.value, prev);
+              changes.push(e.metricName + '：' + (prev ? prev[1] + ' → ' : '') + it.value + e.unit + (act === 'replace' ? '（覆盖同日旧值）' : ''));
+            } else {
+              var nm = { who: person, name: e.metricName, unit: e.unit, dir: e.dir, limit: e.limit, vals: [[reportDate, it.value]], advice: '本次 ' + reportDate + ' ' + it.value + e.unit + '（本次新查）。' + e.guidance };
+              if (e.disp) nm.disp = [String(it.value)];
+              out.METRICS.push(nm);
+              changes.push('新增指标 ' + e.metricName + '：' + it.value + e.unit);
+            }
+            /* --- CMP：同名行追加；没有就新增一行（us 参考暂与 cn 相同） --- */
+            if (e.cmpName) {
+              var rows = out.CMP[personKey] || (out.CMP[personKey] = []);
+              var row = null;
+              rows.forEach(function (r) { if (r.name === e.cmpName) row = r; });
+              if (row) upsertVal(row.vals, reportDate, it.value);
+              else rows.push({ name: e.cmpName, unit: e.unit, vals: [[reportDate, it.value]], cn: { lo: e.refLo, hi: e.refHi }, us: { lo: e.refLo, hi: e.refHi } });
+            }
+            /* --- BZ_METRICS：同名同人就地更新日期与值，没有就追加 --- */
+            if (e.bzName) {
+              var b = null;
+              out.BZ_METRICS.forEach(function (x) { if (x.person === person && x.name === e.bzName) b = x; });
+              var refHi = (person === '胡琨耀' && e.bzHuHi != null) ? e.bzHuHi : e.refHi;
+              if (b) { b.date = reportDate; b.value = it.value; }
+              else out.BZ_METRICS.push({ date: reportDate, name: e.bzName, person: person, refHigh: refHi, refLow: e.refLo, unit: e.unit, value: it.value });
+            }
+          });
+          /* --- REMIND：按规则往后推新日期，只推不提前；没认出的项目不动 --- */
+          function noteWithDate(note, d) {
+            if (/^上次 \d{4}-\d{2}-\d{2}/.test(note)) return note.replace(/^上次 \d{4}-\d{2}-\d{2}/, '上次 ' + d);
+            if (/^\d{4}-\d{2}-\d{2}/.test(note)) return note.replace(/^\d{4}-\d{2}-\d{2}/, d);
+            return '上次 ' + d + ' · ' + note;
+          }
+          function valNote(keys, d) {
+            var bits = [];
+            keys.forEach(function (k) {
+              if (byKey[k] == null) return;
+              var e = checkupEntryFor(k);
+              var abn = e.dir < 0 ? byKey[k] > e.limit : byKey[k] < e.limit;
+              bits.push(e.metricName + ' ' + byKey[k] + (abn ? '（仍超标）' : ''));
+            });
+            return '上次 ' + d + ' · ' + bits.join('、') + '。';
+          }
+          REMIND_RULES.forEach(function (rule) {
+            var hit = !!rule.always;
+            if (!hit && rule.any) hit = rule.any.some(function (k) { return byKey[k] != null; });
+            if (!hit && rule.finding) hit = !!(findings && findings[rule.finding]);
+            if (!hit) return;
+            var newDue = rule.months ? addMonthsISO(reportDate, rule.months) : addDaysISO(reportDate, rule.days);
+            out.REMIND.forEach(function (r) {
+              if (r.who !== person || r.item !== rule.item) return;
+              if (r.due && newDue <= r.due) return;
+              r.due = newDue;
+              if (rule.note === 'thyroid') {
+                var bits = [];
+                if (byKey.tpoab != null) {
+                  var pv = prevVal(cur.METRICS, '抗TPO抗体');
+                  bits.push('TPO-Ab ' + byKey.tpoab + (pv ? '（较 ' + pv[0] + ' 的 ' + pv[1] + (byKey.tpoab > pv[1] ? '上升' : byKey.tpoab < pv[1] ? '下降' : '持平') + '）' : ''));
+                }
+                if (byKey.tgab != null) bits.push('TG-Ab ' + byKey.tgab);
+                var tshE = checkupEntryFor('tsh');
+                if (byKey.tsh != null) bits.push(byKey.tsh >= tshE.refLo && byKey.tsh <= tshE.refHi ? '甲功正常' : '甲功异常请看医生');
+                r.note = '上次 ' + reportDate + ' · ' + bits.join('、') + '；内分泌科 3–6 个月复查。';
+              } else if (rule.note === 'lipids') {
+                r.note = valNote(['tc', 'tg', 'fbg', 'esr'], reportDate) + '血脂血糖年度复查。';
+              } else if (rule.note === 'lipidsHu') {
+                r.note = '与尿酸同次抽血 · ' + valNote(['tg', 'tc'], reportDate).replace(/^上次 [0-9-]+ · /, '');
+              } else if (rule.note === 'ua') {
+                r.note = '上次 ' + reportDate + ' · 节奏每 3–6 个月，尿酸 ' + byKey.ua + '。';
+              } else if (rule.note === 'checkup') {
+                r.note = '每年一次 · 上次 ' + reportDate + '。';
+              } else {
+                r.note = noteWithDate(r.note || '', reportDate);
+              }
+              changes.push('提醒已推到 ' + newDue + '：' + rule.item);
+            });
+          });
+          /* --- NOTE_CARDS：抗体卡按历史重写；多指标覆盖卡只在全部回正常时降级；新发现按关键词补卡 --- */
+          if (byKey.tpoab != null) {
+            var mTpo = findMetricEntry(out.METRICS, '抗TPO抗体');
+            if (mTpo) {
+              var hist = mTpo.vals.map(function (v, i) {
+                var disp = (mTpo.disp && mTpo.disp[i]) ? mTpo.disp[i] : String(v[1]);
+                var p = v[0].split('-');
+                return p[0] + ' 年 ' + (+p[1]) + ' 月 ' + disp;
+              }).join(' → ');
+              var lastV = mTpo.vals[mTpo.vals.length - 1][1];
+              var stT = healthItemState(mTpo);
+              var parts = ['抗 TPO 抗体 ' + hist + '，' + (lastV > 34 ? '仍远高于上限 34' : '已回参考内')];
+              if (byKey.tgab != null) parts.push('TG-Ab ' + byKey.tgab + '（参考 ≤4）');
+              var tshM = findMetricEntry(out.METRICS, 'TSH');
+              if (tshM) {
+                var tshV = tshM.vals[tshM.vals.length - 1][1];
+                parts.push(tshV >= 0.35 && tshV <= 5.1 ? '甲功目前正常' : '甲功异常，请看内分泌科');
+              }
+              parts.push('内分泌科 3–6 个月复查');
+              var card = findCard('甲状腺抗体波动');
+              var body = parts.join('；') + '。';
+              var tag = stT.abn && stT.worse ? ['异常 · 变差', 'bad'] : stT.abn ? ['仍超标', 'warn'] : ['已回正常', 'good'];
+              if (card) { card.big = lastV + ' <small>IU/mL</small>'; card.body = body; card.sev = stT.abn && stT.worse ? 3 : stT.abn ? 2 : 0; card.tag = tag; }
+              else out.NOTE_CARDS.push({ sev: stT.abn && stT.worse ? 3 : stT.abn ? 2 : 0, who: person, name: '甲状腺抗体波动', tag: tag, big: lastV + ' <small>IU/mL</small>', body: body });
+              changes.push('情况卡已更新：甲状腺抗体波动');
+            }
+          }
+          var CARD_COVERS = { '血脂未达标': ['tc', 'tg', 'ldl'], '尿酸升高': ['ua'] };
+          Object.keys(CARD_COVERS).forEach(function (cn) {
+            var keys = CARD_COVERS[cn];
+            var c = findCard(cn);
+            if (!c) return;
+            var allParsed = keys.every(function (k) { return byKey[k] != null; });
+            if (!allParsed) return;
+            var allOk = keys.every(function (k) {
+              var e = checkupEntryFor(k);
+              return e.dir < 0 ? byKey[k] <= e.limit : byKey[k] >= e.limit;
+            });
+            if (allOk) {
+              c.sev = 0; c.tag = ['已回正常', 'good'];
+              c.body = '本次 ' + reportDate + ' 复查：相关指标已回参考内，继续保持。';
+              changes.push('情况卡已回正常：' + cn);
+            }
+          });
+          items.forEach(function (it) {
+            if (it.key === 'tpoab') return;
+            var e = checkupEntryFor(it.key);
+            if (!e) return;
+            var m = findMetricEntry(out.METRICS, e.metricName);
+            if (!m) return;
+            var st = healthItemState(m);
+            if (!st.abn) return;
+            var coverName = e.cardName || e.metricName;
+            if (findCard(coverName) || findCard(e.metricName)) return;
+            var refTxt = e.dir < 0 ? '≤' + e.limit : '≥' + e.limit;
+            out.NOTE_CARDS.push({ sev: st.worse ? 3 : 2, who: person, name: coverName, tag: st.worse ? ['异常 · 变差', 'bad'] : ['异常 · 待复查', 'warn'], big: it.value + ' <small>' + e.unit + '</small>', body: e.metricName + ' ' + reportDate + ' ' + it.value + e.unit + '（参考' + refTxt + '），' + e.guidance });
+            changes.push('新增情况卡：' + coverName);
+          });
+          FINDING_CARDS.forEach(function (f) {
+            if (!findings || !findings[f.flag]) return;
+            if (findCard(f.name)) return;
+            out.NOTE_CARDS.push({ sev: f.sev, who: person, name: f.name, tag: f.tag, big: f.big, body: f.body.replace('{d}', reportDate) });
+            changes.push('新增情况卡：' + f.name);
+          });
+          return { data: out, changes: changes };
+        }
+
+        /* ================= OCR 界面流程 ================= */
+        var _tessP = null, _tessWorker = null, _pdfjsP = null, _importState = null;
+        function loadTesseract() {
+          if (window.Tesseract) return Promise.resolve();
+          if (_tessP) return _tessP;
+          _tessP = new Promise(function (res, rej) {
+            var s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = function () { res(); };
+            s.onerror = function () { rej(new Error('OCR组件加载失败')); };
+            document.head.appendChild(s);
+          });
+          return _tessP;
+        }
+        function loadPdfjs() {
+          if (window.pdfjsLib) return Promise.resolve();
+          if (_pdfjsP) return _pdfjsP;
+          _pdfjsP = new Promise(function (res, rej) {
+            var s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+            s.onload = function () {
+              try {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+                res();
+              } catch (e) { rej(e); }
+            };
+            s.onerror = function () { rej(new Error('PDF组件加载失败')); };
+            document.head.appendChild(s);
+          });
+          return _pdfjsP;
+        }
+        function checkupOcrWorker(onStatus) {
+          return loadTesseract().then(function () {
+            if (_tessWorker) return _tessWorker;
+            return Tesseract.createWorker(['chi_sim', 'eng'], undefined, { logger: function (m) { if (onStatus) onStatus(m); } }).then(function (w) { _tessWorker = w; return w; });
+          });
+        }
+        function ocrCheckupImage(blob, onStatus) {
+          return checkupOcrWorker(onStatus).then(function (w) {
+            return w.recognize(blob);
+          }).then(function (r) {
+            return { text: (r.data && r.data.text) || '', conf: (r.data && r.data.confidence) || 0 };
+          }).catch(function () {
+            return Tesseract.recognize(blob, 'chi_sim+eng', { logger: function (m) { if (onStatus) onStatus(m); } }).then(function (r) {
+              return { text: (r.data && r.data.text) || '', conf: (r.data && r.data.confidence) || 0 };
+            });
+          });
+        }
+        function rotateBlob(blob, deg) {
+          return createImageBitmap(blob).then(function (bmp) {
+            var c = document.createElement('canvas');
+            var swap = deg % 180 !== 0;
+            c.width = swap ? bmp.height : bmp.width;
+            c.height = swap ? bmp.width : bmp.height;
+            var x = c.getContext('2d');
+            x.translate(c.width / 2, c.height / 2);
+            x.rotate(deg * Math.PI / 180);
+            x.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
+            return new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.85); }).then(function (out) {
+              if (bmp.close) { try { bmp.close(); } catch (e) {} }
+              return out;
+            });
+          });
+        }
+        function renderPdfPagesSeq(file, onPage) {
+          return loadPdfjs().then(function () { return file.arrayBuffer(); }).then(function (buf) {
+            return window.pdfjsLib.getDocument({ data: buf }).promise;
+          }).then(function (pdf) {
+            var blobs = [];
+            var chain = Promise.resolve();
+            for (var p = 1; p <= pdf.numPages; p++) {
+              (function (pageNo) {
+                chain = chain.then(function () {
+                  return pdf.getPage(pageNo).then(function (page) {
+                    var viewport = page.getViewport({ scale: 2 });
+                    var canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise.then(function () {
+                      return new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', 0.92); });
+                    }).then(function (b) {
+                      blobs.push(b);
+                      if (onPage) onPage(blobs.length, pdf.numPages);
+                    });
+                  });
+                });
+              })(p);
+            }
+            return chain.then(function () { return blobs; });
+          });
+        }
+        function ocrStatusText(status) {
+          if (status === 'loading tesseract core') return '正在加载识别组件…';
+          if (status === 'initializing tesseract') return '正在初始化识别…';
+          if (status === 'loading language traineddata') return '正在加载中文字库（第一次会慢一点）…';
+          if (status === 'recognizing text') return '正在识别文字…';
+          return '正在准备识别…';
+        }
+        function checkupErrorText(e) {
+          var m = (e && e.message) ? String(e.message) : String(e || '');
+          if (/OCR组件|PDF组件|Failed to fetch|NetworkError|network|load/i.test(m)) return '识别组件没加载出来，检查一下网络再试一次。';
+          if (/chi_sim|traineddata/i.test(m)) return '中文字库没加载出来，检查网络后重试。';
+          return '识别出问题了（' + m + '），换张照片再试一次。';
+        }
+        function setImportProg(t) { var el = $('importProg'); if (el) el.textContent = t || ''; }
+        function setImportBusy(b) { var inp = $('importFiles'); if (inp) inp.disabled = b; }
+        function tryOcrRotate(img, first) {
+          var firstN = parseCheckupReport(first.text).items.length;
+          if (firstN >= 3) return Promise.resolve(first);
+          var best = first, bestN = firstN;
+          var chain = Promise.resolve();
+          [90, -90].forEach(function (deg) {
+            chain = chain.then(function () {
+              return rotateBlob(img, deg).then(function (rb) {
+                return ocrCheckupImage(rb, null);
+              }).then(function (cand) {
+                var n = parseCheckupReport(cand.text).items.length;
+                if (n > bestN) { best = cand; bestN = n; }
+              }).catch(function () {});
+            });
+          });
+          return chain.then(function () { return best; });
+        }
+        function runCheckupImport(files) {
+          var msg = $('importMsg'), conf = $('importConfirm');
+          if (msg) msg.textContent = '';
+          if (conf) conf.innerHTML = '';
+          if (!files || !files.length) return;
+          var person = ($('importPerson') && $('importPerson').value) || '李红军';
+          setImportBusy(true);
+          setImportProg('正在准备识别…');
+          var list = [];
+          for (var i = 0; i < files.length; i++) list.push(files[i]);
+          var chain = Promise.resolve([]);
+          list.forEach(function (f) {
+            chain = chain.then(function (all) {
+              if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+                return renderPdfPagesSeq(f, function (done, total) {
+                  setImportProg('正在把 PDF 转成图片…（第 ' + done + ' / ' + total + ' 页）');
+                }).then(function (blobs) { return all.concat(blobs); });
+              }
+              return all.concat([f]);
+            });
+          });
+          chain.then(function (images) {
+            if (!images.length) throw new Error('没有可识别的图片');
+            var texts = [];
+            var seq = Promise.resolve();
+            images.forEach(function (img, idx) {
+              seq = seq.then(function () {
+                return ocrCheckupImage(img, function (m) {
+                  if (m.status === 'recognizing text') setImportProg('正在认第 ' + (idx + 1) + ' / ' + images.length + ' 页文字… ' + Math.round((m.progress || 0) * 100) + '%');
+                  else setImportProg(ocrStatusText(m.status));
+                }).then(function (r) {
+                  return tryOcrRotate(img, r);
+                }).then(function (finalR) {
+                  texts.push(finalR.text);
+                });
+              });
+            });
+            return seq.then(function () { return texts.join('\n'); });
+          }).then(function (fullText) {
+            var parsed = parseCheckupReport(fullText);
+            if (parsed.items.length < 3) {
+              throw { human: '这次只认出 ' + parsed.items.length + ' 项指标，可能是照片不清楚、拍歪了或有反光。换张清楚点的照片再试一次（每页平铺拍满、正对着拍）。', text: fullText };
+            }
+            _importState = { parsed: parsed, person: person };
+            if (parsed.date) { var di = $('importDate'); if (di) di.value = parsed.date; }
+            renderImportConfirm(parsed, person);
+            setImportProg('');
+            if (msg) msg.textContent = '认出 ' + parsed.items.length + ' 项，核对一下再入库（值可以直接改，不想要的取消勾选）。';
+            setImportBusy(false);
+          }).catch(function (e) {
+            setImportProg('');
+            setImportBusy(false);
+            var human = (e && e.human) ? e.human : checkupErrorText(e);
+            if (msg) msg.textContent = human;
+            if (e && e.text && conf) conf.innerHTML = '<details><summary style="cursor:pointer;font-size:13px;color:var(--acc)">识别出的原文（调试用）</summary><pre style="white-space:pre-wrap;font-size:12px">' + esc(String(e.text)).slice(0, 4000) + '</pre></details>';
+          });
+        }
+        function renderImportConfirm(parsed, person) {
+          var box = $('importConfirm');
+          if (!box) return;
+          var map = window.__haMap || {};
+          var hasTpo = false;
+          var rows = parsed.items.map(function (it) {
+            var e = checkupEntryFor(it.key);
+            if (it.key === 'tpoab' || it.key === 'tgab') hasTpo = true;
+            var prevTxt = '库里没有';
+            if (map.METRICS) {
+              var found = null;
+              map.METRICS.forEach(function (m) { if (m.who === person && m.name === e.metricName) found = m; });
+              if (found && found.vals.length) {
+                var last = found.vals[found.vals.length - 1];
+                prevTxt = last[0] + ' · ' + last[1] + ' ' + e.unit;
+              }
+            }
+            return '<tr><td>' + esc(e.metricName) + '</td><td><b>' + it.value + '</b> ' + esc(e.unit) + '</td><td class="fineprint">' + esc(prevTxt) + '</td>' +
+              '<td><input data-ivalue="' + it.key + '" value="' + it.value + '" style="width:90px" inputmode="decimal"></td>' +
+              '<td><input type="checkbox" data-icheck="' + it.key + '" checked></td></tr>';
+          }).join('');
+          box.innerHTML = '<p><b>认出 ' + parsed.items.length + ' 项，核对一下再入库：</b><span class="fineprint">（值可以直接改；不想入的取消勾选）</span></p>' +
+            '<div class="tablewrap"><table class="stack-table"><thead><tr><th>指标</th><th>认出的值</th><th>库里最新值</th><th>采用值</th><th>入库</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+            (hasTpo ? '<p class="fineprint">注：报告上的 KIU/L 与库里的 IU/mL 是同一单位的不同写法，数值直接沿用。</p>' : '') +
+            '<p style="margin-top:8px">体检日期 <input id="confirmDate" type="date" value="' + (parsed.date || fmtISODate(today)) + '"> · 体检人 <b>' + esc(person) + '</b></p>' +
+            '<p><button class="btn" id="importConfirmBtn">确认无误，写进健康档案</button> <button class="btn ghost" id="importCancelBtn">取消</button></p>' +
+            '<details><summary style="cursor:pointer;font-size:13px;color:var(--acc)">识别出的原文（调试用）</summary><pre style="white-space:pre-wrap;font-size:12px">' + esc(parsed.text || '') + '</pre></details>';
+          var b1 = $('importConfirmBtn');
+          if (b1) b1.addEventListener('click', applyHealthImport);
+          var b2 = $('importCancelBtn');
+          if (b2) b2.addEventListener('click', cancelHealthImport);
+        }
+        function cancelHealthImport() {
+          _importState = null;
+          var conf = $('importConfirm');
+          if (conf) conf.innerHTML = '';
+          setImportProg('');
+          var msg = $('importMsg');
+          if (msg) msg.textContent = '已取消，什么都没写进去。';
+        }
+        function applyHealthImport() {
+          var msg = $('importMsg');
+          var st = _importState;
+          if (!st) return;
+          var c = window.__moziSB;
+          if (!c) { if (msg) msg.textContent = '还没登录，登录后才能写进健康档案。'; return; }
+          var map = window.__haMap;
+          if (!map || !map.METRICS) { if (msg) msg.textContent = '健康档案还没读出来，等加载完成再点确认。'; return; }
+          var dateInput = $('confirmDate');
+          var date = (dateInput && dateInput.value) || st.parsed.date || fmtISODate(today);
+          var items = [];
+          st.parsed.items.forEach(function (it) {
+            var chk = document.querySelector('[data-icheck="' + it.key + '"]');
+            var inp = document.querySelector('[data-ivalue="' + it.key + '"]');
+            if (chk && !chk.checked) return;
+            var v = inp ? parseFloat(String(inp.value).replace(/,/g, '.')) : it.value;
+            if (isNaN(v)) return;
+            items.push({ key: it.key, value: v });
+          });
+          if (!items.length) { if (msg) msg.textContent = '一项都没勾选，勾上要入库的指标再确认。'; return; }
+          var built = buildHealthImport(map, items, date, st.person, st.parsed.findings);
+          var keys = ['METRICS', 'NOTE_CARDS', 'REMIND', 'CMP', 'BZ_METRICS'];
+          var btn = $('importConfirmBtn');
+          if (btn) btn.disabled = true;
+          if (msg) msg.textContent = '正在写进健康档案…';
+          var chain = Promise.resolve();
+          var failed = null, doneKeys = [];
+          keys.forEach(function (k) {
+            chain = chain.then(function () {
+              if (failed) return null;
+              return c.from('health_archive_objects').upsert({ key: k, data: built.data[k] }, { onConflict: 'key' }).then(function (res) {
+                if (res.error) failed = k + '：' + (res.error.message || '写不进去');
+                else doneKeys.push(k);
+              }, function (err) {
+                failed = k + '：' + (err && err.message ? err.message : '写不进去');
+              });
+            });
+          });
+          chain.then(function () {
+            if (btn) btn.disabled = false;
+            if (failed) {
+              if (msg) msg.textContent = '写到 ' + failed + ' 时出错。' + (doneKeys.length ? '前面 ' + doneKeys.join('、') + ' 已经保存了。' : '还没有写进去任何数据。') + '刷新页面看看，再试一次。';
+              return;
+            }
+            var newMap = {};
+            Object.keys(map).forEach(function (k) { newMap[k] = map[k]; });
+            keys.forEach(function (k) { newMap[k] = built.data[k]; });
+            window.__haMap = newMap;
+            try { if (window.__haSetCore) window.__haSetCore({ METRICS: built.data.METRICS, NOTE_CARDS: built.data.NOTE_CARDS, REMIND: built.data.REMIND }); } catch (e) {}
+            try { if (window.__haSetCmp) window.__haSetCmp(built.data.CMP); } catch (e) {}
+            try { if (window.__haSetBz) window.__haSetBz(built.data.BZ_METRICS, newMap.DEFAULTS); } catch (e) {}
+            if (msg) msg.textContent = '已入库（' + date + '）：' + built.changes.join('；') + '。';
+            var conf = $('importConfirm');
+            if (conf) conf.innerHTML = '';
+            setImportProg('');
+            _importState = null;
+          });
+        }
+        if (typeof document !== 'undefined') {
+          (function () {
+            var inp = $('importFiles');
+            if (inp) inp.addEventListener('change', function () {
+              runCheckupImport(inp.files);
+              inp.value = '';
+            });
+            var d = $('importDate');
+            if (d && !d.value) d.value = fmtISODate(today);
+          })();
+        }
+        /* ===== 健康智能化升级 2026-12-09 结束 ===== */
         /* 健康档案数据由云端加载器登录后注入（METRICS / NOTE_CARDS / REMIND 明文已迁入 Supabase）。
            REMIND 的 due 在云端是 ISO 字符串，注入时还原成 Date 对象再渲染。 */
         window.__haSetCore = function (d) {
