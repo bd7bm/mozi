@@ -11,6 +11,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="description" content="木子时光 · 智能生活中心——仅限本人与家人登录使用的私人生活空间。" />
     <link rel="preload" as="image" href="assets/img-b308eed0e1.webp" fetchpriority="high" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232b1048%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23082f49%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3E%E6%9C%A8%3C%2Ftext%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2213%22%20r%3D%226%22%20fill%3D%22%23fb4d8d%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2221%22%20r%3D%225%22%20fill%3D%22%238b5cf6%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2218%22%20r%3D%222%22%20fill%3D%22%23fff3d0%22%2F%3E%3Cpath%20d%3D%22M6%2055%20C20%2050%2044%2059%2058%2053%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/img-984cfe0241.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/img-3f4965211e.png" />
     <link rel="manifest" href="manifest.json" />
@@ -2494,11 +2495,22 @@ body.night-soft .plant-stage{filter:brightness(.93)}
 .sd-count{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--p1-cyan);min-width:64px;text-align:center}
 .sd-count.hot{color:var(--p1-rose)}
 </style>
+
+<style>
+/* 木子时光设计字标 */
+.mz-logo{display:block;height:46px;width:auto;max-width:230px;color:var(--ink-on-bg,#e8f2ff);filter:drop-shadow(0 0 10px rgba(139,92,246,.35))}
+.brand .mz-logo{height:44px}
+.brand-sub{display:none!important}
+#gate-title .mz-logo{height:72px;max-width:300px;margin:0 auto;color:#e8f2ff}
+.boot-name .mz-logo{height:76px;max-width:320px;margin:0 auto;color:#fff}
+.hero h1 .mz-logo{display:inline-block;height:52px;vertical-align:-12px;color:var(--ink)}
+@media(max-width:560px){.brand .mz-logo{height:38px;max-width:190px}.hero h1 .mz-logo{height:42px}}
+</style>
 </head>
   <body class="locked">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div id="boot-splash" role="status" aria-label="正在加载">
-      <p class="boot-name">木子时光</p>
+      <p class="boot-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-boot)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-boot)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></p>
       <span class="boot-dot" aria-hidden="true"></span>
       <p class="boot-hint">正在打开，请稍候…</p>
     </div>
@@ -2524,7 +2536,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
       <div class="gate-dots" id="gate-dots" aria-hidden="true"><span class="gate-dot gd-la"></span><span class="gate-dot gd-sz"></span></div>
       <div class="gate-card">
-        <h1 class="serif" id="gate-title">木子时光</h1>
+        <h1 class="serif" id="gate-title"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-gate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-gate)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-gate)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></h1>
         
         <p class="gate-loading" id="gate-loading">正在确认登录状态…</p>
         <form class="gate-form" id="gate-form" autocomplete="off" hidden>
@@ -3044,8 +3056,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="brand">
           
           <div>
-            <div class="brand-name">木子时光</div>
-            <div class="brand-sub">智慧生活中心 · MOZI</div>
+            <div class="brand-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-brand)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-brand)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></div>
+            <div class="brand-sub">MUZI TIME · 双城时光</div>
           </div>
         </div>
         <div class="whoami" id="whoami" hidden>
@@ -3162,7 +3174,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               </g>
             </svg>
             <p class="hero-kicker">MUZI TIME · SMART LIFE CENTER</p>
-            <h1>木子时光<span class="dot"> · </span>智能生活中心</h1>
+            <h1><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-hero)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-hero)">木子时光</text></svg><span class="dot"> · </span>智能生活中心</h1>
             <p class="hero-sub">以李红军为中心的日子，认真过</p>
             <p class="lede">木子的健康、饮食、锻炼与两个人的日子，都收在这里。</p>
             <div class="chips">
@@ -18765,5 +18777,626 @@ syncZone();
 })();
 </script>
 
+<style>
+/* ===== 第2+3期：图形化智能化加强 ===== */
+.p23-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:10px}
+.p23-card{grid-column:span 12}
+.p23-insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.p23-ins{border:1px solid var(--p1-line);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,rgba(34,211,238,.10),rgba(139,92,246,.08) 55%,rgba(251,77,141,.08));cursor:pointer;min-width:0}
+.p23-ins .ic{font-size:20px}.p23-ins h4{margin:2px 0 4px;font-size:14.5px;color:#fff}
+.p23-ins p{margin:0;font-size:13px;line-height:1.5;color:#c7d8f2}
+.p23-ins .basis{font-size:11.5px;color:#8fa8c8;margin-top:5px}
+.p23-pct{height:8px;border-radius:99px;background:rgba(160,190,230,.18);overflow:hidden;margin-top:8px}
+.p23-pct i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#fb4d8d);box-shadow:0 0 10px rgba(139,92,246,.8)}
+.p23-matrix{display:grid;grid-template-columns:64px repeat(7,1fr);gap:5px;align-items:center;font-size:12px;color:#a9bedd}
+.p23-matrix .hd{text-align:center;font-weight:800;color:#9fd8f5}
+.p23-cell{height:30px;border-radius:8px;background:rgba(160,190,230,.10);display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(120,180,255,.12)}
+.p23-cell i{width:10px;height:10px;border-radius:50%;background:rgba(160,190,230,.22);display:inline-block}
+.p23-cell i.hu{background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.9)}
+.p23-cell i.li{background:#fb4d8d;box-shadow:0 0 8px rgba(251,77,141,.9)}
+.p23-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a9bedd;margin-top:7px}
+.p23-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
+.p23-comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.p23-comp .row{font-size:12.5px;color:#c7d8f2;margin:5px 0}
+.p23-comp .row b{color:#fff;font-variant-numeric:tabular-nums}
+.p23-phase{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--p1-line)}
+.p23-phase i{display:block;height:100%}
+.p23-phase-lbl{display:flex;justify-content:space-between;font-size:11px;color:#8fa8c8}
+.p23-spark{margin-top:8px}
+.p23-bless-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.p23-bless{border:1px solid var(--p1-line);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(251,77,141,.14),rgba(139,92,246,.10));color:var(--ink)}
+.p23-bless .meta{font-size:12px;opacity:.75;margin-bottom:6px}
+.p23-bless p{margin:0;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.p23-pending{opacity:.75;border-style:dashed}
+.p23-tl-filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.p23-tl-filters button{appearance:none;font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--p1-line);background:rgba(20,28,48,.55);color:var(--ink);cursor:pointer}
+.p23-tl-filters button[aria-pressed="true"]{background:linear-gradient(120deg,#0e7490,#7c3aed,#db2777);color:#fff;border-color:transparent}
+.p23-day{display:grid;grid-template-columns:86px 18px 1fr;gap:8px;margin-bottom:10px}
+.p23-day .dt{font-weight:900;font-variant-numeric:tabular-nums;font-size:13px;padding-top:10px}
+.p23-day .dt span{display:block;font-size:11px;opacity:.65;font-weight:600}
+.p23-rail{position:relative}.p23-rail:before{content:"";position:absolute;left:8px;top:14px;bottom:-12px;width:2px;background:linear-gradient(180deg,#22d3ee,#8b5cf6,#fb4d8d);opacity:.55}
+.p23-rail i{position:absolute;left:2px;top:10px;width:14px;height:14px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 10px rgba(139,92,246,.9);border:2px solid rgba(255,255,255,.7)}
+.p23-events{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p23-ev{border:1px solid var(--p1-line);border-radius:12px;padding:8px 11px;background:rgba(20,28,48,.45);font-size:13.5px;line-height:1.5;word-break:break-word}
+.p23-ev .tag2{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;margin-right:6px;color:#fff}
+.p23-bday{grid-column:span 12;border-color:rgba(251,77,141,.75)!important;background:linear-gradient(120deg,rgba(251,77,141,.28),rgba(139,92,246,.25),rgba(34,211,238,.18))!important}
+.city-strip .cs-temp{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.remind-chip.lv0{border-color:rgba(251,77,141,.85);background:rgba(251,77,141,.22)}
+.remind-chip.lv1{border-color:rgba(245,158,11,.7);background:rgba(245,158,11,.14)}
+.remind-chip.lv2{border-color:rgba(34,211,238,.55)}
+@media(max-width:560px){.p23-day{grid-template-columns:64px 16px 1fr}.p23-matrix{grid-template-columns:52px repeat(7,1fr);font-size:11px}}
+.p23-med-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.p23-med-group{margin-top:12px}.p23-med-group h4{margin:0 0 7px;font-size:13px;letter-spacing:.1em;color:#9fd8f5}
+.p23-med{display:flex;gap:10px;align-items:center;border:1px solid var(--p1-line);border-radius:13px;padding:9px 11px;margin-bottom:7px;background:rgba(20,28,48,.5);color:var(--ink)}
+.p23-med.done{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.10)}
+.p23-check{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid rgba(120,180,255,.5);background:transparent;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.p23-med.done .p23-check{background:linear-gradient(135deg,#059669,#22d3ee);border-color:transparent;box-shadow:0 0 12px rgba(52,211,153,.7)}
+.p23-med .who{font-size:11.5px;color:#34d399;font-weight:800}
+.p23-med .ops{margin-left:auto;display:flex;gap:5px;flex:0 0 auto}
+.p23-med .ops button{font:inherit;font-size:12px;padding:5px 9px;border-radius:99px;border:1px solid var(--p1-line);background:transparent;color:inherit;cursor:pointer}
+.p23-seg{display:inline-flex;border:1px solid var(--p1-line);border-radius:999px;overflow:hidden}
+.p23-seg button{font:inherit;font-weight:800;padding:8px 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.p23-seg button[aria-pressed="true"]{background:linear-gradient(120deg,#0e7490,#7c3aed,#db2777);color:#fff}
+
+</style>
+<script>
+/* ===== 第2+3期：图形化智能化 + 祝福墙 + 统一时间轴 + 用药记录 ===== */
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pd(s){return new Date(String(s).slice(0,10)+'T00:00:00')}
+function db(a,b){return Math.round((pd(dk(b))-pd(dk(a)))/86400000)}
+function me(){try{var w=window.moziWhoami&&window.moziWhoami();if(w&&(w.name==='胡琨耀'||w.name==='李红军'))return w.name}catch(e){}return '胡琨耀'}
+var PEOPLE=['胡琨耀','李红军'];
+var D={symptom:[],period:[],pdaily:[],diet:[],habit:[],daily:[],memory:[],special:[],blessings:[],garden:[],meds:[],medlogs:[]};
+var loaded=false;
+
+/* ---------- 容器搭建 ---------- */
+var dashGrid=document.querySelector('#dash .dash-grid');
+function dashCard(id,cls,title){
+  if($(id))return $(id);
+  var d=document.createElement('div');d.className='dcard '+(cls||'');d.id=id;
+  if(title)d.innerHTML='<h3>'+title+'</h3><div class="p23-body"><span class="sub">登录后现算…</span></div>';
+  if(dashGrid)dashGrid.appendChild(d);
+  return d;
+}
+var insCard=dashCard('dash-insights','p23-card','🧠 智能洞察 · 跨模块关联');
+var compCard=dashCard('dash-complete','p23-card','📊 本周记录完整度 · 一周矩阵');
+/* 身体分区周矩阵 */
+var bodyHub=$('view-body');
+var bodyWeek=document.createElement('section');bodyWeek.className='block';bodyWeek.id='body-week-matrix';bodyWeek.style.marginTop='18px';
+bodyWeek.innerHTML='<div class="sec-head"><h2>本周身体总览</h2><span class="en">Week Matrix</span></div><div class="dcard"><div class="p23-body"><span class="sub">登录后现算…</span></div></div>';
+if(bodyHub){var dirB=$('dir-body');if(dirB&&dirB.nextSibling)bodyHub.insertBefore(bodyWeek,dirB.nextSibling);else bodyHub.appendChild(bodyWeek)}
+/* 用药记录（身体分区，紧随周矩阵） */
+var medSec=document.createElement('section');medSec.className='block';medSec.id='medication-logs';medSec.style.marginTop='28px';
+medSec.innerHTML='<div class="sec-head"><h2>用药记录 · 每日打卡</h2><span class="en">Medications</span><p>两人都能打钩，代打会标明是谁几点打的。</p></div>'
+ +'<div class="dcard"><div class="p23-med-head"><div class="p23-seg" role="group" aria-label="选人">'
+ +PEOPLE.map(function(p){return '<button type="button" data-med-person="'+p+'" aria-pressed="'+(p==='胡琨耀')+'">'+p+'</button>'}).join('')
+ +'</div><div id="med-ring"></div><div id="med-summary" class="sub"></div></div>'
+ +'<div id="med-list"><p class="sub">登录后读取。</p></div>'
+ +'<form class="tform" id="med-form" style="margin-top:14px"><div class="row2">'
+ +'<div><label for="med-name">药名</label><input class="tinput" id="med-name" maxlength="120" placeholder="如 维生素D" required></div>'
+ +'<div><label for="med-dose">剂量</label><input class="tinput" id="med-dose" maxlength="120" placeholder="如 每天1粒"></div></div>'
+ +'<div class="row2"><div><label for="med-timing">时段</label><select class="tinput" id="med-timing"><option>早餐</option><option>午/晚餐</option><option>睡前</option><option>其他</option></select></div>'
+ +'<div><label for="med-note">备注</label><input class="tinput" id="med-note" maxlength="500" placeholder="可留空"></div></div>'
+ +'<button class="btn" type="submit" id="med-submit">添加</button> <button class="btn ghost" type="button" id="med-cancel" hidden>取消编辑</button> <span class="fineprint" id="med-status" aria-live="polite"></span></form></div>';
+if(bodyHub)bodyHub.insertBefore(medSec,bodyWeek.nextSibling);
+/* 健康分区洞察 */
+var healthView=$('view-health');
+var healthIns=document.createElement('section');healthIns.className='block';healthIns.id='health-insights';healthIns.style.marginTop='18px';
+healthIns.innerHTML='<div class="sec-head"><h2>智能洞察 · 数据关联</h2><span class="en">Smart Links</span><p>只描述数据关联，不作诊断；每条都标样本量，点开看依据。</p></div><div class="dcard"><div class="p23-body"><span class="sub">登录后现算…</span></div></div>';
+if(healthView){var dirH=$('dir-view-health');if(dirH&&dirH.nextSibling)healthView.insertBefore(healthIns,dirH.nextSibling);else healthView.appendChild(healthIns)}
+/* 祝福墙（我们分区，生日板块之前） */
+var usHub=$('view-us');
+var blessSec=document.createElement('section');blessSec.className='block';blessSec.id='blessing-wall';blessSec.style.marginTop='28px';
+blessSec.innerHTML='<div class="sec-head"><h2>祝福留言墙</h2><span class="en">Blessings</span><p>可以提前写好，设定日子，到那天才对对方亮出来。</p></div>'
+ +'<div class="card"><form class="tform" id="bless-form"><div class="row2">'
+ +'<div><label for="bless-to">送给</label><select class="tinput" id="bless-to"><option>李红军</option><option>胡琨耀</option><option>我们</option></select></div>'
+ +'<div><label for="bless-date">展示日期</label><input class="tinput" id="bless-date" type="date" required></div></div>'
+ +'<div><label for="bless-content">祝福</label><textarea class="tinput" id="bless-content" maxlength="1000" rows="3" placeholder="写一句想对她/他说的话…" required></textarea></div>'
+ +'<button class="btn" type="submit">留祝福</button> <span class="fineprint" id="bless-status" aria-live="polite"></span></form>'
+ +'<div class="p23-bless-grid" id="bless-list"><p class="fineprint">登录后读取。</p></div></div>';
+if(usHub){var sd=$('special-days');if(sd)usHub.insertBefore(blessSec,sd);else usHub.appendChild(blessSec)}
+var blessDate=$('bless-date');if(blessDate)blessDate.value=dk(new Date());
+/* 快捷「留祝福」直达祝福墙 */
+document.querySelectorAll('[data-dash-go="special-days"]').forEach(function(b){b.setAttribute('data-dash-go','blessing-wall')});
+/* 统一时间轴（时光分区顶部） */
+var memView=$('view-memory');
+var tlSec=document.createElement('section');tlSec.className='block';tlSec.id='unified-timeline';tlSec.style.marginTop='18px';
+tlSec.innerHTML='<div class="sec-head"><h2>统一时间轴 · 按天串起所有记录</h2><span class="en">One Timeline</span></div>'
+ +'<div class="p23-tl-filters" id="tl-filters"></div><div id="tl-list"><p class="fineprint">登录后聚合小问题、月经、饮食、用药、习惯、日记、回忆与祝福。</p></div>';
+if(memView){var dirM=$('dir-view-memory');if(dirM&&dirM.nextSibling)memView.insertBefore(tlSec,dirM.nextSibling);else memView.appendChild(tlSec)}
+
+/* ---------- 小图工具 ---------- */
+function pctBar(p){return '<div class="p23-pct"><i style="width:'+Math.max(0,Math.min(100,Math.round(p)))+'%"></i></div>'}
+function spark(vals,color){
+  if(!vals||vals.length<2)return '';
+  var w=220,h=44,mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),rg=(mx-mn)||1;
+  var pts=vals.map(function(v,i){return (i/(vals.length-1)*w).toFixed(1)+','+(h-4-(v-mn)/rg*(h-10)).toFixed(1)}).join(' ');
+  return '<svg class="p23-spark" width="100%" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px '+color+')"/></svg>';
+}
+function ring(pct,color,size,label){
+  size=size||64;var r=size/2-6,c=2*Math.PI*r,s=Math.max(0,Math.min(100,pct||0));
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(160,190,230,.18)" stroke-width="7"/>'
+   +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*s/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')" style="filter:drop-shadow(0 0 6px '+color+')"/>'
+   +'<text x="'+size/2+'" y="'+(size/2+6)+'" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">'+esc(label)+'</text></svg>';
+}
+function weekKeys(){var now=new Date(),off=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-off),out=[];for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(d.getDate()+i);out.push(dk(d))}return out}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function median(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y});return s[Math.floor(s.length/2)]}
+
+/* ---------- 周期计算（与月经模块同口径） ---------- */
+function cycleInfo(){
+  var starts=D.period.map(function(r){return pd(r.start_date)}).sort(function(a,b){return a-b});
+  if(!starts.length)return null;
+  var gaps=[];for(var i=1;i<starts.length;i++){var g=db(starts[i-1],starts[i]);if(g>=15&&g<=45)gaps.push(g)}
+  var med=median(gaps.slice(-6)),last=starts[starts.length-1],today=new Date();
+  var lastRow=D.period.slice().sort(function(a,b){return a.start_date<b.start_date?1:-1})[0];
+  var inP=!!(lastRow&&!lastRow.end_date&&db(last,today)>=0&&db(last,today)<=10);
+  var next=null;if(med){next=new Date(last);next.setDate(next.getDate()+med)}
+  return {starts:starts,gaps:gaps,med:med,last:last,next:next,inPeriod:inP,dayInCycle:db(last,today)+1};
+}
+
+/* ---------- 洞察引擎 ---------- */
+function buildInsights(){
+  var out=[],today=new Date(),tk=dk(today);
+  var ci=cycleInfo();
+  if(ci&&ci.med){
+    var sd=ci.gaps.length>1?Math.max.apply(null,ci.gaps)-Math.min.apply(null,ci.gaps):0;
+    out.push({ic:'🌸',t:'周期规律度',p:Math.max(20,100-sd*12),
+      c:'近'+ci.gaps.length+'个间隔 '+ci.gaps.join('、')+' 天，中位 '+ci.med+' 天'+(sd<=2?'，非常规律':'，波动 '+sd+' 天')+'。预计下次 '+(ci.next?dk(ci.next):'—')+'。',
+      basis:'样本：'+ci.starts.length+' 次开始记录；口径：15–45天间隔取中位数。',go:'period-logs'});
+  }
+  /* 经期×症状 */
+  (function(){
+    if(!ci||!D.pdaily.length){out.push({ic:'🌙',t:'经期 × 症状心情',p:8,c:'每日快捷记录还不够，记满几次经期前后就能看出腰酸、情绪和周期的关系。',basis:'样本：每日记录 '+D.pdaily.length+' 条（需≥6条）。',go:'period-logs'});return}
+    var pre=0,preN=0,oth=0,othN=0;
+    D.pdaily.forEach(function(r){
+      var d=pd(r.log_date),inWin=false;
+      ci.starts.forEach(function(s){var diff=db(s,d);if(diff>=-3&&diff<=4)inWin=true});
+      var has=!!((r.symptoms||'').trim()||r.mood==='烦躁'||r.mood==='低落'||(r.pain&&r.pain!=='无'));
+      if(inWin){preN++;if(has)pre++}else{othN++;if(has)oth++}
+    });
+    if(preN>=2&&othN>=2){
+      var pp=Math.round(pre/preN*100),op=Math.round(oth/othN*100);
+      out.push({ic:'🌙',t:'经期 × 症状心情',p:pp,c:'经前3天到经期中，有症状/情绪波动占 '+pp+'%；平时 '+op+'%。',basis:'样本：窗口内 '+preN+' 天、窗口外 '+othN+' 天。',go:'period-logs'});
+    }else out.push({ic:'🌙',t:'经期 × 症状心情',p:15,c:'已记 '+D.pdaily.length+' 天，再记几天经期前后就能对比。',basis:'样本不足：窗口内 '+preN+' 天、窗口外 '+othN+' 天。',go:'period-logs'});
+  })();
+  /* 饮食×小问题 */
+  (function(){
+    var foods=['牛奶','奶茶','咖啡','辣椒','火锅','海鲜','油炸','冰','酒','蛋糕','面食'];
+    if(!D.diet.length||!D.symptom.length){out.push({ic:'🥛',t:'饮食 × 小问题',p:6,c:'饮食和小问题都记起来后，这里会自动找「吃了什么之后容易不舒服」。',basis:'样本：饮食 '+D.diet.length+' 天、小问题 '+D.symptom.length+' 次。',go:'diet-logs'});return}
+    var best=null;
+    foods.forEach(function(f){
+      var eat=0,hit=0;
+      D.diet.forEach(function(r){
+        var txt=[r.breakfast,r.lunch,r.dinner,r.snack,r.note].join(' ');
+        if(txt.indexOf(f)<0)return;eat++;
+        var t0=pd(r.log_date).getTime();
+        var h=D.symptom.some(function(s){return s.person===r.person&&new Date(s.occurred_at).getTime()>=t0&&new Date(s.occurred_at).getTime()<t0+86400000});
+        if(h)hit++;
+      });
+      if(eat>=2&&(!best||hit/eat>best.rate))best={f:f,eat:eat,hit:hit,rate:hit/eat};
+    });
+    if(best)out.push({ic:'🥛',t:'饮食 × 小问题',p:best.rate*100,c:'「'+best.f+'」出现 '+best.eat+' 天，其中 '+best.hit+' 天24小时内有小问题（'+Math.round(best.rate*100)+'%）。',basis:'口径：同人饮食日后24小时内小问题。',go:'symptom-logs'});
+    else out.push({ic:'🥛',t:'饮食 × 小问题',p:20,c:'暂未发现明显食物关联，继续记会更准。',basis:'样本：饮食 '+D.diet.length+' 天、小问题 '+D.symptom.length+' 次。',go:'diet-logs'});
+  })();
+  /* 锻炼×睡眠/体重 */
+  PEOPLE.forEach(function(person){
+    var exDays={},weights=[];
+    D.diet.filter(function(r){return r.person===person}).forEach(function(r){
+      if((r.exercise_minutes||0)>0)exDays[r.log_date]=r.exercise_minutes;
+      if(r.weight_kg)weights.push({d:r.log_date,kg:parseFloat(r.weight_kg)});
+    });
+    var exSleep=[],noSleep=[];
+    D.daily.filter(function(r){return r.person===person&&r.sleep_time&&r.wake_time}).forEach(function(r){
+      var s=r.sleep_time.split(':'),w=r.wake_time.split(':');
+      var mins=(+w[0]*60+ +w[1])-(+s[0]*60+ +s[1]);if(mins<=0)mins+=1440;
+      (exDays[r.log_date]?exSleep:noSleep).push(mins/60);
+    });
+    if(exSleep.length>=2&&noSleep.length>=2){
+      out.push({ic:'🏃',t:person+' 锻炼 × 睡眠',p:Math.min(100,avg(exSleep)/9*100),
+        c:'锻炼日平均睡 '+avg(exSleep).toFixed(1)+' 小时，非锻炼日 '+avg(noSleep).toFixed(1)+' 小时。',
+        basis:'样本：锻炼日 '+exSleep.length+' 天、非锻炼日 '+noSleep.length+' 天（日记睡眠时间）。',go:'diet-logs'});
+    }
+    if(weights.length>=2){
+      var diff=weights[weights.length-1].kg-weights[0].kg;
+      out.push({ic:'⚖️',t:person+' 体重趋势',p:50+Math.max(-40,Math.min(40,-diff*10)),
+        c:weights[0].d+' '+weights[0].kg+'kg → '+weights[weights.length-1].d+' '+weights[weights.length-1].kg+'kg，变化 '+(diff>0?'+':'')+diff.toFixed(1)+'kg。',
+        basis:'样本：'+weights.length+' 次体重记录。',go:'diet-logs'});
+    }
+  });
+  /* 习惯×双人 */
+  (function(){
+    var since=dk(new Date(Date.now()-29*86400000));
+    var sets={};PEOPLE.forEach(function(p){sets[p]={}});
+    D.habit.forEach(function(r){if(r.log_date||r.check_date){var d=r.check_date||r.log_date;if(d>=since&&sets[r.person])sets[r.person][d]=1}});
+    var both=0,any=0;for(var i=0;i<30;i++){var k=dk(new Date(Date.now()-i*86400000));var a=sets['胡琨耀'][k],b=sets['李红军'][k];if(a||b)any++;if(a&&b)both++}
+    out.push({ic:'💞',t:'习惯 × 双人同日',p:any?both/any*100:0,
+      c:any?('近30天有人打卡 '+any+' 天，两人同日 '+both+' 天（'+Math.round(both/any*100)+'%）。同日打卡是花园施肥的好时机。'):'近30天还没有习惯打卡记录。',
+      basis:'样本：习惯记录 '+D.habit.length+' 条。',view:'habits'});
+  })();
+  /* 用药完成度 */
+  (function(){
+    var todays=D.medlogs.filter(function(r){return r.log_date===tk});
+    var active=D.meds.filter(function(m){return m.active!==false});
+    if(active.length)out.push({ic:'💊',t:'今日用药',p:todays.length/active.length*100,
+      c:'今天已打卡 '+todays.length+' / '+active.length+' 种'+(todays.length<active.length?'，还差 '+(active.length-todays.length)+' 种。':'，全部完成 🎉'),
+      basis:'两人都能打钩，代打标明打卡人。',go:'medication-logs'});
+  })();
+  /* 心情趋势 */
+  PEOPLE.forEach(function(person){
+    var rows=D.daily.filter(function(r){return r.person===person&&r.mood!=null}).sort(function(a,b){return a.log_date<b.log_date?-1:1});
+    if(rows.length>=4){
+      var recent=rows.slice(-7).map(function(r){return +r.mood}),prev=rows.slice(-14,-7).map(function(r){return +r.mood});
+      var ra=avg(recent),pa=prev.length?avg(prev):null;
+      out.push({ic:'😊',t:person+' 心情趋势',p:ra/5*100,
+        c:'最近'+recent.length+'次心情均值 '+ra.toFixed(1)+' / 5'+(pa!=null?'，之前 '+pa.toFixed(1)+'，'+(ra>=pa?'在变好 ↑':'略低 ↓'):'')+'。',
+        basis:'样本：日记心情 '+rows.length+' 条。',view:'diary'});
+    }
+  });
+  /* 指标（复用洞察卡计数） */
+  (function(){
+    var txt=($('diff-summary')||{}).textContent||'';
+    var m=txt.match(/变差\s*(\d+)\s*项\s*·\s*向好\s*(\d+)\s*项/g);
+    if(m&&m.length){
+      var w=0,g=0;m.forEach(function(s){var x=s.match(/变差\s*(\d+).*向好\s*(\d+)/);if(x){w+=+x[1];g+=+x[2]}});
+      out.push({ic:'🩺',t:'指标变差 / 向好',p:(w+g)?g/(w+g)*100:0,
+        c:'与上次检查比，两人合计向好 '+g+' 项、变差 '+w+' 项。变差项已在健康分区置顶。',
+        basis:'口径：复用智能健康洞察现有判定，两人分开看详情。',go:'smart-insights'});
+    }
+  })();
+  return out;
+}
+function insightHTML(list,limit){
+  if(!list.length)return '<span class="sub">登录后现算跨模块关联。</span>';
+  return '<div class="p23-insights">'+list.slice(0,limit||8).map(function(x,i){
+    return '<div class="p23-ins" role="button" tabindex="0" data-ins="'+i+'"><span class="ic">'+x.ic+'</span><h4>'+esc(x.t)+'</h4><p>'+esc(x.c)+'</p>'+pctBar(x.p)+'<div class="basis">'+esc(x.basis)+' 点开看依据模块 →</div></div>';
+  }).join('')+'</div>';
+}
+function bindInsights(host,list){
+  if(!host)return;
+  host.querySelectorAll('[data-ins]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var x=list[parseInt(el.getAttribute('data-ins'),10)];if(!x)return;
+      if(x.go&&window.moziGotoSection)window.moziGotoSection(x.go);
+      else if(x.view&&window.moziActivate)window.moziActivate(x.view);
+    });
+  });
+}
+
+/* ---------- 一周矩阵 + 完整度 ---------- */
+function matrixHTML(){
+  var wk=weekKeys(),labels=['一','二','三','四','五','六','日'];
+  function has(person,kind,key){
+    if(kind==='diet')return D.diet.some(function(r){return r.person===person&&r.log_date===key});
+    if(kind==='ex')return D.diet.some(function(r){return r.person===person&&r.log_date===key&&(r.exercise_minutes||0)>0});
+    if(kind==='sym')return D.symptom.some(function(r){return r.person===person&&dk(new Date(r.occurred_at))===key});
+    if(kind==='habit')return D.habit.some(function(r){return r.person===person&&(r.check_date||r.log_date)===key});
+    if(kind==='diary')return D.daily.some(function(r){return r.person===person&&r.log_date===key});
+    if(kind==='med')return D.medlogs.some(function(r){return r.person===person&&r.log_date===key});
+    return false;
+  }
+  var rows=[['饮食','diet'],['锻炼','ex'],['小问题','sym'],['用药','med'],['习惯','habit'],['日记','diary']];
+  var html='<div class="p23-matrix"><span></span>'+labels.map(function(l,i){return '<span class="hd">'+l+(wk[i]===dk(new Date())?'·今':'')+'</span>'}).join('');
+  rows.forEach(function(row){
+    html+='<span>'+row[0]+'</span>'+wk.map(function(k){
+      var hu=has('胡琨耀',row[1],k),li=has('李红军',row[1],k);
+      return '<span class="p23-cell" title="'+k+'"><i class="'+(hu?'hu':'')+'"></i><i class="'+(li?'li':'')+'"></i></span>';
+    }).join('');
+  });
+  html+='</div><div class="p23-legend"><span><i style="background:#22d3ee"></i>胡琨耀</span><span><i style="background:#fb4d8d"></i>李红军</span><span>亮点 = 当天有记录</span></div>';
+  /* 完整度条 */
+  html+='<div class="p23-comp" style="margin-top:10px">'+PEOPLE.map(function(person){
+    var counts=rows.map(function(row){return wk.filter(function(k){return has(person,row[1],k)}).length});
+    var total=counts.reduce(function(a,b){return a+b},0),max=rows.length*7;
+    return '<div><b style="color:#fff">'+person+'</b> <span class="sub">完整度 '+Math.round(total/max*100)+'%</span>'+pctBar(total/max*100)
+      +rows.map(function(row,i){return '<div class="row">'+row[0]+' <b>'+counts[i]+'/7 天</b></div>'}).join('')+'</div>';
+  }).join('')+'</div>';
+  return html;
+}
+
+/* ---------- 用药 ---------- */
+var medPerson='胡琨耀',medEditing=null;
+function medStreak(person){
+  var days={};D.medlogs.forEach(function(r){if(r.person===person)days[r.log_date]=1});
+  var n=0,d=new Date();if(!days[dk(d)])d.setDate(d.getDate()-1);
+  while(days[dk(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function renderMeds(){
+  var host=$('med-list');if(!host)return;
+  document.querySelectorAll('[data-med-person]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-med-person')===medPerson))});
+  var tk=dk(new Date());
+  var mine=D.meds.filter(function(m){return m.person===medPerson&&m.active!==false}).sort(function(a,b){return (a.sort||0)-(b.sort||0)});
+  var logs={};D.medlogs.forEach(function(r){if(r.log_date===tk)logs[r.medication_id]=r});
+  var done=mine.filter(function(m){return logs[m.id]}).length;
+  var ringEl=$('med-ring');if(ringEl)ringEl.innerHTML=ring(mine.length?done/mine.length*100:0,medPerson==='李红军'?'#fb4d8d':'#22d3ee',64,mine.length?done+'/'+mine.length:'—');
+  var sum=$('med-summary');
+  if(sum)sum.innerHTML=mine.length?('今日完成 <b style="color:#fff">'+done+'/'+mine.length+'</b> · 连续打卡 <b style="color:#fff">'+medStreak(medPerson)+'</b> 天<br>对方也能打钩，代打会标明。'):(medPerson+' 还没有药，在下面添加第一种。');
+  if(!mine.length){host.innerHTML='<p class="sub">'+medPerson+' 暂无用药记录，添加入口在下面。</p>';return}
+  var groups=['早餐','午/晚餐','睡前','其他'];
+  host.innerHTML=groups.map(function(g){
+    var items=mine.filter(function(m){return (m.timing||'其他')===g});
+    if(!items.length)return '';
+    return '<div class="p23-med-group"><h4>'+(g==='早餐'?'🌅':g==='睡前'?'🌙':g==='午/晚餐'?'☀️':'💊')+' '+g+'</h4>'+items.map(function(m){
+      var log=logs[m.id];
+      var who='';
+      if(log){var t=new Date(log.taken_at);var hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+        who='<div class="who">✓ '+(log.created_by===m.person?'本人':esc(log.created_by)+' 代打')+' · '+hh+' 打的勾</div>'}
+      return '<div class="p23-med'+(log?' done':'')+'"><button type="button" class="p23-check" data-med-check="'+m.id+'" aria-label="'+(log?'取消打卡':'打卡')+' '+esc(m.name)+'">'+(log?'✓':'')+'</button>'
+       +'<div style="flex:1;min-width:0"><b>'+esc(m.name)+'</b> <span class="sub">'+esc(m.dose||'')+'</span>'
+       +(m.note?'<div class="sub">'+esc(m.note)+'</div>':'')+who+'</div>'
+       +'<div class="ops"><button type="button" data-med-edit="'+m.id+'">编辑</button><button type="button" data-med-del="'+m.id+'">删除</button></div></div>';
+    }).join('')+'</div>';
+  }).join('');
+  host.querySelectorAll('[data-med-check]').forEach(function(b){b.addEventListener('click',function(){toggleMed(b.getAttribute('data-med-check'))})});
+  host.querySelectorAll('[data-med-edit]').forEach(function(b){b.addEventListener('click',function(){
+    var m=D.meds.filter(function(x){return x.id===b.getAttribute('data-med-edit')})[0];if(!m)return;
+    medEditing=m.id;$('med-name').value=m.name;$('med-dose').value=m.dose||'';$('med-timing').value=m.timing||'早餐';$('med-note').value=m.note||'';
+    $('med-submit').textContent='保存修改';$('med-cancel').hidden=false;$('med-name').focus();
+  })});
+  host.querySelectorAll('[data-med-del]').forEach(function(b){b.addEventListener('click',function(){
+    if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='确认删除';setTimeout(function(){if(b.isConnected){b.classList.remove('armed');b.textContent='删除'}},4000);return}
+    var c=window.__moziSB;if(!c)return;
+    c.from('medications').delete().eq('id',b.getAttribute('data-med-del')).then(function(){loadAll(true)});
+  })});
+}
+function toggleMed(id){
+  var c=window.__moziSB;if(!c)return;
+  var tk=dk(new Date());
+  var existing=D.medlogs.filter(function(r){return r.medication_id===id&&r.log_date===tk})[0];
+  var med=D.meds.filter(function(m){return m.id===id})[0];if(!med)return;
+  var op=existing?c.from('medication_logs').delete().eq('id',existing.id)
+    :c.from('medication_logs').insert({medication_id:id,person:med.person,log_date:tk,created_by:me()});
+  op.then(function(res){if(!res.error)loadAll(true)});
+}
+document.querySelectorAll('[data-med-person]').forEach(function(b){b.addEventListener('click',function(){medPerson=b.getAttribute('data-med-person');renderMeds()})});
+var medForm=$('med-form');
+if(medForm)medForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var c=window.__moziSB,st=$('med-status');
+  var row={person:medPerson,name:$('med-name').value.trim(),dose:$('med-dose').value.trim(),timing:$('med-timing').value,note:$('med-note').value.trim(),created_by:me()};
+  if(!row.name){if(st)st.textContent='药名要填。';return}
+  if(!c){if(st)st.textContent='登录后才能保存。';return}
+  var op=medEditing?c.from('medications').update(row).eq('id',medEditing):c.from('medications').insert(Object.assign({sort:D.meds.filter(function(m){return m.person===medPerson}).length+1},row));
+  op.then(function(res){
+    if(res.error){if(st)st.textContent='没保存上，登录后再试。';return}
+    medEditing=null;medForm.reset();$('med-submit').textContent='添加';$('med-cancel').hidden=true;
+    if(st)st.textContent='已保存。';loadAll(true);
+  });
+});
+var medCancel=$('med-cancel');
+if(medCancel)medCancel.addEventListener('click',function(){medEditing=null;medForm.reset();$('med-submit').textContent='添加';medCancel.hidden=true});
+
+/* ---------- 祝福墙 ---------- */
+function renderBlessings(){
+  var host=$('bless-list');if(!host)return;
+  var tk=dk(new Date()),who=me();
+  var visible=D.blessings.filter(function(b){return b.show_date<=tk||b.created_by===who})
+    .sort(function(a,b){return a.show_date<b.show_date?1:-1});
+  if(!visible.length){host.innerHTML='<p class="fineprint">还没有祝福，写下第一句吧。</p>';return}
+  host.innerHTML=visible.map(function(b){
+    var pending=b.show_date>tk;
+    return '<div class="p23-bless'+(pending?' p23-pending':'')+'"><div class="meta">'+esc(b.from_person)+' → '+esc(b.to_person)+' · '+esc(b.show_date)+(pending?' · ⏳ 待展示（只有你能看到）':'')+'</div>'
+     +'<p>'+esc(b.content)+'</p>'
+     +(b.created_by===who?'<div style="margin-top:8px"><button type="button" class="btn ghost" data-bless-del="'+b.id+'">删除</button></div>':'')
+     +'</div>';
+  }).join('');
+  host.querySelectorAll('[data-bless-del]').forEach(function(btn){btn.addEventListener('click',function(){
+    if(!btn.classList.contains('armed')){btn.classList.add('armed');btn.textContent='确认删除';setTimeout(function(){if(btn.isConnected){btn.classList.remove('armed');btn.textContent='删除'}},4000);return}
+    var c=window.__moziSB;if(!c)return;
+    c.from('blessings').delete().eq('id',btn.getAttribute('data-bless-del')).then(function(){loadAll(true)});
+  })});
+}
+var blessForm=$('bless-form');
+if(blessForm)blessForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var c=window.__moziSB,st=$('bless-status');
+  var row={from_person:me(),to_person:$('bless-to').value,content:$('bless-content').value.trim(),show_date:$('bless-date').value||dk(new Date()),created_by:me()};
+  if(!row.content){if(st)st.textContent='祝福内容要填。';return}
+  if(!c){if(st)st.textContent='登录后才能保存。';return}
+  c.from('blessings').insert(row).then(function(res){
+    if(res.error){if(st)st.textContent='没保存上，登录后再试。';return}
+    $('bless-content').value='';
+    if(st)st.textContent=row.show_date>dk(new Date())?'已存好，到 '+row.show_date+' 才亮出来 🎁':'已上墙 💌';
+    loadAll(true);
+  });
+});
+
+/* ---------- 统一时间轴 ---------- */
+var tlFilter={person:'全部',type:'全部'};
+var TL_TYPES={symptom:['🩹 小问题','#fb4d8d'],period:['🌸 月经','#db2777'],diet:['🍚 饮食锻炼','#22d3ee'],med:['💊 用药','#34d399'],habit:['✅ 习惯','#f59e0b'],diary:['📔 日记','#8b5cf6'],memory:['🕰️ 回忆/行程','#0ea5e9'],blessing:['💌 祝福','#ec4899'],special:['🎂 重要日','#f97316']};
+function tlEvents(){
+  var ev=[];
+  D.symptom.forEach(function(r){ev.push({date:dk(new Date(r.occurred_at)),person:r.person,type:'symptom',text:r.person+' · '+r.symptom+(r.severity?'（'+r.severity+'）':'')+(r.note?' · '+r.note:'')})});
+  D.period.forEach(function(r){ev.push({date:r.start_date,person:'李红军',type:'period',text:'李红军 · 月经开始'+(r.end_date?'，'+r.end_date+' 结束':'')+(r.symptoms?' · '+r.symptoms:'')})});
+  D.pdaily.forEach(function(r){ev.push({date:r.log_date,person:'李红军',type:'period',text:'李红军 · 每日记录'+(r.flow?' 流量'+r.flow:'')+(r.pain?' 痛经'+r.pain:'')+(r.symptoms?' '+r.symptoms:'')+(r.mood?' 心情'+r.mood:'')})});
+  D.diet.forEach(function(r){
+    var parts=[];if(r.breakfast)parts.push('早:'+r.breakfast);if(r.lunch)parts.push('午:'+r.lunch);if(r.dinner)parts.push('晚:'+r.dinner);
+    if(r.exercise_minutes)parts.push('锻炼'+r.exercise_minutes+'分钟');if(r.weight_kg)parts.push(r.weight_kg+'kg');
+    ev.push({date:r.log_date,person:r.person,type:'diet',text:r.person+' · '+(parts.join(' · ')||'饮食记录')});
+  });
+  var medName={};D.meds.forEach(function(m){medName[m.id]=m.name});
+  var medByDay={};
+  D.medlogs.forEach(function(r){var k=r.log_date+'|'+r.person;medByDay[k]=medByDay[k]||[];medByDay[k].push((medName[r.medication_id]||'药')+(r.created_by!==r.person?'（'+r.created_by+'代打）':''))});
+  Object.keys(medByDay).forEach(function(k){var p=k.split('|');ev.push({date:p[0],person:p[1],type:'med',text:p[1]+' · 用药打卡 '+medByDay[k].length+' 种：'+medByDay[k].join('、')})});
+  D.habit.forEach(function(r){ev.push({date:r.check_date||r.log_date,person:r.person,type:'habit',text:r.person+' · 习惯打卡'})});
+  D.daily.forEach(function(r){ev.push({date:r.log_date,person:r.person,type:'diary',text:r.person+' · 日记'+(r.mood!=null?' 心情'+r.mood+'/5':'')+(r.diary?' · '+String(r.diary).slice(0,60):'')})});
+  D.memory.forEach(function(r){ev.push({date:r.entry_date,person:r.created_by||'我们',type:'memory',text:r.title+(r.content?' · '+String(r.content).slice(0,80):'')})});
+  var tk=dk(new Date()),who=me();
+  D.blessings.forEach(function(b){if(b.show_date<=tk||b.created_by===who)ev.push({date:b.show_date,person:b.from_person,type:'blessing',text:b.from_person+' → '+b.to_person+'：'+String(b.content).slice(0,80)})});
+  return ev.filter(function(e){return e.date}).sort(function(a,b){return a.date<b.date?1:-1});
+}
+function renderTimeline(){
+  var fhost=$('tl-filters'),host=$('tl-list');if(!host)return;
+  if(fhost&&!fhost.children.length){
+    var persons=['全部'].concat(PEOPLE),types=['全部'].concat(Object.keys(TL_TYPES));
+    fhost.innerHTML=persons.map(function(p){return '<button type="button" data-tl-person="'+p+'" aria-pressed="'+(p==='全部')+'">'+p+'</button>'}).join('')
+      +types.map(function(t){return '<button type="button" data-tl-type="'+t+'" aria-pressed="'+(t==='全部')+'">'+(t==='全部'?'全部类型':TL_TYPES[t][0])+'</button>'}).join('');
+    fhost.querySelectorAll('[data-tl-person]').forEach(function(b){b.addEventListener('click',function(){tlFilter.person=b.getAttribute('data-tl-person');fhost.querySelectorAll('[data-tl-person]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderTimeline()})});
+    fhost.querySelectorAll('[data-tl-type]').forEach(function(b){b.addEventListener('click',function(){tlFilter.type=b.getAttribute('data-tl-type');fhost.querySelectorAll('[data-tl-type]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderTimeline()})});
+  }
+  var ev=tlEvents().filter(function(e){
+    return (tlFilter.person==='全部'||e.person===tlFilter.person||e.person==='我们')&&(tlFilter.type==='全部'||e.type===tlFilter.type);
+  });
+  if(!ev.length){host.innerHTML='<p class="fineprint">这个筛选下还没有记录。</p>';return}
+  var byDay={},order=[];
+  ev.forEach(function(e){if(!byDay[e.date]){byDay[e.date]=[];order.push(e.date)}byDay[e.date].push(e)});
+  var wk=['日','一','二','三','四','五','六'];
+  host.innerHTML=order.slice(0,90).map(function(date){
+    var d=pd(date);
+    return '<div class="p23-day"><div class="dt">'+date.slice(5)+'<span>'+date.slice(0,4)+' · 周'+wk[d.getDay()]+(date===dk(new Date())?' · 今天':'')+'</span></div>'
+     +'<div class="p23-rail"><i></i></div><div class="p23-events">'
+     +byDay[date].map(function(e){var t=TL_TYPES[e.type]||['记录','#64748b'];
+       return '<div class="p23-ev"><span class="tag2" style="background:'+t[1]+'">'+t[0]+'</span>'+esc(e.text)+'</div>'}).join('')
+     +'</div></div>';
+  }).join('')+(order.length>90?'<p class="fineprint">只显示最近 90 天有记录的日子，共 '+order.length+' 天。</p>':'');
+}
+
+/* ---------- 提醒升级 + 生日祝福置顶 + 周期阶段 + 双城图形化 ---------- */
+function extraReminders(){
+  var rem=$('dash-remind');if(!rem||!loaded)return;
+  var tk=dk(new Date()),chips=[];
+  var due=D.blessings.filter(function(b){return b.show_date===tk&&(b.to_person===me()||b.to_person==='我们')});
+  if(due.length)chips.push({lv:0,html:'💌 今天有 '+due.length+' 条祝福亮出来了',go:'blessing-wall'});
+  var active=D.meds.filter(function(m){return m.active!==false});
+  var doneIds={};D.medlogs.forEach(function(r){if(r.log_date===tk)doneIds[r.medication_id]=1});
+  var undone=active.filter(function(m){return !doneIds[m.id]});
+  if(undone.length)chips.push({lv:1,html:'💊 今日用药未完成 <b>'+undone.length+' 种</b>',go:'medication-logs'});
+  PEOPLE.forEach(function(p){
+    if(!D.diet.some(function(r){return r.person===p&&r.log_date===tk}))
+      chips.push({lv:2,html:'🍚 '+p+' 今天饮食还没记',go:'diet-logs'});
+  });
+  var ci=cycleInfo();
+  if(ci&&ci.next){var d=db(new Date(),ci.next);if(d>=0&&d<=3&&!ci.inPeriod)chips.push({lv:d<=1?0:1,html:'🌸 经期预计 '+(d===0?'今天':d+'天后')+'，备好用品多关照',go:'period-logs'})}
+  var existing=Array.prototype.map.call(rem.querySelectorAll('[data-p23-chip]'),function(el){return el.innerHTML}).join('|');
+  if(existing!==chips.map(function(c){return c.html}).join('|')){
+    rem.querySelectorAll('[data-p23-chip]').forEach(function(el){el.remove()});
+  chips.forEach(function(ch){
+    var b=document.createElement('button');b.type='button';b.className='remind-chip lv'+ch.lv;b.setAttribute('data-p23-chip','1');b.innerHTML=ch.html;
+    b.addEventListener('click',function(){if(window.moziGotoSection)window.moziGotoSection(ch.go)});
+    rem.appendChild(b);
+  });
+  }
+  /* 生日当天祝福置顶 */
+  var old=$('dash-bday');
+  var bdayToday=D.special.filter(function(r){
+    try{var nx=window.moziNextSpecial&&window.moziNextSpecial(r,new Date());return nx&&dk(nx)===tk}catch(e){return false}
+  });
+  if(!bdayToday.length&&old)old.remove();
+  if(bdayToday.length&&dashGrid&&!old){
+    var card=document.createElement('div');card.className='dcard p23-bday';card.id='dash-bday';
+    var todays=D.blessings.filter(function(b){return b.show_date===tk});
+    card.innerHTML='<h3>🎂 今天是重要日子</h3><div class="big">'+esc(bdayToday.map(function(r){return r.name}).join(' · '))+'</div>'
+      +(todays.length?todays.map(function(b){return '<div class="sub" style="margin-top:6px">💌 '+esc(b.from_person)+'：'+esc(b.content)+'</div>'}).join(''):'<div class="sub">去祝福墙写一句吧。</div>');
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(){if(window.moziGotoSection)window.moziGotoSection('blessing-wall')});
+    dashGrid.insertBefore(card,dashGrid.firstChild);
+  }
+}
+function enhanceCycleCard(){
+  var cyc=$('dash-cycle');if(!cyc||cyc.querySelector('.p23-phase'))return;
+  var ci=cycleInfo();if(!ci||!ci.med)return;
+  var L=ci.med,day=Math.max(1,Math.min(L,ci.dayInCycle));
+  var seg=[['经期',5,'#fb4d8d'],['卵泡期',Math.max(1,L-19),'#22d3ee'],['排卵期',6,'#8b5cf6'],['黄体期',8,'#f59e0b']];
+  var total=seg.reduce(function(a,s){return a+s[1]},0);
+  var div=document.createElement('div');
+  div.innerHTML='<div class="p23-phase">'+seg.map(function(s){return '<i style="width:'+(s[1]/total*100)+'%;background:'+s[2]+'" title="'+s[0]+'"></i>'}).join('')+'</div>'
+    +'<div class="p23-phase-lbl"><span>经期</span><span>卵泡</span><span>排卵</span><span>黄体</span></div>'
+    +'<div class="sub" style="margin-top:4px">周期第 <b style="color:#fff">'+day+'</b> / '+L+' 天 · 排卵日约 '+(ci.next?dk(new Date(ci.next.getTime()-14*86400000)):'—')+'</div>';
+  cyc.appendChild(div);
+}
+function enhancePersonSparks(){
+  [['dash-hu','胡琨耀','#22d3ee'],['dash-li','李红军','#fb4d8d']].forEach(function(cfg){
+    var host=$(cfg[0]);if(!host||host.querySelector('.p23-spark-wrap'))return;
+    var wk=weekKeys();
+    var vals=wk.map(function(k){return D.diet.filter(function(r){return r.person===cfg[1]&&r.log_date===k}).reduce(function(a,r){return a+(r.exercise_minutes||0)},0)});
+    var weights=D.diet.filter(function(r){return r.person===cfg[1]&&r.weight_kg}).map(function(r){return parseFloat(r.weight_kg)});
+    var div=document.createElement('div');div.className='p23-spark-wrap';
+    div.innerHTML='<div class="sub" style="margin-top:6px">本周锻炼走势</div>'+spark(vals,cfg[2])
+      +(weights.length>=2?'<div class="sub">体重走势 '+weights[weights.length-1]+'kg</div>'+spark(weights,'#f59e0b'):'');
+    host.appendChild(div);
+  });
+}
+function enhanceCity(){
+  document.querySelectorAll('.cs-city').forEach(function(city){
+    var wx=city.querySelector('.cs-wx');if(!wx||city.querySelector('.cs-temp'))return;
+    var m=(wx.textContent||'').match(/(-?\d+)\s*°C/);if(!m)return;
+    var timeEl=city.querySelector('.cs-time'),hour=timeEl?parseInt((timeEl.textContent||'').split(':')[0],10):12;
+    var isDay=hour>=6&&hour<19;
+    var span=document.createElement('span');span.className='cs-temp';
+    span.textContent=(isDay?'☀️ ':'🌙 ')+m[1]+'°';
+    city.insertBefore(span,wx);
+  });
+}
+
+/* ---------- 渲染全部 ---------- */
+function renderAll(){
+  var insights=buildInsights();
+  var ih=insCard.querySelector('.p23-body');
+  if(ih){ih.innerHTML=insightHTML(insights,6);bindInsights(ih,insights)}
+  var hh=healthIns.querySelector('.p23-body');
+  if(hh){hh.innerHTML=insightHTML(insights,12);bindInsights(hh,insights)}
+  var ch=compCard.querySelector('.p23-body');if(ch)ch.innerHTML=matrixHTML();
+  var bh=bodyWeek.querySelector('.p23-body');if(bh)bh.innerHTML=matrixHTML();
+  renderMeds();renderBlessings();renderTimeline();
+  extraReminders();enhanceCycleCard();enhancePersonSparks();enhanceCity();
+}
+
+/* ---------- 数据加载 ---------- */
+var loading=false;
+function loadAll(force){
+  var c=window.__moziSB;if(!c||loading)return Promise.resolve();
+  loading=true;
+  return c.auth.getSession().then(function(r){
+    if(!r.data||!r.data.session){loading=false;return}
+    var since90=dk(new Date(Date.now()-89*86400000)),since180=dk(new Date(Date.now()-179*86400000));
+    var jobs=[
+      c.from('symptom_logs').select('*').gte('occurred_at',new Date(Date.now()-89*86400000).toISOString()).order('occurred_at',{ascending:false}).limit(500),
+      c.from('period_logs').select('*').order('start_date'),
+      c.from('period_daily_logs').select('*').gte('log_date',since180).order('log_date'),
+      c.from('diet_exercise_logs').select('*').gte('log_date',since90).order('log_date'),
+      c.from('habit_checks').select('*').gte('check_date',since90).order('check_date'),
+      c.from('daily_logs').select('person,log_date,mood,tired,sleep_time,wake_time,diary').gte('log_date',since90).order('log_date'),
+      c.from('memory_entries').select('*').order('entry_date',{ascending:false}).limit(300),
+      c.from('special_days').select('*'),
+      c.from('blessings').select('*').order('show_date',{ascending:false}).limit(200),
+      c.from('garden_events').select('*').gte('event_date',since90),
+      c.from('medications').select('*').order('sort'),
+      c.from('medication_logs').select('*').gte('log_date',since90).order('log_date')
+    ];
+    return Promise.all(jobs.map(function(j){return j.then(function(x){return x},function(){return{data:null}})}));
+  }).then(function(res){
+    loading=false;
+    if(!res)return;
+    var keys=['symptom','period','pdaily','diet','habit','daily','memory','special','blessings','garden','meds','medlogs'];
+    keys.forEach(function(k,i){if(res[i]&&res[i].data)D[k]=res[i].data});
+    loaded=true;
+    renderAll();
+  }).catch(function(){loading=false});
+}
+window.addEventListener('mozi-cloud-pull',function(){loadAll(true)});
+window.addEventListener('mozi-auth-changed',function(){loadAll(true)});
+/* 仪表盘被第1期重渲染后补回增强件 */
+var dashEl=$('dash'),deb=null;
+if(dashEl&&window.MutationObserver){
+  new MutationObserver(function(){
+    if(deb)clearTimeout(deb);
+    deb=setTimeout(function(){if(loaded){extraReminders();enhanceCycleCard();enhancePersonSparks();enhanceCity()}},400);
+  }).observe(dashEl,{childList:true,subtree:true});
+}
+
+/* 目录卡补入口 */
+(function(){var d=$('dir-body');if(d&&!d.querySelector('[data-p23-dir="med"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-p23-dir','med');b.innerHTML='<b>用药记录</b><span>每日打卡·可代打</span>';b.addEventListener('click',function(){if(window.moziGotoSection)window.moziGotoSection('medication-logs')});d.appendChild(b)}
+var u=$('dir-us');if(u&&!u.querySelector('[data-p23-dir="bless"]')){var b2=document.createElement('button');b2.type='button';b2.setAttribute('data-p23-dir','bless');b2.innerHTML='<b>祝福留言墙</b><span>提前写·到日子亮出</span>';b2.addEventListener('click',function(){if(window.moziGotoSection)window.moziGotoSection('blessing-wall')});u.appendChild(b2)}})();
+loadAll(true);
+setTimeout(function(){loadAll(true)},3000);
+setTimeout(function(){loadAll(true)},7000);
+})();
+
+</script>
 </body>
 </html>
