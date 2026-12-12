@@ -3201,6 +3201,7 @@ input,select,textarea{padding:9px 11px}
           </div>
           <div class="quick5" aria-label="快捷记录">
             <button type="button" data-dash-go="symptom-logs">记小问题</button>
+            <button type="button" data-dash-go="diet-logs">记饮食</button>
             <button type="button" data-dash-period>今天来了</button>
             <button type="button" data-dash-view="diary">写日记</button>
             <button type="button" data-dash-go="special-days">留祝福</button>
@@ -7369,6 +7370,7 @@ input,select,textarea{padding:9px 11px}
           { t: '健康总览 · 风险清单', w: '健康', view: 'health', anchor: 'risk-list', k: '风险 清单 亚健康 因素 证据 怎么降' },
           { t: '小问题记录 · 拉肚子胃痛过敏随手记', w: '身体', view: 'body', anchor: 'symptom-logs', k: '小问题 症状 拉肚子 胃痛 过敏 头痛 失眠 腰疼 胸闷 咳嗽 发烧 身体不舒服 xiaowenti' },
           { t: '李红军 · 月经记录', w: '身体', view: 'body', anchor: 'period-logs', k: '月经 经期 生理期 周期 痛经 流量 李红军 yuejing jingqi' },
+          { t: '饮食锻炼记录与计划 · 三餐锻炼喝水体重', w: '身体', view: 'body', anchor: 'diet-logs', k: '饮食 锻炼 运动 三餐 早餐 午餐 晚餐 加餐 喝水 体重 计划 完成率 yinshi duanlian' },
           { t: '体检对比表 2.0 · 中美标准', w: '健康档案', view: 'health', anchor: 'cmp20', k: '对比表 中国标准 美国标准 中美 历年 并排 红黄绿' },
           { t: '双人时光 · 相识天数', w: '双人时光', view: 'together', k: '双人时光 相识 天数' },
           { t: '我们的话 · 每日问答', w: '双人时光', view: 'together', anchor: 'h-qa', k: '每日一问 问题 问答 好友 解锁' },
@@ -12412,7 +12414,8 @@ input,select,textarea{padding:9px 11px}
         /* 每日问答（自然键 upsert，无删除） */
         tasks.push({
           keys: ['mozi2-qa'],
-          run: function () {
+          pullRun: function () { return this.run(true); },
+          run: function (pullOnly) {
             return sb().from('qa_answers').select('*').limit(2000).then(function (res) {
               if (res.error) throw res.error;
               var cloud = (res.data || []).map(function (r) { return { date: r.answer_date, person: r.person, question: r.question, answer: r.answer }; });
@@ -12424,7 +12427,7 @@ input,select,textarea{padding:9px 11px}
               var changed = JSON.stringify(local) !== JSON.stringify(merged);
               if (changed) { suppress = true; lsSet('mozi2-qa', merged); suppress = false; }
               var rows = merged.map(function (a) { return { answer_date: a.date, person: a.person, question: a.question, answer: a.answer }; });
-              var p = rows.length ? sb().from('qa_answers').upsert(rows, { onConflict: 'answer_date,person,question' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
+              var p = (rows.length && !pullOnly) ? sb().from('qa_answers').upsert(rows, { onConflict: 'answer_date,person,question' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
               return p.then(function () { return changed; });
             }).catch(function () { return false; });
           },
@@ -12497,7 +12500,8 @@ input,select,textarea{padding:9px 11px}
         /* 花园月度相册 */
         tasks.push({
           keys: ['mozi4-album'],
-          run: function () {
+          pullRun: function () { return this.run(true); },
+          run: function (pullOnly) {
             return sb().from('garden_album').select('*').then(function (res) {
               if (res.error) throw res.error;
               var local = lsGet('mozi4-album', []);
@@ -12508,7 +12512,7 @@ input,select,textarea{padding:9px 11px}
               var changed = JSON.stringify(local) !== JSON.stringify(merged);
               if (changed) { suppress = true; lsSet('mozi4-album', merged); suppress = false; }
               var rows = merged.map(function (a) { return { month: a.m, stage_idx: a.idx, days: a.days, blooms: a.blooms, snap_date: a.date || null }; });
-              var p = rows.length ? sb().from('garden_album').upsert(rows, { onConflict: 'month' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
+              var p = (rows.length && !pullOnly) ? sb().from('garden_album').upsert(rows, { onConflict: 'month' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
               return p.then(function () { return changed; });
             }).catch(function () { return false; });
           },
@@ -12778,7 +12782,9 @@ input,select,textarea{padding:9px 11px}
         var LIVE_TABLE_KEYS = {
           wishes: 'mozi2-wishes', mutual_notes: 'mozi2-mutual', capsules: 'mozi2-capsules',
           forpartner_notes: 'mozi3-forpartner',
-          report_entries: 'mozi3-reports', garden_spent: 'mozi4-spent'
+          report_entries: 'mozi3-reports', garden_spent: 'mozi4-spent',
+          qa_answers: 'mozi2-qa', meet_plan: 'mozi2-meet', now_cards: 'mozi2-now-li',
+          garden_album: 'mozi4-album', garden_state: 'mozi4-boost'
         };
         var liveCh = null, liveTimer = null, livePending = {};
         function flushLive() {
@@ -12792,7 +12798,7 @@ input,select,textarea{padding:9px 11px}
             } else if (table === 'garden_events') {
               var gt2 = taskForKey('mozi2-activity'); if (gt2) jobs.push(gt2.run());
             } else if (LIVE_TABLE_KEYS[table]) {
-              var t = taskForKey(LIVE_TABLE_KEYS[table]); if (t && t.pullRun) jobs.push(t.pullRun());
+              var t = taskForKey(LIVE_TABLE_KEYS[table]); if (t) jobs.push(t.pullRun ? t.pullRun() : t.run());
             }
           });
           Promise.all(jobs).then(function () {
@@ -15120,7 +15126,7 @@ input,select,textarea{padding:9px 11px}
   refreshKind();
 
   window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); refreshKind(); });
-  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); loadSymptoms(true); loadPeriods(true); loadDiet(true); refreshKind(); } catch (e) {} });
+  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); loadSymptoms(true); loadPeriods(true); refreshKind(); } catch (e) {} });
 
   /* ---------- 小问题记录（云端 symptom_logs，两人分开显示与统计） ---------- */
   var symptomRows = [];
@@ -17277,6 +17283,7 @@ function dirCards(hostId,cards){
 dirCards('dir-body',[
  {t:'小问题记录',s:'拉肚子·胃痛·过敏',v:'body',a:'symptom-logs'},
  {t:'月经记录',s:'周期日历·预测',v:'body',a:'period-logs'},
+ {t:'饮食锻炼',s:'三餐·锻炼·计划同步',v:'body',a:'diet-logs'},
 ]);
 dirCards('dir-us',[
  {t:'双人聊天',s:'给对方发消息',v:'chat'},
@@ -17636,6 +17643,33 @@ syncZone();
 .p23-seg{display:inline-flex;border:1px solid var(--p1-line);border-radius:999px;overflow:hidden}
 .p23-seg button{font:inherit;font-weight:800;padding:8px 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .p23-seg button[aria-pressed="true"]{background:linear-gradient(120deg,#0e7490,#7c3aed,#db2777);color:#fff}
+.diet-meals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.diet-stepper{display:flex;align-items:stretch;gap:8px}.diet-stepper .tinput{text-align:center}
+.diet-step-btn{appearance:none;font:inherit;font-size:22px;font-weight:800;min-width:52px;min-height:48px;border-radius:10px;border:1.5px solid var(--p-line2,rgba(190,230,205,.32));background:rgba(255,255,255,.06);color:var(--p-ink,#F4FAF6);cursor:pointer}
+.diet-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.diet-stat{border:1px solid var(--p-line,rgba(190,230,205,.18));border-radius:14px;padding:12px 14px;min-width:0}
+.diet-stat h3{margin:0 0 8px}.diet-stat-lines{display:grid;gap:5px;font-size:14px;line-height:1.55}
+.diet-filter{margin-top:16px}
+.diet-item{border:1px solid var(--p-line,rgba(190,230,205,.18));border-left:5px solid var(--p-mint,#7FE3B8);border-radius:12px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+.diet-item.person-li{border-left-color:var(--p-rose-soft,#FF9DBE)}
+.diet-item-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
+.diet-date{font-size:16px;font-weight:900}
+.diet-badge{display:inline-flex;padding:3px 10px;border-radius:999px;background:rgba(127,227,184,.16);color:#B9F2D6;font-size:13px;font-weight:800}
+.diet-item.person-li .diet-badge{background:rgba(255,157,190,.16);color:#FFC7DA}
+.diet-meals-text{margin-top:6px;font-size:14.5px;line-height:1.65;overflow-wrap:anywhere}
+.diet-meals-text span{opacity:.75;font-weight:700}
+.diet-meta{opacity:.8;font-size:13.5px;line-height:1.6;margin-top:4px;overflow-wrap:anywhere}
+.diet-item-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.diet-del.armed{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.diet-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diet-plan-card{border:1px solid var(--p-line,rgba(190,230,205,.18));border-radius:14px;padding:12px 14px;min-width:0}
+.diet-plan-card h3{margin:0 0 6px;font-size:16px}
+.diet-check{font-size:13.5px;line-height:1.65;margin:3px 0;overflow-wrap:anywhere}
+.diet-check .ok{color:var(--p-good,#5ED598);font-weight:900}
+.diet-check .no{color:var(--p-warn,#F5B544);font-weight:900}
+.diet-advice{margin:8px 0 0;padding-left:1.15em;font-size:13px;line-height:1.6;color:var(--p-ink2,#CFE8D8)}
+@media(max-width:620px){.diet-meals,.diet-stats,.diet-plan-grid{grid-template-columns:1fr}.diet-item-actions .btn{flex:1 1 120px;min-height:48px}}
+
 
 </style>
 <script>
@@ -17649,7 +17683,7 @@ function pd(s){return new Date(String(s).slice(0,10)+'T00:00:00')}
 function db(a,b){return Math.round((pd(dk(b))-pd(dk(a)))/86400000)}
 function me(){try{var w=window.moziWhoami&&window.moziWhoami();if(w&&(w.name==='胡琨耀'||w.name==='李红军'))return w.name}catch(e){}return '胡琨耀'}
 var PEOPLE=['胡琨耀','李红军'];
-var D={symptom:[],period:[],pdaily:[],daily:[],memory:[],special:[],blessings:[],garden:[],meds:[],medlogs:[]};
+var D={symptom:[],period:[],pdaily:[],diet:[],daily:[],memory:[],special:[],blessings:[],garden:[],meds:[],medlogs:[]};
 var loaded=false;
 
 /* ---------- 容器搭建 ---------- */
@@ -17681,6 +17715,41 @@ medSec.innerHTML='<div class="sec-head"><h2>用药记录 · 每日打卡</h2><sp
  +'<div><label for="med-note">备注</label><input class="tinput" id="med-note" maxlength="500" placeholder="可留空"></div></div>'
  +'<button class="btn" type="submit" id="med-submit">添加</button> <button class="btn ghost" type="button" id="med-cancel" hidden>取消编辑</button> <span class="fineprint" id="med-status" aria-live="polite"></span></form></div>';
 if(bodyHub)bodyHub.insertBefore(medSec,bodyWeek.nextSibling);
+var dietDashCard=dashCard('dash-diet','p23-card','🍚 本周饮食锻炼 · 摘要（点开记录与计划）');
+dietDashCard.setAttribute('role','button');dietDashCard.setAttribute('tabindex','0');
+dietDashCard.addEventListener('click',function(){if(window.moziGotoSection)window.moziGotoSection('diet-logs')});
+/* 饮食锻炼记录+计划（身体分区，紧随用药；与计划同一数据源 D.diet） */
+var dietSec=document.createElement('section');dietSec.className='block';dietSec.id='diet-logs';dietSec.style.marginTop='28px';
+dietSec.innerHTML='<div class="sec-head"><h2>饮食锻炼 · 记录与计划同步</h2><span class="en">Diet &amp; Exercise</span><p>一天一人一条，存云端两人实时可见；计划按记录现算，记了就同步。</p></div>'
+ +'<div class="dcard"><div id="diet-plan"><span class="sub">登录后按记录现算今日计划与本周完成率…</span></div></div>'
+ +'<div class="card" style="margin-top:10px"><form class="tform diet-form" id="diet-form">'
+ +'<div class="row2"><div><span class="symptom-label">记给谁（可代记）</span><div class="symptom-choices" role="group" aria-label="记给谁">'
+ +PEOPLE.map(function(p){return '<button type="button" class="symptom-choice" data-diet-person="'+p+'" aria-pressed="false">'+p+'</button>'}).join('')
+ +'</div></div><div><label for="diet-date">日期</label><input class="tinput" id="diet-date" type="date" required></div></div>'
+ +'<div class="diet-meals">'
+ +'<div><label for="diet-breakfast">早餐</label><input class="tinput" id="diet-breakfast" maxlength="500" placeholder="如 牛奶+鸡蛋+面包"></div>'
+ +'<div><label for="diet-lunch">午餐</label><input class="tinput" id="diet-lunch" maxlength="500" placeholder="如 米饭+青菜+鸡肉"></div>'
+ +'<div><label for="diet-dinner">晚餐</label><input class="tinput" id="diet-dinner" maxlength="500" placeholder="如 面条+凉拌黄瓜"></div>'
+ +'<div><label for="diet-snack">加餐 / 零食饮料</label><input class="tinput" id="diet-snack" maxlength="500" placeholder="如 苹果、咖啡、奶茶"></div></div>'
+ +'<div><span class="symptom-label">锻炼</span><div class="symptom-choices" role="group" aria-label="锻炼类型">'
+ +['','走路','跑步','力量','拉伸','骑车','游泳','其他','无'].map(function(t){return '<button type="button" class="symptom-choice" data-diet-type="'+t+'" aria-pressed="'+(t==='')+'">'+(t===''?'未记':t==='无'?'没锻炼':t)+'</button>'}).join('')
+ +'</div></div>'
+ +'<div class="row2"><div><label for="diet-minutes">锻炼分钟数</label><input class="tinput" id="diet-minutes" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="如 30"></div>'
+ +'<div><span class="symptom-label">强度</span><div class="symptom-choices" role="group" aria-label="强度">'
+ +['','轻','中','重'].map(function(t){return '<button type="button" class="symptom-choice" data-diet-intensity="'+t+'" aria-pressed="'+(t==='')+'">'+(t||'未记')+'</button>'}).join('')
+ +'</div></div></div>'
+ +'<div class="row2"><div><label for="diet-weight">体重（公斤，可留空）</label><input class="tinput" id="diet-weight" type="number" inputmode="decimal" min="30" max="200" step="0.1" placeholder="如 66.0"></div>'
+ +'<div><label for="diet-water">喝水（杯）</label><div class="diet-stepper"><button type="button" class="diet-step-btn" id="diet-water-minus" aria-label="少一杯">−</button><input class="tinput" id="diet-water" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="0"><button type="button" class="diet-step-btn" id="diet-water-plus" aria-label="多一杯">+</button></div></div></div>'
+ +'<div><label for="diet-note">备注（可留空）</label><input class="tinput" id="diet-note" maxlength="1000" placeholder="如 今天吃得清淡、膝盖有点酸"></div>'
+ +'<div class="gen-row" style="margin:0"><button class="btn" type="submit" id="diet-submit">保存这一天</button> <span class="fineprint" id="diet-status" aria-live="polite">登录后从云端读取，两个人都能看到。</span></div></form>'
+ +'<div class="diet-stats" aria-label="饮食锻炼统计">'
+ +PEOPLE.map(function(p){return '<div class="diet-stat"><h3>'+p+'</h3><div id="diet-stats-'+(p==='李红军'?'li':'hu')+'"><p class="fineprint" style="margin:0">登录后统计。</p></div></div>'}).join('')
+ +'</div>'
+ +'<div class="diet-filter"><span class="symptom-label">看谁的记录</span><div class="symptom-choices" role="group" aria-label="看谁的记录">'
+ +['全部'].concat(PEOPLE).map(function(p){return '<button type="button" class="symptom-choice" data-diet-filter="'+p+'" aria-pressed="'+(p==='全部')+'">'+p+'</button>'}).join('')
+ +'</div></div><h3 style="margin:16px 0 10px">历史记录</h3><div id="diet-list"><p class="fineprint">登录后从云端读取记录。</p></div></div>';
+if(bodyHub)bodyHub.insertBefore(dietSec,medSec.nextSibling);
+
 /* 健康分区洞察 */
 var healthView=$('view-health');
 var healthIns=document.createElement('section');healthIns.className='block';healthIns.id='health-insights';healthIns.style.marginTop='18px';
@@ -17792,6 +17861,25 @@ function buildInsights(){
         basis:'口径：复用智能健康洞察现有判定，两人分开看详情。',go:'smart-insights'});
     }
   })();
+  /* 饮食×小问题 / 锻炼×疲劳体重（真实数据，标样本量；不足不编造） */
+  PEOPLE.forEach(function(person){
+    var a=dietSymptomAssoc(D.diet,D.symptom,person);
+    if(a.enough)out.push({ic:'🍚',t:person+' 饮食 × 小问题',p:a.rate,
+      c:'吃到「'+a.kw+'」的 '+a.n+' 天里，当天或次日有小问题占 '+a.rate+'%；没吃到的 '+a.baseN+' 天占 '+a.base+'%。只描述先后关联，不作诊断。',
+      basis:'样本：饮食记录 '+a.total+' 天（'+person+'）。',go:'diet-logs'});
+    else out.push({ic:'🍚',t:person+' 饮食 × 小问题',p:10,
+      c:'样本不足：已记饮食 '+a.n+' 天，记满 6 天且同一食物出现 ≥2 天后，才能看食物与小问题的先后关联。',
+      basis:'样本：饮食记录 '+a.n+' 天（需 ≥6 天）。',go:'diet-logs'});
+    var e=dietExSleepWeight(D.diet,D.daily,person);
+    if(e.exN>=3&&e.noN>=3)out.push({ic:'🏃',t:person+' 锻炼 × 疲劳/体重',p:Math.min(100,e.exN/(e.exN+e.noN)*100),
+      c:'锻炼 ≥20 分钟的 '+e.exN+' 天疲劳均值 '+e.exTired.toFixed(1)+'，其余 '+e.noN+' 天 '+e.noTired.toFixed(1)+'（日记疲劳分）'
+        +(e.weightDiff!=null?'；体重记录期变化 '+(e.weightDiff>0?'+':'')+e.weightDiff+' 公斤（样本 '+e.weightN+' 次）':'；体重样本不足')+'。',
+      basis:'样本：饮食 '+e.total+' 天、疲劳配对 '+(e.exN+e.noN)+' 天、体重 '+e.weightN+' 次。',go:'diet-logs'});
+    else out.push({ic:'🏃',t:person+' 锻炼 × 疲劳/体重',p:10,
+      c:'样本不足：锻炼日疲劳配对 '+e.exN+' 天、非锻炼日 '+e.noN+' 天（各需 ≥3 天）；体重已记 '+e.weightN+' 次'
+        +(e.weightDiff!=null?'，记录期变化 '+(e.weightDiff>0?'+':'')+e.weightDiff+' 公斤':'')+'。',
+      basis:'样本：饮食 '+e.total+' 天。',go:'diet-logs'});
+  });
   return out;
 }
 function insightHTML(list,limit){
@@ -17818,9 +17906,11 @@ function matrixHTML(){
     if(kind==='sym')return D.symptom.some(function(r){return r.person===person&&dk(new Date(r.occurred_at))===key});
     if(kind==='diary')return D.daily.some(function(r){return r.person===person&&r.log_date===key});
     if(kind==='med')return D.medlogs.some(function(r){return r.person===person&&r.log_date===key});
+    if(kind==='diet')return D.diet.some(function(r){return r.person===person&&r.log_date===key&&(r.breakfast||r.lunch||r.dinner||r.snack)});
+    if(kind==='ex')return D.diet.some(function(r){return r.person===person&&r.log_date===key&&r.exercise_type&&r.exercise_type!=='无'});
     return false;
   }
-  var rows=[['小问题','sym'],['用药','med'],['日记','diary']];
+  var rows=[['饮食','diet'],['锻炼','ex'],['小问题','sym'],['用药','med'],['日记','diary']];
   var html='<div class="p23-matrix"><span></span>'+labels.map(function(l,i){return '<span class="hd">'+l+(wk[i]===dk(new Date())?'·今':'')+'</span>'}).join('');
   rows.forEach(function(row){
     html+='<span>'+row[0]+'</span>'+wk.map(function(k){
@@ -17949,9 +18039,14 @@ if(blessForm)blessForm.addEventListener('submit',function(e){
 
 /* ---------- 统一时间轴 ---------- */
 var tlFilter={person:'全部',type:'全部'};
-var TL_TYPES={symptom:['🩹 小问题','#fb4d8d'],period:['🌸 月经','#db2777'],med:['💊 用药','#34d399'],diary:['📔 日记','#8b5cf6'],memory:['🕰️ 回忆/行程','#0ea5e9'],blessing:['💌 祝福','#ec4899'],special:['🎂 重要日','#f97316']};
+var TL_TYPES={diet:['🍚 饮食锻炼','#059669'],symptom:['🩹 小问题','#fb4d8d'],period:['🌸 月经','#db2777'],med:['💊 用药','#34d399'],diary:['📔 日记','#8b5cf6'],memory:['🕰️ 回忆/行程','#0ea5e9'],blessing:['💌 祝福','#ec4899'],special:['🎂 重要日','#f97316']};
 function tlEvents(){
   var ev=[];
+  D.diet.forEach(function(r){var meals=[r.breakfast,r.lunch,r.dinner,r.snack].filter(Boolean).join(' / ');
+    ev.push({date:r.log_date,person:r.person,type:'diet',text:r.person+' · '+(meals||'饮食未记')
+      +(r.exercise_type?' · '+(r.exercise_type==='无'?'没锻炼':r.exercise_type+(r.exercise_minutes!=null?' '+r.exercise_minutes+'分钟':'')):'')
+      +(r.water_cups!=null?' · 喝水'+r.water_cups+'杯':'')+(r.weight_kg!=null?' · '+r.weight_kg+'公斤':'')
+      +(r.created_by&&r.created_by!==r.person?'（'+r.created_by+'代记）':'')})});
   D.symptom.forEach(function(r){ev.push({date:dk(new Date(r.occurred_at)),person:r.person,type:'symptom',text:r.person+' · '+r.symptom+(r.severity?'（'+r.severity+'）':'')+(r.note?' · '+r.note:'')})});
   D.period.forEach(function(r){ev.push({date:r.start_date,person:'李红军',type:'period',text:'李红军 · 月经开始'+(r.end_date?'，'+r.end_date+' 结束':'')+(r.symptoms?' · '+r.symptoms:'')})});
   D.pdaily.forEach(function(r){ev.push({date:r.log_date,person:'李红军',type:'period',text:'李红军 · 每日记录'+(r.flow?' 流量'+r.flow:'')+(r.pain?' 痛经'+r.pain:'')+(r.symptoms?' '+r.symptoms:'')+(r.mood?' 心情'+r.mood:'')})});
@@ -18001,6 +18096,7 @@ function extraReminders(){
   var doneIds={};D.medlogs.forEach(function(r){if(r.log_date===tk)doneIds[r.medication_id]=1});
   var undone=active.filter(function(m){return !doneIds[m.id]});
   if(undone.length)chips.push({lv:1,html:'💊 今日用药未完成 <b>'+undone.length+' 种</b>',go:'medication-logs'});
+  if(!D.diet.some(function(r){return r.person===me()&&r.log_date===tk}))chips.push({lv:2,html:'🍚 今日饮食锻炼还没记',go:'diet-logs'});
   var existing=Array.prototype.map.call(rem.querySelectorAll('[data-p23-chip]'),function(el){return el.innerHTML}).join('|');
   if(existing!==chips.map(function(c){return c.html}).join('|')){
     rem.querySelectorAll('[data-p23-chip]').forEach(function(el){el.remove()});
@@ -18050,6 +18146,253 @@ function enhanceCity(){
   });
 }
 
+
+/* ---------- 饮食锻炼：记录 + 计划同步（同一数据源 D.diet，现算派生） ---------- */
+var DIET_GOAL={meals:3,minutes:20,water:6};
+var DIET_KEYWORDS=['牛奶','奶茶','油炸','炸鸡','辣','咖啡','酒','海鲜','蛋糕','甜饮料'];
+var dietPerson=null,dietPersonTouched=false,dietType='',dietIntensity='',dietFilter='全部',dietDirty=false,dietShowAll=false;
+function dietRowsOf(person,rows){return (rows||D.diet).filter(function(r){return r.person===person}).sort(function(a,b){return a.log_date<b.log_date?-1:1})}
+function dietFind(person,date,rows){var f=(rows||D.diet).filter(function(r){return r.person===person&&r.log_date===date});return f[0]||null}
+function dietMeals(r){return r?['breakfast','lunch','dinner'].filter(function(k){return String(r[k]||'').trim()}).length:0}
+function dietExMin(r){return r&&r.exercise_type&&r.exercise_type!=='无'?(Number(r.exercise_minutes)||0):0}
+function dietDayScore(r){
+  if(!r)return 0;
+  var ex=r.exercise_type&&r.exercise_type!=='无'?Math.min(1,(Number(r.exercise_minutes)||0)/DIET_GOAL.minutes||0.5):0;
+  if(r.exercise_type&&r.exercise_type!=='无'&&!(Number(r.exercise_minutes)>0))ex=0.5;
+  var water=Math.min(1,(Number(r.water_cups)||0)/DIET_GOAL.water);
+  return Math.round((dietMeals(r)+ex+water)/5*100);
+}
+function dietWeekStats(rows,person,wk,todayKey){
+  var mine=dietRowsOf(person,rows),inWeek=mine.filter(function(r){return wk.indexOf(r.log_date)>=0});
+  var elapsed=wk.filter(function(k){return k<=todayKey});
+  var scores=elapsed.map(function(k){return dietDayScore(dietFind(person,k,rows))});
+  return {recordDays:inWeek.length,exCount:inWeek.filter(function(r){return dietExMin(r)>0||(r.exercise_type&&r.exercise_type!=='无')}).length,
+    exMinutes:inWeek.reduce(function(a,r){return a+dietExMin(r)},0),
+    completion:elapsed.length?Math.round(scores.reduce(function(a,b){return a+b},0)/elapsed.length):0,elapsed:elapsed.length};
+}
+function dietAdvice(rows,person,todayKey){
+  var mine=dietRowsOf(person,rows).filter(function(r){return r.log_date<=todayKey}),out=[];
+  if(!mine.length)return ['还没有记录，今天记第一天，计划就会开始同步（样本 0 天）。'];
+  var recent=mine.slice(-14);
+  var lastEx=null;mine.forEach(function(r){if(dietExMin(r)>0||(r.exercise_type&&r.exercise_type!=='无'))lastEx=r.log_date});
+  var gap=lastEx?db(pd(lastEx),pd(todayKey)):null;
+  if(gap==null)out.push('记录 '+mine.length+' 天里还没记过锻炼，今天先动 20 分钟试试。');
+  else if(gap>=3)out.push('已连续 '+gap+' 天没记锻炼（上次 '+lastEx+'），今天安排 20 分钟走路或拉伸。');
+  var waters=recent.filter(function(r){return r.water_cups!=null}).map(function(r){return Number(r.water_cups)});
+  if(waters.length>=3&&avg(waters)<DIET_GOAL.water)out.push('近 '+waters.length+' 天喝水平均 '+avg(waters).toFixed(1)+' 杯，低于目标 '+DIET_GOAL.water+' 杯，桌边放杯水提醒自己。');
+  DIET_KEYWORDS.forEach(function(kw){
+    var n=recent.filter(function(r){return [r.breakfast,r.lunch,r.dinner,r.snack].join(' ').indexOf(kw)>=0}).length;
+    if(n>=3)out.push('近 '+recent.length+' 天记录里「'+kw+'」出现 '+n+' 天，留意吃完身体的反应，记进小问题更看得清关联。');
+  });
+  var ws=mine.filter(function(r){return r.weight_kg!=null&&db(pd(r.log_date),pd(todayKey))<=30});
+  if(ws.length>=2){
+    var diff=Math.round((Number(ws[ws.length-1].weight_kg)-Number(ws[0].weight_kg))*10)/10;
+    out.push('体重近 30 天 '+(diff>0?'+':'')+diff+' 公斤（'+ws[0].weight_kg+' → '+ws[ws.length-1].weight_kg+'，样本 '+ws.length+' 次），只看方向不下结论。');
+  }
+  var missB=recent.filter(function(r){return !String(r.breakfast||'').trim()}).length;
+  if(recent.length>=5&&missB>=Math.ceil(recent.length/2))out.push('近 '+recent.length+' 天有 '+missB+' 天没记早餐，是没吃还是漏记？记上才算得准完成度。');
+  if(!out.length)out.push('近 '+recent.length+' 天节奏平稳，继续按三餐齐全、锻炼 ≥20 分钟、喝水 ≥6 杯走。');
+  return out.slice(0,3);
+}
+function dietSymptomAssoc(rows,symptoms,person){
+  var mine=dietRowsOf(person,rows);
+  if(mine.length<6)return {enough:false,n:mine.length};
+  var symDays={};(symptoms||[]).filter(function(r){return r.person===person}).forEach(function(r){symDays[dk(new Date(r.occurred_at))]=1});
+  function hitNextDay(date){var d=pd(date);d.setDate(d.getDate()+1);return !!(symDays[date]||symDays[dk(d)])}
+  var best=null;
+  DIET_KEYWORDS.forEach(function(kw){
+    var withKw=mine.filter(function(r){return [r.breakfast,r.lunch,r.dinner,r.snack].join(' ').indexOf(kw)>=0});
+    var without=mine.filter(function(r){return withKw.indexOf(r)<0});
+    if(withKw.length<2||without.length<2)return;
+    var rate=Math.round(withKw.filter(function(r){return hitNextDay(r.log_date)}).length/withKw.length*100);
+    var base=Math.round(without.filter(function(r){return hitNextDay(r.log_date)}).length/without.length*100);
+    if(!best||withKw.length>best.n)best={kw:kw,n:withKw.length,rate:rate,base:base,baseN:without.length,total:mine.length};
+  });
+  return best?Object.assign({enough:true},best):{enough:false,n:mine.length};
+}
+function dietExSleepWeight(rows,daily,person){
+  var mine=dietRowsOf(person,rows);
+  var tired={};(daily||[]).filter(function(r){return r.person===person&&r.tired!=null}).forEach(function(r){tired[r.log_date]=Number(r.tired)});
+  var exT=[],noT=[];
+  mine.forEach(function(r){if(tired[r.log_date]==null)return;(dietExMin(r)>=20?exT:noT).push(tired[r.log_date])});
+  var ws=mine.filter(function(r){return r.weight_kg!=null});
+  var wdiff=ws.length>=2?Math.round((Number(ws[ws.length-1].weight_kg)-Number(ws[0].weight_kg))*10)/10:null;
+  return {exN:exT.length,noN:noT.length,exTired:exT.length?avg(exT):null,noTired:noT.length?avg(noT):null,
+    weightN:ws.length,weightDiff:wdiff,total:mine.length};
+}
+window.__moziDietSync={dayScore:dietDayScore,weekStats:dietWeekStats,advice:dietAdvice,symptomAssoc:dietSymptomAssoc,exSleepWeight:dietExSleepWeight,goal:DIET_GOAL};
+function dietFmtDate(v){var d=pd(v),wk=['周日','周一','周二','周三','周四','周五','周六'];return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · '+wk[d.getDay()]}
+function dietStatus(t){var el=$('diet-status');if(el)el.textContent=t||''}
+function dietSyncChoices(){
+  document.querySelectorAll('[data-diet-person]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-diet-person')===dietPerson))});
+  document.querySelectorAll('[data-diet-type]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-diet-type')===dietType))});
+  document.querySelectorAll('[data-diet-intensity]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-diet-intensity')===dietIntensity))});
+  document.querySelectorAll('[data-diet-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-diet-filter')===dietFilter))});
+}
+function dietSetVal(id,v){var el=$(id);if(el)el.value=v==null?'':v}
+function dietFillForm(announce){
+  var dateEl=$('diet-date');if(!dateEl)return;
+  if(!dateEl.value)dateEl.value=dk(new Date());
+  if(!dietPerson)dietPerson=me();
+  var r=loaded?dietFind(dietPerson,dateEl.value):null;
+  dietType=r&&r.exercise_type?r.exercise_type:'';
+  dietIntensity=r&&r.exercise_intensity?r.exercise_intensity:'';
+  dietSetVal('diet-breakfast',r?r.breakfast:'');dietSetVal('diet-lunch',r?r.lunch:'');
+  dietSetVal('diet-dinner',r?r.dinner:'');dietSetVal('diet-snack',r?r.snack:'');
+  dietSetVal('diet-minutes',r&&r.exercise_minutes!=null?r.exercise_minutes:'');
+  dietSetVal('diet-weight',r&&r.weight_kg!=null?r.weight_kg:'');
+  dietSetVal('diet-water',r&&r.water_cups!=null?r.water_cups:'');
+  dietSetVal('diet-note',r?r.note:'');
+  dietDirty=false;dietSyncChoices();
+  if(announce&&loaded)dietStatus(r?dietPerson+' '+dietFmtDate(dateEl.value)+' 已有记录，改完保存即更新，计划同步重算。':dietPerson+' '+dietFmtDate(dateEl.value)+' 还没记，记完点保存。');
+}
+function dietExpandForm(){
+  var form=$('diet-form');if(!form)return;
+  if(form.classList.contains('min-hide')){var b=form.previousElementSibling;if(b&&b.classList.contains('min-form-toggle'))b.click();else form.classList.remove('min-hide')}
+}
+function dietStatsHTML(person){
+  var mine=dietRowsOf(person);
+  if(!mine.length)return '<p class="fineprint" style="margin:0">还没有记录。</p>';
+  var ws=dietWeekStats(D.diet,person,weekKeys(),dk(new Date()));
+  var dates={};mine.forEach(function(r){dates[r.log_date]=1});
+  var streak=0,d=new Date();if(!dates[dk(d)])d.setDate(d.getDate()-1);
+  while(dates[dk(d)]){streak++;d.setDate(d.getDate()-1)}
+  var wrows=mine.filter(function(r){return r.weight_kg!=null});
+  var wline=wrows.length?('最近体重 <b>'+esc(wrows[wrows.length-1].weight_kg)+' 公斤</b>（'+esc(dietFmtDate(wrows[wrows.length-1].log_date))+'）'):'体重还没记过';
+  return '<div class="diet-stat-lines"><div>本周锻炼 <b>'+ws.exCount+' 次</b>，共 <b>'+ws.exMinutes+' 分钟</b>；记录 <b>'+ws.recordDays+'/7 天</b></div>'
+    +'<div>连续记录 <b>'+streak+' 天</b>，累计 '+mine.length+' 天</div><div>'+wline+'</div></div>';
+}
+function renderDiet(){
+  PEOPLE.forEach(function(p){var el=$('diet-stats-'+(p==='李红军'?'li':'hu'));if(el)el.innerHTML=loaded?dietStatsHTML(p):'<p class="fineprint" style="margin:0">登录后统计。</p>'});
+  var host=$('diet-list');if(!host)return;
+  if(!loaded){host.innerHTML='<p class="fineprint">登录后从云端读取记录。</p>';return}
+  var rows=D.diet.filter(function(r){return dietFilter==='全部'||r.person===dietFilter})
+    .sort(function(a,b){return a.log_date<b.log_date?1:a.log_date>b.log_date?-1:String(a.person).localeCompare(String(b.person))});
+  if(!rows.length){host.innerHTML='<p class="fineprint">'+(dietFilter==='全部'?'还没有记录。今天吃了什么、动了多少，就在上面记第一天。':dietFilter+' 还没有记录。')+'</p>';return}
+  var shown=dietShowAll?rows:rows.slice(0,5);
+  host.innerHTML=shown.map(function(r){
+    var badges='';
+    if(r.exercise_type&&r.exercise_type!=='无')badges+='<span class="diet-badge">'+esc(r.exercise_type)+(r.exercise_minutes!=null?' '+esc(r.exercise_minutes)+' 分钟':'')+(r.exercise_intensity?' · '+esc(r.exercise_intensity)+'强度':'')+'</span>';
+    else if(r.exercise_type==='无')badges+='<span class="diet-badge">没锻炼</span>';
+    if(r.weight_kg!=null)badges+='<span class="diet-badge">'+esc(r.weight_kg)+' 公斤</span>';
+    if(r.water_cups!=null)badges+='<span class="diet-badge">喝水 '+esc(r.water_cups)+' 杯</span>';
+    badges+='<span class="diet-badge">完成度 '+dietDayScore(r)+'%</span>';
+    var meals=[];[['早',r.breakfast],['午',r.lunch],['晚',r.dinner],['加餐',r.snack]].forEach(function(m){if(m[1])meals.push('<span>'+m[0]+'</span> '+esc(m[1]))});
+    var meta=[];if(r.note)meta.push('备注：'+r.note);if(r.created_by&&r.created_by!==r.person)meta.push(r.created_by+'代记');
+    return '<div class="diet-item'+(r.person==='李红军'?' person-li':'')+'" data-diet-item="'+esc(r.id)+'" title="点一下载入编辑">'
+      +'<div class="diet-item-head"><b>'+esc(r.person)+'</b><span class="diet-date">'+esc(dietFmtDate(r.log_date))+'</span>'+badges+'</div>'
+      +(meals.length?'<div class="diet-meals-text">'+meals.join('　')+'</div>':'')
+      +(meta.length?'<div class="diet-meta">'+esc(meta.join(' · '))+'</div>':'')
+      +'<div class="diet-item-actions"><button type="button" class="btn ghost" data-diet-edit="'+esc(r.id)+'">编辑这一天</button>'
+      +'<button type="button" class="btn ghost diet-del" data-diet-del="'+esc(r.id)+'">删除</button></div></div>';
+  }).join('')
+  +(rows.length>5?'<button type="button" class="min-more" id="diet-more">'+(dietShowAll?'收起':'展开全部（还有 '+(rows.length-5)+' 条）')+'</button>':'');
+  host.querySelectorAll('[data-diet-item]').forEach(function(item){item.addEventListener('click',function(){dietEdit(item.getAttribute('data-diet-item'))})});
+  host.querySelectorAll('[data-diet-edit]').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();dietEdit(b.getAttribute('data-diet-edit'))})});
+  host.querySelectorAll('[data-diet-del]').forEach(function(b){b.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='确认删除';setTimeout(function(){if(b.isConnected){b.classList.remove('armed');b.textContent='删除'}},4000);return}
+    dietDelete(b.getAttribute('data-diet-del'),b);
+  })});
+  var more=$('diet-more');if(more)more.addEventListener('click',function(){dietShowAll=!dietShowAll;renderDiet()});
+}
+function dietEdit(id){
+  var r=D.diet.filter(function(x){return String(x.id)===String(id)})[0];if(!r)return;
+  dietPerson=r.person;dietPersonTouched=true;
+  if($('diet-date'))$('diet-date').value=r.log_date;
+  dietExpandForm();dietFillForm(true);
+  var form=$('diet-form');if(form)form.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function dietDelete(id,btn){
+  var c=window.__moziSB;if(!c||!id)return;
+  btn.disabled=true;btn.textContent='删除中…';
+  c.from('diet_exercise_logs').delete().eq('id',id).then(function(res){
+    if(res.error){btn.disabled=false;btn.classList.remove('armed');btn.textContent='删除';dietStatus('没删掉，稍后再试。');return}
+    D.diet=D.diet.filter(function(r){return String(r.id)!==String(id)});
+    dietFillForm(false);renderAllDietSync();dietStatus('已删除这一天的记录，计划已同步重算。');
+  }).catch(function(){btn.disabled=false;btn.classList.remove('armed');btn.textContent='删除';dietStatus('没删掉，稍后再试。')});
+}
+function renderDietPlan(){
+  var host=$('diet-plan');if(!host)return;
+  if(!loaded){host.innerHTML='<span class="sub">登录后按记录现算今日计划与本周完成率…</span>';return}
+  var tk=dk(new Date()),wk=weekKeys();
+  host.innerHTML='<h3 style="margin:0 0 8px">今日计划 vs 实际 · 本周完成率</h3><div class="diet-plan-grid">'
+   +PEOPLE.map(function(person){
+      var r=dietFind(person,tk),ws=dietWeekStats(D.diet,person,wk,tk),score=dietDayScore(r);
+      var mealsTxt=r?[r.breakfast,r.lunch,r.dinner].filter(Boolean).join(' / '):'';
+      var exTxt=r&&r.exercise_type?(r.exercise_type==='无'?'没锻炼':r.exercise_type+(r.exercise_minutes!=null?' '+r.exercise_minutes+' 分钟':'')):'未记';
+      function chk(ok,label,actual){return '<div class="diet-check"><span class="'+(ok?'ok':'no')+'">'+(ok?'✓':'○')+'</span> '+label+'：'+esc(actual)+'</div>'}
+      return '<div class="diet-plan-card"><h3>'+person+' · 今日完成度 '+score+'%</h3>'+pctBar(score)
+        +chk(dietMeals(r)>=3,'三餐齐全（目标 3 餐）',(r?dietMeals(r):0)+'/3'+(mealsTxt?' · '+mealsTxt:' · 还没记'))
+        +chk(dietExMin(r)>=DIET_GOAL.minutes,'锻炼 ≥'+DIET_GOAL.minutes+' 分钟',exTxt)
+        +chk(r&&Number(r.water_cups)>=DIET_GOAL.water,'喝水 ≥'+DIET_GOAL.water+' 杯',r&&r.water_cups!=null?r.water_cups+' 杯':'未记')
+        +'<div class="diet-check">本周：记录 <b>'+ws.recordDays+'/7 天</b> · 锻炼 <b>'+ws.exCount+' 次 / '+ws.exMinutes+' 分钟</b> · 完成率 <b>'+ws.completion+'%</b>（本周已过 '+ws.elapsed+' 天平均）</div>'
+        +'<ul class="diet-advice">'+dietAdvice(D.diet,person,tk).map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul></div>';
+    }).join('')+'</div><p class="fineprint" style="margin:8px 0 0">计划目标为默认口径（三餐齐全、锻炼 ≥20 分钟、喝水 ≥6 杯），与记录同一数据源现算；建议只描述数据，不作医学诊断。</p>';
+}
+function renderDashDiet(){
+  var host=dietDashCard.querySelector('.p23-body');if(!host)return;
+  if(!loaded){host.innerHTML='<span class="sub">登录后现算…</span>';return}
+  var tk=dk(new Date()),wk=weekKeys();
+  host.innerHTML=PEOPLE.map(function(person){
+    var ws=dietWeekStats(D.diet,person,wk,tk),today=dietFind(person,tk);
+    return '<div class="sub" style="margin:3px 0"><b style="color:#fff">'+person+'</b> 本周记录 '+ws.recordDays+'/7 天 · 锻炼 '+ws.exCount+' 次 '+ws.exMinutes+' 分钟 · 今日完成度 '+dietDayScore(today)+'%</div>';
+  }).join('');
+}
+function bindDiet(){
+  if(!dietPerson)dietPerson=me();
+  if($('diet-date')&&!$('diet-date').value)$('diet-date').value=dk(new Date());
+  dietSyncChoices();
+  document.querySelectorAll('[data-diet-person]').forEach(function(b){b.addEventListener('click',function(){dietPerson=b.getAttribute('data-diet-person');dietPersonTouched=true;dietSyncChoices();dietFillForm(true)})});
+  document.querySelectorAll('[data-diet-type]').forEach(function(b){b.addEventListener('click',function(){dietType=b.getAttribute('data-diet-type');dietDirty=true;dietSyncChoices()})});
+  document.querySelectorAll('[data-diet-intensity]').forEach(function(b){b.addEventListener('click',function(){dietIntensity=b.getAttribute('data-diet-intensity');dietDirty=true;dietSyncChoices()})});
+  document.querySelectorAll('[data-diet-filter]').forEach(function(b){b.addEventListener('click',function(){dietFilter=b.getAttribute('data-diet-filter');dietShowAll=false;dietSyncChoices();renderDiet()})});
+  if($('diet-date'))$('diet-date').addEventListener('change',function(){dietFillForm(true)});
+  ['diet-breakfast','diet-lunch','diet-dinner','diet-snack','diet-minutes','diet-weight','diet-water','diet-note'].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener('input',function(){dietDirty=true});
+  });
+  function step(delta){var el=$('diet-water');if(!el)return;var v=parseInt(el.value,10);if(isNaN(v))v=0;el.value=Math.max(0,Math.min(30,v+delta));dietDirty=true}
+  if($('diet-water-minus'))$('diet-water-minus').addEventListener('click',function(){step(-1)});
+  if($('diet-water-plus'))$('diet-water-plus').addEventListener('click',function(){step(1)});
+  document.querySelectorAll('[data-dash-go="diet-logs"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){dietExpandForm();var f=$('diet-breakfast');if(f)f.focus()},350)})});
+  var form=$('diet-form');
+  if(form)form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var c=window.__moziSB,creator=null;
+    try{var w=window.moziWhoami&&window.moziWhoami();if(w&&(w.name==='胡琨耀'||w.name==='李红军'))creator=w.name}catch(e){}
+    if(!c||!creator){dietStatus('请先登录，再记饮食锻炼。');return}
+    var date=$('diet-date')?$('diet-date').value:'';
+    if(!date){dietStatus('请选日期。');return}
+    if(date>dk(new Date())){dietStatus('日期不能是未来日期。');return}
+    function tv(id){return $(id)?$(id).value.trim():''}
+    function nv(id){var v=$(id)?$(id).value.trim():'';return v===''?null:Number(v)}
+    var minutes=nv('diet-minutes'),weight=nv('diet-weight'),water=nv('diet-water');
+    if(minutes!=null&&(isNaN(minutes)||minutes<0||minutes>1440)){dietStatus('锻炼分钟数不对，请填 0 到 1440。');return}
+    if(weight!=null&&(isNaN(weight)||weight<30||weight>200)){dietStatus('体重不对，请填 30 到 200 公斤。');return}
+    if(water!=null&&(isNaN(water)||water<0||water>30)){dietStatus('喝水杯数不对，请填 0 到 30。');return}
+    if(minutes!=null&&minutes>0&&!dietType){dietStatus('填了分钟数，再选一下锻炼类型。');return}
+    var existing=dietFind(dietPerson,date);
+    var row={person:dietPerson,log_date:date,breakfast:tv('diet-breakfast'),lunch:tv('diet-lunch'),dinner:tv('diet-dinner'),snack:tv('diet-snack'),
+      exercise_type:dietType||null,exercise_minutes:dietType==='无'?null:(minutes==null?null:Math.round(minutes)),
+      exercise_intensity:dietType==='无'||!dietIntensity?null:dietIntensity,weight_kg:weight,
+      water_cups:water==null?null:Math.round(water),note:tv('diet-note'),
+      created_by:existing&&existing.created_by?existing.created_by:creator};
+    if(!row.breakfast&&!row.lunch&&!row.dinner&&!row.snack&&!row.exercise_type&&row.weight_kg==null&&row.water_cups==null&&!row.note){
+      dietStatus('先写点什么再保存：吃了什么、锻炼、体重，任一项都行。');return;
+    }
+    var submit=$('diet-submit');if(submit){submit.disabled=true;submit.textContent='保存中…'}
+    c.from('diet_exercise_logs').upsert(row,{onConflict:'person,log_date'}).select('*').single().then(function(res){
+      if(submit){submit.disabled=false;submit.textContent='保存这一天'}
+      if(res.error||!res.data){dietStatus('没保存上，稍后再试。');return}
+      D.diet=D.diet.filter(function(r){return !(r.person===res.data.person&&r.log_date===res.data.log_date)});
+      D.diet.push(res.data);D.diet.sort(function(a,b){return a.log_date<b.log_date?-1:1});
+      loaded=true;dietDirty=false;renderAllDietSync();
+      dietStatus('已保存：'+row.person+' '+dietFmtDate(date)+'，计划与仪表盘已同步。');
+    }).catch(function(){if(submit){submit.disabled=false;submit.textContent='保存这一天'}dietStatus('没保存上，稍后再试。')});
+  });
+}
+bindDiet();
+
 /* ---------- 渲染全部 ---------- */
 function renderAll(){
   var insights=buildInsights();
@@ -18058,14 +18401,18 @@ function renderAll(){
   var hh=healthIns.querySelector('.p23-body');
   if(hh){hh.innerHTML=insightHTML(insights,12);bindInsights(hh,insights)}
   var bh=bodyWeek.querySelector('.p23-body');if(bh)bh.innerHTML=matrixHTML();
+  renderDiet();renderDietPlan();renderDashDiet();
   renderMeds();renderBlessings();renderTimeline();
   extraReminders();enhanceCycleCard();enhanceCity();
 }
 
+/* 饮食增删改后统一重算：计划/仪表盘/洞察/矩阵/时间轴/提醒同一数据源 */
+function renderAllDietSync(){renderAll()}
 /* ---------- 数据加载 ---------- */
-var loading=false;
+var loading=false,loadPending=false;
 function loadAll(force){
-  var c=window.__moziSB;if(!c||loading)return Promise.resolve();
+  var c=window.__moziSB;if(!c)return Promise.resolve();
+  if(loading){loadPending=true;return Promise.resolve()}
   loading=true;
   return c.auth.getSession().then(function(r){
     if(!r.data||!r.data.session){loading=false;return}
@@ -18074,6 +18421,7 @@ function loadAll(force){
       c.from('symptom_logs').select('*').gte('occurred_at',new Date(Date.now()-89*86400000).toISOString()).order('occurred_at',{ascending:false}).limit(500),
       c.from('period_logs').select('*').order('start_date'),
       c.from('period_daily_logs').select('*').gte('log_date',since180).order('log_date'),
+      c.from('diet_exercise_logs').select('*').order('log_date',{ascending:false}).limit(1000),
       c.from('daily_logs').select('person,log_date,mood,tired,sleep_time,wake_time,diary').gte('log_date',since90).order('log_date'),
       c.from('memory_entries').select('*').order('entry_date',{ascending:false}).limit(300),
       c.from('special_days').select('*'),
@@ -18086,14 +18434,48 @@ function loadAll(force){
   }).then(function(res){
     loading=false;
     if(!res)return;
-    var keys=['symptom','period','pdaily','daily','memory','special','blessings','garden','meds','medlogs'];
+    var keys=['symptom','period','pdaily','diet','daily','memory','special','blessings','garden','meds','medlogs'];
     keys.forEach(function(k,i){if(res[i]&&res[i].data)D[k]=res[i].data});
+    D.diet.sort(function(a,b){return a.log_date<b.log_date?-1:1});
     loaded=true;
+    if(!dietPersonTouched)dietPerson=me();
+    if(!dietDirty)dietFillForm(false);else dietSyncChoices();
+    dietStatus('已同步到云端，对方也能看到；计划按记录现算。');
     renderAll();
+    if(loadPending){loadPending=false;loadAll(true)}
   }).catch(function(){loading=false});
 }
 window.addEventListener('mozi-cloud-pull',function(){loadAll(true)});
-window.addEventListener('mozi-auth-changed',function(){loadAll(true)});
+window.addEventListener('mozi-auth-changed',function(){if(!dietPersonTouched){dietPerson=me();dietSyncChoices()}loadAll(true);subscribeSync(true)});
+/* 全数据同步：派生视图所用表任一变化（本人或对方、含代记）都重拉重算；
+   生日/健康指标另广播 cloud-pull，让生日列表/仪表盘/健康列表同步刷新 */
+var syncCh=null,syncTimer=null,syncNeedPull=false;
+function queueSync(needPull){
+  if(needPull)syncNeedPull=true;
+  if(syncTimer)clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){
+    syncTimer=null;loadAll(true);
+    if(syncNeedPull){syncNeedPull=false;try{window.dispatchEvent(new Event('mozi-cloud-pull'))}catch(e){}}
+  },600);
+}
+function subscribeSync(force){
+  var c=window.__moziSB;if(!c||!c.channel)return;
+  if(syncCh&&!force)return;
+  try{
+    if(syncCh&&c.removeChannel)c.removeChannel(syncCh);
+    syncCh=c.channel('mozi-p23-sync');
+    ['diet_exercise_logs','symptom_logs','period_logs','period_daily_logs','medications','medication_logs','blessings','memory_entries','daily_logs','garden_events']
+      .forEach(function(t){syncCh.on('postgres_changes',{event:'*',schema:'public',table:t},function(){queueSync(false)})});
+    ['special_days','health_metrics'].forEach(function(t){syncCh.on('postgres_changes',{event:'*',schema:'public',table:t},function(){queueSync(true)})});
+    syncCh.on('postgres_changes',{event:'*',schema:'public',table:'health_archive_objects'},function(payload){
+      var k=payload&&payload.new&&payload.new.key;
+      if(k&&String(k).indexOf('SEEN_')===0)return;
+      queueSync(true);
+    });
+    syncCh.subscribe();
+  }catch(e){syncCh=null}
+}
+subscribeSync(false);
 /* 仪表盘被第1期重渲染后补回增强件 */
 var dashEl=$('dash'),deb=null;
 if(dashEl&&window.MutationObserver){
@@ -18646,7 +19028,7 @@ li.record-item,.record-item{padding:8px 10px!important}
   function run(){
     truncate(document.getElementById('dash-remind'),3);
     document.querySelectorAll(LIST_SEL).forEach(function(el){truncate(el,5);});
-    document.querySelectorAll('#symptom-logs form,#bless-form,#special-days form,.sd-form').forEach(function(f){collapseForm(f,'记录');});
+    document.querySelectorAll('#symptom-logs form,#diet-form,#bless-form,#special-days form,.sd-form').forEach(function(f){collapseForm(f,'记录');});
   }
   var t=null;
   function schedule(){clearTimeout(t);t=setTimeout(run,300);}
