@@ -18992,6 +18992,125 @@ tbody tr{transition:background-color .16s var(--x-ease)}
 li.record-item,.record-item{padding:8px 10px!important}
 @media(max-width:820px){.sec-head h2{font-size:21px!important}.block{margin-top:14px!important}}
 </style>
+<style id="mozi-opt2">
+/* ===== 2026-12-12 再优化：三角梅保留 / 深松绿底色质感 / 功能更紧凑 ===== */
+/* --- 底色：深松绿家族不变（--bg 浅 #0B4D3A / 暗 #05231A 原样），只做层次与微渐变 --- */
+:root{
+  --o-page:linear-gradient(180deg,#0C5240 0%,#0B4D3A 42%,#093F2F 100%);
+  --o-card:linear-gradient(160deg,#135C40 0%,#0F5138 55%,#0C4630 100%);
+  --o-raised:linear-gradient(160deg,#176344 0%,#12573D 60%,#0F4E36 100%);
+  --o-inset:#0A3D2A;
+  --o-line:rgba(205,238,218,.17);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --o-page:linear-gradient(180deg,#062A1F 0%,#05231A 42%,#041B13 100%);
+    --o-card:linear-gradient(160deg,#0E3E2C 0%,#0B3325 55%,#082A1F 100%);
+    --o-raised:linear-gradient(160deg,#12452F 0%,#0E3A29 60%,#0B3021 100%);
+    --o-inset:#062419;
+  }
+}
+body{background:var(--o-page)}
+#bg-plant{background:var(--o-page)}
+.card,.diff-card,.dash-card,.chart-box,.sum-box,.rep-card,.fact,.tablewrap,
+.dcard,.p23-ins,.sd-item,.p23-ev,.p23-med,.p23-bless,.hero,.note-box,.prio,.rng,.bodymap,.gate-card,#pwa-install-tip{
+  background:var(--o-card)!important;border-color:var(--o-line)!important}
+.tile,.zone-dir button,.quick5 button{background:var(--o-raised)!important;border-color:var(--o-line)!important}
+input,select,textarea,.tinput{background:var(--o-inset)!important}
+/* --- 三角梅：整页爬藤保留，角落生长、克制不挡字 --- */
+.bgp-img.on{opacity:.94}
+.bgp-img{filter:saturate(1.06) brightness(.99)}
+.bgp-img.wilt-mid{filter:saturate(.72) brightness(.97)}
+.bgp-img.wilt-low{filter:saturate(.45) brightness(.93)}
+#bgp-veil{background:
+  radial-gradient(118% 92% at 50% 40%,rgba(4,32,23,.34),rgba(4,32,23,.56) 82%),
+  linear-gradient(180deg,rgba(4,32,23,.16),rgba(4,32,23,.30) 78%,rgba(4,32,23,.44))}
+@media(prefers-color-scheme:dark){
+  #bgp-veil{background:
+    radial-gradient(118% 92% at 50% 40%,rgba(2,18,12,.46),rgba(2,18,12,.68) 82%),
+    linear-gradient(180deg,rgba(2,18,12,.24),rgba(2,18,12,.38) 78%,rgba(2,18,12,.52))}
+}
+#petal-drift i{opacity:.5}
+.hero-sprig{opacity:.3!important;width:88px;top:12px;right:14px}
+#view-home .hero-sprig g[fill="#cf5b8c"]{fill:#D81B60}
+#view-home .hero-sprig g[fill="#dd7ba6"]{fill:#F06A97}
+#view-home .hero-sprig g[fill="#b0528c"]{fill:#A8144E}
+.foot-sprig{opacity:.5;width:76px}
+.plant-photo,.album-photo,.garden-blooms img{filter:saturate(1.07)}
+.gate{background:var(--o-page);background-image:
+  radial-gradient(520px 340px at 90% -6%,rgba(232,67,126,.15),transparent 62%),
+  radial-gradient(460px 320px at -8% 104%,rgba(94,213,152,.10),transparent 60%),
+  radial-gradient(300px 220px at 4% -4%,rgba(232,67,126,.08),transparent 60%)}
+/* --- 紧凑一档：间距/内距/目录/列表/仪表盘/标题/按钮 --- */
+main{padding:10px 12px 56px!important}
+section.block,.block{margin-top:12px!important}
+.sec-head{margin-bottom:6px!important;row-gap:1px}
+.sec-head h2{font-size:20px!important}
+.sec-head .en{font-size:11.5px}
+.sec-head p{font-size:12.5px!important}
+.card,.dcard{padding:10px 12px!important}
+.diff-card,.dash-card,.chart-box,.sum-box,.rep-card{padding:12px!important}
+.tile,.fact,.p23-ins{padding:10px!important}
+.grid,.tiles,.facts,.dash-grid,.p23-grid,.p23-insights{gap:8px!important}
+.card h3,.dcard h3{margin-bottom:6px}
+.card p,.dcard p{margin-bottom:6px}
+.dash{margin-top:8px}
+.dcard .big{font-size:24px!important}
+.bars{height:34px}
+.p23-cell{height:23px}
+.zone-dir{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;margin:6px 0 10px}
+.zone-dir button{padding:9px 10px;min-height:44px}
+.zone-dir b{font-size:16.5px}
+.zone-dir span{font-size:11.5px}
+.quick5{gap:6px;margin-top:6px}
+.quick5 button{min-height:42px;padding:6px 3px;font-size:12.5px}
+.tile .ic{width:34px;height:34px}
+.tile .ic svg{width:18px;height:18px}
+.tile span{font-size:12.5px}
+.fact .v{font-size:15px}
+.hero-text{padding:20px 22px 18px!important}
+.hero h1{font-size:34px}
+.hero-img{min-height:130px}
+.hero p.lede{margin-bottom:10px}
+.topbar-in{padding:6px 12px}
+.brand .mz-logo{height:36px}
+.nav{padding:6px 12px;gap:6px}
+.btn,button.btn{min-height:40px;padding:7px 14px}
+.zone-btn,.nav button{min-height:40px;padding:6px 13px;font-size:13.5px}
+.subnav button{min-height:40px;padding:5px 11px}
+.tag,.chip{padding:2px 9px}
+.remind-chip{padding:5px 11px;min-height:40px}
+.diff-chip{padding:3px 9px}
+input,select,textarea,.tinput{min-height:42px;padding:9px 11px}
+.gate-form input{min-height:48px}
+li.record-item,.record-item{padding:7px 9px!important}
+.sd-item{padding:6px 9px;margin-bottom:4px}
+.p23-ev{padding:6px 9px}
+.p23-med{padding:7px 9px;margin-bottom:5px}
+.p23-bless{padding:10px}
+td,th{padding:6px 7px}
+ul.check li{padding:6px 0 6px 26px}
+ul.plain li{margin:2px 0}
+.note-box{padding:7px 10px!important;margin-top:8px!important}
+.min-more{min-height:40px;padding:5px 13px;margin-top:6px}
+footer{margin-top:24px;padding-top:10px}
+.tabbar button{min-height:48px;padding:5px 2px}
+@media(max-width:820px){
+  main{padding:8px 10px 80px!important}
+  section.block,.block{margin-top:10px!important}
+  .sec-head h2{font-size:19px!important}
+  .grid,.tiles,.facts,.dash-grid,.p23-grid,.p23-insights{gap:7px!important}
+  .hero-text{padding:16px!important}.hero h1{font-size:30px}.hero-img{min-height:110px}
+  .hero-sprig{width:64px;top:8px;right:10px}
+  .brand .mz-logo{height:34px}
+  .zone-dir{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+}
+@media print{
+  body,#bg-plant{background:#fff}
+  .card,.dcard,.tile,.hero{background:#fff!important}
+  #bg-plant,#petal-drift,.hero-sprig,.foot-sprig{display:none!important}
+}
+</style>
 <script id="mozi-minimal-js">
 (function(){
   var LIST_SEL='#symptom-list,#period-list,#bless-list,#diary-list,#praise-list,#gratitude-list,#tl-list,#wish-list,#album-list,#capsule-list,#friends-list,#advice-list,.record-list,.p23-tl,.sd-list';
