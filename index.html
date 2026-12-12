@@ -461,24 +461,6 @@
       .htl-node .hn-val { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; line-height: 1.35; }
       .htl-node .hn-note { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
       @media (max-width: 620px) { .htl-track { flex-direction: column; gap: 14px; } .htl-node { padding: 2px 0 0 24px; } .htl-node::before { top: 0; bottom: -14px; left: 5px; right: auto; width: 3px; height: auto; } .htl-node:last-child::before { display: none; } }
-      /* menu as graphical cards */
-      #menu-out { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      @media (max-width: 620px) { #menu-out { grid-template-columns: 1fr; } }
-      #menu-out .meal { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); margin: 0; }
-      #menu-out .meal .mt { width: auto; background: var(--pine-deep); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 13px; height: fit-content; }
-      @media (prefers-color-scheme: dark) { #menu-out .meal .mt { background: var(--pine); color: #22103f; } }
-      /* exercise plan cards */
-      .plan-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 16px; }
-      @media (max-width: 980px) { .plan-grid { grid-template-columns: repeat(4, 1fr); } }
-      @media (max-width: 620px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
-      .plan-day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; box-shadow: var(--shadow-soft); }
-      .plan-day .pd-d { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 15px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
-      .plan-day .pd-who { font-size: 11px; font-weight: 700; color: var(--pine-text); letter-spacing: .06em; margin-top: 8px; }
-      .plan-day .pd-act { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
-      .intensity { display: flex; gap: 3px; margin-top: 5px; }
-      .intensity i { width: 14px; height: 5px; border-radius: 3px; background: var(--line); }
-      .intensity i.on { background: var(--plum); }
-      .intensity i.on.low { background: var(--pine); }
       .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
       .chart-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
       .lg-band { width: 16px; height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--pine) 22%, transparent); border: 1px solid color-mix(in srgb, var(--pine) 45%, transparent); display: inline-block; }
@@ -648,10 +630,6 @@
       ul.remind .r-main { flex: 1 1 240px; }
       ul.remind .r-main .note { color: var(--ink-2); font-size: 13.5px; }
       ul.remind .r-when { margin-left: auto; text-align: right; white-space: nowrap; font-weight: 700; font-size: 13.5px; color: var(--ink); }
-      .meal { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 15px; line-height: 1.6; }
-      .meal:last-of-type { border-bottom: 0; }
-      .meal .mt { flex: none; width: 46px; font-weight: 700; color: var(--pine-text); font-family: "Noto Serif SC", serif; }
-      .meal .md small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 3px; }
       .gen-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 4px; }
 
       /* ---------- emergency card ---------- */
@@ -1134,35 +1112,6 @@
         .period-actions { grid-template-columns:1fr; }
         .period-item-actions .btn { flex:1 1 120px; min-height:48px; }
       }
-      /* ---------- 饮食锻炼记录（两人分开记） ---------- */
-      .diet-form { margin-top: 0; }
-      .diet-meals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .diet-stepper { display: flex; align-items: stretch; gap: 8px; }
-      .diet-stepper .tinput { text-align: center; }
-      .diet-step-btn { appearance: none; font: inherit; font-size: 22px; font-weight: 800; min-width: 52px; min-height: 48px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
-      .diet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-      .diet-stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); min-width: 0; }
-      .diet-stat h3 { margin: 0 0 8px; }
-      .diet-stat-lines { display: grid; gap: 5px; font-size: 14.5px; line-height: 1.55; }
-      .diet-stat-lines b { color: var(--pine-text); }
-      .diet-stat.person-li .diet-stat-lines b { color: var(--plum-text); }
-      .diet-filter { margin-top: 18px; }
-      .diet-item { border: 1px solid var(--line); border-left: 5px solid var(--pine); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; background: var(--surface); cursor: pointer; }
-      .diet-item.person-li { border-left-color: var(--plum); }
-      .diet-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
-      .diet-date { font-size: 17px; font-weight: 900; }
-      .diet-badge { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: var(--pine-tint); color: var(--pine-text); font-size: 13px; font-weight: 800; }
-      .diet-item.person-li .diet-badge { background: var(--plum-tint); color: var(--plum-text); }
-      .diet-meals-text { margin-top: 7px; font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
-      .diet-meals-text span { color: var(--ink-2); font-weight: 700; }
-      .diet-meta { color: var(--ink-2); font-size: 13.5px; line-height: 1.65; margin-top: 5px; overflow-wrap: anywhere; }
-      .diet-item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .diet-del.armed { background: var(--bad); border-color: var(--bad); color: #fff; }
-      @media (max-width: 620px) {
-        .diet-meals { grid-template-columns: 1fr; }
-        .diet-stats { grid-template-columns: 1fr; }
-        .diet-item-actions .btn { flex: 1 1 120px; min-height: 48px; }
-      }
       .ls-note { font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 9px; padding: 8px 12px; line-height: 1.6; margin-top: 12px; }
       .qa-box { border: 1px dashed var(--line-strong); border-radius: 14px; padding: 15px 17px; }
       .qa-box.done { border-style: solid; border-color: var(--line); background: var(--surface-2); }
@@ -1336,15 +1285,6 @@
       .nav-more { display: none; }
       .nav-more.open { display: contents; }
       #nav-more-btn { border-style: dashed; }
-      /* ---------- 习惯打卡 ---------- */
-      .habit-cat { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
-      .habit-cat h4 { margin: 0 0 8px; font-size: 16px; }
-      .habit-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .hchip { appearance: none; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 15px; min-height: 48px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-      .hchip[aria-pressed="true"] { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
-      @media (prefers-color-scheme: dark) { .hchip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #22103f; } }
-      .habit-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-      @media (min-width: 760px) { .habit-grid { grid-template-columns: 1fr 1fr; } }
       /* ---------- 统计分析 ---------- */
       .stat-bars { display: grid; gap: 8px; }
       .stat-row { display: grid; grid-template-columns: 86px 1fr 52px; gap: 10px; align-items: center; font-size: 14.5px; }
@@ -1394,8 +1334,6 @@
       .chart-legend { font-size: 13px; }
       .htl-node .hn-when { font-size: 13px; }
       .htl-node .hn-note { font-size: 13.5px; line-height: 1.65; }
-      .plan-day .pd-act { font-size: 13.5px; }
-      .plan-day .pd-who { font-size: 12px; }
       .gate-form label { font-size: 13.5px; font-weight: 600; }
       #pwa-install-tip .tip-sub { font-size: 13px; color: var(--ink-2); }
       .sresults .where { font-size: 13px; }
@@ -1403,7 +1341,6 @@
       .gate-form button { background: #C2185B; color: #fff; }
       @media (prefers-color-scheme: dark) { .gate-form button { background: #C2185B; color: #fff; } }
       .tnode .tval { font-size: 12.5px; }
-      .plan-day .pd-who { font-size: 12.5px; font-weight: 600; }
     </style>
       
     <style id="mozi-lotus-theme">
@@ -2027,8 +1964,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         :root { --glass: rgba(7, 36, 26, .90); --glass-soft: rgba(7, 36, 26, .78); --glass-line: rgba(143, 227, 203, .26); }
       }
       .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
-      .sum-box, .plan-day, .arch-item, .prio, .record-item,
-      .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
+      .sum-box, .arch-item, .prio, .record-item,
+      .city-strip, .quick-btn, .confirm-card, .search-panel-in, .ecard,
       .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
       .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
         background: var(--glass);
@@ -2248,8 +2185,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       /* 打印时回到白底深字，不打深色块 */
       @media print {
         .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
-        .sum-box, .plan-day, .arch-item, .prio, .record-item,
-        .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
+        .sum-box, .arch-item, .prio, .record-item,
+        .city-strip, .quick-btn, .confirm-card, .search-panel-in, .ecard,
         .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
         .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
           background: #fff; color: #0A2B20; backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -2275,7 +2212,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .quick-btn { min-height: 42px; padding: 8px 10px; font-size: 13.5px; gap: 8px; border-radius: 11px; }
         .quick-btn .qic { width: 27px; height: 27px; border-radius: 8px; }
         .quick-btn .qic svg { width: 15px; height: 15px; }
-        .hchip { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
         .switcher button { min-height: 38px; padding: 7px 14px; font-size: 13.5px; }
         .chip { font-size: 12px; padding: 4px 10px; }
         .push-compact { padding: 10px 14px; gap: 8px; }
@@ -2331,7 +2267,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .sheet-backdrop, .gate, .lightbox, #diary-lightbox, #boot-splash, #bg-plant, #petal-drift { max-width: 100vw; }
         #pwa-install-tip { max-width: calc(100vw - 24px); }
         /* 网格 / 弹性子项允许收缩，长内容不再把页面撑宽 */
-        .grid > *, .tiles > *, .dash-grid > *, .facts > *, .plan-grid > *, .bz-palms > *, .bz-people > *, .quick-grid > *, .more-grid > *, .topo-wrap > *, .habit-grid > *, .trend-alerts > * { min-width: 0; }
+        .grid > *, .tiles > *, .dash-grid > *, .facts > *, .bz-palms > *, .bz-people > *, .quick-grid > *, .more-grid > *, .topo-wrap > *, .trend-alerts > * { min-width: 0; }
         .dash-top > *, .rep-top > *, .chat-form > *, .push-compact > *, .city-strip > *, .topbar-in > *, .dday-head > *, .bar-row > * { min-width: 0; }
         .brand, .whoami { min-width: 0; }
         .whoami { flex-wrap: wrap; }
@@ -2387,7 +2323,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       }
       @media (prefers-color-scheme: dark) { :root { --focus-c: var(--plum); } }
       /* 深绿玻璃面板内部统一改用薄荷绿焦点色（在深绿底上对比达标） */
-      .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box, .plan-day,
+      .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box,
       .city-strip, .search-panel-in, .ecard, .note-box, .pts-box, .wall-note,
       .watch-num, .risk-item, .more-sheet, .gate-card, #pwa-install-tip { --focus-c: #8FF0C0; }
       :focus-visible { outline: 3px solid var(--focus-c); outline-offset: 2px; }
@@ -2403,7 +2339,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       .skip-link:focus-visible { transform: none; outline: 3px solid #8FF0C0; outline-offset: 2px; }
       @media (prefers-color-scheme: dark) { .skip-link { background: var(--plum); color: #22103f; } }
       /* 微交互：全站按钮统一过渡与按压反馈（尺寸不变，只补手感） */
-      .btn, .dbtn, .nav button, .quick-btn, .hchip, .switcher button,
+      .btn, .dbtn, .nav button, .quick-btn, .switcher button,
       .tabbar button, .more-grid button, .gate-face-btn, .whoami-logout, .search-toggle {
         transition: background-color var(--dur-base) var(--ease-out),
           border-color var(--dur-base) var(--ease-out),
@@ -2411,7 +2347,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           box-shadow var(--dur-base) var(--ease-out),
           transform var(--dur-fast) var(--ease-out);
       }
-      .btn:active, .dbtn:active, .nav button:active, .quick-btn:active, .hchip:active,
+      .btn:active, .dbtn:active, .nav button:active, .quick-btn:active,
       .switcher button:active, .tabbar button:active, .more-grid button:active,
       .gate-face-btn:active { transform: translateY(1px) scale(.99); }
       /* 状态规范：禁用降透明且不可点、忙碌显示等待光标 */
@@ -2429,7 +2365,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       }
       /* Windows 强制色彩（高对比）模式：关掉玻璃模糊，避免文字被系统底色吞掉 */
       @media (forced-colors: active) {
-        .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box, .plan-day,
+        .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box,
         .city-strip, .quick-btn, .topbar, .navwrap, .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
       }
       /* 打印：只留正文，收起导航、标签栏、浮层与安装提示 */
@@ -2456,8 +2392,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
 .dcard .big{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
 .dcard .sub{font-size:12.5px;color:#a9bedd}
 .d-remind{grid-column:span 12;padding:10px 14px}
-.d-person{grid-column:span 6}.d-cycle{grid-column:span 6}.d-week{grid-column:span 6}.d-us{grid-column:span 6}
-@media(max-width:760px){.d-person,.d-cycle,.d-week,.d-us{grid-column:span 12}.dcard .big{font-size:26px}}
+.d-person{grid-column:span 6}.d-cycle{grid-column:span 6}.d-us{grid-column:span 6}
+@media(max-width:760px){.d-person,.d-cycle,.d-us{grid-column:span 12}.dcard .big{font-size:26px}}
 .remind-row{display:flex;gap:8px;flex-wrap:wrap}
 .remind-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--p1-line);background:rgba(34,211,238,.08);font-size:13.5px;font-weight:700;color:#e8f2ff;cursor:pointer}
 .remind-chip.hot{border-color:rgba(251,77,141,.7);background:rgba(251,77,141,.16);box-shadow:0 0 12px rgba(251,77,141,.4)}
@@ -3224,14 +3160,12 @@ input,select,textarea{padding:9px 11px}
         <button role="tab" data-view="home" aria-selected="true"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>首页</button>
         <button role="tab" data-view="chat" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天<span class="unread-badge" id="chat-badge-nav" hidden></span></button>
         <button role="tab" data-view="diary" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg></span>日记互动<span class="unread-badge" id="diary-badge-nav" hidden></span></button>
-        <button role="tab" data-view="habits" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>习惯记录</button>
         <button role="tab" data-view="health" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>健康档案</button>
         <button role="tab" data-view="garden" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 1-10 5-14M12 21c0-5-1-8-5-11M12 12c2-1 4-3 4-6-3 0-5 1-6 3M12 15c-2-1-4-3-4-6 3 0 5 1 6 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>三角梅花园</button>
         <button type="button" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more">更多 ▾</button>
         <div class="nav-more" id="nav-more">
           <button role="tab" data-view="care" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>就诊包</button>
-          <button role="tab" data-view="food" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg></span>饮食计划</button>
-          <button role="tab" data-view="goals" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>目标习惯</button>
+          <button role="tab" data-view="goals" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>目标</button>
           <button role="tab" data-view="together" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>双人时光</button>
           <button role="tab" data-view="memory" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>时光</button>
           <button role="tab" data-view="family" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
@@ -3239,7 +3173,7 @@ input,select,textarea{padding:9px 11px}
           <a class="nav-ext" href="gongyinglian-index.html"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>供应链计划</a>
         </div>
 <div class="searchbox">
-          <input type="search" id="site-search" placeholder="搜全站：尿酸、菜单、生日、疫苗…" aria-label="全站搜索" autocomplete="off" />
+          <input type="search" id="site-search" placeholder="搜全站：尿酸、用药、生日、疫苗…" aria-label="全站搜索" autocomplete="off" />
           <div class="sresults" id="search-results" role="listbox" aria-label="搜索结果"></div>
         </div>
       </nav>
@@ -3259,16 +3193,14 @@ input,select,textarea{padding:9px 11px}
         <div class="alert-banner" id="alert-banner" role="alert" hidden></div>
         <section class="block dash" id="dash" aria-label="今日仪表盘" style="margin-top:14px">
           <div class="dash-grid">
-            <div class="dcard d-remind"><h3>今日提醒 · TODAY</h3><div class="remind-row" id="dash-remind"><span class="sub">登录后汇总生日、经期、小问题与习惯提醒。</span></div></div>
+            <div class="dcard d-remind"><h3>今日提醒 · TODAY</h3><div class="remind-row" id="dash-remind"><span class="sub">登录后汇总生日、经期与小问题提醒。</span></div></div>
             <div class="dcard d-person" id="dash-hu" role="button" tabindex="0" aria-label="胡琨耀状态，点开身体分区"></div>
             <div class="dcard d-person" id="dash-li" role="button" tabindex="0" aria-label="李红军状态，点开身体分区"></div>
             <div class="dcard d-cycle" id="dash-cycle" role="button" tabindex="0" aria-label="李红军周期，点开月经日历"></div>
-            <div class="dcard d-week" id="dash-week" role="button" tabindex="0" aria-label="本周饮食锻炼，点开记录"></div>
             <div class="dcard d-us" id="dash-us" role="button" tabindex="0" aria-label="我们，点开我们分区"></div>
           </div>
           <div class="quick5" aria-label="快捷记录">
             <button type="button" data-dash-go="symptom-logs">记小问题</button>
-            <button type="button" data-dash-go="diet-logs">记饮食</button>
             <button type="button" data-dash-period>今天来了</button>
             <button type="button" data-dash-view="diary">写日记</button>
             <button type="button" data-dash-go="special-days">留祝福</button>
@@ -3322,7 +3254,7 @@ input,select,textarea{padding:9px 11px}
             <p class="hero-kicker">MUZI TIME · SMART LIFE CENTER</p>
             <h1><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8EC"/><stop offset=".52" stop-color="#FCE9D8"/><stop offset="1" stop-color="#F6B8C8"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-hero)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#C2185B" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Ma Shan Zheng','STKaiti','KaiTi','Kaiti SC','DFKai-SB',serif" font-size="43" font-weight="400" letter-spacing="5" fill="url(#mz-g-hero)">木子时光</text></svg><span class="dot"> · </span>智能生活中心</h1>
             <p class="hero-sub">以李红军为中心的日子，认真过</p>
-            <p class="lede">木子的健康、饮食、锻炼与两个人的日子，都收在这里。</p>
+            <p class="lede">木子的健康与两个人的日子，都收在这里。</p>
             <div class="chips">
               <span class="chip plum">主人 · 李红军（木子）</span>
               <span class="chip pine">好友 · 胡琨耀</span>
@@ -3334,22 +3266,6 @@ input,select,textarea{padding:9px 11px}
           <div class="hero-img"><img src="assets/img-ef7feed608.webp" alt="水彩山水：湖畔亭子、远山云雾与前景盛开的粉色荷花" decoding="async" /></div>
         </div>
         <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第一区</span><span class="zone-name">双人互动 · 先看看对方</span></div>
-                <section class="block" id="home-quick" aria-labelledby="h-quick" style="margin-top:28px">
-          <div class="sec-head"><h2 id="h-quick">快捷入口</h2><span class="en">Quick Access</span></div>
-          <div class="quick-grid">
-            <button type="button" class="quick-btn" data-quick="chat"><span class="qic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天</button>
-            <button type="button" class="quick-btn" data-quick="diary"><span class="qic"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg></span>日记互动</button>
-            <button type="button" class="quick-btn" data-quick="symptom"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg></span>小问题记录</button>
-            <button type="button" class="quick-btn" data-quick="period"><span class="qic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 18s-2.4-1.7-2.4-3.2c0-.9.7-1.5 1.4-1.5.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.7 0 1.4.6 1.4 1.5C14.4 16.3 12 18 12 18z"/></svg></span>月经记录</button>
-            <button type="button" class="quick-btn" data-quick="diet"><span class="qic"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg></span>饮食锻炼记录</button>
-            <button type="button" class="quick-btn" data-quick="health"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>健康档案</button>
-            <button type="button" class="quick-btn" data-quick="garden"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 1-10 5-14M12 21c0-5-1-8-5-11M12 12c2-1 4-3 4-6-3 0-5 1-6 3M12 15c-2-1-4-3-4-6 3 0 5 1 6 3"/></svg></span>三角梅花园</button>
-            <button type="button" class="quick-btn" data-quick="family"><span class="qic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
-            <button type="button" class="quick-btn" data-quick="habits"><span class="qic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>习惯记录</button>
-            <button type="button" class="quick-btn" data-quick="praise"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>夸夸墙<span class="unread-badge" data-kb="praise" hidden></span></button>
-            <button type="button" class="quick-btn" data-quick="gratitude"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>感恩记录<span class="unread-badge" data-kb="gratitude" hidden></span></button>
-          </div>
-        </section>
         <section class="block" id="citystrip" aria-label="双城此刻" style="margin-top:18px">
           <div class="city-strip" id="h-citystrip">
             <div class="cs-city" data-wx-city="sz">
@@ -3655,87 +3571,6 @@ input,select,textarea{padding:9px 11px}
             <div id="period-list"><p class="fineprint">登录后从云端读取记录。</p></div>
           </div>
         </section>
-        <section class="block" id="diet-logs" aria-labelledby="h-diet" style="margin-top:28px">
-          <div class="sec-head"><h2 id="h-diet">饮食锻炼记录 · 一天一条</h2><span class="en">Diet &amp; Exercise</span>
-            <p>吃了什么、动了多少，自己随手记，30 秒记完，存云端两个人都能看到。一天一人一条，改天补记也行；可以给自己记，也可以给对方记。</p>
-          </div>
-          <div class="card">
-            <form class="tform diet-form" id="diet-form">
-              <div class="row2">
-                <div>
-                  <span class="symptom-label" id="diet-person-label">记给谁</span>
-                  <div class="symptom-choices" role="group" aria-labelledby="diet-person-label">
-                    <button type="button" class="symptom-choice person-hu" data-diet-person="胡琨耀" aria-pressed="false">胡琨耀</button>
-                    <button type="button" class="symptom-choice person-li" data-diet-person="李红军" aria-pressed="false">李红军</button>
-                  </div>
-                </div>
-                <div><label for="diet-date">日期</label><input class="tinput" id="diet-date" type="date" required /></div>
-              </div>
-              <div class="diet-meals">
-                <div><label for="diet-breakfast">早餐</label><input class="tinput" id="diet-breakfast" type="text" maxlength="500" placeholder="如 牛奶+鸡蛋+面包" /></div>
-                <div><label for="diet-lunch">午餐</label><input class="tinput" id="diet-lunch" type="text" maxlength="500" placeholder="如 米饭+青菜+鸡肉" /></div>
-                <div><label for="diet-dinner">晚餐</label><input class="tinput" id="diet-dinner" type="text" maxlength="500" placeholder="如 面条+凉拌黄瓜" /></div>
-                <div><label for="diet-snack">加餐 / 零食饮料</label><input class="tinput" id="diet-snack" type="text" maxlength="500" placeholder="如 苹果、咖啡、奶茶" /></div>
-              </div>
-              <div>
-                <span class="symptom-label" id="diet-type-label">锻炼</span>
-                <div class="symptom-choices" role="group" aria-labelledby="diet-type-label">
-                  <button type="button" class="symptom-choice" data-diet-type="" aria-pressed="true">未记</button>
-                  <button type="button" class="symptom-choice" data-diet-type="走路" aria-pressed="false">走路</button>
-                  <button type="button" class="symptom-choice" data-diet-type="跑步" aria-pressed="false">跑步</button>
-                  <button type="button" class="symptom-choice" data-diet-type="力量" aria-pressed="false">力量</button>
-                  <button type="button" class="symptom-choice" data-diet-type="拉伸" aria-pressed="false">拉伸</button>
-                  <button type="button" class="symptom-choice" data-diet-type="骑车" aria-pressed="false">骑车</button>
-                  <button type="button" class="symptom-choice" data-diet-type="游泳" aria-pressed="false">游泳</button>
-                  <button type="button" class="symptom-choice" data-diet-type="其他" aria-pressed="false">其他</button>
-                  <button type="button" class="symptom-choice" data-diet-type="无" aria-pressed="false">没锻炼</button>
-                </div>
-              </div>
-              <div class="row2">
-                <div><label for="diet-minutes">锻炼分钟数</label><input class="tinput" id="diet-minutes" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="如 30" /></div>
-                <div>
-                  <span class="symptom-label" id="diet-intensity-label">强度</span>
-                  <div class="symptom-choices" role="group" aria-labelledby="diet-intensity-label">
-                    <button type="button" class="symptom-choice" data-diet-intensity="" aria-pressed="true">未记</button>
-                    <button type="button" class="symptom-choice" data-diet-intensity="轻" aria-pressed="false">轻</button>
-                    <button type="button" class="symptom-choice sev-mid" data-diet-intensity="中" aria-pressed="false">中</button>
-                    <button type="button" class="symptom-choice sev-heavy" data-diet-intensity="重" aria-pressed="false">重</button>
-                  </div>
-                </div>
-              </div>
-              <div class="row2">
-                <div><label for="diet-weight">体重（公斤，可留空）</label><input class="tinput" id="diet-weight" type="number" inputmode="decimal" min="30" max="200" step="0.1" placeholder="如 66.0" /></div>
-                <div>
-                  <label for="diet-water">喝水（杯）</label>
-                  <div class="diet-stepper">
-                    <button type="button" class="diet-step-btn" id="diet-water-minus" aria-label="少一杯">−</button>
-                    <input class="tinput" id="diet-water" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="0" />
-                    <button type="button" class="diet-step-btn" id="diet-water-plus" aria-label="多一杯">+</button>
-                  </div>
-                </div>
-              </div>
-              <div><label for="diet-note">备注（可留空）</label><input class="tinput" id="diet-note" type="text" maxlength="1000" placeholder="如 今天吃得清淡、膝盖有点酸、睡得早" /></div>
-              <div class="gen-row" style="margin:0">
-                <button class="btn" type="submit" id="diet-submit">保存这一天</button>
-                <span class="fineprint" id="diet-status" aria-live="polite">登录后从云端读取，两个人都能看到。</span>
-              </div>
-            </form>
-            <div class="diet-stats" aria-label="饮食锻炼统计">
-              <div class="diet-stat"><h3>胡琨耀</h3><div id="diet-stats-hu"><p class="fineprint" style="margin:0">登录后统计。</p></div></div>
-              <div class="diet-stat person-li"><h3>李红军</h3><div id="diet-stats-li"><p class="fineprint" style="margin:0">登录后统计。</p></div></div>
-            </div>
-            <div class="diet-filter">
-              <span class="symptom-label" id="diet-filter-label">看谁的记录</span>
-              <div class="symptom-choices" role="group" aria-labelledby="diet-filter-label">
-                <button type="button" class="symptom-choice" data-diet-filter="全部" aria-pressed="true">全部</button>
-                <button type="button" class="symptom-choice person-hu" data-diet-filter="胡琨耀" aria-pressed="false">胡琨耀</button>
-                <button type="button" class="symptom-choice person-li" data-diet-filter="李红军" aria-pressed="false">李红军</button>
-              </div>
-            </div>
-            <h3 style="margin:22px 0 12px">历史记录</h3>
-            <div id="diet-list"><p class="fineprint">登录后从云端读取记录。</p></div>
-          </div>
-        </section>
         <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第三区</span><span class="zone-name">知识共享 · 每天长一点见识</span></div>
         <section class="block" id="home-more" aria-labelledby="h-more" style="margin-top:36px">
           <div class="sec-head"><h2 id="h-more">更多 · 不急着看的都在这儿</h2><span class="en">More</span>
@@ -3767,8 +3602,7 @@ input,select,textarea{padding:9px 11px}
             </div>
             <div class="card">
               <div class="ha-slot" data-ha-key="smart_brief_text" data-ha-blocks="12,14"></div>
-              <div class="bignum" id="bday-count">—</div>
-              
+                
             </div>
             <div class="card">
               <div class="ha-slot" data-ha-key="smart_brief_text" data-ha-blocks="15,16,17"></div>
@@ -4176,7 +4010,6 @@ input,select,textarea{padding:9px 11px}
         </div>
         <div class="view-jump" role="navigation" aria-label="健康区直达">
           <button type="button" data-goto="health" aria-current="true">健康档案</button>
-          <button type="button" data-goto="stats">统计分析</button>
           <button type="button" data-goto="care">就诊包</button>
           <button type="button" data-goto="home">回首页</button>
         </div>
@@ -5029,7 +4862,6 @@ input,select,textarea{padding:9px 11px}
         </div>
         <div class="view-jump" role="navigation" aria-label="健康区直达">
           <button type="button" data-goto="health">健康档案</button>
-          <button type="button" data-goto="stats">统计分析</button>
           <button type="button" data-goto="care" aria-current="true">就诊包</button>
           <button type="button" data-goto="home">回首页</button>
         </div>
@@ -5115,51 +4947,6 @@ input,select,textarea{padding:9px 11px}
           </div>
           <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="64"></div>
         </section>
-
-        <section class="block" id="med-plan" aria-labelledby="h-mplan">
-          <div class="sec-head"><h2 id="h-mplan">用药提醒与服药记录</h2><span class="en">Medication Plan</span>
-            <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="67"></div>
-          </div>
-          <div class="tablewrap">
-            <table class="stack-table">
-              <thead><tr><th>药品</th><th>剂量</th><th>服用时间</th><th>成员</th><th>今日服药</th></tr></thead>
-              <tbody id="medplan-body">
-                <tr id="medplan-empty"><td colspan="5" style="text-align:center;color:var(--ink-2)">暂无服药计划 —— 按医生医嘱在下方添加第一条。</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <form class="medform" id="medplan-form">
-            <input type="text" id="mf-name" placeholder="药品名（按医嘱）" aria-label="药品名" required />
-            <input type="text" id="mf-dose" placeholder="剂量，如 1 片" aria-label="剂量" required />
-            <select id="mf-time" aria-label="服用时间">
-              <option>早晨空腹</option><option>早餐后</option><option>午餐后</option><option>晚餐后</option><option>睡前</option>
-            </select>
-            <select id="mf-who" aria-label="成员">
-              <option>李红军</option><option>胡琨耀</option>
-            </select>
-            <button class="btn" type="submit">加入计划</button>
-          </form>
-          <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="69"></div>
-
-          <div class="grid c2" style="margin-top:20px">
-            <div class="card">
-              <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="70,71,72,73"></div>
-              
-              
-              
-            </div>
-            <div class="card">
-              <div class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="74"></div>
-              <ul class="check">
-                <li class="ha-slot" data-ha-key="chronic_meds_text" data-ha-blocks="75,76,77,78"></li>
-                
-                
-                
-              </ul>
-            </div>
-          </div>
-        </section>
-
         <section class="block" id="report-archive" aria-labelledby="h-arch">
           <div class="sec-head"><h2 id="h-arch">报告存档</h2><span class="en">Report Archive</span>
             <div class="ha-slot" data-ha-key="report_archive_text" data-ha-blocks="2"></div>
@@ -5175,94 +4962,6 @@ input,select,textarea{padding:9px 11px}
           </form>
           <div class="ha-slot" data-ha-key="report_archive_text" data-ha-blocks="4"></div>
           <div class="arch-grid" id="archive-grid"></div>
-        </section>
-      </div>
-
-      <!-- ======================= 饮食锻炼 ======================= -->
-      <div class="view" id="view-food">
-        <div class="sec-head"><h2>饮食锻炼计划</h2><span class="en">Food &amp; Exercise</span>
-          <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="2"></div>
-        </div>
-        <div class="grid c2">
-          <div class="card">
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="3"></div>
-            <ul class="check">
-              <li class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="4,5,6,7,8,9"></li>
-              
-              
-              
-              
-              
-            </ul>
-          </div>
-          <div class="card">
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="10"></div>
-            <ul class="check">
-              <li class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="11,12,13,14,15,16"></li>
-              
-              
-              
-              
-              
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid c2" style="margin-top:16px">
-          <div class="card">
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="17,22"></div>
-            <ul class="plain">
-              <li class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="18,19,20,21"></li>
-              
-              
-              
-            </ul>
-            
-          </div>
-          <div class="card">
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="23"></div>
-            <ul class="check">
-              <li class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="24,25,26,27,28"></li>
-              
-              
-              
-              
-            </ul>
-          </div>
-        </div>
-        <section class="block" id="smart-menu" aria-labelledby="h-menu">
-          <div class="sec-head"><h3 id="h-menu">今日菜单</h3><span class="en">Smart Daily Menu</span>
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="31"></div>
-          </div>
-          <div class="switcher" role="tablist" aria-label="菜单给谁">
-            <button role="tab" data-mode="li" aria-selected="true">李红军</button>
-            <button role="tab" data-mode="hu" aria-selected="false">胡琨耀</button>
-            <button role="tab" data-mode="both" aria-selected="false">两人同桌</button>
-          </div>
-          <div class="card">
-            <div id="menu-out"></div>
-            <div class="gen-row">
-              <button class="btn" id="menu-gen" type="button">换一份菜单</button>
-              <span class="fineprint" id="menu-why"></span>
-            </div>
-          </div>
-        </section>
-
-        <section class="block" id="smart-plan" aria-labelledby="h-plan">
-          <div class="sec-head"><h3 id="h-plan">一周锻炼</h3><span class="en">Weekly Exercise Plan</span>
-            <div class="ha-slot" data-ha-key="diet_exercise_text" data-ha-blocks="34"></div>
-          </div>
-          <div class="plan-grid" id="plan-cards" aria-label="一周锻炼计划卡片"></div>
-          <div class="tablewrap">
-            <table class="stack-table">
-              <thead><tr><th>星期</th><th>李红军</th><th>胡琨耀</th><th>一起</th></tr></thead>
-              <tbody id="plan-body"></tbody>
-            </table>
-          </div>
-          <div class="gen-row">
-            <button class="btn ghost" id="plan-gen" type="button">换一周安排</button>
-            <span class="fineprint" id="plan-note"></span>
-          </div>
         </section>
       </div>
 
@@ -5335,18 +5034,16 @@ input,select,textarea{padding:9px 11px}
         </section>
 
         <section class="block" aria-labelledby="h-bday">
-          <div class="sec-head"><h2 id="h-bday">生日提醒</h2><span class="en">Birthdays</span></div>
+          <div class="sec-head"><h2 id="h-bday">家人生日提醒</h2><span class="en">Birthdays</span></div>
           <div class="tablewrap">
             <table class="stack-table">
               <thead><tr><th>谁</th><th>生日</th><th>提醒</th></tr></thead>
               <tbody id="bday-tbody">
-                <tr><td class="head-cell">胡琨耀</td><td data-k="生日">公历 12 月 12 日</td><td data-k="提醒"><span class="tag warn" id="bday-count-2">临近</span> 48 岁生日，提前备好祝福</td></tr>
-                <tr><td class="head-cell">李红军</td><td data-k="生日">农历二月十九</td><td data-k="提醒">按农历过，提前换算当年公历日期再订花订餐</td></tr>
                 <tr><td class="head-cell">妈妈</td><td data-k="生日" id="mom-bday-cell">待补充</td><td data-k="提醒" id="mom-bday-remind">在上方妈妈档案里点「修改档案」填上生日，保存后这里同步显示</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="note-box" style="margin-top:16px"><b>过日子的心意：</b>妈妈的生日重在问候与陪伴——提前打个电话、订束花，比贵重的礼物更贴心。纪念日与重要日子也都可以记进这一页。</div>
+          <div class="note-box" style="margin-top:16px"><b>过日子的心意：</b>妈妈的生日重在问候与陪伴——提前打个电话、订束花，比贵重的礼物更贴心。两人的生日与纪念日在「我们」分区的生日纪念日里倒计时，这里只记家人。</div>
         </section>
       </div>
 
@@ -5490,34 +5187,6 @@ input,select,textarea{padding:9px 11px}
           </div>
         </div>
 
-        <section class="block" aria-labelledby="h-city" style="margin-top:36px">
-          <div class="sec-head"><h2 id="h-city">双城卡 · 深圳 ↔ 洛杉矶</h2><span class="en">Two Cities, Live Clocks</span></div>
-          <div class="card">
-            <div class="clock-grid">
-              <div class="clock-panel" data-wx-city="sz">
-                <div class="cp-top"><span class="cp-city">深圳 <span>· 李红军</span></span><span class="cp-live"><i></i>当地时间</span></div>
-                <p class="cp-time" id="clock-sz">--:--:--</p>
-                <p class="cp-date" id="clock-sz-d">—</p>
-                <p class="cp-wx">天气：正在同步…</p>
-              </div>
-              <div class="clock-panel" data-wx-city="la">
-                <div class="cp-top"><span class="cp-city">洛杉矶 · 圣盖博 <span>· 胡琨耀</span></span><span class="cp-live"><i></i>当地时间</span></div>
-                <p class="cp-time" id="clock-la">--:--:--</p>
-                <p class="cp-date" id="clock-la-d">—</p>
-                <p class="cp-wx">天气：正在同步…</p>
-              </div>
-            </div>
-            <p class="fineprint" style="margin-top:12px" id="city-diff">时钟按两地时区秒级走字；洛杉矶有夏令时，时差会自动变化。面板里的「现在在做什么」是按当地时间推测的作息，仅供参考。</p>
-          </div>
-        </section>
-
-        <section class="block" aria-labelledby="h-anniv">
-          <div class="sec-head"><h2 id="h-anniv">纪念日中心</h2><span class="en">Anniversaries</span>
-            
-          </div>
-          <div class="card"><div id="anniv-list"></div></div>
-        </section>
-
         <section class="block" aria-labelledby="h-qa">
           <div class="sec-head"><h3 id="h-qa">每日问答</h3><span class="en">Daily Question</span>
             
@@ -5533,23 +5202,6 @@ input,select,textarea{padding:9px 11px}
               <div class="qa-box" id="qa-box-hu"></div>
             </div>
             <div id="qa-history" style="margin-top:16px"></div>
-          </div>
-        </section>
-
-        <section class="block" aria-labelledby="h-garden">
-          <div class="sec-head"><h2 id="h-garden">三角梅花园 · 两人一起养</h2><span class="en">Bougainvillea Garden</span></div>
-          <div class="card">
-            <div class="garden-panel" role="img" id="garden-panel" aria-label="三角梅花园">
-              <div class="garden-blooms" id="garden-blooms"></div>
-              <p style="margin:12px 0 0;font-size:17px;font-weight:800" id="garden-stage">—</p>
-              <div class="garden-track"><div class="garden-fill" id="garden-fill" style="width:0%"></div></div>
-              <p style="margin:8px 0 0;font-size:13.5px;opacity:.9" id="garden-meta">—</p>
-            </div>
-            <div class="grid c2" style="margin-top:12px">
-              <p class="qa-box" id="garden-li" style="margin:0"></p>
-              <p class="qa-box" id="garden-hu" style="margin:0"></p>
-            </div>
-            <p class="fineprint" style="margin-top:10px">在本页记日记、答每日一问、留提醒或写近况，都算给花园浇了一天水；近 30 天浇水满 20 天即「盛放」。</p>
           </div>
         </section>
 
@@ -5628,31 +5280,6 @@ input,select,textarea{padding:9px 11px}
               <div><label for="wish-detail">补充（可选）</label><input class="tinput" id="wish-detail" type="text" placeholder="如 等下次回深圳的时候" maxlength="80" /></div>
               <button class="btn" type="submit">加到清单</button>
             </form>
-          </div>
-        </section>
-
-        <section class="block" aria-labelledby="h-axis">
-          <div class="sec-head"><h3 id="h-axis">故事线 · 2012 至今</h3><span class="en">Story Axis</span>
-            
-          </div>
-          <div class="card">
-            <div class="timeline">
-              <div class="tl-item"><div class="tl-when">2012 · 春节 · 长沙</div><h3>附近的人</h3><p>微信「附近的人」偶然加上，断续聊着，一聊十多年。</p></div>
-              <div class="tl-item"><div class="tl-when">2013-05-01 · 长沙</div><h3>第一次见面</h3><p>五一假期临走前一晚第一次见面：似曾相识，像认识了很久。</p></div>
-              <div class="tl-item"><div class="tl-when">2013 · 深圳福永</div><h3>手抓饼的味道</h3><p>他来深圳找她，骑摩托车去福永，吃她爱吃的手抓饼。</p></div>
-              <div class="tl-item"><div class="tl-when">2013 — 2024</div><h3>以朋友之名，线没有断</h3><p>各自生活，联系时断时续；她的评价始终一句：值得信任。</p></div>
-              <div class="tl-item"><div class="tl-when">2026 · 今天</div><h3>木子时光</h3><p>把往后的日子——健康、生活、每一个纪念日——认认真真记下来。</p></div>
-            </div>
-            <div style="border-top:1px dashed var(--line);margin-top:6px;padding-top:14px">
-              <p style="font-weight:800;margin:0 0 8px">同一条轴上的健康节点（红军的体检）</p>
-              <div class="kbd-row" style="margin:0">
-                <span class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="20,182,185,188,178" data-ha-format="chips"></span>
-              </div>
-              <div class="gen-row">
-                <button class="btn ghost" type="button" data-goto="memory">去看时光回忆与照片墙</button>
-                <button class="btn ghost" type="button" data-goto="health">去看健康档案</button>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -5752,7 +5379,7 @@ input,select,textarea{padding:9px 11px}
         <p class="fineprint" id="diary-list-msg" style="margin-top:10px"></p>
       </div>
 
-      <!-- ======================= 目标习惯 ======================= -->
+      <!-- ======================= 目标 ======================= -->
       <div class="view" id="view-chat">
         <section class="block" aria-labelledby="h-chat" style="margin-top:8px">
           <div class="sec-head"><h2 id="h-chat">双人聊天</h2><span class="en">Just the Two of Us</span>
@@ -5801,7 +5428,7 @@ input,select,textarea{padding:9px 11px}
       </div>
 
       <div class="view" id="view-goals">
-        <div class="sec-head"><h2>目标与习惯</h2><span class="en">Goals &amp; Habits</span>
+        <div class="sec-head"><h2>目标</h2><span class="en">Goals</span>
           
         </div>
         <div class="grid c2">
@@ -5809,7 +5436,7 @@ input,select,textarea{padding:9px 11px}
             <h3>李红军 · 目标</h3>
             <div class="bar-row"><div class="lbl"><span>抗 TPO 抗体继续回落</span><b>进行中 · 向好</b></div><div class="bar-track"><div class="bar-fill pine" style="width:72%"></div></div></div>
             <div class="bar-row"><div class="lbl"><span>总胆固醇回到 5.2 以内</span><b>年度复查中</b></div><div class="bar-track"><div class="bar-fill gold" style="width:45%"></div></div></div>
-            <div class="bar-row"><div class="lbl"><span>每周运动 150 分钟 + 2 次力量</span><b>习惯养成中</b></div><div class="bar-track"><div class="bar-fill pine" style="width:45%"></div></div></div>
+            <div class="bar-row"><div class="lbl"><span>每周运动 150 分钟 + 2 次力量</span><b>进行中</b></div><div class="bar-track"><div class="bar-fill pine" style="width:45%"></div></div></div>
             <ul class="plain" style="margin-top:12px">
               <li>23:00 前上床，睡前写三行情绪日记</li>
               <li>每小时起身一次，颈腰操每天两组</li>
@@ -5870,7 +5497,7 @@ input,select,textarea{padding:9px 11px}
         <div id="cl-checkin-body" hidden>
           <div class="card">
             <h3>今日打卡 · 给三角梅浇水 <span class="tag pine">云端</span></h3>
-            <p>记日志 / 习惯 / 服药 / 运动都算今天浇过水（+15），写日记另算施肥 +8，自动记在登录人名下。</p>
+            <p>记日志 / 服药 / 运动都算今天浇过水（+15），写日记另算施肥 +8，自动记在登录人名下。</p>
             <div class="cloud-form">
               <div><label for="cl-g-person">打卡人</label>
                 <select id="cl-g-person"><option>李红军</option><option>胡琨耀</option></select></div>
@@ -5878,7 +5505,6 @@ input,select,textarea{padding:9px 11px}
             </div>
             <div class="kind-row">
               <button class="checkin" type="button" data-cl-kind="log">记日志 · 浇水</button>
-              <button class="checkin" type="button" data-cl-kind="habit">习惯打卡</button>
               <button class="checkin" type="button" data-cl-kind="meds">服药打卡</button>
               <button class="checkin" type="button" data-cl-kind="exercise">运动打卡</button>
               <button class="checkin" type="button" data-cl-kind="diary">写日记 · 施肥</button>
@@ -5993,17 +5619,6 @@ input,select,textarea{padding:9px 11px}
 
       </div>
 
-      <!-- ======================= 习惯记录 ======================= -->
-      <div class="view" id="view-habits">
-        <div class="sec-head"><h2>习惯记录 · 每天点几下就行</h2><span class="en">Daily Habits</span>
-          
-        </div>
-        <div class="switcher" role="tablist" aria-label="记录人" style="margin-bottom:14px">
-          <button role="tab" data-hab-person="li" aria-selected="true">李红军</button>
-          <button role="tab" data-hab-person="hu" aria-selected="false">胡琨耀</button>
-        </div>
-        <p style="margin:0 0 12px"><b id="habit-date-label">今天</b> · <span id="habit-today-summary">还没打卡，点下面任意一项开始。</span></p>
-        <div class="habit-grid" id="habit-grid"></div>
 
       <!-- ======================= 统计分析 ======================= -->
       <div class="view" id="view-stats">
@@ -6012,7 +5627,6 @@ input,select,textarea{padding:9px 11px}
         </div>
         <div class="view-jump" role="navigation" aria-label="健康区直达">
           <button type="button" data-goto="health">健康档案</button>
-          <button type="button" data-goto="stats" aria-current="true">统计分析</button>
           <button type="button" data-goto="care">就诊包</button>
           <button type="button" data-goto="home">回首页</button>
         </div>
@@ -7667,163 +7281,6 @@ input,select,textarea{padding:9px 11px}
           if (rl) rl.innerHTML = '<li>健康档案加载中…</li>';
         })();
 
-        /* ================= 智能一日菜单 ================= */
-        var MENU = {
-          breakfast: [
-            { n: '小米山药粥 + 水煮蛋', t: [], s: '健脾养胃，开启一天' },
-            { n: '燕麦牛奶 + 水煮蛋 + 核桃', t: [], s: '优质蛋白与膳食纤维都够' },
-            { n: '红薯 + 玉米 + 豆浆', t: [], s: '粗粮组合，饱腹不升糖太快' },
-            { n: '茯苓薏米粥 + 鸡蛋', t: [], s: '健脾祛湿，适合易乏力的体质' },
-            { n: '青菜鸡蛋面（少油少盐）', t: [], s: '热乎暖胃，碳水别过量' },
-            { n: '全麦馒头 + 牛奶 + 水煮蛋', t: [], s: '简单扎实，蛋白达标' }
-          ],
-          lunchMain: [
-            { n: '香菇滑鸡', t: [], s: '优质蛋白，温和不燥' },
-            { n: '番茄炒蛋', t: [], s: '开胃下饭，番茄红素护血管' },
-            { n: '芹菜木耳炒鸡片', t: [], s: '清爽利水，木耳助血脂管理' },
-            { n: '青椒鸡丁', t: [], s: '下饭不油腻' },
-            { n: '清蒸鲈鱼', t: ['seafood'], s: '优质蛋白，护甲状腺也友好' },
-            { n: '白灼虾 + 蒜蓉时蔬', t: ['seafood'], s: '低脂高蛋白' },
-            { n: '洋葱炒牛肉', t: ['beef'], s: '补铁补蛋白' },
-            { n: '虾仁蒸蛋', t: ['seafood'], s: '嫩滑易消化' }
-          ],
-          lunchSide: [
-            { n: '蒜蓉西兰花', t: [], s: '十字花科焯熟吃，正常量没问题' },
-            { n: '清炒油麦菜', t: [], s: '补叶酸与纤维' },
-            { n: '凉拌木耳黄瓜', t: [], s: '爽口，帮肠道动起来' },
-            { n: '清炒菜心', t: [], s: '应季绿叶菜' },
-            { n: '蒸南瓜', t: [], s: '替代部分主食，稳血糖' }
-          ],
-          soup: [
-            { n: '冬瓜薏米汤', t: [], s: '利水清爽，喝着没负担' },
-            { n: '山药排骨汤（撇浮油）', t: [], s: '健脾，喝汤也吃山药' },
-            { n: '丝瓜鸡蛋汤', t: [], s: '清淡润燥' },
-            { n: '海鲜豆腐汤', t: ['seafood'], s: '鲜美好喝' },
-            { n: '玉米胡萝卜鸡汤', t: [], s: '温和滋补，不油腻' }
-          ],
-          dinner: [
-            { n: '杂粮粥 + 清炒时蔬 + 卤鸡蛋', t: [], s: '晚餐七分饱，肠胃轻负担' },
-            { n: '丝瓜炒蛋 + 糙米饭小半碗', t: [], s: '清爽收尾' },
-            { n: '木耳炒白菜 + 小米粥', t: [], s: '纤维足，助眠也稳' },
-            { n: '清蒸鱼 + 蒜蓉生菜', t: ['seafood'], s: '低脂蛋白，睡前不积食' },
-            { n: '鸡丝凉拌荞麦面', t: [], s: '低 GI，夏天冬天都合适' },
-            { n: '番茄豆腐汤面', t: [], s: '一碗到底，暖和' }
-          ],
-          drink: [
-            { n: '枸杞菊花茶', t: [], s: '疏肝明目，久坐看屏适合' },
-            { n: '玫瑰花茶', t: [], s: '疏肝解郁，情绪紧绷时喝' },
-            { n: '玉米须茶', t: [], s: '利水清爽，日常代茶饮正合适' },
-            { n: '陈皮山楂水', t: [], s: '消食，饭后一杯' }
-          ],
-          staple: ['糙米饭', '燕麦饭', '杂粮饭（二米饭）', '藜麦饭']
-        };
-        var MODES = {
-          li: { ban: ['loquat'], banText: '已按忌口避开相关食材（过敏与忌口见健康档案）', why: '搭配逻辑：碘不多不少、优质蛋白足、健脾祛湿、疏肝养血。' },
-          hu: { ban: ['seafood', 'beef', 'purine'], banText: '已按忌口避开相关食材（过敏与忌口见健康档案）', why: '搭配逻辑：低嘌呤、利水、少油少糖；全天饮水记得 2000 mL 以上。' },
-          both: { ban: ['seafood', 'beef', 'purine', 'loquat'], banText: '已按两人忌口避开相关食材（过敏与忌口见健康档案）', why: '搭配逻辑：取两人忌口的交集，一张桌子吃得安心；蛋白从鸡、蛋、豆制品补足。' }
-        };
-        var menuMode = 'li';
-        function allowed(pool, mode) {
-          var ban = MODES[mode].ban;
-          return pool.filter(function (d) { return !d.t.some(function (t) { return ban.indexOf(t) >= 0; }); });
-        }
-        function renderMenu() {
-          var b = pick(allowed(MENU.breakfast, menuMode));
-          var lm = pick(allowed(MENU.lunchMain, menuMode));
-          var ls = pick(allowed(MENU.lunchSide, menuMode));
-          var sp = pick(allowed(MENU.soup, menuMode));
-          var dn = pick(allowed(MENU.dinner, menuMode));
-          var dr = pick(allowed(MENU.drink, menuMode));
-          var st = pick(MENU.staple);
-          $('menu-out').innerHTML =
-            '<div class="meal"><span class="mt">早餐</span><span class="md">' + esc(b.n) + '<small>' + esc(b.s) + '</small></span></div>' +
-            '<div class="meal"><span class="mt">午餐</span><span class="md">' + esc(lm.n) + ' + ' + esc(ls.n) + ' + ' + esc(sp.n) + '，主食 ' + esc(st) + '<small>' + esc(lm.s) + '；' + esc(sp.s) + '</small></span></div>' +
-            '<div class="meal"><span class="mt">晚餐</span><span class="md">' + esc(dn.n) + '<small>' + esc(dn.s) + '</small></span></div>' +
-            '<div class="meal"><span class="mt">茶饮</span><span class="md">' + esc(dr.n) + '<small>' + esc(dr.s) + '</small></span></div>';
-          $('menu-why').textContent = MODES[menuMode].why + MODES[menuMode].banText + '。';
-        }
-        var menuBtns = document.querySelectorAll('[data-mode]');
-        menuBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            menuMode = btn.getAttribute('data-mode');
-            menuBtns.forEach(function (x) { x.setAttribute('aria-selected', x === btn ? 'true' : 'false'); });
-            renderMenu();
-          });
-        });
-        var mg = $('menu-gen'); if (mg) mg.addEventListener('click', renderMenu);
-        if ($('menu-out')) renderMenu();
-
-        /* ================= 智能一周锻炼计划 ================= */
-        var PLAN = { li: [], hu: [], together: [] }; /* 计划数据登录后由云端 exercise_plan_js 注入 */
-        var PLAN_NOTE = '';
-        var DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-        function intensityBars(act) {
-          var m = /(\d+)\s*分钟/.exec(act);
-          var mins = m ? Number(m[1]) : 0;
-          var lvl = act.indexOf('休息') === 0 ? 0 : (mins >= 45 ? 3 : (mins >= 30 ? 2 : 1));
-          var bars = '';
-          for (var k = 0; k < 3; k++) bars += '<i class="' + (k < lvl ? 'on' + (lvl <= 1 ? ' low' : '') : '') + '"></i>';
-          return '<span class="intensity" aria-hidden="true">' + bars + '</span>';
-        }
-        function renderPlan() {
-          if (!PLAN.li.length || !PLAN.hu.length) {
-            var pb0 = $('plan-body');
-            if (pb0) pb0.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--ink-2)">锻炼计划登录后从云端读取。</td></tr>';
-            var pc0 = $('plan-cards'); if (pc0) pc0.innerHTML = '';
-            var pn0 = $('plan-note'); if (pn0) pn0.textContent = '';
-            return;
-          }
-          var liPicks = DAYS.map(function (d, i) { return pick(PLAN.li[i]); });
-          var huPicks = DAYS.map(function (d, i) { return pick(PLAN.hu[i]); });
-          var rows = DAYS.map(function (d, i) {
-            return '<tr><td class="head-cell">' + d + '</td><td data-k="李红军">' + esc(liPicks[i]) + '</td><td data-k="胡琨耀">' + esc(huPicks[i]) + '</td><td data-k="一起">' + esc(PLAN.together[i]) + '</td></tr>';
-          }).join('');
-          $('plan-body').innerHTML = rows;
-          var pc = $('plan-cards');
-          if (pc) {
-            pc.innerHTML = DAYS.map(function (d, i) {
-              var tog = PLAN.together[i] !== '—' ? '<div class="pd-who">一起</div><div class="pd-act">' + esc(PLAN.together[i]) + '</div>' : '';
-              return '<div class="plan-day"><div class="pd-d">' + d + '</div>' +
-                '<div class="pd-who" style="margin-top:0">李红军</div><div class="pd-act">' + esc(liPicks[i]) + '</div>' + intensityBars(liPicks[i]) +
-                '<div class="pd-who">胡琨耀</div><div class="pd-act">' + esc(huPicks[i]) + '</div>' + intensityBars(huPicks[i]) + tog + '</div>';
-            }).join('');
-          }
-          $('plan-note').textContent = PLAN_NOTE;
-        }
-        window.__haSetPlan = function (d) {
-          if (!d) return;
-          PLAN = { li: d.li || [], hu: d.hu || [], together: d.together || [] };
-          if (d.plan_note) PLAN_NOTE = d.plan_note;
-          renderPlan();
-        };
-        var pg = $('plan-gen'); if (pg) pg.addEventListener('click', renderPlan);
-        if ($('plan-body')) renderPlan();
-
-        /* ================= 用药计划打卡 ================= */
-        var medForm = $('medplan-form'), medBody = $('medplan-body');
-        if (medForm && medBody) {
-          medForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var name = $('mf-name').value.trim(), dose = $('mf-dose').value.trim();
-            if (!name || !dose) return;
-            var empty = $('medplan-empty'); if (empty) empty.remove();
-            var tr = document.createElement('tr');
-            tr.innerHTML = '<td class="head-cell">' + esc(name) + '</td>' +
-              '<td data-k="剂量">' + esc(dose) + '</td>' +
-              '<td data-k="服用时间">' + esc($('mf-time').value) + '</td>' +
-              '<td data-k="成员">' + esc($('mf-who').value) + '</td>' +
-              '<td data-k="今日服药"><button type="button" class="checkin">打卡 · 未服</button></td>';
-            var btn = tr.querySelector('.checkin');
-            btn.addEventListener('click', function () {
-              var done = btn.classList.toggle('done');
-              var hh = new Date().getHours(), mm = new Date().getMinutes();
-              btn.textContent = done ? '已服 · ' + hh + ':' + (mm < 10 ? '0' : '') + mm : '打卡 · 未服';
-            });
-            medBody.appendChild(tr);
-            medForm.reset();
-          });
-        }
-
         /* ================= 报告存档上传预览 ================= */
         var afFile = $('af-file'), archGrid = $('archive-grid');
         if (afFile && archGrid) {
@@ -7894,12 +7351,9 @@ input,select,textarea{padding:9px 11px}
           { t: '胡琨耀 · 一图看懂与正常范围条', w: '健康档案', view: 'health', person: 'hu', anchor: 'hu-onelook', k: '一图看懂 红黄绿灯 尿酸 血脂 范围条 颈动脉 肠道 部位图 故事线' },
           { t: '急救卡', w: '就诊包', view: 'care', anchor: 'emergency', k: '急救卡 血型 过敏 慢病 常服药 紧急联系人 急救 jijiu' },
           { t: '就诊一页纸 2.0（可打印）', w: '就诊包', view: 'care', anchor: 'visit-summary', k: '就诊 摘要 复诊 打印 待问医生 问题 症状' },
-          { t: '用药提醒与服药记录', w: '就诊包', view: 'care', anchor: 'med-plan', k: '用药 服药 打卡 计划 剂量 药箱 库存 有效期 预警' },
+          { t: '用药记录 · 每日打卡', w: '身体', view: 'body', anchor: 'medication-logs', k: '用药 服药 打卡 计划 剂量 药箱 库存 有效期 预警' },
           { t: '报告存档', w: '就诊包', view: 'care', anchor: 'report-archive', k: '报告 存档 体检报告 处方 照片 上传 检验单 归档' },
           { t: '妈妈与闺蜜健康档案 · 可添加可修改', w: '家人亲友', view: 'family', k: '妈妈 闺蜜 健康档案 添加 修改 编辑 保存 慢病 过敏 常服药 复查 生日 农历 阴历 阳历 公历 长辈' },
-          { t: '餐桌要点与中医食养', w: '饮食锻炼', view: 'food', k: '饮食 食养 中医 忌口 嘌呤 碘 餐桌 应季' },
-          { t: '饮食锻炼计划 · 今日菜单', w: '饮食锻炼', view: 'food', anchor: 'smart-menu', k: '菜单 三餐 生成 今天吃什么 早餐 午餐 晚餐' },
-          { t: '饮食锻炼计划 · 一周锻炼', w: '饮食锻炼', view: 'food', anchor: 'smart-plan', k: '锻炼 运动 计划 一周 快走 游泳 力量' },
           { t: '家人亲友与生日提醒', w: '家人亲友', view: 'family', k: '生日 妈妈 闺蜜 农历 阳历 家人 亲友 提醒' },
           { t: '统一时间轴 · 回忆里程碑', w: '时光回忆', view: 'memory', k: '回忆 里程碑 2012 手抓饼 福永 长沙 故事 老李 录入 续写 添加 时间节点 时间轴 照片 云端' },
           { t: '照片墙', w: '时光', view: 'memory', anchor: 'h-wall', k: '照片 相册 图片 墙' },
@@ -7915,18 +7369,16 @@ input,select,textarea{padding:9px 11px}
           { t: '健康总览 · 风险清单', w: '健康', view: 'health', anchor: 'risk-list', k: '风险 清单 亚健康 因素 证据 怎么降' },
           { t: '小问题记录 · 拉肚子胃痛过敏随手记', w: '身体', view: 'body', anchor: 'symptom-logs', k: '小问题 症状 拉肚子 胃痛 过敏 头痛 失眠 腰疼 胸闷 咳嗽 发烧 身体不舒服 xiaowenti' },
           { t: '李红军 · 月经记录', w: '身体', view: 'body', anchor: 'period-logs', k: '月经 经期 生理期 周期 痛经 流量 李红军 yuejing jingqi' },
-          { t: '饮食锻炼记录 · 一天一条', w: '身体', view: 'body', anchor: 'diet-logs', k: '饮食 锻炼 吃了什么 早餐 午餐 晚餐 加餐 走路 跑步 体重 喝水 记录 yinshi duanlian' },
           { t: '体检对比表 2.0 · 中美标准', w: '健康档案', view: 'health', anchor: 'cmp20', k: '对比表 中国标准 美国标准 中美 历年 并排 红黄绿' },
-          { t: '双人时光 · 相识天数与纪念日', w: '双人时光', view: 'together', k: '双人时光 相识 天数 纪念日 双城 时钟 深圳 洛杉矶 时差' },
+          { t: '双人时光 · 相识天数', w: '双人时光', view: 'together', k: '双人时光 相识 天数' },
           { t: '我们的话 · 每日问答', w: '双人时光', view: 'together', anchor: 'h-qa', k: '每日一问 问题 问答 好友 解锁' },
           { t: '双人日记 · 两个城市', w: '双人时光', view: 'together', anchor: 'h-diary', k: '日记 共享 双视角 心情 身体 快捷标签' },
           { t: '下次见面倒计时', w: '双人时光', view: 'together', anchor: 'h-meet', k: '见面 倒计时 计划 异地' },
           { t: '共同愿望清单', w: '双人时光', view: 'together', anchor: 'h-wish', k: '愿望 清单 一起做的小事 实现' },
-          { t: '统一时间轴 · 写给未来的信', w: '双人时光', view: 'together', anchor: 'h-capsule', k: '胶囊 写给未来 信 拆开 封存' },
-          { t: '三角梅花园', w: '双人时光', view: 'together', anchor: 'h-garden', k: '三角梅 花园 浇水 打卡 开花 盛放' },
+          { t: '统一时间轴 · 写给未来的信', w: '时光', view: 'memory', anchor: 'h-capsule', k: '胶囊 写给未来 信 拆开 封存' },
           { t: '我们的话 · 近况与年度回顾', w: '双人时光', view: 'together', anchor: 'h-now', k: '近况 年度小结 最近在忙什么 回顾' },
           { t: '生日与纪念日 · 倒计时祝福', w: '我们', view: 'us', anchor: 'special-days', k: '生日 纪念日 倒计时 祝福 农历 阳历 重要日 shengri' },
-          { t: '目标与习惯', w: '目标习惯', view: 'goals', k: '目标 习惯 减重 进度 尿酸 抗体' }
+          { t: '目标', w: '目标', view: 'goals', k: '目标 减重 进度 尿酸 抗体' }
         ];
         var sInput = $('site-search'), sBox = $('search-results');
         var sPanel = $('search-panel'), sList = $('search-panel-list'), sTitle = $('search-panel-title'), sClose = $('search-panel-close');
@@ -8257,7 +7709,7 @@ input,select,textarea{padding:9px 11px}
         }
         function tickClocks() {
           var now = new Date();
-          [['clock-sz', 'clock-sz-d', 'Asia/Shanghai'], ['clock-la', 'clock-la-d', 'America/Los_Angeles'], ['home-clock-sz', 'home-clock-sz-d', 'Asia/Shanghai'], ['home-clock-la', 'home-clock-la-d', 'America/Los_Angeles']].forEach(function (cfg) {
+          [['home-clock-sz', 'home-clock-sz-d', 'Asia/Shanghai'], ['home-clock-la', 'home-clock-la-d', 'America/Los_Angeles']].forEach(function (cfg) {
             var el = $(cfg[0]); if (!el) return;
             var p = tzParts(cfg[2], now);
             var h = Number(p.hour) % 24;
@@ -8740,8 +8192,7 @@ input,select,textarea{padding:9px 11px}
             } else {
               var miss = !liToday && !huToday ? '红军和琨耀都' : !liToday ? '红军' : '琨耀';
               tg.innerHTML = '<b>今天还差 ' + miss + ' 打卡。</b> 一个人打卡只能浇水保命（健康值不掉）；两个人都到了，才能施肥、长新芽、开新花。' +
-                ' <button class="btn ghost" type="button" data-goto="diary" style="min-height:40px;padding:6px 14px">去写日记打卡</button>' +
-                ' <button class="btn ghost" type="button" data-goto="habits" style="min-height:40px;padding:6px 14px">去习惯打卡</button>';
+                ' <button class="btn ghost" type="button" data-goto="diary" style="min-height:40px;padding:6px 14px">去写日记打卡</button>';
               tg.querySelectorAll('[data-goto]').forEach(function (b) {
                 b.addEventListener('click', function () { var t = document.querySelector('[data-view="' + b.getAttribute('data-goto') + '"]'); if (t) t.click(); });
               });
@@ -9382,8 +8833,7 @@ input,select,textarea{padding:9px 11px}
             } else {
               var missC = !liT && !huT ? '红军和琨耀都' : !liT ? '红军' : '琨耀';
               tgC.innerHTML = '<b>今天还差 ' + missC + ' 打卡。</b> 一个人打卡只能浇水保命（健康值不掉）；两个人都到了，才能施肥、长新芽、开新花。' +
-                ' <button class="btn ghost" type="button" data-goto="diary" style="min-height:40px;padding:6px 14px">去写日记打卡</button>' +
-                ' <button class="btn ghost" type="button" data-goto="habits" style="min-height:40px;padding:6px 14px">去习惯打卡</button>';
+                ' <button class="btn ghost" type="button" data-goto="diary" style="min-height:40px;padding:6px 14px">去写日记打卡</button>';
               tgC.querySelectorAll('[data-goto]').forEach(function (b) {
                 b.addEventListener('click', function () { var t = document.querySelector('[data-view="' + b.getAttribute('data-goto') + '"]'); if (t) t.click(); });
               });
@@ -10190,8 +9640,8 @@ input,select,textarea{padding:9px 11px}
            红色预警条 renderWxBanner() 与大事提醒列表。 */
 
         function loadCurrentWx() {
-          [['sz', 22.55, 114.06, 'Asia/Shanghai', ['home-clock-sz', 'clock-sz']],
-           ['la', 34.082, -118.087, 'America/Los_Angeles', ['home-clock-la', 'clock-la']]].forEach(function (cfg) {
+          [['sz', 22.55, 114.06, 'Asia/Shanghai', ['home-clock-sz']],
+           ['la', 34.082, -118.087, 'America/Los_Angeles', ['home-clock-la']]].forEach(function (cfg) {
             var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + cfg[1] + '&longitude=' + cfg[2]
               + '&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_gusts_10m,precipitation'
               + '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=2&timezone=' + encodeURIComponent(cfg[3]);
@@ -11262,7 +10712,7 @@ input,select,textarea{padding:9px 11px}
       })();
     </script>
       <script>
-      /* ================= v20：拓扑图 / 报告向导 / 习惯 / 统计 ================= */
+      /* ================= v20：拓扑图 / 报告向导 / 统计 ================= */
       (function () {
         'use strict';
         function $(id) { return document.getElementById(id); }
@@ -12187,59 +11637,8 @@ input,select,textarea{padding:9px 11px}
           });
         });
 
-        /* ================= 习惯记录（生活/饮食/作息/运动） ================= */
-        var HABIT_CATS = [
-          { k: 'life', t: '生活习惯', items: ['喝够水', '晒太阳', '泡脚', '称体重', '好心情', '没久坐'] },
-          { k: 'food', t: '饮食习惯', items: ['吃早餐', '蔬菜管够', '少糖少饮料', '细嚼慢咽', '没吃夜宵', '七分饱'] },
-          { k: 'sleep', t: '作息习惯', items: ['23点前睡', '午休一会', '按时起床', '睡前放下手机'] },
-          { k: 'sport', t: '运动习惯', items: ['步行6000步', '拉伸放松', '力量练习', '快走或跑步', '游泳或骑行'] }
-        ];
-        var habPerson = 'li';
-        function habitsAll() { return store('mozi3-habits', { li: {}, hu: {} }); }
-        function renderHabits() {
-          var grid = $('habit-grid'); if (!grid) return;
-          var all = habitsAll(), day = todayStr(), mine = (all[habPerson] || {})[day] || [];
-          $('habit-date-label').textContent = '今天（' + day + '）· ' + NAMES[habPerson];
-          grid.innerHTML = HABIT_CATS.map(function (c) {
-            return '<div class="habit-cat"><h4>' + c.t + '</h4><div class="habit-chips">' + c.items.map(function (it) {
-              var on = mine.indexOf(it) >= 0;
-              return '<button type="button" class="hchip" data-hab="' + esc(it) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + esc(it) + '</button>';
-            }).join('') + '</div></div>';
-          }).join('');
-          var total = HABIT_CATS.reduce(function (n, c) { return n + c.items.length; }, 0);
-          $('habit-today-summary').textContent = mine.length ? ('已点亮 ' + mine.length + ' / ' + total + ' 项，做得不错，继续。') : '还没打卡，点下面任意一项开始。';
-          grid.querySelectorAll('[data-hab]').forEach(function (b) {
-            b.addEventListener('click', function () {
-              var all2 = habitsAll(); all2[habPerson] = all2[habPerson] || {};
-              var arr = all2[habPerson][day] || [], it = b.getAttribute('data-hab'), i = arr.indexOf(it);
-              if (i >= 0) arr.splice(i, 1); else arr.push(it);
-              all2[habPerson][day] = arr; save('mozi3-habits', all2);
-              renderHabits(); renderStats();
-            });
-          });
-        }
-        document.querySelectorAll('[data-hab-person]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            habPerson = b.getAttribute('data-hab-person');
-            document.querySelectorAll('[data-hab-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-            renderHabits();
-          });
-        });
-        /* 默认打卡人 = 当前登录人（登录状态变化时同步；之后手动切换以手动为准） */
-        function syncHabToLogin() {
-          try {
-            var w = window.moziWhoami && window.moziWhoami();
-            if (!w || !w.name) return;
-            var key = w.name === NAMES.hu ? 'hu' : (w.name === NAMES.li ? 'li' : null);
-            if (!key) return;
-            habPerson = key;
-            document.querySelectorAll('[data-hab-person]').forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-hab-person') === key ? 'true' : 'false'); });
-            renderHabits();
-          } catch (e) {}
-        }
-        window.addEventListener('mozi-auth-changed', syncHabToLogin);
-        /* 云端有新数据合并进来时（对方打卡/录入），习惯与统计跟着重算 */
-        window.addEventListener('mozi-cloud-pull', function () { try { renderHabits(); renderStats(); renderFP(); } catch (e) {} });
+        /* 云端有新数据合并进来时，统计跟着重算 */
+        window.addEventListener('mozi-cloud-pull', function () { try { renderStats(); renderFP(); } catch (e) {} });
 
         /* (已精简) */
         function renderFP() {
@@ -12266,7 +11665,7 @@ input,select,textarea{padding:9px 11px}
             arr.push({ for: $('fp-for').value, kind: $('fp-kind').value, title: title, date: $('fp-date').value || todayStr(), from: $('fp-from').value, note: $('fp-note').value.trim() });
             save('mozi3-forpartner', arr);
             $('fp-title').value = ''; $('fp-note').value = '';
-            $('fp-msg').textContent = '记好了，对方在「习惯记录」页就能看到。';
+            $('fp-msg').textContent = '记好了，对方登录后就能看到。';
             renderFP();
           });
         }
@@ -12422,9 +11821,6 @@ input,select,textarea{padding:9px 11px}
             var savg = stKeys.reduce(function (a, k) { return a + stObj[k]; }, 0) / stKeys.length;
             if (savg < 6000) adv.push({ lv: 'warn', t: '<b>运动偏少（日均约 ' + Math.round(savg) + ' 步）：</b>不用一下子上一万步，先每天多走 2000 步，饭后散步最容易坚持，连续两周再往上加。' });
           }
-          var all = habitsAll(), mine = all[statPerson] || {}, done = 0;
-          for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() - i); done += (mine[todayStr(d)] || []).length; }
-          if (done < 10) adv.push({ lv: 'warn', t: '<b>习惯打卡偏少：</b>近 7 天只点了 ' + done + ' 项。别贪多，先只盯一类（比如作息）连做两周，比四类都点更管用。' });
           var warns = D.metrics.filter(function (m) { return metricStatus(m) === 'warn'; }).map(function (m) { return m.n; });
           if (warns.length) adv.push({ lv: 'warn', t: '<b>待随访清单：</b>' + warns.join('、') + '——都是良性或观察项，按年度体检节奏复查即可，不用焦虑，但别忘。' });
           if (!adv.length) adv.push({ lv: 'ok', t: '近期记录里没有发现明显问题，保持现在的吃、睡、动节奏，按年体检就行。' });
@@ -12475,7 +11871,7 @@ input,select,textarea{padding:9px 11px}
         }
         renderTopo();
         initWizard(); renderArchive();
-        renderHabits(); syncHabToLogin(); initFP(); renderFP();
+        initFP(); renderFP();
         renderStats();
       })();
     </script>
@@ -12572,7 +11968,7 @@ input,select,textarea{padding:9px 11px}
       /* =====================================================================
          健康档案第二批渲染：静态区块按 blocks 填入页面预留的 .ha-slot 容器
          （源码里不再写死个人数值，登录后由 health_archive_objects 云端数据
-         渲染）；JS 数据对象（手表 / 个性化文章 / 锻炼计划 / 生日纪念日）
+         渲染）；JS 数据对象（手表 / 个性化文章 / 生日纪念日）
          通过各模块的 __haSet* 钩子注入；急救卡由 __haEmergency 填充。
          ===================================================================== */
       (function () {
@@ -12709,7 +12105,6 @@ input,select,textarea{padding:9px 11px}
           try { if (window.__haSetWatch) window.__haSetWatch(map.watch_js_data); } catch (e) {}
           try { if (window.__haSetQbank) window.__haSetQbank(map.DAILY_QBANK); } catch (e) {}
           try { if (window.__haSetArticles) window.__haSetArticles(map.health_articles_personal); } catch (e) {}
-          try { if (window.__haSetPlan) window.__haSetPlan(map.exercise_plan_js); } catch (e) {}
           try { if (window.__haSetAnniv) window.__haSetAnniv(buildAnnivSrc(map)); } catch (e) {}
           try {
             var defs = map.DEFAULTS;
@@ -13098,45 +12493,6 @@ input,select,textarea{padding:9px 11px}
           }
         });
 
-        /* 习惯打卡（按人+日期 upsert） */
-        tasks.push({
-          keys: ['mozi3-habits'],
-          run: function () {
-            return sb().from('habit_checks').select('*').limit(2000).then(function (res) {
-              if (res.error) throw res.error;
-              var local = lsGet('mozi3-habits', { li: {}, hu: {} });
-              var merged = { li: {}, hu: {} };
-              [LI, HU].forEach(function (person) {
-                var pk = PKEY[person];
-                Object.keys(local[pk] || {}).forEach(function (d) { merged[pk][d] = local[pk][d]; });
-              });
-              (res.data || []).forEach(function (r) {
-                var pk = PKEY[r.person];
-                if (pk) merged[pk][r.check_date] = r.items || [];
-              });
-              var changed = JSON.stringify(local) !== JSON.stringify(merged);
-              if (changed) { suppress = true; lsSet('mozi3-habits', merged); suppress = false; }
-              var rows = [];
-              [LI, HU].forEach(function (person) {
-                var pk = PKEY[person];
-                Object.keys(merged[pk] || {}).forEach(function (d) { rows.push({ person: person, check_date: d, items: merged[pk][d] || [] }); });
-              });
-              var p = rows.length ? sb().from('habit_checks').upsert(rows, { onConflict: 'person,check_date' }).then(function (r) { if (r.error) throw r.error; }) : Promise.resolve();
-              return p.then(function () { return changed; });
-            }).catch(function () { return false; });
-          },
-          pushKey: function (k) {
-            if (k !== 'mozi3-habits') return null;
-            var local = lsGet('mozi3-habits', { li: {}, hu: {} });
-            var rows = [];
-            [LI, HU].forEach(function (person) {
-              var pk = PKEY[person];
-              Object.keys(local[pk] || {}).forEach(function (d) { rows.push({ person: person, check_date: d, items: local[pk][d] || [] }); });
-            });
-            if (!rows.length) return null;
-            return sb().from('habit_checks').upsert(rows, { onConflict: 'person,check_date' }).then(function () {}).catch(function () {});
-          }
-        });
 
         /* 花园月度相册 */
         tasks.push({
@@ -13411,31 +12767,13 @@ input,select,textarea{padding:9px 11px}
            原则：所有显示都以云端为唯一来源。对方打卡 / 写日记 /
            施肥兑换等一落云端，这边 1.2 秒内合并进本机缓存并广播
            mozi-cloud-pull，首页花园、未读角标、夸夸/感恩墙、
-           习惯与统计、云端健康值都跟着重算，不再各算各的本地账。
+           统计、云端健康值都跟着重算，不再各算各的本地账。
            列表类走 pullRun（只拉不推，防回推触发事件成环）；daily_logs /
            garden_events 的任务本身只补插云端缺失行，回推不会成环；
-           habit_checks 单独只拉合并（其全量 upsert 不进实时通道）。 */
+           列表类只拉不推，防回推成环。 */
         function taskForKey(key) {
           for (var i = 0; i < tasks.length; i++) { if (tasks[i].keys && tasks[i].keys.indexOf(key) >= 0) return tasks[i]; }
           return null;
-        }
-        function pullHabits() {
-          return sb().from('habit_checks').select('*').limit(2000).then(function (res) {
-            if (res.error) throw res.error;
-            var local = lsGet('mozi3-habits', { li: {}, hu: {} });
-            var merged = { li: {}, hu: {} };
-            [LI, HU].forEach(function (person) {
-              var pk = PKEY[person];
-              Object.keys(local[pk] || {}).forEach(function (d) { merged[pk][d] = local[pk][d]; });
-            });
-            (res.data || []).forEach(function (r) {
-              var pk = PKEY[r.person];
-              if (pk) merged[pk][r.check_date] = r.items || [];
-            });
-            var changed = JSON.stringify(local) !== JSON.stringify(merged);
-            if (changed) { suppress = true; lsSet('mozi3-habits', merged); suppress = false; }
-            return changed;
-          }).catch(function () { return false; });
         }
         var LIVE_TABLE_KEYS = {
           wishes: 'mozi2-wishes', mutual_notes: 'mozi2-mutual', capsules: 'mozi2-capsules',
@@ -13453,8 +12791,6 @@ input,select,textarea{padding:9px 11px}
               var gt = taskForKey('mozi2-activity'); if (gt) jobs.push(gt.run());
             } else if (table === 'garden_events') {
               var gt2 = taskForKey('mozi2-activity'); if (gt2) jobs.push(gt2.run());
-            } else if (table === 'habit_checks') {
-              jobs.push(pullHabits());
             } else if (LIVE_TABLE_KEYS[table]) {
               var t = taskForKey(LIVE_TABLE_KEYS[table]); if (t && t.pullRun) jobs.push(t.pullRun());
             }
@@ -13473,7 +12809,7 @@ input,select,textarea{padding:9px 11px}
           if (!c || liveCh) return;
           try {
             var ch = c.channel('mozi-live-sync');
-            ['daily_logs', 'garden_events', 'habit_checks'].concat(Object.keys(LIVE_TABLE_KEYS)).forEach(function (table) {
+            ['daily_logs', 'garden_events'].concat(Object.keys(LIVE_TABLE_KEYS)).forEach(function (table) {
               ch.on('postgres_changes', { event: '*', schema: 'public', table: table }, function () { queueLive(table); });
             });
             liveCh = ch.subscribe();
@@ -16706,411 +16042,6 @@ input,select,textarea{padding:9px 11px}
   subscribePeriods(false);
   loadPeriods(false);
 
-  /* ---------- 饮食锻炼记录（云端 diet_exercise_logs，一天一人一条，两人分开） ---------- */
-  var dietRows = [];
-  var dietPerson = wallMe();
-  var dietPersonTouched = false;
-  var dietType = '';
-  var dietIntensity = '';
-  var dietFilter = '全部';
-  var dietLoaded = false;
-  var dietLoading = false;
-  var dietChannel = null;
-  var dietReloadTimer = null;
-  var dietFormDirty = false;
-  var DIET_COLS = 'id,person,log_date,breakfast,lunch,dinner,snack,exercise_type,exercise_minutes,exercise_intensity,weight_kg,water_cups,note,created_by,created_at,updated_at';
-
-  function dietStatus(text) { var el = $('diet-status'); if (el) el.textContent = text || ''; }
-  function dietCreator() {
-    try {
-      var w = window.moziWhoami && window.moziWhoami();
-      if (w && (w.name === LI || w.name === HU)) return w.name;
-    } catch (e) {}
-    return '';
-  }
-  function dietParseDate(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
-    if (!m) return null;
-    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  }
-  function dietDateStr(ms) {
-    var d = new Date(ms);
-    return d.getUTCFullYear() + '-' + symptomPad(d.getUTCMonth() + 1) + '-' + symptomPad(d.getUTCDate());
-  }
-  function dietFmt(v) {
-    var ms = dietParseDate(v);
-    if (ms == null) return '—';
-    var d = new Date(ms);
-    var weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-    return d.getUTCFullYear() + '年' + (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 · ' + weekdays[d.getUTCDay()];
-  }
-  function dietFind(person, date) {
-    for (var i = 0; i < dietRows.length; i++) {
-      if (dietRows[i].person === person && dietRows[i].log_date === date) return dietRows[i];
-    }
-    return null;
-  }
-  function dietSyncChoices() {
-    document.querySelectorAll('[data-diet-person]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-diet-person') === dietPerson ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-diet-type]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-diet-type') === dietType ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-diet-intensity]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-diet-intensity') === dietIntensity ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-diet-filter]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-diet-filter') === dietFilter ? 'true' : 'false');
-    });
-  }
-  function dietSetVal(id, v) { var el = $(id); if (el) el.value = v == null ? '' : v; }
-  function dietFillForm(announce) {
-    var dateEl = $('diet-date');
-    if (!dateEl) return;
-    if (!dateEl.value) dateEl.value = todayStr();
-    var r = dietLoaded ? dietFind(dietPerson, dateEl.value) : null;
-    dietType = r && r.exercise_type ? r.exercise_type : '';
-    dietIntensity = r && r.exercise_intensity ? r.exercise_intensity : '';
-    dietSetVal('diet-breakfast', r ? r.breakfast : '');
-    dietSetVal('diet-lunch', r ? r.lunch : '');
-    dietSetVal('diet-dinner', r ? r.dinner : '');
-    dietSetVal('diet-snack', r ? r.snack : '');
-    dietSetVal('diet-minutes', r && r.exercise_minutes != null ? r.exercise_minutes : '');
-    dietSetVal('diet-weight', r && r.weight_kg != null ? r.weight_kg : '');
-    dietSetVal('diet-water', r && r.water_cups != null ? r.water_cups : '');
-    dietSetVal('diet-note', r ? r.note : '');
-    dietFormDirty = false;
-    dietSyncChoices();
-    if (announce && dietLoaded) {
-      dietStatus(r ? dietPerson + ' ' + dietFmt(dateEl.value) + ' 已有记录，改完保存即更新。'
-                   : dietPerson + ' ' + dietFmt(dateEl.value) + ' 还没记，记完点保存。');
-    }
-  }
-  function dietStatsFor(person) {
-    var rows = dietRows.filter(function (r) { return r.person === person; });
-    if (!rows.length) return '<p class="fineprint" style="margin:0">还没有记录。</p>';
-    var todayMs = dietParseDate(todayStr());
-    var dow = (new Date(todayMs).getUTCDay() + 6) % 7;
-    var mondayMs = todayMs - dow * 86400000;
-    var weekCount = 0, weekMinutes = 0;
-    rows.forEach(function (r) {
-      var ms = dietParseDate(r.log_date);
-      if (ms == null || ms < mondayMs || ms > todayMs) return;
-      if (r.exercise_type && r.exercise_type !== '无') {
-        weekCount++;
-        weekMinutes += Number(r.exercise_minutes) || 0;
-      }
-    });
-    var dates = {};
-    rows.forEach(function (r) { dates[r.log_date] = 1; });
-    var streak = 0, cursor = todayMs;
-    if (!dates[dietDateStr(cursor)]) cursor -= 86400000;
-    while (dates[dietDateStr(cursor)]) { streak++; cursor -= 86400000; }
-    var weightRows = rows.filter(function (r) { return r.weight_kg != null; })
-      .sort(function (a, b) { return String(b.log_date).localeCompare(String(a.log_date)); });
-    var weightLine = '体重还没记过';
-    if (weightRows.length) {
-      var latest = weightRows[0];
-      weightLine = '最近体重 <b>' + esc(String(latest.weight_kg)) + ' 公斤</b>（' + esc(dietFmt(latest.log_date)) + '）';
-      var latestMs = dietParseDate(latest.log_date);
-      var base = null;
-      for (var i = weightRows.length - 1; i >= 1; i--) {
-        var ms2 = dietParseDate(weightRows[i].log_date);
-        if (ms2 != null && latestMs - ms2 <= 30 * 86400000) { base = weightRows[i]; break; }
-      }
-      if (base) {
-        var diff = Math.round((Number(latest.weight_kg) - Number(base.weight_kg)) * 10) / 10;
-        weightLine += '，近 30 天 ' + (diff > 0 ? '+' : '') + diff + ' 公斤';
-      }
-    }
-    return '<div class="diet-stat-lines">' +
-      '<div>本周锻炼 <b>' + weekCount + ' 次</b>，共 <b>' + weekMinutes + ' 分钟</b></div>' +
-      '<div>连续记录 <b>' + streak + ' 天</b>，累计 ' + rows.length + ' 天</div>' +
-      '<div>' + weightLine + '</div></div>';
-  }
-  function renderDiet() {
-    var huStats = $('diet-stats-hu'), liStats = $('diet-stats-li'), host = $('diet-list');
-    if (huStats) huStats.innerHTML = dietLoaded ? dietStatsFor(HU) : '<p class="fineprint" style="margin:0">登录后统计。</p>';
-    if (liStats) liStats.innerHTML = dietLoaded ? dietStatsFor(LI) : '<p class="fineprint" style="margin:0">登录后统计。</p>';
-    if (!host) return;
-    if (!dietLoaded) {
-      host.innerHTML = '<p class="fineprint">登录后从云端读取记录。</p>';
-      return;
-    }
-    var rows = dietRows.filter(function (r) {
-      return dietFilter === '全部' || r.person === dietFilter;
-    }).sort(function (a, b) {
-      return String(b.log_date).localeCompare(String(a.log_date)) ||
-        String(a.person).localeCompare(String(b.person));
-    });
-    if (!rows.length) {
-      host.innerHTML = '<p class="fineprint">' + (dietFilter === '全部'
-        ? '还没有记录。今天吃了什么、动了多少，就在上面记第一天。'
-        : dietFilter + ' 还没有记录。') + '</p>';
-      return;
-    }
-    host.innerHTML = rows.map(function (r) {
-      var personClass = r.person === LI ? ' person-li' : ' person-hu';
-      var badges = '';
-      if (r.exercise_type && r.exercise_type !== '无') {
-        badges += '<span class="diet-badge">' + esc(r.exercise_type) +
-          (r.exercise_minutes != null ? ' ' + esc(String(r.exercise_minutes)) + ' 分钟' : '') +
-          (r.exercise_intensity ? ' · ' + esc(r.exercise_intensity) + '强度' : '') + '</span>';
-      } else if (r.exercise_type === '无') {
-        badges += '<span class="diet-badge">没锻炼</span>';
-      }
-      if (r.weight_kg != null) badges += '<span class="diet-badge">' + esc(String(r.weight_kg)) + ' 公斤</span>';
-      if (r.water_cups != null) badges += '<span class="diet-badge">喝水 ' + esc(String(r.water_cups)) + ' 杯</span>';
-      var meals = [];
-      if (r.breakfast) meals.push('<span>早</span> ' + esc(r.breakfast));
-      if (r.lunch) meals.push('<span>午</span> ' + esc(r.lunch));
-      if (r.dinner) meals.push('<span>晚</span> ' + esc(r.dinner));
-      if (r.snack) meals.push('<span>加餐</span> ' + esc(r.snack));
-      var meta = [];
-      if (r.note) meta.push('备注：' + r.note);
-      if (r.created_by && r.created_by !== r.person) meta.push(r.created_by + '代记');
-      return '<div class="diet-item' + personClass + '" data-diet-item="' + esc(r.id) + '" title="点一下载入编辑">' +
-        '<div class="diet-item-head"><span class="symptom-person' + personClass + '">' + esc(r.person) + '</span>' +
-        '<span class="diet-date">' + esc(dietFmt(r.log_date)) + '</span>' + badges + '</div>' +
-        (meals.length ? '<div class="diet-meals-text">' + meals.join('　') + '</div>' : '') +
-        (meta.length ? '<div class="diet-meta">' + esc(meta.join(' · ')) + '</div>' : '') +
-        '<div class="diet-item-actions"><button type="button" class="btn ghost" data-diet-edit="' + esc(r.id) + '">编辑这一天</button>' +
-        '<button type="button" class="btn ghost diet-del" data-diet-del="' + esc(r.id) + '">删除</button></div></div>';
-    }).join('');
-    host.querySelectorAll('[data-diet-item]').forEach(function (item) {
-      item.addEventListener('click', function () { dietEdit(item.getAttribute('data-diet-item')); });
-    });
-    host.querySelectorAll('[data-diet-edit]').forEach(function (b) {
-      b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        dietEdit(b.getAttribute('data-diet-edit'));
-      });
-    });
-    host.querySelectorAll('[data-diet-del]').forEach(function (b) {
-      b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        if (!b.classList.contains('armed')) {
-          b.classList.add('armed');
-          b.textContent = '确认删除';
-          setTimeout(function () {
-            if (b.isConnected) { b.classList.remove('armed'); b.textContent = '删除'; }
-          }, 4000);
-          return;
-        }
-        dietDelete(b.getAttribute('data-diet-del'), b);
-      });
-    });
-  }
-  function dietEdit(id) {
-    var r = null;
-    for (var i = 0; i < dietRows.length; i++) {
-      if (String(dietRows[i].id) === String(id)) { r = dietRows[i]; break; }
-    }
-    if (!r) return;
-    dietPerson = r.person;
-    dietPersonTouched = true;
-    if ($('diet-date')) $('diet-date').value = r.log_date;
-    dietFillForm(true);
-    var form = $('diet-form');
-    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  function loadDiet(force) {
-    var c = window.__moziSB;
-    if (!c || dietLoading) return;
-    if (dietLoaded && !force) return;
-    dietLoading = true;
-    c.auth.getSession().then(function (r) {
-      if (!r.data || !r.data.session) {
-        dietLoading = false;
-        dietLoaded = false;
-        dietRows = [];
-        renderDiet();
-        dietStatus('登录后从云端读取，两个人都能看到。');
-        return;
-      }
-      return c.from('diet_exercise_logs')
-        .select(DIET_COLS)
-        .order('log_date', { ascending: false })
-        .limit(1000)
-        .then(function (res) {
-          dietLoading = false;
-          if (res.error) { dietStatus('饮食锻炼记录没读出来，稍后再试。'); return; }
-          var firstLoad = !dietLoaded;
-          dietRows = res.data || [];
-          dietLoaded = true;
-          renderDiet();
-          if (firstLoad || !dietFormDirty) dietFillForm(false);
-          dietStatus('已同步到云端，对方也能看到。');
-        });
-    }).catch(function () {
-      dietLoading = false;
-      dietStatus('饮食锻炼记录没读出来，稍后再试。');
-    });
-  }
-  function queueDietReload() {
-    if (dietReloadTimer) clearTimeout(dietReloadTimer);
-    dietReloadTimer = setTimeout(function () { loadDiet(true); }, 350);
-  }
-  function subscribeDiet(force) {
-    var c = window.__moziSB;
-    if (!c || !c.channel) return;
-    if (dietChannel && !force) return;
-    try {
-      if (dietChannel && c.removeChannel) c.removeChannel(dietChannel);
-      dietChannel = c.channel('mozi-diet-logs')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'diet_exercise_logs' }, queueDietReload)
-        .subscribe();
-    } catch (e) { dietChannel = null; }
-  }
-  function dietDelete(id, btn) {
-    var c = window.__moziSB;
-    if (!c || !id) return;
-    btn.disabled = true;
-    btn.textContent = '删除中…';
-    c.from('diet_exercise_logs').delete().eq('id', id).then(function (res) {
-      if (res.error) {
-        btn.disabled = false;
-        btn.classList.remove('armed');
-        btn.textContent = '删除';
-        dietStatus('没删掉，稍后再试。');
-        return;
-      }
-      dietRows = dietRows.filter(function (r) { return String(r.id) !== String(id); });
-      renderDiet();
-      dietFillForm(false);
-      dietStatus('已删除这一天的记录。');
-    }).catch(function () {
-      btn.disabled = false;
-      btn.classList.remove('armed');
-      btn.textContent = '删除';
-      dietStatus('没删掉，稍后再试。');
-    });
-  }
-  document.querySelectorAll('[data-diet-person]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      dietPerson = b.getAttribute('data-diet-person');
-      dietPersonTouched = true;
-      dietSyncChoices();
-      dietFillForm(true);
-    });
-  });
-  document.querySelectorAll('[data-diet-type]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      dietType = b.getAttribute('data-diet-type');
-      dietFormDirty = true;
-      dietSyncChoices();
-    });
-  });
-  document.querySelectorAll('[data-diet-intensity]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      dietIntensity = b.getAttribute('data-diet-intensity');
-      dietFormDirty = true;
-      dietSyncChoices();
-    });
-  });
-  document.querySelectorAll('[data-diet-filter]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      dietFilter = b.getAttribute('data-diet-filter');
-      dietSyncChoices();
-      renderDiet();
-    });
-  });
-  if ($('diet-date')) $('diet-date').addEventListener('change', function () { dietFillForm(true); });
-  ['diet-breakfast', 'diet-lunch', 'diet-dinner', 'diet-snack', 'diet-minutes', 'diet-weight', 'diet-water', 'diet-note']
-    .forEach(function (id) {
-      var el = $(id);
-      if (el) el.addEventListener('input', function () { dietFormDirty = true; });
-    });
-  function dietWaterStep(delta) {
-    var el = $('diet-water');
-    if (!el) return;
-    var v = parseInt(el.value, 10);
-    if (isNaN(v)) v = 0;
-    v = Math.max(0, Math.min(30, v + delta));
-    el.value = v;
-    dietFormDirty = true;
-  }
-  if ($('diet-water-minus')) $('diet-water-minus').addEventListener('click', function () { dietWaterStep(-1); });
-  if ($('diet-water-plus')) $('diet-water-plus').addEventListener('click', function () { dietWaterStep(1); });
-  var dietForm = $('diet-form');
-  if (dietForm) dietForm.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var c = window.__moziSB;
-    var creator = dietCreator();
-    if (!c || !creator) { dietStatus('请先登录，再记饮食锻炼。'); return; }
-    var date = $('diet-date') ? $('diet-date').value : '';
-    if (!date || dietParseDate(date) == null) { dietStatus('请选日期。'); return; }
-    if (dietParseDate(date) > dietParseDate(todayStr())) { dietStatus('日期不能是未来日期。'); return; }
-    function textVal(id) { return $(id) ? $(id).value.trim() : ''; }
-    function numVal(id) {
-      var v = $(id) ? $(id).value.trim() : '';
-      return v === '' ? null : Number(v);
-    }
-    var minutes = numVal('diet-minutes');
-    var weight = numVal('diet-weight');
-    var water = numVal('diet-water');
-    if (minutes != null && (isNaN(minutes) || minutes < 0 || minutes > 1440)) { dietStatus('锻炼分钟数不对，请填 0 到 1440。'); return; }
-    if (weight != null && (isNaN(weight) || weight < 30 || weight > 200)) { dietStatus('体重不对，请填 30 到 200 公斤。'); return; }
-    if (water != null && (isNaN(water) || water < 0 || water > 30)) { dietStatus('喝水杯数不对，请填 0 到 30。'); return; }
-    if (minutes != null && minutes > 0 && !dietType) { dietStatus('填了分钟数，再选一下锻炼类型。'); return; }
-    var row = {
-      person: dietPerson,
-      log_date: date,
-      breakfast: textVal('diet-breakfast'),
-      lunch: textVal('diet-lunch'),
-      dinner: textVal('diet-dinner'),
-      snack: textVal('diet-snack'),
-      exercise_type: dietType || null,
-      exercise_minutes: dietType === '无' ? null : (minutes == null ? null : Math.round(minutes)),
-      exercise_intensity: dietType === '无' || !dietIntensity ? null : dietIntensity,
-      weight_kg: weight,
-      water_cups: water == null ? null : Math.round(water),
-      note: textVal('diet-note')
-    };
-    if (!row.breakfast && !row.lunch && !row.dinner && !row.snack && !row.exercise_type &&
-        row.weight_kg == null && row.water_cups == null && !row.note) {
-      dietStatus('先写点什么再保存：吃了什么、锻炼、体重，任一项都行。');
-      return;
-    }
-    var existing = dietFind(dietPerson, date);
-    row.created_by = existing && existing.created_by ? existing.created_by : creator;
-    var submit = $('diet-submit');
-    if (submit) { submit.disabled = true; submit.textContent = '保存中…'; }
-    c.from('diet_exercise_logs')
-      .upsert(row, { onConflict: 'person,log_date' })
-      .select(DIET_COLS)
-      .single()
-      .then(function (res) {
-        if (submit) { submit.disabled = false; submit.textContent = '保存这一天'; }
-        if (res.error || !res.data) { dietStatus('没保存上，稍后再试。'); return; }
-        dietRows = dietRows.filter(function (r) { return String(r.id) !== String(res.data.id); });
-        dietRows.push(res.data);
-        dietLoaded = true;
-        dietFormDirty = false;
-        renderDiet();
-        dietStatus('已保存：' + row.person + ' ' + dietFmt(date) + '。');
-      })
-      .catch(function () {
-        if (submit) { submit.disabled = false; submit.textContent = '保存这一天'; }
-        dietStatus('没保存上，稍后再试。');
-      });
-  });
-  if ($('diet-date')) $('diet-date').value = todayStr();
-  dietSyncChoices();
-  renderDiet();
-  window.addEventListener('mozi-auth-changed', function () {
-    var creator = dietCreator();
-    if (creator && !dietPersonTouched) {
-      dietPerson = creator;
-      dietSyncChoices();
-    }
-    subscribeDiet(true);
-    loadDiet(true);
-  });
-  subscribeDiet(false);
-  loadDiet(false);
-
   /* ---------- 每日内容数据（板块已精简，数据保留） ---------- */
   var LESSONS = [
     { c: '人性', t: '人为什么爱听好话', b: '好话顺耳，不是因为人虚荣，而是每个人心里都有一块地方需要被肯定。听得出好话里的真心和敷衍，才算懂人性。夸人要夸在具体处，夸到点子上，比一百句空话都管用。', tip: '小行动：夸人夸具体事，别夸空话。' },
@@ -18136,15 +17067,12 @@ input,select,textarea{padding:9px 11px}
       <div class="more-grid">
         <button type="button" data-tab="praise"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>夸夸墙<span class="unread-badge" data-kb="praise" hidden></span></button>
         <button type="button" data-tab="gratitude"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>感恩记录<span class="unread-badge" data-kb="gratitude" hidden></span></button>
-        <button type="button" data-tab="habits"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>习惯记录</button>
         <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>健康档案</button>
         <button type="button" data-tab="family"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg>家人亲友</button>
         <button type="button" data-tab="symptom"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg>小问题记录</button>
         <button type="button" data-tab="period"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>月经记录</button>
-        <button type="button" data-tab="diet"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg>饮食锻炼记录</button>
         <button type="button" data-tab="care"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>就诊包</button>
-        <button type="button" data-tab="food"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 3-2 3-4M14 9c0-2 3-2 3-4"/></svg>饮食计划</button>
-        <button type="button" data-tab="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>目标习惯</button>
+        <button type="button" data-tab="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>目标</button>
         <button type="button" data-tab="together"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>双人时光</button>
         <button type="button" data-tab="memory"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>时光</button>
         <button type="button" data-tab="cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg>设置</button>
@@ -18179,7 +17107,6 @@ input,select,textarea{padding:9px 11px}
         function handle(name) {
           if (name === 'symptom') gotoSection('symptom-logs');
           else if (name === 'period') gotoSection('period-logs');
-          else if (name === 'diet') gotoSection('diet-logs');
           else if (name === 'praise') gotoSection('praise-wall');
           else if (name === 'gratitude') gotoSection('gratitude-wall');
           else gotoView(name);
@@ -18302,7 +17229,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var ZONES=[
  {k:'home',label:'首页',landing:'home',views:['home']},
- {k:'body',label:'身体',landing:'body',views:['body','habits','food']},
+ {k:'body',label:'身体',landing:'body',views:['body']},
  {k:'health',label:'健康',landing:'health',views:['health','care']},
  {k:'us',label:'我们',landing:'us',views:['us','chat','diary','together','garden']},
  {k:'time',label:'时光',landing:'memory',views:['memory','family']},
@@ -18334,13 +17261,13 @@ function makeHub(id,title,en){
 var bodyHub=makeHub('body','身体 · 随手记','Body');
 var usHub=makeHub('us','我们 · 双人时光','Us');
 function move(id,hub){var el=$(id);if(el)hub.appendChild(el)}
-['symptom-logs','period-logs','diet-logs','watch-data'].forEach(function(id){move(id,bodyHub)});
+['symptom-logs','period-logs','watch-data'].forEach(function(id){move(id,bodyHub)});
 ['home-interact','praise-wall','gratitude-wall'].forEach(function(id){move(id,usHub)});
 /* 健康板块归健康分区（置于健康档案之前） */
 var healthView=$('view-health');
 ['smart-insights','dashboard','pinned','risk-list'].forEach(function(id){var el=$(id);if(el&&healthView)healthView.insertBefore(el,healthView.children[1]||null)});
 var zoneHead=document.querySelector('.zone-head');if(zoneHead)zoneHead.hidden=true;
-['home-quick','home-sun'].forEach(function(id){var el=$(id);if(el)el.hidden=true});
+['home-sun'].forEach(function(id){var el=$(id);if(el)el.hidden=true});
 /* 目录卡 */
 function dirCards(hostId,cards){
   var host=$(hostId);if(!host)return;
@@ -18350,9 +17277,7 @@ function dirCards(hostId,cards){
 dirCards('dir-body',[
  {t:'小问题记录',s:'拉肚子·胃痛·过敏',v:'body',a:'symptom-logs'},
  {t:'月经记录',s:'周期日历·预测',v:'body',a:'period-logs'},
- {t:'饮食锻炼',s:'一天一条',v:'body',a:'diet-logs'},
- {t:'习惯打卡',s:'每天坚持',v:'habits'},
- {t:'饮食锻炼计划',s:'菜单·一周锻炼',v:'food'}]);
+]);
 dirCards('dir-us',[
  {t:'双人聊天',s:'给对方发消息',v:'chat'},
  {t:'日记互动',s:'写日记·点赞评论',v:'diary'},
@@ -18370,7 +17295,7 @@ function dirStrip(viewId,cards){
 }
 dirStrip('view-health',[{t:'健康总览',s:'评分·速览·风险·图表',v:'health',a:'dashboard'},{t:'智能洞察',s:'简报·洞察·行动',v:'health',a:'smart-insights'},{t:'健康档案',s:'指标·报告·趋势',v:'health',a:'health-summary-block'},{t:'就诊包',s:'急救卡·一页纸·存档',v:'care'}]);
 dirStrip('view-memory',[{t:'统一时间轴',s:'记录·行程·回忆',v:'memory',a:'unified-timeline'},{t:'照片墙',s:'两个人的照片',v:'memory',a:'h-wall'},{t:'家人亲友',s:'闺蜜·生日·档案',v:'family'}]);
-dirStrip('view-goals',[{t:'目标习惯',s:'目标进度',v:'goals'},{t:'设置',s:'云端同步·备份',v:'cloud'}]);
+dirStrip('view-goals',[{t:'目标',s:'目标进度',v:'goals'},{t:'设置',s:'云端同步·备份',v:'cloud'}]);
 /* --- 生日纪念日板块（我们分区） --- */
 var sdSec=document.createElement('section');sdSec.className='block';sdSec.id='special-days';sdSec.style.marginTop='28px';
 sdSec.innerHTML='<div class="sec-head"><h2>生日与纪念日 · 倒计时</h2><span class="en">Special Days</span><p>农历阳历都算，提前提醒。祝福留言墙下一期上线，先在这里留祝福入口。</p></div><div class="card">'
@@ -18529,11 +17454,6 @@ function ringSVG(score,color){
    +'<circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(c*s/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 38 38)" style="filter:drop-shadow(0 0 6px '+color+')"/>'
    +'<text x="38" y="45" text-anchor="middle" class="ring-num2">'+(score==null?'—':score)+'</text></svg>';
 }
-function barsHTML(vals,rose){
-  var max=Math.max.apply(null,vals.concat([30]));
-  return '<div class="bars">'+vals.map(function(v){return '<i class="'+(v?'':'zero')+(rose?' rose':'')+'" style="height:'+Math.max(6,Math.round(v/max*100))+'%" title="'+v+'分钟"></i>'}).join('')+'</div>'
-   +'<div class="bar-labels">'+['一','二','三','四','五','六','日'].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div>';
-}
 function weekDays(){
   var now=new Date(),day=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day),out=[];
   for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(d.getDate()+i);out.push(d)}
@@ -18544,19 +17464,16 @@ function personCard(hostId,name,scoreId,color,data){
   var host=$(hostId);if(!host)return;
   var scoreEl=$(scoreId),score=scoreEl?parseInt(scoreEl.textContent,10):null;
   if(isNaN(score))score=null;
-  var ex=data.exercise[name]||[0,0,0,0,0,0,0];
-  var total=ex.reduce(function(a,b){return a+b},0);
   var dots=data.symptomDots[name]||[0,0,0,0,0,0,0];
   host.innerHTML='<h3>'+name+' · 健康评分</h3><div class="ring-wrap">'+ringSVG(score,color)
-   +'<div style="flex:1;min-width:0"><div class="sub">本周锻炼 <b style="color:#fff;font-variant-numeric:tabular-nums">'+total+'</b> 分钟</div>'+barsHTML(ex,name==='李红军')+'</div></div>'
+   +'</div>'
    +(function(){var se=$('sleep-avg');var t=se?se.textContent.replace(/\s+/g,' ').trim():'';return t?'<div class="sub" style="margin-top:6px">睡眠 '+esc(t.slice(0,40))+'</div>':''})()
    +'<div class="sub" style="margin-top:8px">近7天小问题</div><div class="dots">'+dots.map(function(n){return '<i class="'+(n>=2?'on':n===1?'on2':'')+'" title="'+n+'次"></i>'}).join('')+'<span class="sub">'+dots.reduce(function(a,b){return a+b},0)+' 次</span></div>';
 }
 function loadDash(){
   var c=window.__moziSB;
-  var data={exercise:{'胡琨耀':[0,0,0,0,0,0,0],'李红军':[0,0,0,0,0,0,0]},
-    symptomDots:{'胡琨耀':[0,0,0,0,0,0,0],'李红军':[0,0,0,0,0,0,0]},
-    dietDays:{'胡琨耀':0,'李红军':0},weights:{'胡琨耀':[],'李红军':[]},period:null,symptomRecent:[],habitToday:null};
+  var data={symptomDots:{'胡琨耀':[0,0,0,0,0,0,0],'李红军':[0,0,0,0,0,0,0]},
+    period:null,symptomRecent:[]};
   function render(){
     personCard('dash-hu','胡琨耀','scoreNumHu','#22d3ee',data);
     personCard('dash-li','李红军','scoreNumLi','#fb4d8d',data);
@@ -18571,20 +17488,6 @@ function loadDash(){
          +'<div><div class="big">'+(p.inPeriod?'经期中':days>0?'还有 '+days+' 天':days===0?'预计今天':'推迟 '+(-days)+' 天')+'</div>'
          +'<div class="sub">预计下次 '+fmtDate(p.next)+(p.last?' · 上次 '+fmtDate(p.last):'')+'</div></div></div>';
       }else cyc.innerHTML='<h3>李红军 · 周期</h3><div class="sub">记两次开始日期后自动预测，点这里去记。</div>';
-    }
-    /* 本周卡 */
-    var wk=$('dash-week');
-    if(wk){
-      function wline(name,color){
-        var ex=(data.exercise[name]||[]).reduce(function(a,b){return a+b},0);
-        var w=data.weights[name]||[];
-        var wt=w.length?w[w.length-1].kg+' kg':'—';
-        var trend='';
-        if(w.length>=2){var diff=(w[w.length-1].kg-w[0].kg);trend=' ('+(diff>0?'+':'')+diff.toFixed(1)+')'}
-        return '<div style="margin-bottom:8px"><b>'+name+'</b> <span class="sub">饮食记录 '+data.dietDays[name]+' 天 · 锻炼 '+ex+' 分钟 · 体重 '+wt+trend+'</span>'
-          +'<div class="pbar"><i style="width:'+Math.min(100,Math.round(data.dietDays[name]/7*100))+'%"></i></div></div>';
-      }
-      wk.innerHTML='<h3>本周 · 饮食锻炼</h3>'+wline('胡琨耀')+wline('李红军');
     }
     /* 我们卡 */
     var us=$('dash-us');
@@ -18612,7 +17515,6 @@ function loadDash(){
       else if(pd<0)chips.push({p:1,hot:true,html:'🌸 月经推迟 <b>'+(-pd)+'天</b>',go:'period-logs'});
     }
     if(data.symptomRecent.length)chips.push({p:2,html:'🩹 近3天小问题 <b>'+data.symptomRecent.length+'次</b>',go:'symptom-logs'});
-    if(data.habitToday===false)chips.push({p:3,html:'✅ 今天习惯还没打卡',view:'habits'});
     var chatBadge=$('chat-badge-nav');
     if(chatBadge&&!chatBadge.hidden&&chatBadge.textContent)chips.push({p:1,hot:true,html:'💬 对方新消息 <b>'+esc(chatBadge.textContent)+'</b>',view:'chat'});
     chips.sort(function(a,b){return a.p-b.p});
@@ -18630,27 +17532,20 @@ function loadDash(){
     var wk=weekDays(),wkKeys=wk.map(dateKey);
     var since7=new Date();since7.setDate(since7.getDate()-6);
     var jobs=[
-      c.from('diet_exercise_logs').select('person,log_date,exercise_minutes,weight_kg').gte('log_date',dateKey(new Date(Date.now()-30*86400000))).order('log_date'),
       c.from('symptom_logs').select('person,symptom,occurred_at').gte('occurred_at',since7.toISOString()).order('occurred_at',{ascending:false}),
-      c.from('period_logs').select('start_date,end_date').order('start_date',{ascending:false}).limit(12),
-      c.from('habit_checks').select('person,check_date').eq('check_date',dateKey(new Date()))
+      c.from('period_logs').select('start_date,end_date').order('start_date',{ascending:false}).limit(12)
     ];
     return Promise.all(jobs.map(function(j){return j.then(function(x){return x},function(){return{data:null}})}));
   }).then(function(res){
     if(!res)return;
     var wk=weekDays(),wkKeys=wk.map(dateKey);
-    (res[0].data||[]).forEach(function(row){
-      var idx=wkKeys.indexOf(row.log_date);
-      if(idx>=0&&data.exercise[row.person]){data.exercise[row.person][idx]+=row.exercise_minutes||0;data.dietDays[row.person]++}
-      if(row.weight_kg&&data.weights[row.person])data.weights[row.person].push({d:row.log_date,kg:parseFloat(row.weight_kg)});
-    });
     var today=new Date();
-    (res[1].data||[]).forEach(function(row){
+    (res[0].data||[]).forEach(function(row){
       var d=new Date(row.occurred_at),diff=daysBetween(d,today);
       if(diff>=0&&diff<7&&data.symptomDots[row.person])data.symptomDots[row.person][6-diff]++;
       if(diff<=2)data.symptomRecent.push(row);
     });
-    var periods=(res[2].data||[]).filter(function(x){return x.start_date});
+    var periods=(res[1].data||[]).filter(function(x){return x.start_date});
     if(periods.length){
       var starts=periods.map(function(x){return new Date(x.start_date+'T00:00:00')}).sort(function(a,b){return a-b});
       var gaps=[];for(var i=1;i<starts.length;i++){var g=daysBetween(starts[i-1],starts[i]);if(g>=15&&g<=45)gaps.push(g)}
@@ -18661,7 +17556,6 @@ function loadDash(){
       var inPeriod=lastRow&&!lastRow.end_date&&daysBetween(last,today)<=10&&daysBetween(last,today)>=0;
       if(median){var nx=new Date(last);nx.setDate(nx.getDate()+median);data.period={next:nx,last:last,cycleLen:median,inPeriod:!!inPeriod}}
     }
-    if(res[3].data)data.habitToday=res[3].data.length>0;
     render();
   }).catch(function(){});
 }
@@ -18669,7 +17563,7 @@ document.querySelectorAll('[data-dash-go]').forEach(function(b){b.addEventListen
 document.querySelectorAll('[data-dash-view]').forEach(function(b){b.addEventListener('click',function(){activate(b.getAttribute('data-dash-view'))})});
 var dp=document.querySelector('[data-dash-period]');
 if(dp)dp.addEventListener('click',function(){window.moziGotoSection('period-logs');setTimeout(function(){var b=$('period-today-start');if(b)b.focus()},250)});
-[['dash-hu','body'],['dash-li','body'],['dash-cycle','body','period-logs'],['dash-week','body','diet-logs'],['dash-us','us']].forEach(function(it){
+[['dash-hu','body'],['dash-li','body'],['dash-cycle','body','period-logs'],['dash-us','us']].forEach(function(it){
   var el=$(it[0]);if(el)el.addEventListener('click',function(){activate(it[1],it[2])});
 });
 window.addEventListener('mozi-cloud-pull',function(){loadSpecial(true).then(loadDash)});
@@ -18755,7 +17649,7 @@ function pd(s){return new Date(String(s).slice(0,10)+'T00:00:00')}
 function db(a,b){return Math.round((pd(dk(b))-pd(dk(a)))/86400000)}
 function me(){try{var w=window.moziWhoami&&window.moziWhoami();if(w&&(w.name==='胡琨耀'||w.name==='李红军'))return w.name}catch(e){}return '胡琨耀'}
 var PEOPLE=['胡琨耀','李红军'];
-var D={symptom:[],period:[],pdaily:[],diet:[],habit:[],daily:[],memory:[],special:[],blessings:[],garden:[],meds:[],medlogs:[]};
+var D={symptom:[],period:[],pdaily:[],daily:[],memory:[],special:[],blessings:[],garden:[],meds:[],medlogs:[]};
 var loaded=false;
 
 /* ---------- 容器搭建 ---------- */
@@ -18767,8 +17661,7 @@ function dashCard(id,cls,title){
   if(dashGrid)dashGrid.appendChild(d);
   return d;
 }
-var insCard=dashCard('dash-insights','p23-card','🧠 智能洞察 · 跨模块关联');
-var compCard=dashCard('dash-complete','p23-card','📊 本周记录完整度 · 一周矩阵');
+var insCard=dashCard('dash-insights','p23-card','🧠 智能洞察 · 摘要（详情在健康分区）');
 /* 身体分区周矩阵 */
 var bodyHub=$('view-body');
 var bodyWeek=document.createElement('section');bodyWeek.className='block';bodyWeek.id='body-week-matrix';bodyWeek.style.marginTop='18px';
@@ -18811,7 +17704,7 @@ document.querySelectorAll('[data-dash-go="special-days"]').forEach(function(b){b
 var memView=$('view-memory');
 var tlSec=document.createElement('section');tlSec.className='block';tlSec.id='unified-timeline';tlSec.style.marginTop='18px';
 tlSec.innerHTML='<div class="sec-head"><h2>统一时间轴 · 按天串起所有记录</h2><span class="en">One Timeline</span></div>'
- +'<div class="p23-tl-filters" id="tl-filters"></div><div id="tl-list"><p class="fineprint">登录后聚合小问题、月经、饮食、用药、习惯、日记、回忆与祝福。</p></div>';
+ +'<div class="p23-tl-filters" id="tl-filters"></div><div id="tl-list"><p class="fineprint">登录后聚合小问题、月经、饮食、用药、日记、回忆与祝福。</p></div>';
 if(memView){var dirM=$('dir-view-memory');if(dirM&&dirM.nextSibling)memView.insertBefore(tlSec,dirM.nextSibling);else memView.appendChild(tlSec)}
 
 /* ---------- 小图工具 ---------- */
@@ -18869,60 +17762,6 @@ function buildInsights(){
       out.push({ic:'🌙',t:'经期 × 症状心情',p:pp,c:'经前3天到经期中，有症状/情绪波动占 '+pp+'%；平时 '+op+'%。',basis:'样本：窗口内 '+preN+' 天、窗口外 '+othN+' 天。',go:'period-logs'});
     }else out.push({ic:'🌙',t:'经期 × 症状心情',p:15,c:'已记 '+D.pdaily.length+' 天，再记几天经期前后就能对比。',basis:'样本不足：窗口内 '+preN+' 天、窗口外 '+othN+' 天。',go:'period-logs'});
   })();
-  /* 饮食×小问题 */
-  (function(){
-    var foods=['牛奶','奶茶','咖啡','辣椒','火锅','海鲜','油炸','冰','酒','蛋糕','面食'];
-    if(!D.diet.length||!D.symptom.length){out.push({ic:'🥛',t:'饮食 × 小问题',p:6,c:'饮食和小问题都记起来后，这里会自动找「吃了什么之后容易不舒服」。',basis:'样本：饮食 '+D.diet.length+' 天、小问题 '+D.symptom.length+' 次。',go:'diet-logs'});return}
-    var best=null;
-    foods.forEach(function(f){
-      var eat=0,hit=0;
-      D.diet.forEach(function(r){
-        var txt=[r.breakfast,r.lunch,r.dinner,r.snack,r.note].join(' ');
-        if(txt.indexOf(f)<0)return;eat++;
-        var t0=pd(r.log_date).getTime();
-        var h=D.symptom.some(function(s){return s.person===r.person&&new Date(s.occurred_at).getTime()>=t0&&new Date(s.occurred_at).getTime()<t0+86400000});
-        if(h)hit++;
-      });
-      if(eat>=2&&(!best||hit/eat>best.rate))best={f:f,eat:eat,hit:hit,rate:hit/eat};
-    });
-    if(best)out.push({ic:'🥛',t:'饮食 × 小问题',p:best.rate*100,c:'「'+best.f+'」出现 '+best.eat+' 天，其中 '+best.hit+' 天24小时内有小问题（'+Math.round(best.rate*100)+'%）。',basis:'口径：同人饮食日后24小时内小问题。',go:'symptom-logs'});
-    else out.push({ic:'🥛',t:'饮食 × 小问题',p:20,c:'暂未发现明显食物关联，继续记会更准。',basis:'样本：饮食 '+D.diet.length+' 天、小问题 '+D.symptom.length+' 次。',go:'diet-logs'});
-  })();
-  /* 锻炼×睡眠/体重 */
-  PEOPLE.forEach(function(person){
-    var exDays={},weights=[];
-    D.diet.filter(function(r){return r.person===person}).forEach(function(r){
-      if((r.exercise_minutes||0)>0)exDays[r.log_date]=r.exercise_minutes;
-      if(r.weight_kg)weights.push({d:r.log_date,kg:parseFloat(r.weight_kg)});
-    });
-    var exSleep=[],noSleep=[];
-    D.daily.filter(function(r){return r.person===person&&r.sleep_time&&r.wake_time}).forEach(function(r){
-      var s=r.sleep_time.split(':'),w=r.wake_time.split(':');
-      var mins=(+w[0]*60+ +w[1])-(+s[0]*60+ +s[1]);if(mins<=0)mins+=1440;
-      (exDays[r.log_date]?exSleep:noSleep).push(mins/60);
-    });
-    if(exSleep.length>=2&&noSleep.length>=2){
-      out.push({ic:'🏃',t:person+' 锻炼 × 睡眠',p:Math.min(100,avg(exSleep)/9*100),
-        c:'锻炼日平均睡 '+avg(exSleep).toFixed(1)+' 小时，非锻炼日 '+avg(noSleep).toFixed(1)+' 小时。',
-        basis:'样本：锻炼日 '+exSleep.length+' 天、非锻炼日 '+noSleep.length+' 天（日记睡眠时间）。',go:'diet-logs'});
-    }
-    if(weights.length>=2){
-      var diff=weights[weights.length-1].kg-weights[0].kg;
-      out.push({ic:'⚖️',t:person+' 体重趋势',p:50+Math.max(-40,Math.min(40,-diff*10)),
-        c:weights[0].d+' '+weights[0].kg+'kg → '+weights[weights.length-1].d+' '+weights[weights.length-1].kg+'kg，变化 '+(diff>0?'+':'')+diff.toFixed(1)+'kg。',
-        basis:'样本：'+weights.length+' 次体重记录。',go:'diet-logs'});
-    }
-  });
-  /* 习惯×双人 */
-  (function(){
-    var since=dk(new Date(Date.now()-29*86400000));
-    var sets={};PEOPLE.forEach(function(p){sets[p]={}});
-    D.habit.forEach(function(r){if(r.log_date||r.check_date){var d=r.check_date||r.log_date;if(d>=since&&sets[r.person])sets[r.person][d]=1}});
-    var both=0,any=0;for(var i=0;i<30;i++){var k=dk(new Date(Date.now()-i*86400000));var a=sets['胡琨耀'][k],b=sets['李红军'][k];if(a||b)any++;if(a&&b)both++}
-    out.push({ic:'💞',t:'习惯 × 双人同日',p:any?both/any*100:0,
-      c:any?('近30天有人打卡 '+any+' 天，两人同日 '+both+' 天（'+Math.round(both/any*100)+'%）。同日打卡是花园施肥的好时机。'):'近30天还没有习惯打卡记录。',
-      basis:'样本：习惯记录 '+D.habit.length+' 条。',view:'habits'});
-  })();
   /* 用药完成度 */
   (function(){
     var todays=D.medlogs.filter(function(r){return r.log_date===tk});
@@ -18976,15 +17815,12 @@ function bindInsights(host,list){
 function matrixHTML(){
   var wk=weekKeys(),labels=['一','二','三','四','五','六','日'];
   function has(person,kind,key){
-    if(kind==='diet')return D.diet.some(function(r){return r.person===person&&r.log_date===key});
-    if(kind==='ex')return D.diet.some(function(r){return r.person===person&&r.log_date===key&&(r.exercise_minutes||0)>0});
     if(kind==='sym')return D.symptom.some(function(r){return r.person===person&&dk(new Date(r.occurred_at))===key});
-    if(kind==='habit')return D.habit.some(function(r){return r.person===person&&(r.check_date||r.log_date)===key});
     if(kind==='diary')return D.daily.some(function(r){return r.person===person&&r.log_date===key});
     if(kind==='med')return D.medlogs.some(function(r){return r.person===person&&r.log_date===key});
     return false;
   }
-  var rows=[['饮食','diet'],['锻炼','ex'],['小问题','sym'],['用药','med'],['习惯','habit'],['日记','diary']];
+  var rows=[['小问题','sym'],['用药','med'],['日记','diary']];
   var html='<div class="p23-matrix"><span></span>'+labels.map(function(l,i){return '<span class="hd">'+l+(wk[i]===dk(new Date())?'·今':'')+'</span>'}).join('');
   rows.forEach(function(row){
     html+='<span>'+row[0]+'</span>'+wk.map(function(k){
@@ -19113,22 +17949,16 @@ if(blessForm)blessForm.addEventListener('submit',function(e){
 
 /* ---------- 统一时间轴 ---------- */
 var tlFilter={person:'全部',type:'全部'};
-var TL_TYPES={symptom:['🩹 小问题','#fb4d8d'],period:['🌸 月经','#db2777'],diet:['🍚 饮食锻炼','#22d3ee'],med:['💊 用药','#34d399'],habit:['✅ 习惯','#f59e0b'],diary:['📔 日记','#8b5cf6'],memory:['🕰️ 回忆/行程','#0ea5e9'],blessing:['💌 祝福','#ec4899'],special:['🎂 重要日','#f97316']};
+var TL_TYPES={symptom:['🩹 小问题','#fb4d8d'],period:['🌸 月经','#db2777'],med:['💊 用药','#34d399'],diary:['📔 日记','#8b5cf6'],memory:['🕰️ 回忆/行程','#0ea5e9'],blessing:['💌 祝福','#ec4899'],special:['🎂 重要日','#f97316']};
 function tlEvents(){
   var ev=[];
   D.symptom.forEach(function(r){ev.push({date:dk(new Date(r.occurred_at)),person:r.person,type:'symptom',text:r.person+' · '+r.symptom+(r.severity?'（'+r.severity+'）':'')+(r.note?' · '+r.note:'')})});
   D.period.forEach(function(r){ev.push({date:r.start_date,person:'李红军',type:'period',text:'李红军 · 月经开始'+(r.end_date?'，'+r.end_date+' 结束':'')+(r.symptoms?' · '+r.symptoms:'')})});
   D.pdaily.forEach(function(r){ev.push({date:r.log_date,person:'李红军',type:'period',text:'李红军 · 每日记录'+(r.flow?' 流量'+r.flow:'')+(r.pain?' 痛经'+r.pain:'')+(r.symptoms?' '+r.symptoms:'')+(r.mood?' 心情'+r.mood:'')})});
-  D.diet.forEach(function(r){
-    var parts=[];if(r.breakfast)parts.push('早:'+r.breakfast);if(r.lunch)parts.push('午:'+r.lunch);if(r.dinner)parts.push('晚:'+r.dinner);
-    if(r.exercise_minutes)parts.push('锻炼'+r.exercise_minutes+'分钟');if(r.weight_kg)parts.push(r.weight_kg+'kg');
-    ev.push({date:r.log_date,person:r.person,type:'diet',text:r.person+' · '+(parts.join(' · ')||'饮食记录')});
-  });
   var medName={};D.meds.forEach(function(m){medName[m.id]=m.name});
   var medByDay={};
   D.medlogs.forEach(function(r){var k=r.log_date+'|'+r.person;medByDay[k]=medByDay[k]||[];medByDay[k].push((medName[r.medication_id]||'药')+(r.created_by!==r.person?'（'+r.created_by+'代打）':''))});
   Object.keys(medByDay).forEach(function(k){var p=k.split('|');ev.push({date:p[0],person:p[1],type:'med',text:p[1]+' · 用药打卡 '+medByDay[k].length+' 种：'+medByDay[k].join('、')})});
-  D.habit.forEach(function(r){ev.push({date:r.check_date||r.log_date,person:r.person,type:'habit',text:r.person+' · 习惯打卡'})});
   D.daily.forEach(function(r){ev.push({date:r.log_date,person:r.person,type:'diary',text:r.person+' · 日记'+(r.mood!=null?' 心情'+r.mood+'/5':'')+(r.diary?' · '+String(r.diary).slice(0,60):'')})});
   D.memory.forEach(function(r){ev.push({date:r.entry_date,person:r.created_by||'我们',type:'memory',text:r.title+(r.content?' · '+String(r.content).slice(0,80):'')})});
   var tk=dk(new Date()),who=me();
@@ -19171,12 +18001,6 @@ function extraReminders(){
   var doneIds={};D.medlogs.forEach(function(r){if(r.log_date===tk)doneIds[r.medication_id]=1});
   var undone=active.filter(function(m){return !doneIds[m.id]});
   if(undone.length)chips.push({lv:1,html:'💊 今日用药未完成 <b>'+undone.length+' 种</b>',go:'medication-logs'});
-  PEOPLE.forEach(function(p){
-    if(!D.diet.some(function(r){return r.person===p&&r.log_date===tk}))
-      chips.push({lv:2,html:'🍚 '+p+' 今天饮食还没记',go:'diet-logs'});
-  });
-  var ci=cycleInfo();
-  if(ci&&ci.next){var d=db(new Date(),ci.next);if(d>=0&&d<=3&&!ci.inPeriod)chips.push({lv:d<=1?0:1,html:'🌸 经期预计 '+(d===0?'今天':d+'天后')+'，备好用品多关照',go:'period-logs'})}
   var existing=Array.prototype.map.call(rem.querySelectorAll('[data-p23-chip]'),function(el){return el.innerHTML}).join('|');
   if(existing!==chips.map(function(c){return c.html}).join('|')){
     rem.querySelectorAll('[data-p23-chip]').forEach(function(el){el.remove()});
@@ -19214,18 +18038,6 @@ function enhanceCycleCard(){
     +'<div class="sub" style="margin-top:4px">周期第 <b style="color:#fff">'+day+'</b> / '+L+' 天 · 排卵日约 '+(ci.next?dk(new Date(ci.next.getTime()-14*86400000)):'—')+'</div>';
   cyc.appendChild(div);
 }
-function enhancePersonSparks(){
-  [['dash-hu','胡琨耀','#22d3ee'],['dash-li','李红军','#fb4d8d']].forEach(function(cfg){
-    var host=$(cfg[0]);if(!host||host.querySelector('.p23-spark-wrap'))return;
-    var wk=weekKeys();
-    var vals=wk.map(function(k){return D.diet.filter(function(r){return r.person===cfg[1]&&r.log_date===k}).reduce(function(a,r){return a+(r.exercise_minutes||0)},0)});
-    var weights=D.diet.filter(function(r){return r.person===cfg[1]&&r.weight_kg}).map(function(r){return parseFloat(r.weight_kg)});
-    var div=document.createElement('div');div.className='p23-spark-wrap';
-    div.innerHTML='<div class="sub" style="margin-top:6px">本周锻炼走势</div>'+spark(vals,cfg[2])
-      +(weights.length>=2?'<div class="sub">体重走势 '+weights[weights.length-1]+'kg</div>'+spark(weights,'#f59e0b'):'');
-    host.appendChild(div);
-  });
-}
 function enhanceCity(){
   document.querySelectorAll('.cs-city').forEach(function(city){
     var wx=city.querySelector('.cs-wx');if(!wx||city.querySelector('.cs-temp'))return;
@@ -19242,13 +18054,12 @@ function enhanceCity(){
 function renderAll(){
   var insights=buildInsights();
   var ih=insCard.querySelector('.p23-body');
-  if(ih){ih.innerHTML=insightHTML(insights,6);bindInsights(ih,insights)}
+  if(ih){ih.innerHTML=insightHTML(insights,3);bindInsights(ih,insights)}
   var hh=healthIns.querySelector('.p23-body');
   if(hh){hh.innerHTML=insightHTML(insights,12);bindInsights(hh,insights)}
-  var ch=compCard.querySelector('.p23-body');if(ch)ch.innerHTML=matrixHTML();
   var bh=bodyWeek.querySelector('.p23-body');if(bh)bh.innerHTML=matrixHTML();
   renderMeds();renderBlessings();renderTimeline();
-  extraReminders();enhanceCycleCard();enhancePersonSparks();enhanceCity();
+  extraReminders();enhanceCycleCard();enhanceCity();
 }
 
 /* ---------- 数据加载 ---------- */
@@ -19263,8 +18074,6 @@ function loadAll(force){
       c.from('symptom_logs').select('*').gte('occurred_at',new Date(Date.now()-89*86400000).toISOString()).order('occurred_at',{ascending:false}).limit(500),
       c.from('period_logs').select('*').order('start_date'),
       c.from('period_daily_logs').select('*').gte('log_date',since180).order('log_date'),
-      c.from('diet_exercise_logs').select('*').gte('log_date',since90).order('log_date'),
-      c.from('habit_checks').select('*').gte('check_date',since90).order('check_date'),
       c.from('daily_logs').select('person,log_date,mood,tired,sleep_time,wake_time,diary').gte('log_date',since90).order('log_date'),
       c.from('memory_entries').select('*').order('entry_date',{ascending:false}).limit(300),
       c.from('special_days').select('*'),
@@ -19277,7 +18086,7 @@ function loadAll(force){
   }).then(function(res){
     loading=false;
     if(!res)return;
-    var keys=['symptom','period','pdaily','diet','habit','daily','memory','special','blessings','garden','meds','medlogs'];
+    var keys=['symptom','period','pdaily','daily','memory','special','blessings','garden','meds','medlogs'];
     keys.forEach(function(k,i){if(res[i]&&res[i].data)D[k]=res[i].data});
     loaded=true;
     renderAll();
@@ -19290,7 +18099,7 @@ var dashEl=$('dash'),deb=null;
 if(dashEl&&window.MutationObserver){
   new MutationObserver(function(){
     if(deb)clearTimeout(deb);
-    deb=setTimeout(function(){if(loaded){extraReminders();enhanceCycleCard();enhancePersonSparks();enhanceCity()}},400);
+    deb=setTimeout(function(){if(loaded){extraReminders();enhanceCycleCard();enhanceCity()}},400);
   }).observe(dashEl,{childList:true,subtree:true});
 }
 
@@ -19324,7 +18133,7 @@ var praise=$('praise-wall');
 moveInto($('gratitude-wall'),praise);moveInto(byHead('h-qa'),praise);moveInto(byHead('h-now'),praise);
 /* 时光 = 时间轴 + 写回忆/故事线/未来信/年度回顾（旧数据只读入口保留在时间轴页内） */
 var mem=$('view-memory');
-[byHead('h-axis'),byHead('h-capsule'),byHead('h-year')].forEach(function(el){moveInto(el,mem)});
+[byHead('h-capsule'),byHead('h-year')].forEach(function(el){moveInto(el,mem)});
 /* 过敏小字并入健康档案 */
 var hs=$('health-summary-block');
 if(hs&&hs.getAttribute('data-allergy')&&!$('allergy-note')){
@@ -19408,7 +18217,7 @@ ul.plain li{margin:3px 0;line-height:1.58;color:#CDEBDA}
  .sec-head h2{font-size:23px}
  .tabbar button{color:#CDEBDA;font-size:12px;min-height:52px;padding:6px 2px}
  .tabbar button.active{color:#ffd9a8}
- .d-person,.d-cycle,.d-week,.d-us{grid-column:span 6}
+ .d-person,.d-cycle,.d-us{grid-column:span 6}
  .p23-insights{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
 }
 @media(max-width:560px){.quick5 button{font-size:12.5px}.dcard .big{font-size:22px}}
@@ -19653,7 +18462,7 @@ td{color:var(--p-ink2)}
   .sec-head h2{font-size:24px}
   .grid.c3,.grid.c4,.tiles,.facts{grid-template-columns:repeat(2,1fr)}
   .hero-text{padding:16px}.hero h1{font-size:34px}.hero-img{min-height:140px}
-  .d-person,.d-cycle,.d-week,.d-us{grid-column:span 6}
+  .d-person,.d-cycle,.d-us{grid-column:span 6}
   .p23-insights{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
   .topbar-in,.nav{padding-left:12px;padding-right:12px}
 }
@@ -19781,5 +18590,69 @@ tbody tr{transition:background-color .16s var(--x-ease)}
   .card,.dcard,.tile,.hero{background:#fff!important;box-shadow:none!important}
 }
 </style>
+
+<style id="mozi-minimal">
+/* 简洁化 2026-12-12：默认摘要、细节展开，单功能不占界面 */
+.block{margin-top:16px!important}
+.sec-head{margin-bottom:8px!important}
+.sec-head h2{font-size:22px!important}
+.sec-head p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px!important;margin-top:2px!important}
+.card,.dcard{padding:12px 14px!important}
+.dash-grid{gap:8px!important}
+.dcard .big{font-size:26px!important}
+.note-box{padding:8px 12px!important;font-size:12.5px!important;line-height:1.5!important;margin-top:10px!important}
+.min-more{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid rgba(210,240,222,.28);background:rgba(255,255,255,.05);color:#D8F3E2;font-size:12.5px;font-weight:600;cursor:pointer}
+.min-more:active{transform:scale(.98)}
+.min-hide{display:none!important}
+.min-form-toggle{margin:6px 0 2px}
+.empty,.empty-state,.no-data{padding:8px!important;font-size:12.5px!important}
+.remind-row{gap:6px!important}
+li.record-item,.record-item{padding:8px 10px!important}
+@media(max-width:820px){.sec-head h2{font-size:21px!important}.block{margin-top:14px!important}}
+</style>
+<script id="mozi-minimal-js">
+(function(){
+  var LIST_SEL='#symptom-list,#period-list,#bless-list,#diary-list,#praise-list,#gratitude-list,#tl-list,#wish-list,#album-list,#capsule-list,#friends-list,#advice-list,.record-list,.p23-tl,.sd-list';
+  function btn(text){var b=document.createElement('button');b.type='button';b.className='min-more';b.textContent=text;return b;}
+  function truncate(el,keep,label){
+    if(!el||el.dataset.minDone)return;
+    var kids=[].filter.call(el.children,function(c){return !c.classList.contains('min-more');});
+    if(kids.length<=keep)return;
+    el.dataset.minDone='1';
+    var extra=kids.slice(keep);
+    extra.forEach(function(c){c.classList.add('min-hide');});
+    var b=btn('展开全部（还有 '+(kids.length-keep)+' 条）');
+    b.addEventListener('click',function(){
+      var open=b.dataset.open==='1';
+      extra.forEach(function(c){c.classList.toggle('min-hide',open);});
+      b.dataset.open=open?'0':'1';
+      b.textContent=open?('展开全部（还有 '+(kids.length-keep)+' 条）'):'收起';
+    });
+    el.appendChild(b);
+  }
+  function collapseForm(form,label){
+    if(!form||form.dataset.minDone)return;
+    form.dataset.minDone='1';
+    var b=btn('＋ '+label);b.classList.add('min-form-toggle');
+    form.classList.add('min-hide');
+    form.parentNode.insertBefore(b,form);
+    b.addEventListener('click',function(){
+      var open=b.dataset.open==='1';
+      form.classList.toggle('min-hide',open);
+      b.dataset.open=open?'0':'1';
+      b.textContent=open?('＋ '+label):'收起';
+    });
+  }
+  function run(){
+    truncate(document.getElementById('dash-remind'),3);
+    document.querySelectorAll(LIST_SEL).forEach(function(el){truncate(el,5);});
+    document.querySelectorAll('#symptom-logs form,#bless-form,#special-days form,.sd-form').forEach(function(f){collapseForm(f,'记录');});
+  }
+  var t=null;
+  function schedule(){clearTimeout(t);t=setTimeout(run,300);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){schedule();return;}}}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
