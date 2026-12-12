@@ -2506,11 +2506,166 @@ body.night-soft .plant-stage{filter:brightness(.93)}
 .hero h1 .mz-logo{display:inline-block;height:52px;vertical-align:-12px;color:var(--ink)}
 @media(max-width:560px){.brand .mz-logo{height:38px;max-width:190px}.hero h1 .mz-logo{height:42px}}
 </style>
+
+<style>
+/* ===== 参考福满小院视觉语言（2026-12-12）：书法标题+温暖多彩点缀+圆角柔边卡；
+   木子底色保持不变（--bg 浅 #0B4D3A / 深 #05231A，三角梅玫红与紫为主色），只改视觉层 ===== */
+:root{
+  --fu-gold:#f0b429;--fu-sky:#38bdf8;--fu-ok:#34d399;--fu-orange:#fb923c;
+  --fu-pink:#f472b6;--fu-vio:#a78bfa;--fu-rose:#fb4d8d;
+  --fu-calligraphy:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC","DFKai-SB",serif;
+}
+/* 书法大标题：分区标题/品牌/登录（正文保持系统字体） */
+.sec-head h2,.hero h1,.gate-card h1,.boot-name,.brand-name,.ecard h3{
+  font-family:var(--fu-calligraphy);font-weight:400;letter-spacing:.05em}
+.sec-head h2{font-size:31px;color:var(--ink-on-bg);
+  text-shadow:0 0 12px rgba(240,180,41,.35),0 1px 10px rgba(2,26,18,.45)}
+.sec-head .en{color:var(--fu-gold);letter-spacing:.3em}
+.hero h1{font-size:clamp(38px,5.6vw,54px)}
+.mz-logo{filter:drop-shadow(0 3px 12px rgba(240,180,41,.38))}
+/* 卡片：福满式 14px 圆角、柔和描边、紧凑内距、顶部多彩细线 */
+.card,.diff-card,.tile,.ecard{border-radius:14px}
+.card,.diff-card{padding:16px 18px;border-color:color-mix(in srgb,var(--line) 72%,transparent);
+  box-shadow:0 4px 18px rgba(0,0,0,.22),inset 0 2px 0 color-mix(in srgb,var(--fu-gold) 55%,transparent)}
+.card h3{align-items:center}
+.card h3::before{content:"";flex:none;width:4px;height:17px;border-radius:3px;
+  background:linear-gradient(180deg,var(--fu-gold),var(--fu-rose));margin-right:-4px}
+.grid{gap:12px}.tiles{gap:12px}
+.tile{padding:16px}
+.tile .ic{border-radius:12px;margin-bottom:10px}
+.tiles .tile:nth-child(4n+1) .ic{background:rgba(52,211,153,.18)} .tiles .tile:nth-child(4n+1) .ic svg{stroke:#0e9f6e}
+.tiles .tile:nth-child(4n+2) .ic{background:rgba(56,189,248,.18)} .tiles .tile:nth-child(4n+2) .ic svg{stroke:#0284c7}
+.tiles .tile:nth-child(4n+3) .ic{background:rgba(240,180,41,.20)} .tiles .tile:nth-child(4n+3) .ic svg{stroke:#b45309}
+.tiles .tile:nth-child(4n+4) .ic{background:rgba(244,114,182,.18)} .tiles .tile:nth-child(4n+4) .ic svg{stroke:#db2777}
+@media(prefers-color-scheme:dark){
+ .tiles .tile:nth-child(4n+1) .ic svg{stroke:var(--fu-ok)}
+ .tiles .tile:nth-child(4n+2) .ic svg{stroke:var(--fu-sky)}
+ .tiles .tile:nth-child(4n+3) .ic svg{stroke:var(--fu-gold)}
+ .tiles .tile:nth-child(4n+4) .ic svg{stroke:var(--fu-pink)}
+}
+/* 标签徽标：福满 pill 式彩色描边 */
+.tag,.chip{border:1px solid color-mix(in srgb,currentColor 42%,transparent)}
+.tag.good,.chip.ok{color:#0e7a4d}.tag.warn,.chip.warn{color:#b45309}
+.tag.bad,.chip.bad{color:#c81e3a}
+@media(prefers-color-scheme:dark){.tag.good,.chip.ok{color:#6ee7b7}.tag.warn,.chip.warn{color:#fcd34d}.tag.bad,.chip.bad{color:#fda4af}}
+/* 按钮：福满式 12px 圆角渐变主按钮 */
+.btn{border-radius:12px;border-color:transparent;
+  background:linear-gradient(135deg,var(--plum-deep),#b23a68);
+  box-shadow:0 4px 14px rgba(94,63,163,.38),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--surface);box-shadow:none;border:1px solid var(--line-strong)}
+@media(prefers-color-scheme:dark){.btn{background:linear-gradient(135deg,#8e6bbe,#db2777);color:#fff}}
+/* 导航/分区：多彩点缀，选中态玫紫金渐变 */
+.zone-btn{border-radius:20px}
+.zone-btn:nth-child(6n+1){--zc:var(--fu-ok)}.zone-btn:nth-child(6n+2){--zc:var(--fu-sky)}
+.zone-btn:nth-child(6n+3){--zc:var(--fu-pink)}.zone-btn:nth-child(6n+4){--zc:var(--fu-vio)}
+.zone-btn:nth-child(6n+5){--zc:var(--fu-orange)}.zone-btn:nth-child(6n+6){--zc:var(--fu-gold)}
+.zone-btn:hover{border-color:var(--zc,var(--fu-sky));box-shadow:0 0 12px color-mix(in srgb,var(--zc,var(--fu-sky)) 45%,transparent)}
+.zone-btn[aria-selected="true"]{background:linear-gradient(120deg,#5e3fa3,#db2777 72%,#f0b429);
+  box-shadow:0 0 16px rgba(219,39,119,.45)}
+.nav button{border-radius:20px}
+.zone-dir button{border-radius:14px;box-shadow:inset 0 2px 0 var(--zc,var(--fu-sky))}
+.zone-dir button:nth-child(4n+1){--zc:var(--fu-ok)}.zone-dir button:nth-child(4n+2){--zc:var(--fu-sky)}
+.zone-dir button:nth-child(4n+3){--zc:var(--fu-pink)}.zone-dir button:nth-child(4n+4){--zc:var(--fu-gold)}
+.zone-dir b{font-family:var(--fu-calligraphy);font-weight:400;font-size:19px;letter-spacing:.04em}
+.tabbar button.active{color:var(--fu-rose)}
+/* 仪表盘卡：保留深色科技底，加福满多彩顶线与标题色轮换 */
+.dcard{border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.28),inset 0 2px 0 var(--dc,var(--fu-sky))}
+.dash-grid .dcard:nth-child(6n+1){--dc:var(--fu-gold)}.dash-grid .dcard:nth-child(6n+1) h3{color:#fcd34d}
+.dash-grid .dcard:nth-child(6n+2){--dc:var(--fu-ok)}.dash-grid .dcard:nth-child(6n+2) h3{color:#6ee7b7}
+.dash-grid .dcard:nth-child(6n+3){--dc:var(--fu-pink)}.dash-grid .dcard:nth-child(6n+3) h3{color:#f9a8d4}
+.dash-grid .dcard:nth-child(6n+4){--dc:var(--fu-sky)}.dash-grid .dcard:nth-child(6n+4) h3{color:#7dd3fc}
+.dash-grid .dcard:nth-child(6n+5){--dc:var(--fu-vio)}.dash-grid .dcard:nth-child(6n+5) h3{color:#c4b5fd}
+.dash-grid .dcard:nth-child(6n+6){--dc:var(--fu-orange)}.dash-grid .dcard:nth-child(6n+6) h3{color:#fdba74}
+.quick5 button{border-radius:12px;box-shadow:inset 0 2px 0 var(--qc,var(--fu-sky))}
+.quick5 button:nth-child(5n+1){--qc:var(--fu-ok)}.quick5 button:nth-child(5n+2){--qc:var(--fu-sky)}
+.quick5 button:nth-child(5n+3){--qc:var(--fu-pink)}.quick5 button:nth-child(5n+4){--qc:var(--fu-vio)}
+.quick5 button:nth-child(5n+5){--qc:var(--fu-gold)}
+.remind-chip{border-radius:20px}
+/* 登录品牌位：福满登录卡式渐变玻璃（底色仍木子深绿紫） */
+.gate-card{background:linear-gradient(160deg,rgba(56,189,248,.10),rgba(167,139,250,.10) 55%,rgba(240,180,41,.09));
+  border:1px solid rgba(255,255,255,.16);border-radius:20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.42);backdrop-filter:blur(8px);padding:26px 22px 22px}
+.gate-form input{border-radius:12px}
+.gate-form input:focus{outline:none;border-color:var(--fu-sky);box-shadow:0 0 0 3px rgba(56,189,248,.22)}
+/* 输入框统一福满式圆角聚焦环 */
+input,select,textarea{border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--fu-sky) 70%,transparent);outline-offset:0}
+@media(max-width:620px){.card,.diff-card{padding:14px}.sec-head h2{font-size:27px}}
+@media print{.card,.diff-card,.gate-card{box-shadow:none;background:#fff}.sec-head h2{color:#000;text-shadow:none}}
+</style>
+
+<style>
+/* ===== 福满版面组织（2026-12-12 Kenny 澄清）：学排版布局/信息密度/图形化呈现/导航分区/标题排版，
+   不只换皮；底色主色保持木子现有（深底+三角梅玫红紫）不变 ===== */
+/* 福满式紧凑密度：正文 15px/1.55、窄边距、板块间距收紧 */
+body{font-size:15px;line-height:1.6}
+main{padding:12px 14px 64px}
+section.block{margin-top:26px}
+.sec-head{margin-bottom:12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.sec-head h2{font-size:28px;line-height:1.25}
+.sec-head .en{margin-left:0}
+.sec-head p{flex-basis:100%;margin-top:2px;font-size:13.5px;line-height:1.6}
+.topbar-in{padding:7px 14px;gap:10px}
+.nav{padding:6px 14px 2px;gap:6px}
+.nav button{padding:7px 14px;min-height:44px;font-size:14px}
+.zone-bar{gap:6px}
+.zone-btn{padding:7px 15px;min-height:44px;font-size:14px}
+.subnav{margin-top:6px;gap:5px}
+.subnav button{padding:5px 12px;min-height:40px;font-size:13px}
+/* 卡片排布：福满小内距小间距，信息一屏多看 */
+.card,.diff-card{padding:12px 14px}
+.card h3{margin-bottom:8px;font-size:15.5px}
+.card p{font-size:14px;line-height:1.62;margin-bottom:7px}
+.grid,.tiles{gap:10px}
+.tile{padding:14px}
+.tile .ic{width:38px;height:38px;margin-bottom:8px}
+.tile b{font-size:15.5px;margin-bottom:3px}
+.tile span{font-size:13px;line-height:1.55}
+.diff-wrap{gap:10px;margin-top:10px}
+.note-box{padding:12px 14px;font-size:14px;line-height:1.62}
+ul.plain li{margin:4px 0;font-size:14px;line-height:1.62}
+/* Hero 收紧：福满式信息优先，不占大半屏 */
+.hero-text{padding:26px 30px}
+.hero-kicker{margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero-sub{margin-bottom:10px}
+.hero p.lede{margin-bottom:14px}
+.hero-img{min-height:240px}
+@media(max-width:820px){.hero-text{padding:20px 18px}.hero-img{min-height:170px}}
+/* 仪表盘/目录/快捷：福满 KPI 式紧凑栅格 */
+.dash{margin-top:10px}
+.dash-grid{gap:8px}
+.dcard{padding:10px 12px}
+.dcard h3{margin-bottom:6px;font-size:12.5px}
+.dcard .big{font-size:26px}
+.bars{height:44px}
+.quick5{gap:6px;margin-top:8px}
+.quick5 button{padding:10px 3px;font-size:13.5px;min-height:48px}
+.zone-dir{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}
+.zone-dir button{padding:11px 12px;min-height:48px}
+.zone-dir span{font-size:12px;line-height:1.5}
+.sd-item{padding:8px 11px;margin-bottom:6px;border-radius:12px}
+.sd-count{font-size:21px;min-width:56px}
+.remind-chip{padding:5px 11px;font-size:13px;min-height:40px}
+/* 表格/表单/列表：福满紧凑行高 */
+td,th{padding:5px 6px;font-size:14px;line-height:1.5}
+input,select,textarea{padding:9px 11px}
+.btn{padding:9px 18px;min-height:46px;font-size:14.5px}
+.switcher{margin-bottom:12px}
+.switcher button{padding:8px 18px;min-height:44px;font-size:14.5px}
+@media(min-width:1100px){main{padding:14px 18px 70px}.card,.diff-card{padding:14px 16px}}
+@media(max-width:620px){
+  main{padding:8px 10px 58px}section.block{margin-top:20px}
+  .card,.diff-card{padding:11px 12px}.sec-head h2{font-size:25px}
+  .dcard .big{font-size:23px}.quick5 button{font-size:12px;padding:9px 2px}
+}
+</style>
 </head>
   <body class="locked">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div id="boot-splash" role="status" aria-label="正在加载">
-      <p class="boot-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-boot)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-boot)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></p>
+      <p class="boot-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0b429"/><stop offset=".52" stop-color="#fff3d0"/><stop offset="1" stop-color="#fb4d8d"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-boot)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Ma Shan Zheng','STKaiti','KaiTi','Kaiti SC','DFKai-SB',serif" font-size="43" font-weight="400" letter-spacing="5" fill="url(#mz-g-boot)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></p>
       <span class="boot-dot" aria-hidden="true"></span>
       <p class="boot-hint">正在打开，请稍候…</p>
     </div>
@@ -2536,7 +2691,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
       <div class="gate-dots" id="gate-dots" aria-hidden="true"><span class="gate-dot gd-la"></span><span class="gate-dot gd-sz"></span></div>
       <div class="gate-card">
-        <h1 class="serif" id="gate-title"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-gate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-gate)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-gate)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></h1>
+        <h1 class="serif" id="gate-title"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-gate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0b429"/><stop offset=".52" stop-color="#fff3d0"/><stop offset="1" stop-color="#fb4d8d"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-gate)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Ma Shan Zheng','STKaiti','KaiTi','Kaiti SC','DFKai-SB',serif" font-size="43" font-weight="400" letter-spacing="5" fill="url(#mz-g-gate)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></h1>
         
         <p class="gate-loading" id="gate-loading">正在确认登录状态…</p>
         <form class="gate-form" id="gate-form" autocomplete="off" hidden>
@@ -3056,7 +3211,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <div class="brand">
           
           <div>
-            <div class="brand-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-brand)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-brand)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></div>
+            <div class="brand-name"><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0b429"/><stop offset=".52" stop-color="#fff3d0"/><stop offset="1" stop-color="#fb4d8d"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-brand)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Ma Shan Zheng','STKaiti','KaiTi','Kaiti SC','DFKai-SB',serif" font-size="43" font-weight="400" letter-spacing="5" fill="url(#mz-g-brand)">木子时光</text><text x="5" y="63" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="4.5" fill="currentColor" opacity=".72">MUZI TIME · 双城时光</text></svg></div>
             <div class="brand-sub">MUZI TIME · 双城时光</div>
           </div>
         </div>
@@ -3174,7 +3329,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               </g>
             </svg>
             <p class="hero-kicker">MUZI TIME · SMART LIFE CENTER</p>
-            <h1><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb4d8d"/><stop offset=".52" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-hero)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Noto Serif SC','Songti SC',serif" font-size="39" font-weight="900" letter-spacing="7" fill="url(#mz-g-hero)">木子时光</text></svg><span class="dot"> · </span>智能生活中心</h1>
+            <h1><svg class="mz-logo" viewBox="0 0 272 66" role="img" aria-label="木子时光" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mz-g-hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset=".52" stop-color="#b23a68"/><stop offset="1" stop-color="#5e3fa3"/></linearGradient></defs><path d="M4 52 C 60 42, 120 58, 178 48 S 248 40, 268 46" fill="none" stroke="url(#mz-g-hero)" stroke-width="1.6" opacity=".75"/><g><path d="M238 6 C244 0 252 1 254 8 C248 13 240 12 238 6Z" fill="#fb4d8d"/><path d="M252 14 C259 12 264 17 261 23 C254 23 250 19 252 14Z" fill="#db2777" opacity=".9"/><path d="M232 16 C238 13 244 17 242 23 C235 24 230 21 232 16Z" fill="#8b5cf6" opacity=".9"/><circle cx="247" cy="15" r="2.2" fill="#fff3d0"/></g><text x="2" y="42" font-family="'Ma Shan Zheng','STKaiti','KaiTi','Kaiti SC','DFKai-SB',serif" font-size="43" font-weight="400" letter-spacing="5" fill="url(#mz-g-hero)">木子时光</text></svg><span class="dot"> · </span>智能生活中心</h1>
             <p class="hero-sub">以李红军为中心的日子，认真过</p>
             <p class="lede">木子的健康、饮食、锻炼与两个人的日子，都收在这里。</p>
             <div class="chips">
