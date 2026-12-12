@@ -3170,7 +3170,7 @@ input,select,textarea{padding:9px 11px}
           <button role="tab" data-view="memory" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>时光</button>
           <button role="tab" data-view="family" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg></span>家人亲友</button>
           <button role="tab" data-view="cloud" aria-selected="false"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg></span>设置</button>
-          <a class="nav-ext" href="gongyinglian-index.html"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>供应链计划</a>
+          
         </div>
 <div class="searchbox">
           <input type="search" id="site-search" placeholder="搜全站：尿酸、用药、生日、疫苗…" aria-label="全站搜索" autocomplete="off" />
@@ -17082,7 +17082,7 @@ input,select,textarea{padding:9px 11px}
         <button type="button" data-tab="together"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>双人时光</button>
         <button type="button" data-tab="memory"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>时光</button>
         <button type="button" data-tab="cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 12v8M9.5 17.5L12 20l2.5-2.5"/></svg>设置</button>
-        <a class="more-ext" href="gongyinglian-index.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>供应链计划</a>
+        
       </div>
     </div>
     <nav class="tabbar" id="tabbar" aria-label="快捷导航">
@@ -19153,6 +19153,760 @@ footer{margin-top:24px;padding-top:10px}
   function schedule(){clearTimeout(t);t=setTimeout(run,300);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){schedule();return;}}}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="mozi-plan111">
+/* ===== 2026-12-12 按《功能修改方案》改版：五页签/统一提醒/简报/快速记录 =====
+   底色深松绿与三角梅爬藤不变；只做结构、提醒与数据联动层。 */
+html,body{overflow-x:hidden}
+body{font-size:14.5px}
+.nav{display:none!important}
+.p111-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 12px}
+.p111-nav button{appearance:none;font:inherit;font-weight:800;font-size:15px;min-height:42px;padding:8px 20px;border-radius:999px;border:1px solid rgba(205,238,218,.25);background:rgba(255,255,255,.05);color:var(--ink,#F4FAF6);cursor:pointer;letter-spacing:.08em}
+.p111-nav button[aria-selected="true"]{background:linear-gradient(120deg,#C2185B,#E8437E 70%,#F0B429);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(194,24,91,.45)}
+.p111-sub{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.p111-sub button{appearance:none;font:inherit;font-weight:700;font-size:13.5px;min-height:40px;padding:6px 15px;border-radius:999px;border:1px solid rgba(205,238,218,.25);background:rgba(255,255,255,.04);color:var(--ink,#F4FAF6);cursor:pointer}
+.p111-sub button[aria-pressed="true"]{background:rgba(127,227,184,.22);border-color:rgba(127,227,184,.7);color:#EaffF3}
+.p111-card{border:1px solid rgba(205,238,218,.17);border-radius:16px;padding:12px 14px;margin-top:12px;background:var(--o-card,linear-gradient(160deg,#135C40,#0F5138 55%,#0C4630));color:var(--ink,#F4FAF6)}
+.p111-card h3{margin:0 0 8px;font-size:16px}
+.p111-brief{font-size:19px;line-height:1.55;font-weight:700}
+.p111-brief .next{display:block;margin-top:6px;font-size:14.5px;font-weight:600;color:#B9F2D6}
+.p111-meta{font-size:12.5px;opacity:.78;margin-top:6px}
+.p111-rem{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed rgba(205,238,218,.16)}
+.p111-rem:first-of-type{border-top:0}
+.p111-rem .lv{flex:0 0 auto;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:99px;color:#fff}
+.p111-rem .lv1{background:#C2185B}.p111-rem .lv2{background:#D97706}.p111-rem .lv3{background:#2E7D6B}
+.p111-rem .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+.p111-rem .tx small{display:block;font-size:12.5px;opacity:.75}
+.p111-rem .ops{display:flex;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.p111-rem .ops button,.p111-chipbtn{appearance:none;font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid rgba(205,238,218,.3);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}
+.p111-rem .ops button.done{background:rgba(94,213,152,.25);border-color:rgba(94,213,152,.7)}
+.p111-todo{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed rgba(205,238,218,.16);font-size:15px}
+.p111-todo:first-of-type{border-top:0}
+.p111-todo input{width:24px;height:24px;accent-color:#E8437E;flex:0 0 auto}
+.p111-quick{display:flex;gap:8px;flex-wrap:wrap}
+.p111-quick input{flex:1 1 220px;min-height:46px;font-size:15px}
+.p111-quick .btn{min-height:46px}
+.p111-onetap{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.p111-confirm{margin-top:10px;border:1px dashed rgba(240,180,41,.6);border-radius:12px;padding:10px 12px}
+.p111-confirm li{font-size:14.5px;line-height:1.6}
+.p111-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p111-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.p111-row2{grid-template-columns:1fr}.p111-row3{grid-template-columns:1fr 1fr}.p111-brief{font-size:17px}.p111-nav button{padding:8px 14px;font-size:14px}}
+.p111-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.p111-sum .cell{border:1px solid rgba(205,238,218,.17);border-radius:14px;padding:10px 12px;min-width:0}
+.p111-sum .cell b{font-size:20px}
+.p111-sum .cell span{display:block;font-size:12.5px;opacity:.8;margin-top:2px;line-height:1.5}
+body.p111-mask .p111-sensitive{filter:blur(6px);transition:filter .2s}
+body.p111-mask .p111-sensitive:hover,body.p111-mask .p111-sensitive:focus-within{filter:none}
+.p111-fold{margin-top:12px}
+.p111-fold>summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 4px;min-height:40px}
+.tablewrap{overflow-x:auto;max-width:100%}
+button{min-height:40px}
+.p111-care{margin-top:8px;border:1px dashed rgba(251,77,141,.55);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+</style>
+<script id="mozi-plan111-js">
+/* ===== 木子时光功能修改方案实施层（2026-12-12） =====
+   P0 统一提醒引擎/健康分单口径/日期标注/去重/加载兜底
+   P1 五页签 今天·身体·我们·时光·我的 / 简报 / 快速记录 / 二级标签 / 导出隐私
+   数据只存一份：本层只读现有云端表派生现算，写入走原表（小问题/用药/饮食/日记/花园/周期），
+   写后广播 mozi-cloud-pull 让各模块同源重算。供应链不进本站（两站隔离）。 */
+(function(){
+'use strict';
+if(window.__p111)return;window.__p111=true;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pd(s){return new Date(String(s).slice(0,10)+'T00:00:00')}
+function db(a,b){return Math.round((pd(dk(b))-pd(dk(a)))/86400000)}
+var PEOPLE=['胡琨耀','李红军'];
+function me(){try{var w=window.moziWhoami&&window.moziWhoami();if(w&&(w.name==='胡琨耀'||w.name==='李红军'))return w.name}catch(e){}return '胡琨耀'}
+function other(){return me()==='胡琨耀'?'李红军':'胡琨耀'}
+function sb(){return window.__moziSB||null}
+
+/* ---------- 五页签骨架 ---------- */
+var TABS=[
+ {k:'today',label:'今天',views:['home']},
+ {k:'body',label:'身体',views:['body','health','care']},
+ {k:'us',label:'我们',views:['us','chat','together','garden','goals']},
+ {k:'time',label:'时光',views:['memory','diary','family']},
+ {k:'mine',label:'我的',views:['cloud','stats']}
+];
+var VIEW_TAB={};TABS.forEach(function(t){t.views.forEach(function(v){VIEW_TAB[v]=t.k})});
+var LANDING={today:'home',body:'body',us:'us',time:'memory',mine:'cloud'};
+function activeView(){var v=document.querySelector('.view.active');return v?v.id.replace('view-',''):'home'}
+var bodySub='overview';
+var BODY_GROUPS={overview:['p111-body-summary','body-week-matrix','watch-data'],
+ period:['period-logs'],med:['medication-logs'],symptom:['symptom-logs'],diet:['diet-logs']};
+var ANCHOR_SUB={'period-logs':'period','medication-logs':'med','symptom-logs':'symptom','diet-logs':'diet',
+ 'body-week-matrix':'overview','watch-data':'overview','p111-body-summary':'overview'};
+function applyBodySub(){
+ Object.keys(BODY_GROUPS).forEach(function(k){
+  BODY_GROUPS[k].forEach(function(id){var el=$(id);if(el)el.style.display=(k===bodySub?'':'none')});
+ });
+ document.querySelectorAll('[data-p111-bodysub]').forEach(function(b){
+  var v=b.getAttribute('data-p111-bodysub');
+  var on=(v===bodySub)||(v==='checkup'&&activeView()==='health')||(v==='care'&&activeView()==='care');
+  var v2=on?'true':'false';if(b.getAttribute('aria-pressed')!==v2)b.setAttribute('aria-pressed',v2);
+ });
+}
+function activate(name,anchor){
+ if(anchor&&ANCHOR_SUB[anchor])bodySub=ANCHOR_SUB[anchor];
+ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+name)});
+ applyBodySub();syncNav();
+ if(anchor){setTimeout(function(){var el=$(anchor);if(el){var mb=$('home-more-body');if(mb&&mb.hidden&&mb.contains(el)&&!el.closest('#view-home'))mb.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'})}},80)}
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
+window.moziActivate=activate;
+window.moziGotoSection=function(id){var el=$(id);if(!el)return;var v=el.closest('.view');activate(v?v.id.replace('view-',''):'home',id)};
+function syncNav(){
+ var tab=VIEW_TAB[activeView()]||'today';
+ document.querySelectorAll('.p111-nav button').forEach(function(b){var v=b.getAttribute('data-p111-tab')===tab?'true':'false';if(b.getAttribute('aria-selected')!==v)b.setAttribute('aria-selected',v)});
+ document.querySelectorAll('#tabbar [data-p111-tab]').forEach(function(b){var on=b.getAttribute('data-p111-tab')===tab;if(b.classList.contains('active')!==on)b.classList.toggle('active',on)});
+ applyBodySub();
+}
+var navWrap=document.querySelector('.navwrap');
+var nav5=document.createElement('nav');nav5.className='p111-nav';nav5.setAttribute('aria-label','五页签');
+nav5.innerHTML=TABS.map(function(t){return '<button type="button" data-p111-tab="'+t.k+'" aria-selected="false">'+t.label+'</button>'}).join('');
+if(navWrap)navWrap.appendChild(nav5);
+nav5.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){activate(LANDING[b.getAttribute('data-p111-tab')])})});
+var tabbar=$('tabbar');
+if(tabbar){
+ var icons={today:'M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z',
+  body:'M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z',
+  us:'M8 21c0-4 .7-7 3.5-9.8M8 21c0-3.4-.7-5.6-3.5-7.7M8 14.7c1.4-.7 2.8-2.1 2.8-4.2-2.1 0-3.5.7-4.2 2.1M16 21c0-4-.7-7-3.5-9.8M16 14.7c-1.4-.7-2.8-2.1-2.8-4.2 2.1 0 3.5.7 4.2 2.1',
+  time:'M12 21a9 9 0 1 1 9-9 9 9 0 0 1-9 9zM12 7v5l3.5 2',
+  mine:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5'};
+ tabbar.innerHTML=TABS.map(function(t){
+  return '<button type="button" data-p111-tab="'+t.k+'"><svg viewBox="0 0 24 24"><path d="'+icons[t.k]+'"/></svg><span>'+t.label+'</span></button>';
+ }).join('');
+ tabbar.querySelectorAll('[data-p111-tab]').forEach(function(b){b.addEventListener('click',function(){activate(LANDING[b.getAttribute('data-p111-tab')])})});
+}
+/* 旧入口点击时预设二级标签，避免落到被隐藏的板块 */
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-dash-go],[data-quick],[data-tab],[data-goto]'):null;
+ if(!t)return;
+ var id=t.getAttribute('data-dash-go')||'';
+ var q=t.getAttribute('data-quick')||t.getAttribute('data-tab')||'';
+ if(q==='symptom')id='symptom-logs';if(q==='period')id='period-logs';
+ if(id&&ANCHOR_SUB[id]){bodySub=ANCHOR_SUB[id];setTimeout(applyBodySub,120)}
+},true);
+/* 旧闭包切换 view 时同步五页签高亮 */
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.classList&&t.classList.contains('view')){syncNav();return}}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+
+/* 二级标签条 */
+function subBar(items){
+ var d=document.createElement('div');d.className='p111-sub';
+ d.innerHTML=items.map(function(it){return '<button type="button" data-p111-go="'+it[0]+'"'+(it[2]?' data-p111-anchor="'+it[2]+'"':'')+(it[3]?' data-p111-bodysub="'+it[3]+'"':'')+'>'+it[1]+'</button>'}).join('');
+ d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  var bs=b.getAttribute('data-p111-bodysub');if(bs&&BODY_GROUPS[bs])bodySub=bs;
+  activate(b.getAttribute('data-p111-go'),b.getAttribute('data-p111-anchor')||null);
+ })});
+ return d;
+}
+var BODY_SUBS=[['body','总览',null,'overview'],['health','体检',null,'checkup'],['body','周期','period-logs','period'],
+ ['body','用药','medication-logs','med'],['body','小问题','symptom-logs','symptom'],['body','饮食锻炼','diet-logs','diet'],
+ ['care','就诊包',null,'care']];
+['view-body','view-health','view-care'].forEach(function(vid){
+ var v=$(vid);if(!v)return;var bar=subBar(BODY_SUBS);
+ var head=v.querySelector('.sec-head');if(head&&head.nextSibling)v.insertBefore(bar,head.nextSibling);else v.insertBefore(bar,v.firstChild);
+});
+var US_SUBS=[['us','我们总览'],['chat','聊天'],['goals','双人目标'],['garden','三角梅花园'],['us','生日与祝福','special-days'],['us','我们的话','praise-wall'],['together','双人时光']];
+['view-us','view-chat','view-together','view-garden','view-goals'].forEach(function(vid){
+ var v=$(vid);if(!v)return;v.insertBefore(subBar(US_SUBS),v.firstChild);
+});
+var TIME_SUBS=[['memory','统一时间线','unified-timeline'],['diary','日记互动'],['memory','照片墙','h-wall'],['memory','周/月总结','p111-summary'],['family','家人亲友']];
+['view-memory','view-diary','view-family'].forEach(function(vid){
+ var v=$(vid);if(!v)return;v.insertBefore(subBar(TIME_SUBS),v.firstChild);
+});
+
+/* ---------- 板块归位与去重 ---------- */
+function hide(el){if(el)el.style.display='none'}
+function moveTo(id,viewId,beforeId){var el=$(id),v=$(viewId);if(!el||!v)return;
+ if(beforeId&&$(beforeId))v.insertBefore(el,$(beforeId));else v.appendChild(el)}
+var home=$('view-home');
+hide($('dash')); /* 旧仪表盘与提醒条由今天页统一引擎取代，健康分只在身体总览/体检出现 */
+if(home)home.querySelectorAll('.hero,.zone-head').forEach(hide);
+hide($('home-more'));hide($('home-more-body')); /* 旧智能提醒/简报/行动清单并入统一引擎，数据同源 */
+document.querySelectorAll('.zone-dir').forEach(hide); /* 目录瓷砖由二级标签取代，找功能≤2次点击 */
+moveTo('cityalerts','view-us');moveTo('kind-alerts','view-us');
+moveTo('push-card','view-cloud');
+var pushCard=$('push-card');if(pushCard){pushCard.hidden=false;pushCard.style.marginTop='12px'}
+/* 设置页业务表移回对应功能：每日日志→时光日记，录指标→体检，打卡→花园 */
+function moveCardOf(inputId,viewId){var el=$(inputId);if(!el)return;var card=el.closest('.card')||el.closest('section');var v=$(viewId);if(card&&v)v.appendChild(card)}
+moveCardOf('cl-log-form','view-diary');moveCardOf('cl-metric-form','view-health');moveCardOf('cl-g-person','view-garden');
+/* 体检页长尾折叠：拓扑/对比/速览风险收进抽屉式折叠，异常与总览常驻 */
+function fold(id,label){var el=$(id);if(!el||el.closest('.p111-fold'))return;
+ var d=document.createElement('details');d.className='p111-fold';
+ d.innerHTML='<summary>'+esc(label)+'</summary>';el.parentNode.insertBefore(d,el);d.appendChild(el)}
+fold('pinned','速览置顶（明细）');fold('risk-list','风险清单（明细）');
+fold('topo','健康关系拓扑图');fold('cmp20','体检对比表');
+var si=$('smart-insights');if(si){var h=si.querySelector('h2');if(h)h.textContent='与上次对比 · 变差与向好'}
+/* 表单抽屉化补齐（摘要卡+点开填写） */
+function collapseForm(form,label){
+ if(!form||form.dataset.p111Done||form.dataset.minDone)return;form.dataset.p111Done='1';
+ var b=document.createElement('button');b.type='button';b.className='min-more';b.textContent='＋ '+label;
+ form.classList.add('min-hide');form.parentNode.insertBefore(b,form);
+ b.addEventListener('click',function(){var open=b.dataset.open==='1';
+  form.classList.toggle('min-hide',open);b.dataset.open=open?'0':'1';b.textContent=open?('＋ '+label):'收起'});
+}
+['med-form','sd-form','bless-form','mem-form','archive-form'].forEach(function(id){collapseForm($(id),'记录')});
+/* 敏感区标记（隐私打码开关用，默认不锁死） */
+['period-logs','medication-logs'].forEach(function(id){var el=$(id);if(el)el.classList.add('p111-sensitive')});
+
+/* ---------- 今天页 ---------- */
+var todayBox=document.createElement('div');todayBox.id='p111-today';
+todayBox.innerHTML=
+ '<div class="p111-card" id="p111-brief-card"><div class="p111-brief" id="p111-brief">正在汇总今天…</div><div class="p111-meta" id="p111-brief-meta"></div></div>'
+ +'<div class="p111-card"><h3>提醒 · 只有这一处</h3><div id="p111-reminders"><span class="sub">登录后汇总…</span></div></div>'
+ +'<div class="p111-card"><h3>今日待办</h3><div id="p111-todo"></div></div>'
+ +'<div class="p111-card"><h3>快速记录 · 一句话记完</h3>'
+ +'<div class="p111-quick"><input class="tinput" id="p111-quick-input" placeholder="如 睡了6小时、头有点晕、花浇了水" aria-label="快速记录">'
+ +'<button class="btn" type="button" id="p111-quick-btn">记下来</button></div>'
+ +'<div class="p111-onetap" id="p111-onetap"></div><div id="p111-quick-confirm"></div>'
+ +'<div class="p111-meta" id="p111-quick-status" aria-live="polite"></div></div>'
+ +'<div class="p111-row2"><div id="p111-city-slot"></div>'
+ +'<div class="p111-card" id="p111-partner" style="margin-top:12px"><h3>对方状态</h3><div id="p111-partner-body"><span class="sub">登录后显示。</span></div></div></div>';
+if(home){
+ var anchor=home.querySelector('.wx-banner');
+ if(anchor&&anchor.nextSibling)home.insertBefore(todayBox,anchor.nextSibling);else home.insertBefore(todayBox,home.firstChild);
+ var cs=$('citystrip');if(cs){cs.style.marginTop='12px';$('p111-city-slot').appendChild(cs)}
+}
+/* 身体总览摘要条 */
+var bodySummary=document.createElement('section');bodySummary.className='block';bodySummary.id='p111-body-summary';bodySummary.style.marginTop='12px';
+bodySummary.innerHTML='<div class="sec-head"><h2>身体总览</h2><span class="en">Overview</span><p id="p111-score-note">健康分全站一个口径：指标分平均，扣非指标跟进卡（红5/黄2，上限10）。</p></div><div class="p111-sum" id="p111-body-cells"><span class="sub">登录后现算…</span></div>';
+var bodyHub=$('view-body');
+if(bodyHub){var mw=$('body-week-matrix');if(mw)bodyHub.insertBefore(bodySummary,mw);else bodyHub.appendChild(bodySummary)}
+/* 时光周/月总结 */
+var sumSec=document.createElement('section');sumSec.className='block';sumSec.id='p111-summary';sumSec.style.marginTop='18px';
+sumSec.innerHTML='<div class="sec-head"><h2>周 / 月自动总结</h2><span class="en">Auto Summary</span><p>按真实记录现算，两人分开，只描述不诊断。</p></div><div id="p111-summary-body"><span class="sub">登录后现算…</span></div>';
+var memView=$('view-memory');if(memView)memView.appendChild(sumSec);
+/* 我的：账号/同步/隐私/导出 */
+var mineCard=document.createElement('div');mineCard.className='p111-card';mineCard.id='p111-mine';
+mineCard.innerHTML='<h3>账号 · 同步 · 隐私 · 导出</h3><div id="p111-mine-body"><span class="sub">登录后显示。</span></div>'
+ +'<div class="p111-onetap"><button type="button" class="p111-chipbtn" id="p111-mask-btn">隐私打码：关</button>'
+ +'<button type="button" class="p111-chipbtn" id="p111-export-json">导出全部数据</button>'
+ +'<button type="button" class="p111-chipbtn" id="p111-export-csv">导出饮食锻炼表</button></div>'
+ +'<div class="p111-meta">找功能：顶栏搜索框，或按 Ctrl+K。通知开关在下方「手机通知」。</div>';
+var cloudView=$('view-cloud');
+if(cloudView){var ch=cloudView.querySelector('.sec-head');if(ch&&ch.nextSibling)cloudView.insertBefore(mineCard,ch.nextSibling);else cloudView.insertBefore(mineCard,cloudView.firstChild)}
+/* 技术名词清零（设置页人话化，只改可见文字） */
+if(cloudView){
+ var walker=document.createTreeWalker(cloudView,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  n.nodeValue=n.nodeValue.replace(/Supabase/g,'云端').replace(/云端同步/g,'同步')
+   .replace(/数据库/g,'云端').replace(/表名/g,'名称').replace(/接口/g,'连接');
+ });
+ var ch2=cloudView.querySelector('h2');if(ch2)ch2.textContent='我的 · 设置';
+}
+
+/* ---------- 数据层（只读派生，写走原表） ---------- */
+var D={meds:[],medlogs:[],period:[],special:[],symptom:[],diet:[],daily:[],blessings:[],garden:[]};
+var loadedAt=null,loadFailed=false,sessionUser=null;
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},ms)})])}
+async function loadData(){
+ var c=sb();if(!c)return;
+ try{
+  var s=await withTimeout(c.auth.getSession(),8000);
+  if(!s.data||!s.data.session){renderAll111();return}
+  sessionUser=s.data.session.user;
+  var since30=dk(new Date(Date.now()-29*86400000));
+  var jobs=[
+   c.from('medications').select('*').order('sort'),
+   c.from('medication_logs').select('*').gte('log_date',since30),
+   c.from('period_logs').select('*').order('start_date'),
+   c.from('special_days').select('*'),
+   c.from('symptom_logs').select('*').gte('occurred_at',new Date(Date.now()-13*86400000).toISOString()).order('occurred_at',{ascending:false}),
+   c.from('diet_exercise_logs').select('*').gte('log_date',since30).order('log_date'),
+   c.from('daily_logs').select('id,person,log_date,mood,tired,diary').gte('log_date',since30).order('log_date'),
+   c.from('blessings').select('*').order('show_date',{ascending:false}).limit(100),
+   c.from('garden_events').select('*').gte('event_date',since30)
+  ];
+  var res=await withTimeout(Promise.all(jobs.map(function(j){return j.then(function(x){return x},function(){return{data:null}})} )),10000);
+  var keys=['meds','medlogs','period','special','symptom','diet','daily','blessings','garden'];
+  keys.forEach(function(k,i){if(res[i]&&res[i].data)D[k]=res[i].data});
+  loadedAt=new Date();loadFailed=false;
+ }catch(e){loadFailed=true}
+ renderAll111();
+}
+function cycleInfo(){
+ var starts=D.period.map(function(r){return pd(r.start_date)}).sort(function(a,b){return a-b});
+ if(!starts.length)return null;
+ var gaps=[];for(var i=1;i<starts.length;i++){var g=db(starts[i-1],starts[i]);if(g>=15&&g<=45)gaps.push(g)}
+ gaps=gaps.slice(-6).sort(function(a,b){return a-b});
+ var median=gaps.length?gaps[Math.floor(gaps.length/2)]:null;
+ var last=starts[starts.length-1],today=new Date();
+ var lastRow=D.period.slice().sort(function(a,b){return a.start_date<b.start_date?1:-1})[0];
+ var inPeriod=!!(lastRow&&!lastRow.end_date&&db(last,today)>=0&&db(last,today)<=10);
+ var next=null;if(median){next=new Date(last);next.setDate(next.getDate()+median)}
+ return {next:next,last:last,inPeriod:inPeriod,cycleLen:median};
+}
+function medsToday(person){
+ var tk=dk(new Date());
+ var list=D.meds.filter(function(m){return m.person===person&&m.active!==false});
+ var doneIds={};D.medlogs.forEach(function(l){if(l.log_date===tk&&l.person===person)doneIds[l.medication_id]=l});
+ return {list:list,done:list.filter(function(m){return doneIds[m.id]}),left:list.filter(function(m){return !doneIds[m.id]})};
+}
+function healthDates(){
+ var out={};
+ try{var map=window.__haMap;if(map&&map.METRICS)map.METRICS.forEach(function(m){
+  var d=m.vals[m.vals.length-1][0];if(!out[m.who]||d>out[m.who])out[m.who]=d})}catch(e){}
+ return out;
+}
+function scoreOf(person){
+ var el=$(person==='李红军'?'scoreNumLi':'scoreNumHu');
+ var v=el?parseInt(el.textContent,10):NaN;return isNaN(v)?null:v;
+}
+
+/* ---------- 统一提醒引擎 ---------- */
+var STATE_KEY='mozi111-remind-state';
+function loadState(){try{return JSON.parse(localStorage.getItem(STATE_KEY)||'{}')}catch(e){return{}}}
+function saveState(s){try{localStorage.setItem(STATE_KEY,JSON.stringify(s))}catch(e){}}
+function buildReminders(){
+ var now=new Date(),tk=dk(now),out=[];
+ function add(id,lv,text,sub,act){out.push({id:id,lv:lv,text:text,sub:sub||'',act:act||null})}
+ /* 复查类（与健康档案同一数据源 REMIND） */
+ try{
+  var rem=(window.__haMap&&window.__haMap.REMIND)||[];
+  rem.forEach(function(r){
+   if(r.routine)return;
+   var due=r.due?new Date(r.due):null;
+   var days=due?db(now,due):null;
+   if(!due||days<0)add('recheck-'+r.who+'-'+r.item,1,r.who+' · '+r.item+'已逾期'+(days!=null?' '+(-days)+' 天':''),r.note||'','health');
+   else if(days<=14)add('recheck-'+r.who+'-'+r.item,2,r.who+' · '+r.item+(days===0?'就是今天':'还有 '+days+' 天'),r.note||'','health');
+  });
+ }catch(e){}
+ /* 用药（今日未完成） */
+ PEOPLE.forEach(function(p){
+  var m=medsToday(p);
+  if(m.list.length&&m.left.length)
+   add('med-'+p+'-'+tk,2,p+'今日用药还差 '+m.left.length+' 种',m.left.map(function(x){return x.name}).join('、'),'med:'+p);
+ });
+ /* 周期 */
+ var cy=cycleInfo();
+ if(cy){
+  if(cy.inPeriod)add('period-in-'+dk(cy.last),2,'李红军经期中，多关照她','记下流量与感受，周期预测会跟着更新','period-logs');
+  else if(cy.next){
+   var pdays=db(now,cy.next);
+   if(pdays<0)add('period-late-'+dk(cy.next),1,'月经预计已推迟 '+(-pdays)+' 天','预计 '+dk(cy.next)+'，留意身体变化','period-logs');
+   else if(pdays<=3){
+    add('period-soon-'+dk(cy.next),2,'预计'+(pdays===0?'今天':pdays+' 天后')+'来月经','预测日 '+dk(cy.next),'period-logs');
+    add('period-prep-'+dk(cy.next),2,'备好卫生用品和止痛药','经期临近的备药待办','period-logs');
+   }
+  }
+ }
+ /* 生日纪念日 */
+ D.special.forEach(function(r){
+  if(!window.moziNextSpecial)return;
+  var nx=window.moziNextSpecial(r,now);if(!nx)return;
+  var d=db(now,nx);
+  if(d===0)add('bday-'+r.name+'-'+dk(nx),2,'今天是'+r.name+' 🎂','简报已置顶，花园开一朵纪念金花','special-days');
+  else if(d<=3)add('bday-'+r.name+'-'+dk(nx),2,r.name+'还有 '+d+' 天','下次 '+dk(nx),'special-days');
+  else if(d<=7)add('bday-'+r.name+'-'+dk(nx),3,r.name+'还有 '+d+' 天','可以提前写祝福','blessing-wall');
+ });
+ /* 祝福今日亮出 */
+ D.blessings.forEach(function(b){
+  if(b.show_date===tk)add('bless-'+b.id,2,'有一条祝福今天亮出','送给'+(b.to_person||b.recipient||'对方'),'blessing-wall');
+ });
+ /* 对方不舒服 → 关心提示 */
+ var op=other();
+ var recentSym=D.symptom.filter(function(s){return s.person===op&&db(new Date(s.occurred_at),now)<=1});
+ if(recentSym.length)add('care-sym-'+op+'-'+tk,2,op+'最近记了「'+recentSym[0].symptom+'」','发句关心吧，草稿在下方对方状态卡','chat');
+ /* 聊天未读 */
+ var badge=$('chat-badge-nav');
+ if(badge&&!badge.hidden&&badge.textContent)add('chat-unread',2,'对方有 '+badge.textContent+' 条新消息','','chat');
+ /* 天气警报 → 花园任务+关心 */
+ var wx=$('wx-alert-banner');
+ if(wx&&!wx.hidden&&wx.textContent.trim()){
+  add('weather-'+tk,2,'天气有变化：'+wx.textContent.trim().slice(0,40),'花园注意防寒防雨，也提醒对方出行','garden');
+ }
+ /* 三级：记录完整度与花园 */
+ PEOPLE.forEach(function(p){
+  var dietToday=D.diet.some(function(r){return r.person===p&&r.log_date===tk});
+  if(!dietToday)add('diet-missing-'+p+'-'+tk,3,p+'今天饮食锻炼还没记','记了计划和仪表盘自动同步','diet-logs');
+ });
+ var diaryToday=D.daily.some(function(r){return r.person===me()&&r.log_date===tk&&r.diary});
+ if(!diaryToday)add('diary-missing-'+tk,3,'今天还没写日记','一句话也算，花园会施肥','diary');
+ var watered=D.garden.some(function(g){return g.person===me()&&g.event_date===tk});
+ if(!watered)add('garden-water-'+tk,3,'今天还没给三角梅浇水','记日志/吃药/运动都算浇水','garden');
+ /* 状态过滤：完成/推迟/忽略全站消解 */
+ var st=loadState();
+ out=out.filter(function(r){
+  var s=st[r.id];if(!s)return true;
+  if(s.s==='done')return false;
+  if(s.until&&s.until>tk)return false;
+  return true;
+ });
+ out.sort(function(a,b){return a.lv-b.lv});
+ return out;
+}
+async function completeReminder(r){
+ var c=sb(),tk=dk(new Date());
+ try{
+  if(r.act&&r.act.indexOf('med:')===0&&c){
+   var p=r.act.slice(4),m=medsToday(p);
+   for(var i=0;i<m.left.length;i++)
+    await c.from('medication_logs').insert({medication_id:m.left[i].id,person:p,log_date:tk,created_by:me()});
+  }else if(r.id.indexOf('garden-water')===0&&c&&sessionUser){
+   await c.from('garden_events').insert({user_id:sessionUser.id,person:me(),event_date:tk,kind:'log',points:15});
+  }
+ }catch(e){}
+ var st=loadState();st[r.id]={s:'done',at:tk};saveState(st);
+ try{window.dispatchEvent(new Event('mozi-cloud-pull'))}catch(e){}
+ loadData();
+}
+function snoozeReminder(r,days){
+ var st=loadState();var until=new Date();until.setDate(until.getDate()+days);
+ st[r.id]={s:'snooze',until:dk(until)};saveState(st);renderAll111();
+}
+function gotoAct(act){
+ if(!act)return;
+ if(act.indexOf('med:')===0){activate('body','medication-logs');return}
+ if($(act)){window.moziGotoSection(act);return}
+ activate(act);
+}
+
+/* ---------- 简报 / 提醒 / 待办渲染 ---------- */
+var LV_LABEL={1:'必须处理',2:'今天的事',3:'有空再说'};
+function renderBrief(rems){
+ var el=$('p111-brief'),meta=$('p111-brief-meta');if(!el)return;
+ var now=new Date(),h=now.getHours(),tk=dk(now);
+ var wk=['日','一','二','三','四','五','六'][now.getDay()];
+ var urgent=rems.filter(function(r){return r.lv<=2});
+ var bdayToday=rems.filter(function(r){return r.id.indexOf('bday-')===0&&r.text.indexOf('今天是')===0})[0];
+ var line,next='';
+ if(loadFailed){line='数据这次没读出来，点下方重试，其他功能不受影响。';}
+ else if(bdayToday){line='🎂 '+bdayToday.text+'，记得送上祝福。';}
+ else if(urgent.length){
+  line=(h<12?'早上好。':h>=18?'晚上好。':'')+'今天有 '+urgent.length+' 件要紧事，最要紧的是：'+urgent[0].text+'。';
+ }else if(h>=18){
+  var recorded=D.diet.filter(function(r){return r.log_date===tk}).length
+   +D.daily.filter(function(r){return r.log_date===tk&&r.diary}).length;
+  line='今天要紧事都处理完了，今天已记 '+recorded+' 笔，明天见。';
+ }else{
+  line=(h<12?'早上好，':'')+'今天没有要紧提醒，状态平稳，记一笔让数据跟上。';
+ }
+ if(urgent.length)next='下一步：'+urgent[0].text;
+ else if(rems.length)next='有空可以：'+rems[0].text;
+ el.innerHTML=esc(line)+(next?'<span class="next">'+esc(next)+'</span>':'');
+ var hd=healthDates();
+ var hdTxt=PEOPLE.map(function(p){return hd[p]?p+'健康数据截至 '+hd[p]:''}).filter(Boolean).join(' · ');
+ meta.textContent='今天 '+(now.getMonth()+1)+'月'+now.getDate()+'日 星期'+wk
+  +(loadedAt?' · 数据截至 '+String(loadedAt.getHours()).padStart(2,'0')+':'+String(loadedAt.getMinutes()).padStart(2,'0'):' · 登录后汇总真实数据')
+  +(hdTxt?' · '+hdTxt:'');
+ if(loadFailed){
+  var b=document.createElement('button');b.type='button';b.className='p111-chipbtn';b.textContent='重新读取';
+  b.style.marginTop='8px';b.addEventListener('click',loadData);meta.appendChild(document.createElement('br'));meta.appendChild(b);
+ }
+}
+function renderReminders(rems){
+ var host=$('p111-reminders');if(!host)return;
+ if(!loadedAt&&!loadFailed){host.innerHTML='<span class="sub">登录后汇总生日、经期、用药与复查提醒。</span>';return}
+ if(!rems.length){host.innerHTML='<span class="sub">全部处理完了，今天安安静静。</span>';return}
+ host.innerHTML=rems.map(function(r,i){
+  return '<div class="p111-rem"><span class="lv lv'+r.lv+'">'+LV_LABEL[r.lv]+'</span>'
+   +'<div class="tx">'+esc(r.text)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</div>'
+   +'<div class="ops"><button type="button" class="done" data-rem-done="'+i+'">完成</button>'
+   +'<button type="button" data-rem-snooze="'+i+'">推迟</button>'
+   +(r.lv>1?'<button type="button" data-rem-ignore="'+i+'">忽略</button>':'')
+   +(r.act?'<button type="button" data-rem-go="'+i+'">去看看</button>':'')+'</div></div>';
+ }).join('');
+ host.querySelectorAll('[data-rem-done]').forEach(function(b){b.addEventListener('click',function(){completeReminder(rems[+b.getAttribute('data-rem-done')])})});
+ host.querySelectorAll('[data-rem-snooze]').forEach(function(b){b.addEventListener('click',function(){snoozeReminder(rems[+b.getAttribute('data-rem-snooze')],1)})});
+ host.querySelectorAll('[data-rem-ignore]').forEach(function(b){b.addEventListener('click',function(){snoozeReminder(rems[+b.getAttribute('data-rem-ignore')],7)})});
+ host.querySelectorAll('[data-rem-go]').forEach(function(b){b.addEventListener('click',function(){gotoAct(rems[+b.getAttribute('data-rem-go')].act)})});
+}
+function renderTodo(rems){
+ var host=$('p111-todo');if(!host)return;
+ var items=rems.slice(0,5);
+ if(!items.length){
+  host.innerHTML='<span class="sub">今天待办清空了。</span> <button type="button" class="p111-chipbtn" id="p111-first-record">记第一条</button>';
+  var b=$('p111-first-record');if(b)b.addEventListener('click',function(){var i=$('p111-quick-input');if(i)i.focus()});
+  return;
+ }
+ host.innerHTML=items.map(function(r,i){
+  return '<label class="p111-todo"><input type="checkbox" data-todo="'+i+'"><span>'+esc(r.text)+'</span></label>';
+ }).join('')+(rems.length>5?'<div class="p111-meta">还有 '+(rems.length-5)+' 件在上方提醒里。</div>':'');
+ host.querySelectorAll('[data-todo]').forEach(function(cb){cb.addEventListener('change',function(){
+  if(cb.checked)completeReminder(items[+cb.getAttribute('data-todo')]);
+ })});
+}
+function renderPartner(){
+ var host=$('p111-partner-body');if(!host)return;
+ var op=other(),now=new Date(),tk=dk(now);
+ var pres=$('whoami-partner');
+ var presTxt=pres?pres.textContent.replace(/\s+/g,' ').trim():'';
+ var cityTime=op==='李红军'?($('home-clock-sz')||{}).textContent:($('home-clock-la')||{}).textContent;
+ var daily=D.daily.filter(function(r){return r.person===op&&r.log_date===tk})[0];
+ var diet=D.diet.filter(function(r){return r.person===op&&r.log_date===tk})[0];
+ var med=medsToday(op);
+ var sym=D.symptom.filter(function(s){return s.person===op&&db(new Date(s.occurred_at),now)<=1})[0];
+ var bits=[];
+ bits.push('<b>'+op+'</b>'+(presTxt?' · '+esc(presTxt):'')+(cityTime?' · 她那边 '+esc(cityTime):''));
+ bits.push('心情：'+(daily&&daily.mood?esc(daily.mood):'还没记')+' · 身体：'+(sym?'记了「'+esc(sym.symptom)+'」':'没记不舒服'));
+ bits.push('今日饮食：'+(diet?'已记':'还没记')+' · 用药：'+(med.list.length?('已打 '+med.done.length+'/'+med.list.length):'无用药计划'));
+ host.innerHTML=bits.map(function(b){return '<div style="font-size:14.5px;line-height:1.6">'+b+'</div>'}).join('');
+ var draft=null;
+ if(sym)draft='看到你记了'+sym.symptom+'，好点了吗？多休息，严重了记得去看医生，我在这边陪着你。';
+ else{
+  var wx=$('wx-alert-banner');
+  if(wx&&!wx.hidden&&wx.textContent.trim())draft='你那边天气有变化，出门注意安全，记得带伞添衣。';
+ }
+ if(draft){
+  var box=document.createElement('div');box.className='p111-care';
+  box.innerHTML='关心草稿：'+esc(draft)+' <button type="button" class="p111-chipbtn" id="p111-care-send">一键发送</button>';
+  host.appendChild(box);
+  box.querySelector('#p111-care-send').addEventListener('click',async function(){
+   var c=sb();if(!c)return;
+   var r=await c.from('messages').insert({sender:me(),content:draft});
+   this.textContent=r.error?'没发上，去聊天页发':'已发送 ✓';this.disabled=!r.error;
+  });
+ }
+}
+function renderBodySummary(){
+ var host=$('p111-body-cells');if(!host)return;
+ var hd=healthDates(),cy=cycleInfo(),now=new Date(),tk=dk(now);
+ function cell(title,big,sub){return '<div class="cell"><span>'+title+'</span><b>'+big+'</b><span>'+sub+'</span></div>'}
+ var cells=PEOPLE.map(function(p){
+  var s=scoreOf(p),m=medsToday(p);
+  return cell(p+' · 健康分',s==null?'—':s+' 分','数据截至 '+(hd[p]||'—')+' · 今日用药 '+(m.list.length?m.done.length+'/'+m.list.length:'无计划'));
+ }).join('');
+ cells+=cell('李红军 · 周期',cy?(cy.inPeriod?'经期中':cy.next?('还有 '+Math.max(0,db(now,cy.next))+' 天'):'记两次后预测'):'还没记',
+  cy&&cy.next?'预计下次 '+dk(cy.next):'点下方周期标签记录');
+ var dietToday=PEOPLE.map(function(p){
+  var r=D.diet.filter(function(x){return x.person===p&&x.log_date===tk})[0];
+  return p+(r?'已记':'未记')}).join(' · ');
+ cells+=cell('饮食锻炼 · 今日',dietToday,'记录与计划同一数据源，记了就同步');
+ host.innerHTML=cells;
+ /* 健康分口径与日期标注（体检页分数旁） */
+ var note=$('p111-score-note');
+ if(note)note.textContent='健康分全站一个口径：指标分平均，扣非指标跟进卡（红5/黄2，上限10）。'
+  +PEOPLE.map(function(p){return hd[p]?p+'数据截至 '+hd[p]:''}).filter(Boolean).join(' · ');
+}
+function renderSummary(){
+ var host=$('p111-summary-body');if(!host)return;
+ function stats(days){
+  var since=dk(new Date(Date.now()-(days-1)*86400000));
+  return PEOPLE.map(function(p){
+   var sym=D.symptom.filter(function(s){return s.person===p&&dk(new Date(s.occurred_at))>=since}).length;
+   var diet=D.diet.filter(function(r){return r.person===p&&r.log_date>=since});
+   var exMin=diet.reduce(function(a,r){return a+(Number(r.exercise_minutes)||0)},0);
+   var diary=D.daily.filter(function(r){return r.person===p&&r.log_date>=since&&r.diary}).length;
+   var medDone=D.medlogs.filter(function(l){return l.person===p&&l.log_date>=since}).length;
+   return '<div class="cell"><span>'+p+' · 近'+days+'天</span><b>'+diet.length+' 天饮食</b><span>锻炼 '+exMin+' 分钟 · 日记 '+diary+' 天 · 用药打卡 '+medDone+' 次 · 小问题 '+sym+' 次</span></div>';
+  }).join('');
+ }
+ host.innerHTML='<div class="p111-sum">'+stats(7)+'</div><div class="p111-sum" style="margin-top:10px">'+stats(30)+'</div>';
+}
+function maskEmail(e){if(!e)return'';var p=e.split('@');return p[0].slice(0,2)+'***@'+(p[1]||'')}
+function renderMine(){
+ var host=$('p111-mine-body');if(!host)return;
+ var email=sessionUser?sessionUser.email:'';
+ host.innerHTML='<div style="font-size:14.5px;line-height:1.7">当前账号：<b>'+esc(me())+'</b>'
+  +(email?'（'+esc(maskEmail(email))+'）':'')
+  +'<br>同步状态：'+(loadFailed?'这次没读出来，点简报里的重试':loadedAt?'已同步 · '+String(loadedAt.getHours()).padStart(2,'0')+':'+String(loadedAt.getMinutes()).padStart(2,'0'):'登录后自动同步')
+  +' · '+(navigator.onLine?'在线':'离线，可看可记，恢复后自动同步')+'</div>';
+}
+function renderAll111(){
+ var rems=buildReminders();
+ renderBrief(rems);renderReminders(rems);renderTodo(rems);
+ renderPartner();renderBodySummary();renderSummary();renderMine();syncNav();
+ /* 积分不为负（显示层兜底） */
+ ['pts-balance','home-pts-balance'].forEach(function(id){
+  var el=$(id);if(el&&parseInt(el.textContent,10)<0)el.textContent='0';
+ });
+}
+
+/* ---------- 快速记录：自然语言拆分→确认→分发 ---------- */
+var SYM_WORDS=['头晕','有点晕','头痛','头疼','胃痛','拉肚子','腹泻','过敏','咳嗽','发烧','腰痛','牙疼','眼睛痒','失眠','恶心','胸闷','心慌','肚子痛','喉咙痛','鼻塞','流鼻涕','皮肤痒','抽筋','疲倦','没劲'];
+var EX_WORDS=['跑步','走路','散步','力量','拉伸','骑车','游泳','瑜伽','快走'];
+function parseQuick(text){
+ var items=[];
+ var diaryMatch=text.match(/日记[:：]\s*(.+)$/);
+ var main=diaryMatch?text.slice(0,diaryMatch.index):text;
+ if(diaryMatch)items.push({kind:'diary',label:'日记：'+diaryMatch[1].trim(),value:diaryMatch[1].trim()});
+ main.split(/[、，,；;\n]+/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(seg){
+  var person=/红军|木子|她/.test(seg)?'李红军':me();
+  var m;
+  if(m=seg.match(/睡了?\s*(\d+(?:\.\d+)?)\s*小时/))items.push({kind:'sleep',person:person,label:person+' 睡眠 '+m[1]+' 小时',value:m[1]});
+  else if(/吃药|服药|药吃了/.test(seg))items.push({kind:'med',person:person,label:person+' 用药打卡（今日剩余全部）'});
+  else if(/浇.*水|施肥/.test(seg))items.push({kind:'water',person:person,label:person+' 给三角梅浇水'});
+  else if(/来月经|经期开始|大姨妈来了/.test(seg))items.push({kind:'period',person:'李红军',label:'李红军 经期开始（今天）'});
+  else if(m=seg.match(new RegExp('('+EX_WORDS.join('|')+')\\s*(\\d+)?\\s*分钟?')))
+   items.push({kind:'exercise',person:person,label:person+' 锻炼 '+m[1]+(m[2]?' '+m[2]+' 分钟':''),type:m[1]==='散步'||m[1]==='快走'?'走路':m[1],minutes:m[2]?+m[2]:null});
+  else if(m=seg.match(/(早餐|午餐|晚餐|加餐)[:：]?\s*(.+)/))
+   items.push({kind:'meal',person:person,label:person+' '+m[1]+'：'+m[2],meal:m[1],value:m[2]});
+  else if(m=seg.match(/喝了?\s*(\d+)\s*杯水/))items.push({kind:'watercups',person:person,label:person+' 喝水 +'+m[1]+' 杯',value:+m[1]});
+  else if(m=seg.match(/体重\s*(\d+(?:\.\d+)?)/))items.push({kind:'weight',person:person,label:person+' 体重 '+m[1]+' 公斤',value:+m[1]});
+  else if(m=seg.match(/心情[:：]?\s*(.+)/))items.push({kind:'mood',person:person,label:person+' 心情：'+m[1],value:m[1]});
+  else{
+   var sym=SYM_WORDS.filter(function(w){return seg.indexOf(w)>=0})[0];
+   if(sym){
+    var sev=/很|严重|厉害/.test(seg)?'重':/有点|轻微|一点/.test(seg)?'轻':'中';
+    items.push({kind:'symptom',person:person,label:person+' 小问题「'+sym+'」（'+sev+'）',symptom:sym,severity:sev,note:seg});
+   }else if(/吃了|喝了/.test(seg))
+    items.push({kind:'meal',person:person,label:person+' 饮食：'+seg.replace(/^.*?(吃了|喝了)/,''),meal:'加餐',value:seg.replace(/^.*?(吃了|喝了)/,'')});
+   else items.push({kind:'diary',person:person,label:person+' 日记：'+seg,value:seg});
+  }
+ });
+ return items;
+}
+async function dispatchQuick(items){
+ var c=sb();if(!c||!sessionUser)throw new Error('请先登录');
+ var tk=dk(new Date()),done=[];
+ for(var i=0;i<items.length;i++){
+  var it=items[i],p=it.person||me();
+  if(it.kind==='symptom'){
+   var r1=await c.from('symptom_logs').insert({person:p,symptom:it.symptom,severity:it.severity,note:it.note||'',occurred_at:new Date().toISOString(),created_by:me()});
+   if(r1.error)throw r1.error;
+  }else if(it.kind==='med'){
+   var m=medsToday(p);
+   for(var j=0;j<m.left.length;j++)
+    await c.from('medication_logs').insert({medication_id:m.left[j].id,person:p,log_date:tk,created_by:me()});
+  }else if(it.kind==='water'){
+   await c.from('garden_events').insert({user_id:sessionUser.id,person:p,event_date:tk,kind:'log',points:15});
+  }else if(it.kind==='period'){
+   var exists=D.period.some(function(r){return r.start_date===tk});
+   if(!exists)await c.from('period_logs').insert({start_date:tk,created_by:me()});
+  }else if(it.kind==='exercise'||it.kind==='meal'||it.kind==='watercups'||it.kind==='weight'){
+   var cur=D.diet.filter(function(r){return r.person===p&&r.log_date===tk})[0]||{};
+   var row={person:p,log_date:tk,breakfast:cur.breakfast||'',lunch:cur.lunch||'',dinner:cur.dinner||'',snack:cur.snack||'',
+    exercise_type:cur.exercise_type||null,exercise_minutes:cur.exercise_minutes!=null?cur.exercise_minutes:null,
+    exercise_intensity:cur.exercise_intensity||null,weight_kg:cur.weight_kg!=null?cur.weight_kg:null,
+    water_cups:cur.water_cups!=null?cur.water_cups:null,note:cur.note||'',created_by:cur.created_by||me()};
+   if(it.kind==='exercise'){row.exercise_type=it.type;if(it.minutes!=null)row.exercise_minutes=it.minutes}
+   if(it.kind==='meal'){var key={早餐:'breakfast',午餐:'lunch',晚餐:'dinner',加餐:'snack'}[it.meal];row[key]=row[key]?row[key]+'、'+it.value:it.value}
+   if(it.kind==='watercups')row.water_cups=(row.water_cups||0)+it.value;
+   if(it.kind==='weight')row.weight_kg=it.value;
+   var r2=await c.from('diet_exercise_logs').upsert(row,{onConflict:'person,log_date'});
+   if(r2.error)throw r2.error;
+  }else{ /* sleep / mood / diary → daily_logs 合并今日行 */
+   var curD=D.daily.filter(function(r){return r.person===p&&r.log_date===tk})[0];
+   var patch={};
+   if(it.kind==='mood')patch.mood=it.value;
+   else{
+    var add=it.kind==='sleep'?('睡了'+it.value+'小时'):it.value;
+    patch.diary=curD&&curD.diary?curD.diary+'\n'+add:add;
+   }
+   if(curD&&curD.id){var r3=await c.from('daily_logs').update(patch).eq('id',curD.id);if(r3.error)throw r3.error}
+   else{
+    var ins={user_id:sessionUser.id,person:p,log_date:tk};Object.assign(ins,patch);
+    var r4=await c.from('daily_logs').insert(ins);if(r4.error)throw r4.error;
+   }
+   if(it.kind==='diary')await c.from('garden_events').insert({user_id:sessionUser.id,person:p,event_date:tk,kind:'diary',points:8});
+  }
+  done.push(it.label);
+ }
+ return done;
+}
+var quickInput=$('p111-quick-input'),quickBtn=$('p111-quick-btn'),confirmBox=$('p111-quick-confirm'),quickStatus=$('p111-quick-status');
+function showConfirm(items){
+ if(!items.length){quickStatus.textContent='没拆出可记的，换个说法试试，如「跑步30分钟、头有点晕」。';return}
+ confirmBox.innerHTML='<div class="p111-confirm"><b>拆成 '+items.length+' 条，确认后分发到各模块：</b><ul style="margin:6px 0;padding-left:1.2em">'
+  +items.map(function(it){return '<li>'+esc(it.label)+'</li>'}).join('')+'</ul>'
+  +'<button type="button" class="btn" id="p111-confirm-yes">确认记录</button> '
+  +'<button type="button" class="p111-chipbtn" id="p111-confirm-no">改一下</button></div>';
+ $('p111-confirm-no').addEventListener('click',function(){confirmBox.innerHTML='';quickInput.focus()});
+ $('p111-confirm-yes').addEventListener('click',async function(){
+  this.disabled=true;this.textContent='记录中…';
+  try{
+   var done=await dispatchQuick(items);
+   confirmBox.innerHTML='';quickInput.value='';
+   quickStatus.textContent='已记 '+done.length+' 条，简报、提醒、计划与花园已同步更新。';
+   try{window.dispatchEvent(new Event('mozi-cloud-pull'))}catch(e){}
+   loadData();
+  }catch(e){quickStatus.textContent='没记上：'+(e&&e.message?e.message:'稍后再试');this.disabled=false;this.textContent='确认记录'}
+ });
+}
+if(quickBtn)quickBtn.addEventListener('click',function(){showConfirm(parseQuick(quickInput.value.trim()))});
+if(quickInput)quickInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();showConfirm(parseQuick(quickInput.value.trim()))}});
+var onetap=$('p111-onetap');
+if(onetap){
+ [['吃药了','吃药了'],['浇水了','浇水了'],['头有点晕','头有点晕'],['心情不错','心情不错'],['写日记','日记：']].forEach(function(pair){
+  var b=document.createElement('button');b.type='button';b.className='p111-chipbtn';b.textContent=pair[0];
+  b.addEventListener('click',function(){
+   if(pair[1]==='日记：'){quickInput.value='日记：';quickInput.focus();return}
+   showConfirm(parseQuick(pair[1]));
+  });
+  onetap.appendChild(b);
+ });
+}
+
+/* ---------- 隐私 / 导出 / 搜索快捷键 ---------- */
+var maskBtn=$('p111-mask-btn');
+function applyMask(){
+ var on=false;try{on=localStorage.getItem('mozi111-mask')==='1'}catch(e){}
+ document.body.classList.toggle('p111-mask',on);
+ if(maskBtn)maskBtn.textContent='隐私打码：'+(on?'开（周期/用药点按查看）':'关');
+}
+if(maskBtn)maskBtn.addEventListener('click',function(){
+ var on=document.body.classList.contains('p111-mask');
+ try{localStorage.setItem('mozi111-mask',on?'0':'1')}catch(e){}
+ applyMask();
+});
+applyMask();
+function download(name,content,type){
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+var expJ=$('p111-export-json');
+if(expJ)expJ.addEventListener('click',async function(){
+ var c=sb();if(!c)return;this.textContent='导出中…';
+ var tables=['symptom_logs','period_logs','diet_exercise_logs','medications','medication_logs','special_days','blessings','daily_logs','memory_entries','garden_events'];
+ var out={exported_at:new Date().toISOString()};
+ for(var i=0;i<tables.length;i++){
+  var r=await c.from(tables[i]).select('*').limit(5000);
+  out[tables[i]]=r.data||[];
+ }
+ download('木子时光-全部数据-'+dk(new Date())+'.json',JSON.stringify(out,null,2),'application/json');
+ this.textContent='导出全部数据';
+});
+var expC=$('p111-export-csv');
+if(expC)expC.addEventListener('click',async function(){
+ var c=sb();if(!c)return;
+ var r=await c.from('diet_exercise_logs').select('*').order('log_date');
+ var rows=r.data||[];
+ var head='person,log_date,breakfast,lunch,dinner,snack,exercise_type,exercise_minutes,weight_kg,water_cups,note';
+ var csv='\ufeff'+head+'\n'+rows.map(function(x){
+  return [x.person,x.log_date,x.breakfast,x.lunch,x.dinner,x.snack,x.exercise_type,x.exercise_minutes,x.weight_kg,x.water_cups,x.note]
+   .map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',');
+ }).join('\n');
+ download('木子时光-饮食锻炼-'+dk(new Date())+'.csv',csv,'text/csv');
+});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+  e.preventDefault();
+  var inp=$('site-search');if(inp){document.body.classList.add('search-open');inp.focus()}
+ }
+});
+
+/* ---------- 加载兜底与联动刷新 ---------- */
+setTimeout(function(){
+ if(!loadedAt&&!loadFailed){
+  var el=$('p111-brief');
+  if(el&&el.textContent.indexOf('正在汇总')>=0){
+   el.innerHTML='数据加载有点慢。';
+   var b=document.createElement('button');b.type='button';b.className='p111-chipbtn';b.textContent='重新读取';
+   b.style.marginTop='8px';b.addEventListener('click',loadData);el.appendChild(document.createElement('br'));el.appendChild(b);
+  }
+ }
+ if(window.__haState&&window.__haState()==='loading'){
+  var hv=$('view-health');
+  if(hv&&!$('p111-ha-retry')){
+   var bar=document.createElement('div');bar.className='p111-card';bar.id='p111-ha-retry';
+   bar.innerHTML='健康档案加载超时，其他功能不受影响。 <button type="button" class="p111-chipbtn" onclick="location.reload()">重新读取</button>';
+   hv.insertBefore(bar,hv.firstChild);
+  }
+ }
+},12000);
+window.addEventListener('mozi-cloud-pull',function(){loadData()});
+window.addEventListener('mozi-auth-changed',function(){loadData()});
+window.addEventListener('online',function(){loadData()});
+setInterval(function(){if(document.visibilityState==='visible')renderAll111()},60000);
+loadData();setTimeout(loadData,3000);
+syncNav();applyBodySub();
 })();
 </script>
 </body>
