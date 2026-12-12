@@ -1056,6 +1056,8 @@
       .period-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
       .period-actions .btn { min-height:54px; font-size:17px; font-weight:900; }
       .period-actions .btn:disabled { opacity:.45; cursor:not-allowed; }
+      .period-actions-three { grid-template-columns:1fr 1fr 1fr; }
+      @media (max-width:620px) { .period-actions-three { grid-template-columns:1fr; } }
       .period-form { margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); }
       .period-item { border:1px solid var(--line); border-left:5px solid var(--plum); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface); }
       .period-item-head { display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px; }
@@ -1064,6 +1066,50 @@
       .period-meta { color:var(--ink-2); font-size:13.5px; line-height:1.65; margin-top:6px; overflow-wrap:anywhere; }
       .period-item-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
       .period-del.armed { background:var(--bad); border-color:var(--bad); color:#fff; }
+      .period-care-banner { display:flex; gap:10px; align-items:flex-start; margin-top:12px; padding:13px 15px; border-radius:12px; background:var(--surface); border:1px solid var(--plum); color:var(--plum-text); font-weight:800; line-height:1.6; }
+      .period-care-banner[hidden] { display:none; }
+      .period-cal { margin-top:18px; }
+      .period-cal-head { display:flex; align-items:center; gap:8px; }
+      .period-cal-head h3 { margin:0; flex:1; text-align:center; font-size:18px; }
+      .period-cal-nav { appearance:none; font:inherit; font-weight:900; min-width:48px; min-height:48px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer; }
+      .period-cal-today { min-width:64px; font-size:14px; }
+      .period-cal-week, .period-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+      .period-cal-week { margin-top:12px; }
+      .period-cal-week span { text-align:center; font-size:13px; font-weight:800; color:var(--ink-2); padding:4px 0; }
+      .period-cal-grid { margin-top:5px; }
+      .period-day { appearance:none; font:inherit; position:relative; min-height:52px; border-radius:12px; border:1.5px solid transparent; background:var(--surface-2); color:var(--ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 1px; }
+      .period-day .dnum { font-size:16px; font-weight:800; line-height:1.15; }
+      .period-day .dmark { font-size:10.5px; font-weight:800; line-height:1.2; min-height:13px; }
+      .period-day.other-month { opacity:.35; }
+      .period-day.is-period { background:#e8437f; border-color:#e8437f; color:#fff; }
+      .period-day.is-predicted { background:#fbe3ee; border-color:#e8437f; border-style:dashed; color:#a11c4e; }
+      .period-day.is-fertile { background:var(--plum-tint); color:var(--plum-text); }
+      .period-day.is-ovulation { background:var(--plum-deep); border-color:var(--plum-deep); color:#fff; }
+      .period-day.is-today { box-shadow:inset 0 0 0 2.5px var(--pine-deep); }
+      .period-day.is-selected { outline:3px solid var(--gold); outline-offset:1px; }
+      .period-day.has-daily .dnum::after { content:''; display:block; width:6px; height:6px; margin:1px auto 0; border-radius:50%; background:currentColor; opacity:.75; }
+      .period-legend { display:flex; flex-wrap:wrap; gap:7px 14px; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink-2); }
+      .period-legend i { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px; }
+      .period-legend .lg-period { background:#e8437f; }
+      .period-legend .lg-predicted { background:#fbe3ee; border:1.5px dashed #e8437f; }
+      .period-legend .lg-fertile { background:var(--plum-tint); border:1px solid var(--plum); }
+      .period-legend .lg-ovulation { background:var(--plum-deep); }
+      .period-legend .lg-today { background:var(--surface-2); box-shadow:inset 0 0 0 2.5px var(--pine-deep); }
+      .period-quick { margin-top:16px; padding:16px; border:1.5px solid var(--plum); border-radius:14px; background:var(--plum-tint); }
+      .period-quick[hidden] { display:none; }
+      .period-quick h3 { margin:0 0 4px; }
+      .period-quick .fineprint { margin:0 0 12px; }
+      .period-quick-grid { display:grid; gap:12px; }
+      .period-analysis { margin-top:18px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); }
+      .period-analysis h3 { margin:0 0 10px; }
+      .period-analysis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+      .period-analysis .period-stat { background:var(--surface); }
+      .period-analysis-note { margin:12px 0 0; color:var(--ink-2); line-height:1.7; font-size:14px; }
+      @media (max-width:620px) {
+        .period-day { min-height:48px; border-radius:10px; }
+        .period-day .dnum { font-size:15px; }
+        .period-analysis-grid { grid-template-columns:1fr 1fr; }
+      }
       @media (max-width:620px) {
         .period-stats { grid-template-columns:1fr 1fr; }
         .period-actions { grid-template-columns:1fr; }
@@ -3246,6 +3292,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div class="period-summary" aria-live="polite">
               <div class="period-state" id="period-state">登录后读取周期记录</div>
               <p class="period-care" id="period-care">记录两次开始日期后，就能自动预测下一次。</p>
+              <div class="period-care-banner" id="period-care-banner" hidden></div>
               <div class="period-stats">
                 <div class="period-stat"><span>平均周期</span><b id="period-avg-cycle">—</b></div>
                 <div class="period-stat"><span>平均经期</span><b id="period-avg-days">—</b></div>
@@ -3253,9 +3300,102 @@ body.night-soft .plant-stage{filter:brightness(.93)}
                 <div class="period-stat"><span>预计下次开始</span><b id="period-next-start">—</b></div>
               </div>
             </div>
-            <div class="period-actions">
+            <div class="period-actions period-actions-three">
               <button class="btn" type="button" id="period-today-start">今天来了</button>
               <button class="btn ghost" type="button" id="period-today-end" disabled>今天结束</button>
+              <button class="btn ghost" type="button" id="period-quick-today">记今天</button>
+            </div>
+            <div class="period-cal" id="period-cal">
+              <div class="period-cal-head">
+                <button class="period-cal-nav" type="button" id="period-cal-prev" aria-label="上个月">‹</button>
+                <h3 id="period-cal-title">周期日历</h3>
+                <button class="period-cal-nav period-cal-today" type="button" id="period-cal-today">回今天</button>
+                <button class="period-cal-nav" type="button" id="period-cal-next" aria-label="下个月">›</button>
+              </div>
+              <div class="period-cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+              <div class="period-cal-grid" id="period-cal-grid"></div>
+              <div class="period-legend">
+                <span><i class="lg-period"></i>经期</span>
+                <span><i class="lg-predicted"></i>预测经期</span>
+                <span><i class="lg-fertile"></i>排卵期</span>
+                <span><i class="lg-ovulation"></i>排卵日</span>
+                <span><i class="lg-today"></i>今天</span>
+                <span>数字下有圆点 = 当天有快捷记录</span>
+              </div>
+              <p class="fineprint" style="margin-top:8px">点日历上任意一天，就能记那天的流量、痛经、症状和心情。</p>
+            </div>
+            <div class="period-quick" id="period-quick" hidden>
+              <h3 id="period-quick-title">记一天</h3>
+              <p class="fineprint" id="period-quick-hint"></p>
+              <div class="period-quick-grid">
+                <div>
+                  <span class="symptom-label">月经</span>
+                  <div class="symptom-choices" role="group" aria-label="月经来了或走了">
+                    <button type="button" class="symptom-choice person-li" id="period-quick-start">这天来了</button>
+                    <button type="button" class="symptom-choice person-li" id="period-quick-end">这天走了（结束）</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="symptom-label">流量</span>
+                  <div class="symptom-choices" role="group" aria-label="流量">
+                    <button type="button" class="symptom-choice person-li" data-period-qflow="">未记</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qflow="少">少</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qflow="中">中</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qflow="多">多</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="symptom-label">痛经</span>
+                  <div class="symptom-choices" role="group" aria-label="痛经">
+                    <button type="button" class="symptom-choice person-li" data-period-qpain="">未记</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qpain="无">无</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qpain="轻">轻</button>
+                    <button type="button" class="symptom-choice sev-mid" data-period-qpain="中">中</button>
+                    <button type="button" class="symptom-choice sev-heavy" data-period-qpain="重">重</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="symptom-label">症状（可多选）</span>
+                  <div class="symptom-choices" role="group" aria-label="症状">
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="腰酸">腰酸</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="胸胀">胸胀</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="头痛">头痛</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="疲倦">疲倦</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="腹胀">腹胀</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="情绪低落">情绪低落</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="长痘">长痘</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qsym="失眠">失眠</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="symptom-label">心情</span>
+                  <div class="symptom-choices" role="group" aria-label="心情">
+                    <button type="button" class="symptom-choice person-li" data-period-qmood="">未记</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qmood="好">好</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qmood="一般">一般</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qmood="烦躁">烦躁</button>
+                    <button type="button" class="symptom-choice person-li" data-period-qmood="低落">低落</button>
+                  </div>
+                </div>
+                <div><label for="period-quick-note" style="font-size:13px;font-weight:700;color:var(--ink-2);display:block;margin-bottom:4px">备注（可留空）</label><input class="tinput" id="period-quick-note" type="text" maxlength="1000" placeholder="如 今天特别累、喝了红糖水" /></div>
+                <div class="gen-row" style="margin:0">
+                  <button class="btn" type="button" id="period-quick-save">保存这天</button>
+                  <button class="btn ghost" type="button" id="period-quick-close">收起</button>
+                  <span class="fineprint" id="period-quick-status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+            <div class="period-analysis" id="period-analysis">
+              <h3>周期分析</h3>
+              <div class="period-analysis-grid">
+                <div class="period-stat"><span>平均周期</span><b id="period-an-avg">—</b></div>
+                <div class="period-stat"><span>最短 / 最长周期</span><b id="period-an-range">—</b></div>
+                <div class="period-stat"><span>平均经期</span><b id="period-an-days">—</b></div>
+                <div class="period-stat"><span>最近一次开始</span><b id="period-an-last">—</b></div>
+                <div class="period-stat"><span>预测下次开始</span><b id="period-an-next">—</b></div>
+                <div class="period-stat"><span>预测排卵日</span><b id="period-an-ovulation">—</b></div>
+              </div>
+              <p class="period-analysis-note" id="period-an-note">登录后读取记录再分析。</p>
             </div>
             <form class="tform period-form" id="period-form">
               <div class="row2">
@@ -16560,6 +16700,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   var periodEditingId = '';
   var periodFlow = '';
   var periodPain = '';
+  var periodDailyRows = [];
+  var periodCalCursor = null; /* ms of first day of displayed month */
+  var periodQuickDate = '';
+  var periodQFlow = '';
+  var periodQPain = '';
+  var periodQSyms = [];
+  var periodQMood = '';
   function periodStatus(text) { var el = $('period-status'); if (el) el.textContent = text || ''; }
   function periodCreator() {
     try {
@@ -16595,22 +16742,235 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     var sum = values.reduce(function (a, b) { return a + b; }, 0);
     return sum / values.length;
   }
+  function periodMedian(values) {
+    if (!values.length) return null;
+    var v = values.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(v.length / 2);
+    return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+  }
   function periodStats() {
     var asc = periodSortedAsc();
-    var intervals = [];
+    var allIntervals = [];
     for (var i = 1; i < asc.length; i++) {
-      var gap = periodDays(periodParseDate(asc[i - 1].start_date), periodParseDate(asc[i].start_date));
-      if (gap >= 15 && gap <= 60) intervals.push(gap);
+      allIntervals.push(periodDays(periodParseDate(asc[i - 1].start_date), periodParseDate(asc[i].start_date)));
     }
-    intervals = intervals.slice(-6);
+    /* 预测口径：只用 15-45 天的间隔；>45 天多半是中间漏记一次，不计入预测并在界面注明 */
+    var usable = allIntervals.filter(function (g) { return g >= 15 && g <= 45; }).slice(-6);
+    var skipped = allIntervals.filter(function (g) { return g > 45; });
     var durations = asc.filter(function (r) { return r.end_date; }).map(function (r) {
       return periodDays(periodParseDate(r.start_date), periodParseDate(r.end_date)) + 1;
     }).filter(function (n) { return n >= 1 && n <= 15; }).slice(-6);
-    var avgCycle = periodAverage(intervals);
+    var avgCycle = periodAverage(usable);
+    var medianCycle = periodMedian(usable);
+    var cycleForPredict = medianCycle || avgCycle;
     var avgDays = periodAverage(durations);
     var latest = asc.length ? asc[asc.length - 1] : null;
-    var nextMs = latest && avgCycle ? periodParseDate(latest.start_date) + Math.round(avgCycle) * 86400000 : null;
-    return { asc: asc, intervals: intervals, avgCycle: avgCycle, avgDays: avgDays, latest: latest, nextMs: nextMs };
+    var nextMs = latest && cycleForPredict ? periodParseDate(latest.start_date) + Math.round(cycleForPredict) * 86400000 : null;
+    var ovulationMs = nextMs ? nextMs - 14 * 86400000 : null;
+    return {
+      asc: asc, intervals: usable, allIntervals: allIntervals, skipped: skipped,
+      avgCycle: avgCycle, medianCycle: medianCycle, cycleForPredict: cycleForPredict,
+      minCycle: usable.length ? Math.min.apply(null, usable) : null,
+      maxCycle: usable.length ? Math.max.apply(null, usable) : null,
+      avgDays: avgDays, durations: durations, latest: latest,
+      nextMs: nextMs, ovulationMs: ovulationMs,
+      fertileStartMs: ovulationMs ? ovulationMs - 5 * 86400000 : null,
+      fertileEndMs: ovulationMs ? ovulationMs + 4 * 86400000 : null
+    };
+  }
+  function periodDailyFind(dateStr) {
+    for (var i = 0; i < periodDailyRows.length; i++) {
+      if (periodDailyRows[i].log_date === dateStr) return periodDailyRows[i];
+    }
+    return null;
+  }
+  function periodDayKind(ms, st) {
+    /* 返回 actual / predicted / ovulation / fertile / '' */
+    var i, r, start, end;
+    for (i = 0; i < st.asc.length; i++) {
+      r = st.asc[i];
+      start = periodParseDate(r.start_date);
+      end = r.end_date ? periodParseDate(r.end_date) : null;
+      if (end && ms >= start && ms <= end) return 'actual';
+      if (!end && ms === start) return 'actual';
+      if (!end && ms > start && ms <= periodTodayMs() && i === st.asc.length - 1) return 'actual';
+    }
+    if (st.nextMs) {
+      var predDays = st.avgDays ? Math.max(1, Math.round(st.avgDays)) : 5;
+      if (ms >= st.nextMs && ms < st.nextMs + predDays * 86400000) return 'predicted';
+      if (ms === st.ovulationMs) return 'ovulation';
+      if (ms >= st.fertileStartMs && ms <= st.fertileEndMs) return 'fertile';
+    }
+    return '';
+  }
+  function renderPeriodCalendar(st) {
+    var grid = $('period-cal-grid'), title = $('period-cal-title');
+    if (!grid) return;
+    var todayMs = periodTodayMs();
+    if (!periodCalCursor) {
+      var t = new Date(todayMs);
+      periodCalCursor = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1);
+    }
+    var cur = new Date(periodCalCursor);
+    var year = cur.getUTCFullYear(), month = cur.getUTCMonth();
+    if (title) title.textContent = year + '年' + (month + 1) + '月';
+    var firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
+    var startMs = Date.UTC(year, month, 1) - firstDow * 86400000;
+    var html = '';
+    for (var i = 0; i < 42; i++) {
+      var ms = startMs + i * 86400000;
+      var d = new Date(ms);
+      var dateStr = periodDateStr(ms);
+      var kind = periodLoaded ? periodDayKind(ms, st) : '';
+      var cls = 'period-day';
+      if (d.getUTCMonth() !== month) cls += ' other-month';
+      if (kind === 'actual') cls += ' is-period';
+      else if (kind === 'predicted') cls += ' is-predicted';
+      else if (kind === 'ovulation') cls += ' is-ovulation';
+      else if (kind === 'fertile') cls += ' is-fertile';
+      if (ms === todayMs) cls += ' is-today';
+      if (dateStr === periodQuickDate) cls += ' is-selected';
+      if (periodDailyFind(dateStr)) cls += ' has-daily';
+      var mark = kind === 'ovulation' ? '排卵日' : (kind === 'predicted' && ms === st.nextMs ? '预计来' : '');
+      html += '<button type="button" class="' + cls + '" data-period-day="' + dateStr + '" aria-label="' + esc(periodFmt(dateStr)) + '">' +
+        '<span class="dnum">' + d.getUTCDate() + '</span><span class="dmark">' + mark + '</span></button>';
+    }
+    grid.innerHTML = html;
+    grid.querySelectorAll('[data-period-day]').forEach(function (b) {
+      b.addEventListener('click', function () { openPeriodQuick(b.getAttribute('data-period-day')); });
+    });
+  }
+  function renderPeriodAnalysis(st) {
+    function set(id, v) { var el = $(id); if (el) el.textContent = v; }
+    if (!periodLoaded) {
+      set('period-an-avg', '—'); set('period-an-range', '—'); set('period-an-days', '—');
+      set('period-an-last', '—'); set('period-an-next', '—'); set('period-an-ovulation', '—');
+      set('period-an-note', '登录后读取记录再分析。');
+      return;
+    }
+    set('period-an-avg', st.avgCycle ? (Math.round(st.avgCycle * 10) / 10) + ' 天' : '记录不足');
+    set('period-an-range', st.minCycle ? st.minCycle + ' / ' + st.maxCycle + ' 天' : '记录不足');
+    set('period-an-days', st.avgDays ? (Math.round(st.avgDays * 10) / 10) + ' 天' : '记录不足');
+    set('period-an-last', st.latest ? periodFmt(st.latest.start_date) : '还没有');
+    set('period-an-next', st.nextMs ? periodFmt(periodDateStr(st.nextMs)) : '记录不足');
+    set('period-an-ovulation', st.ovulationMs ? periodFmt(periodDateStr(st.ovulationMs)) : '记录不足');
+    var notes = [];
+    if (st.intervals.length) {
+      notes.push('预测按最近 ' + st.intervals.length + ' 个周期（' + st.intervals.join('、') + ' 天）的中位数 ' + st.cycleForPredict + ' 天算；排卵日按预计下次开始前 14 天估，排卵期为排卵日前 5 天到后 4 天。');
+      var spread = st.maxCycle - st.minCycle;
+      notes.push(spread <= 3 ? '这几次周期很接近，比较规律。' : (spread <= 7 ? '周期有几天波动，属于常见范围，预测日期前后留几天余地。' : '周期波动较大，预测只能作参考，留意身体感受。'));
+    } else {
+      notes.push('记录两次开始日期后，就能算平均周期、预测下次和排卵期。');
+    }
+    if (st.skipped.length) {
+      notes.push('有 ' + st.skipped.length + ' 次间隔超过 45 天（' + st.skipped.join('、') + ' 天），多半是中间漏记了一次，没计入预测；补记上会更准。');
+    }
+    notes.push('以上只是按记录推算，不作医学判断。');
+    set('period-an-note', notes.join(''));
+  }
+  function periodSyncQuickChoices() {
+    document.querySelectorAll('[data-period-qflow]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-period-qflow') === periodQFlow ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-period-qpain]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-period-qpain') === periodQPain ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-period-qsym]').forEach(function (b) {
+      b.setAttribute('aria-pressed', periodQSyms.indexOf(b.getAttribute('data-period-qsym')) >= 0 ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-period-qmood]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-period-qmood') === periodQMood ? 'true' : 'false');
+    });
+  }
+  function periodQuickStatus(text) { var el = $('period-quick-status'); if (el) el.textContent = text || ''; }
+  function openPeriodQuick(dateStr) {
+    if (!periodLoaded) { periodStatus('请先登录，再记月经记录。'); return; }
+    periodQuickDate = dateStr;
+    var daily = periodDailyFind(dateStr);
+    periodQFlow = daily && daily.flow ? daily.flow : '';
+    periodQPain = daily && daily.pain ? daily.pain : '';
+    periodQSyms = daily && daily.symptoms ? daily.symptoms.split('、').filter(Boolean) : [];
+    periodQMood = daily && daily.mood ? daily.mood : '';
+    if ($('period-quick-note')) $('period-quick-note').value = daily && daily.note ? daily.note : '';
+    var st = periodStats();
+    var ms = periodParseDate(dateStr);
+    var kind = periodDayKind(ms, st);
+    var kindText = { actual: '经期中', predicted: '预测经期', ovulation: '预测排卵日', fertile: '预测排卵期' }[kind] || '';
+    if ($('period-quick-title')) $('period-quick-title').textContent = '记 ' + periodFmt(dateStr) + (dateStr === todayStr() ? '（今天）' : '');
+    if ($('period-quick-hint')) $('period-quick-hint').textContent =
+      (kindText ? '这一天是' + kindText + '。' : '') + '点选流量、痛经、症状、心情，保存到云端；「这天来了/走了」会同步改周期开始/结束。';
+    var startBtn = $('period-quick-start'), endBtn = $('period-quick-end');
+    var isStart = periodRows.some(function (r) { return r.start_date === dateStr; });
+    var isEnd = periodRows.some(function (r) { return r.end_date === dateStr; });
+    if (startBtn) { startBtn.textContent = isStart ? '已记为开始日' : '这天来了'; startBtn.disabled = isStart; }
+    if (endBtn) { endBtn.textContent = isEnd ? '已记为结束日' : '这天走了（结束）'; endBtn.disabled = isEnd; }
+    periodSyncQuickChoices();
+    periodQuickStatus(daily ? '这一天已有快捷记录，改完保存即可。' : '');
+    var panel = $('period-quick');
+    if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    renderPeriodCalendar(st);
+  }
+  function savePeriodDaily() {
+    var c = window.__moziSB;
+    var creator = periodCreator();
+    if (!c || !creator || !periodQuickDate) { periodQuickStatus('请先登录。'); return; }
+    if (periodParseDate(periodQuickDate) > periodTodayMs()) { periodQuickStatus('未来日期先不用记。'); return; }
+    var note = $('period-quick-note') ? $('period-quick-note').value.trim() : '';
+    if (!periodQFlow && !periodQPain && !periodQSyms.length && !periodQMood && !note) {
+      periodQuickStatus('先点选一项再保存。'); return;
+    }
+    var btn = $('period-quick-save');
+    if (btn) btn.disabled = true;
+    c.from('period_daily_logs').upsert({
+      log_date: periodQuickDate,
+      flow: periodQFlow || null,
+      pain: periodQPain || null,
+      symptoms: periodQSyms.join('、'),
+      mood: periodQMood || null,
+      note: note,
+      created_by: creator
+    }, { onConflict: 'log_date' })
+      .select('id,log_date,flow,pain,symptoms,mood,note,created_by,created_at,updated_at').single()
+      .then(function (res) {
+        if (btn) btn.disabled = false;
+        if (res.error || !res.data) { periodQuickStatus('没保存上，稍后再试。'); return; }
+        periodDailyRows = periodDailyRows.filter(function (r) { return r.log_date !== res.data.log_date; });
+        periodDailyRows.push(res.data);
+        renderPeriods();
+        periodQuickStatus('已保存到云端。');
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        periodQuickStatus('没保存上，稍后再试。');
+      });
+  }
+  function periodQuickMarkStart() {
+    if (!periodQuickDate) return;
+    if (periodParseDate(periodQuickDate) > periodTodayMs()) { periodQuickStatus('开始日期不能是未来。'); return; }
+    if (periodRows.some(function (r) { return r.start_date === periodQuickDate; })) { periodQuickStatus('这一天已经是开始日了。'); return; }
+    var open = periodSortedAsc().filter(function (r) { return !r.end_date && r.start_date < periodQuickDate; });
+    if (open.length) { periodQuickStatus('上一次还没记结束日期，先补结束再记新的开始。'); return; }
+    periodEditingId = '';
+    savePeriodRow({ start_date: periodQuickDate, end_date: null, flow: periodQFlow || null, pain: periodQPain || null, symptoms: periodQSyms.join('、'), note: '' },
+      $('period-quick-start'), '已记下开始日期。');
+    setTimeout(function () { if (periodQuickDate) openPeriodQuick(periodQuickDate); }, 900);
+  }
+  function periodQuickMarkEnd() {
+    if (!periodQuickDate) return;
+    if (periodParseDate(periodQuickDate) > periodTodayMs()) { periodQuickStatus('结束日期不能是未来。'); return; }
+    var asc = periodSortedAsc();
+    var target = null;
+    for (var i = asc.length - 1; i >= 0; i--) {
+      if (asc[i].start_date <= periodQuickDate && (!asc[i].end_date || asc[i].end_date >= periodQuickDate)) { target = asc[i]; break; }
+    }
+    if (!target) { periodQuickStatus('找不到对应的开始记录，先记开始日期。'); return; }
+    if (target.end_date === periodQuickDate) { periodQuickStatus('这一天已经是结束日了。'); return; }
+    periodEditingId = String(target.id);
+    savePeriodRow({
+      start_date: target.start_date, end_date: periodQuickDate,
+      flow: target.flow || null, pain: target.pain || null,
+      symptoms: target.symptoms || '', note: target.note || ''
+    }, $('period-quick-end'), '已记下结束日期。');
+    setTimeout(function () { if (periodQuickDate) openPeriodQuick(periodQuickDate); }, 900);
   }
   function periodSyncChoices() {
     document.querySelectorAll('[data-period-flow]').forEach(function (b) {
@@ -16625,9 +16985,13 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     var endBtn = $('period-today-end');
     if (!periodLoaded) {
       if (state) state.textContent = '登录后读取周期记录';
-      if (care) care.textContent = '记录两次开始日期后，就能自动预测下一次。';
+      if (care) care.textContent = '记录两次开始日期后，就能自动预测下一次和排卵期。';
       if (list) list.innerHTML = '<p class="fineprint">登录后从云端读取记录。</p>';
       if (endBtn) endBtn.disabled = true;
+      var banner0 = $('period-care-banner');
+      if (banner0) banner0.hidden = true;
+      renderPeriodCalendar(periodStats());
+      renderPeriodAnalysis(periodStats());
       return;
     }
     var st = periodStats();
@@ -16666,6 +17030,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         care.textContent = '再记一次开始日期，就能算平均周期和预计下次日期。';
       }
     }
+    var banner = $('period-care-banner');
+    if (banner) {
+      var bannerText = '';
+      if (ongoing) {
+        bannerText = '关照提醒：红军经期中第 ' + (periodDays(latestStart, todayMs) + 1) + ' 天。这几天胡琨耀多分担一点，提醒她保暖、热敷、早点休息，任务排宽松些。';
+      } else if (st.nextMs) {
+        var diffB = periodDays(todayMs, st.nextMs);
+        if (diffB >= 0 && diffB <= 3) {
+          bannerText = '关照提醒：预计 ' + (diffB === 0 ? '今天' : diffB + ' 天内') + '来月经（' + periodFmt(periodDateStr(st.nextMs)) + '）。提前备好用品，这几天提醒她少熬夜、注意保暖。';
+        } else if (diffB < 0 && diffB >= -7) {
+          bannerText = '关照提醒：比预计推迟 ' + Math.abs(diffB) + ' 天了。周期波动常见，先多关心她身体感受；推迟明显或不舒服就去看看。';
+        }
+      }
+      banner.hidden = !bannerText;
+      banner.textContent = bannerText;
+    }
+    renderPeriodCalendar(st);
+    renderPeriodAnalysis(st);
     if (!list) return;
     if (!st.asc.length) {
       list.innerHTML = '<p class="fineprint">还没有历史记录。点「今天来了」，或在上面补记以前的周期。</p>';
@@ -16717,18 +17099,24 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         periodStatus('登录后从云端读取，两个人都能看到。');
         return;
       }
-      return c.from('period_logs')
-        .select('id,start_date,end_date,flow,pain,symptoms,note,created_by,created_at,updated_at')
-        .order('start_date', { ascending: false })
-        .limit(1000)
-        .then(function (res) {
-          periodLoading = false;
-          if (res.error) { periodStatus('月经记录没读出来，稍后再试。'); return; }
-          periodRows = res.data || [];
-          periodLoaded = true;
-          renderPeriods();
-          periodStatus('已同步到云端，两个人都能看到。');
-        });
+      return Promise.all([
+        c.from('period_logs')
+          .select('id,start_date,end_date,flow,pain,symptoms,note,created_by,created_at,updated_at')
+          .order('start_date', { ascending: false })
+          .limit(1000),
+        c.from('period_daily_logs')
+          .select('id,log_date,flow,pain,symptoms,mood,note,created_by,created_at,updated_at')
+          .order('log_date', { ascending: false })
+          .limit(1000)
+      ]).then(function (results) {
+        periodLoading = false;
+        if (results[0].error) { periodStatus('月经记录没读出来，稍后再试。'); return; }
+        periodRows = results[0].data || [];
+        periodDailyRows = results[1].error ? [] : (results[1].data || []);
+        periodLoaded = true;
+        renderPeriods();
+        periodStatus('已同步到云端，两个人都能看到。');
+      });
     }).catch(function () {
       periodLoading = false;
       periodStatus('月经记录没读出来，稍后再试。');
@@ -16746,6 +17134,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       if (periodChannel && c.removeChannel) c.removeChannel(periodChannel);
       periodChannel = c.channel('mozi-period-logs')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'period_logs' }, queuePeriodReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'period_daily_logs' }, queuePeriodReload)
         .subscribe();
     } catch (e) { periodChannel = null; }
   }
@@ -16846,6 +17235,52 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   });
   if ($('period-cancel')) $('period-cancel').addEventListener('click', function () {
     resetPeriodForm(); periodStatus('已取消修改。');
+  });
+  if ($('period-cal-prev')) $('period-cal-prev').addEventListener('click', function () {
+    var d = new Date(periodCalCursor || periodTodayMs());
+    periodCalCursor = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1);
+    renderPeriodCalendar(periodStats());
+  });
+  if ($('period-cal-next')) $('period-cal-next').addEventListener('click', function () {
+    var d = new Date(periodCalCursor || periodTodayMs());
+    periodCalCursor = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+    renderPeriodCalendar(periodStats());
+  });
+  if ($('period-cal-today')) $('period-cal-today').addEventListener('click', function () {
+    var d = new Date(periodTodayMs());
+    periodCalCursor = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+    renderPeriodCalendar(periodStats());
+  });
+  if ($('period-quick-today')) $('period-quick-today').addEventListener('click', function () {
+    var d = new Date(periodTodayMs());
+    periodCalCursor = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+    openPeriodQuick(todayStr());
+  });
+  document.querySelectorAll('[data-period-qflow]').forEach(function (b) {
+    b.addEventListener('click', function () { periodQFlow = b.getAttribute('data-period-qflow'); periodSyncQuickChoices(); });
+  });
+  document.querySelectorAll('[data-period-qpain]').forEach(function (b) {
+    b.addEventListener('click', function () { periodQPain = b.getAttribute('data-period-qpain'); periodSyncQuickChoices(); });
+  });
+  document.querySelectorAll('[data-period-qsym]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-period-qsym');
+      var i = periodQSyms.indexOf(v);
+      if (i >= 0) periodQSyms.splice(i, 1); else periodQSyms.push(v);
+      periodSyncQuickChoices();
+    });
+  });
+  document.querySelectorAll('[data-period-qmood]').forEach(function (b) {
+    b.addEventListener('click', function () { periodQMood = b.getAttribute('data-period-qmood'); periodSyncQuickChoices(); });
+  });
+  if ($('period-quick-save')) $('period-quick-save').addEventListener('click', savePeriodDaily);
+  if ($('period-quick-start')) $('period-quick-start').addEventListener('click', periodQuickMarkStart);
+  if ($('period-quick-end')) $('period-quick-end').addEventListener('click', periodQuickMarkEnd);
+  if ($('period-quick-close')) $('period-quick-close').addEventListener('click', function () {
+    var panel = $('period-quick');
+    if (panel) panel.hidden = true;
+    periodQuickDate = '';
+    renderPeriodCalendar(periodStats());
   });
   if ($('period-today-start')) $('period-today-start').addEventListener('click', function () {
     var today = todayStr();
