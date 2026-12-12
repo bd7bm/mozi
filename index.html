@@ -1044,6 +1044,31 @@
       .symptom-del { margin-left: auto; }
       .symptom-del.armed { background: var(--bad); border-color: var(--bad); color: #fff; }
       @media (max-width: 620px) { .symptom-stats { grid-template-columns: 1fr; } .symptom-del { margin-left: 0; } }
+
+      /* ---------- 月经记录（只记李红军） ---------- */
+      .period-summary { border:1px solid var(--line); border-left:5px solid var(--plum); border-radius:14px; padding:16px; background:var(--plum-tint); }
+      .period-state { font-size:22px; font-weight:900; color:var(--plum-text); line-height:1.35; }
+      .period-care { margin:6px 0 0; color:var(--ink-2); line-height:1.65; }
+      .period-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+      .period-stat { border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--surface); min-width:0; }
+      .period-stat span { display:block; color:var(--ink-2); font-size:12.5px; font-weight:700; }
+      .period-stat b { display:block; margin-top:4px; font-size:18px; overflow-wrap:anywhere; }
+      .period-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+      .period-actions .btn { min-height:54px; font-size:17px; font-weight:900; }
+      .period-actions .btn:disabled { opacity:.45; cursor:not-allowed; }
+      .period-form { margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); }
+      .period-item { border:1px solid var(--line); border-left:5px solid var(--plum); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface); }
+      .period-item-head { display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px; }
+      .period-date { font-size:18px; font-weight:900; }
+      .period-badge { display:inline-flex; padding:3px 10px; border-radius:999px; background:var(--plum-tint); color:var(--plum-text); font-size:13px; font-weight:800; }
+      .period-meta { color:var(--ink-2); font-size:13.5px; line-height:1.65; margin-top:6px; overflow-wrap:anywhere; }
+      .period-item-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .period-del.armed { background:var(--bad); border-color:var(--bad); color:#fff; }
+      @media (max-width:620px) {
+        .period-stats { grid-template-columns:1fr 1fr; }
+        .period-actions { grid-template-columns:1fr; }
+        .period-item-actions .btn { flex:1 1 120px; min-height:48px; }
+      }
       .ls-note { font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 9px; padding: 8px 12px; line-height: 1.6; margin-top: 12px; }
       .qa-box { border: 1px dashed var(--line-strong); border-radius: 14px; padding: 15px 17px; }
       .qa-box.done { border-style: solid; border-color: var(--line); background: var(--surface-2); }
@@ -3019,6 +3044,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <button type="button" class="quick-btn" data-quick="chat"><span class="qic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天</button>
             <button type="button" class="quick-btn" data-quick="diary"><span class="qic"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg></span>日记互动</button>
             <button type="button" class="quick-btn" data-quick="symptom"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg></span>小问题记录</button>
+            <button type="button" class="quick-btn" data-quick="period"><span class="qic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 18s-2.4-1.7-2.4-3.2c0-.9.7-1.5 1.4-1.5.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.7 0 1.4.6 1.4 1.5C14.4 16.3 12 18 12 18z"/></svg></span>月经记录</button>
             <button type="button" class="quick-btn" data-quick="health"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>健康档案</button>
             <button type="button" class="quick-btn" data-quick="garden"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 1-10 5-14M12 21c0-5-1-8-5-11M12 12c2-1 4-3 4-6-3 0-5 1-6 3M12 15c-2-1-4-3-4-6 3 0 5 1 6 3"/></svg></span>三角梅花园</button>
             <button type="button" class="quick-btn" data-quick="tools"><span class="qic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg></span>小工具箱</button>
@@ -3116,7 +3142,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             </div>
           </div>
         </section>
-        <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第二区</span><span class="zone-name">身体小问题 · 随手记</span></div>
+        <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第二区</span><span class="zone-name">身体记录 · 随手记</span></div>
         <section class="block" id="symptom-logs" aria-labelledby="h-symptom" style="margin-top:28px">
           <div class="sec-head"><h2 id="h-symptom">小问题记录 · 不舒服随手记</h2><span class="en">Small Symptoms</span>
             <p>拉肚子、胃痛、过敏这些生活里的小问题，发生时顺手记一笔。可以给自己记，也可以给对方记；两个人分开统计，之后回头看就知道哪种问题常出现。</p>
@@ -3179,6 +3205,64 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               </div>
             </div>
             <div id="symptom-list"><p class="fineprint">登录后从云端读取记录。</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="period-logs" aria-labelledby="h-period" style="margin-top:28px">
+          <div class="sec-head"><h2 id="h-period">李红军 · 月经记录</h2><span class="en">Period Tracker</span>
+            <p>只记李红军一个人的周期。来了点一下，结束了再点一下；以前的日期也能补记。系统自动算平均周期、经期天数和下次预计日期。</p>
+          </div>
+          <div class="card">
+            <div class="period-summary" aria-live="polite">
+              <div class="period-state" id="period-state">登录后读取周期记录</div>
+              <p class="period-care" id="period-care">记录两次开始日期后，就能自动预测下一次。</p>
+              <div class="period-stats">
+                <div class="period-stat"><span>平均周期</span><b id="period-avg-cycle">—</b></div>
+                <div class="period-stat"><span>平均经期</span><b id="period-avg-days">—</b></div>
+                <div class="period-stat"><span>最近一次开始</span><b id="period-last-start">—</b></div>
+                <div class="period-stat"><span>预计下次开始</span><b id="period-next-start">—</b></div>
+              </div>
+            </div>
+            <div class="period-actions">
+              <button class="btn" type="button" id="period-today-start">今天来了</button>
+              <button class="btn ghost" type="button" id="period-today-end" disabled>今天结束</button>
+            </div>
+            <form class="tform period-form" id="period-form">
+              <div class="row2">
+                <div><label for="period-start">开始日期</label><input class="tinput" id="period-start" type="date" required /></div>
+                <div><label for="period-end">结束日期（还没结束可留空）</label><input class="tinput" id="period-end" type="date" /></div>
+              </div>
+              <div>
+                <span class="symptom-label" id="period-flow-label">流量</span>
+                <div class="symptom-choices" role="group" aria-labelledby="period-flow-label">
+                  <button type="button" class="symptom-choice person-li" data-period-flow="" aria-pressed="true">未记</button>
+                  <button type="button" class="symptom-choice person-li" data-period-flow="少" aria-pressed="false">少</button>
+                  <button type="button" class="symptom-choice person-li" data-period-flow="中" aria-pressed="false">中</button>
+                  <button type="button" class="symptom-choice person-li" data-period-flow="多" aria-pressed="false">多</button>
+                </div>
+              </div>
+              <div>
+                <span class="symptom-label" id="period-pain-label">痛经</span>
+                <div class="symptom-choices" role="group" aria-labelledby="period-pain-label">
+                  <button type="button" class="symptom-choice person-li" data-period-pain="" aria-pressed="true">未记</button>
+                  <button type="button" class="symptom-choice person-li" data-period-pain="无" aria-pressed="false">无</button>
+                  <button type="button" class="symptom-choice person-li" data-period-pain="轻" aria-pressed="false">轻</button>
+                  <button type="button" class="symptom-choice sev-mid" data-period-pain="中" aria-pressed="false">中</button>
+                  <button type="button" class="symptom-choice sev-heavy" data-period-pain="重" aria-pressed="false">重</button>
+                </div>
+              </div>
+              <div class="row2">
+                <div><label for="period-symptoms">症状（可留空）</label><input class="tinput" id="period-symptoms" type="text" maxlength="300" placeholder="如 腰酸、头痛、胸胀、乏力" /></div>
+                <div><label for="period-note">备注（可留空）</label><input class="tinput" id="period-note" type="text" maxlength="1000" placeholder="如 这次提前了、睡得不好" /></div>
+              </div>
+              <div class="gen-row" style="margin:0">
+                <button class="btn" type="submit" id="period-submit">保存记录</button>
+                <button class="btn ghost" type="button" id="period-cancel" hidden>取消修改</button>
+                <span class="fineprint" id="period-status" aria-live="polite">登录后从云端读取，两个人都能看到。</span>
+              </div>
+            </form>
+            <h3 style="margin:22px 0 12px">历史记录</h3>
+            <div id="period-list"><p class="fineprint">登录后从云端读取记录。</p></div>
           </div>
         </section>
         <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第三区</span><span class="zone-name">知识共享 · 每天长一点见识</span></div>
@@ -4923,7 +5007,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <li><b>20-20-20 法则</b> <span class="note">—— 每 20 分钟看 20 英尺外 20 秒</span></li>
               <li><b>午间离屏</b> <span class="note">—— 午饭不看手机，闭目或下楼走一圈</span></li>
               <li><b>情绪日记</b> <span class="note">—— 睡前三行：今天最累的事、最暖的事、明天最想推进的事</span></li>
-              <li><b>周期关照</b> <span class="note">—— 经期前后自动降强度：少熬夜、热敷、任务排宽松些</span></li>
+              <li><b>周期关照</b> <span class="note">—— 经期前后少熬夜、热敷、任务排宽松些；日期在首页「李红军 · 月经记录」里记</span></li>
             </ul>
           </div>
         </div>
@@ -4935,7 +5019,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           <div class="card">
             <h3>生活手帐 · 栏目一览</h3>
             <div class="kbd-row">
-              <span class="chip">睡眠记录</span><span class="chip">情绪日记</span><span class="chip">月经周期</span><span class="chip">购物愿望清单</span><span class="chip">读书观影</span><span class="chip">旅行计划</span>
+              <span class="chip">睡眠记录</span><span class="chip">情绪日记</span><button type="button" class="chip" data-quick="period" style="cursor:pointer;font:inherit">月经记录</button><span class="chip">购物愿望清单</span><span class="chip">读书观影</span><span class="chip">旅行计划</span>
             </div>
             <p style="margin-top:10px">这些小栏目都归在木子的日常里：想要什么、看过什么、去过哪里，攒下来就是一部自己的生活史。新的条目随时发来，这里陆续补上。</p>
           </div>
@@ -7730,6 +7814,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { t: '亚健康风险清单 · 透明版', w: '首页', view: 'home', anchor: 'risk-list', k: '风险 清单 亚健康 因素 证据 怎么降' },
           { t: '习惯关联与双人互提醒', w: '首页', view: 'home', anchor: 'corr-mutual', k: '关联 习惯 互提醒 互相盯着 体重 脂肪肝' },
           { t: '小问题记录 · 拉肚子胃痛过敏随手记', w: '首页', view: 'home', anchor: 'symptom-logs', k: '小问题 症状 拉肚子 胃痛 过敏 头痛 失眠 腰疼 胸闷 咳嗽 发烧 身体不舒服 xiaowenti' },
+          { t: '李红军 · 月经记录', w: '首页', view: 'home', anchor: 'period-logs', k: '月经 经期 生理期 周期 痛经 流量 李红军 yuejing jingqi' },
           { t: '体检对比表 2.0 · 中美标准', w: '健康档案', view: 'health', anchor: 'cmp20', k: '对比表 中国标准 美国标准 中美 历年 并排 红黄绿' },
           { t: '今日健康文章 · 每日一读', w: '健康日历', view: 'calendar', anchor: 'daily-article', k: '今日文章 每日一读 打卡 连读 轮换' },
           { t: '双人时光 · 相识天数与纪念日', w: '双人时光', view: 'together', k: '双人时光 相识 天数 纪念日 双城 时钟 深圳 洛杉矶 时差' },
@@ -16058,7 +16143,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   refreshKind();
 
   window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); refreshKind(); });
-  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderWeekly(); loadSymptoms(true); refreshKind(); } catch (e) {} });
+  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderWeekly(); loadSymptoms(true); loadPeriods(true); refreshKind(); } catch (e) {} });
 
   /* ---------- 小问题记录（云端 symptom_logs，两人分开显示与统计） ---------- */
   var symptomRows = [];
@@ -16352,6 +16437,338 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   });
   subscribeSymptoms(false);
   loadSymptoms(false);
+
+
+  /* ---------- 月经记录（云端 period_logs，只记李红军） ---------- */
+  var periodRows = [];
+  var periodLoaded = false;
+  var periodLoading = false;
+  var periodChannel = null;
+  var periodReloadTimer = null;
+  var periodEditingId = '';
+  var periodFlow = '';
+  var periodPain = '';
+  function periodStatus(text) { var el = $('period-status'); if (el) el.textContent = text || ''; }
+  function periodCreator() {
+    try {
+      var w = window.moziWhoami && window.moziWhoami();
+      if (w && (w.name === LI || w.name === HU)) return w.name;
+    } catch (e) {}
+    return '';
+  }
+  function periodParseDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function periodDateStr(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + symptomPad(d.getUTCMonth() + 1) + '-' + symptomPad(d.getUTCDate());
+  }
+  function periodFmt(v) {
+    var ms = periodParseDate(v);
+    if (ms == null) return '—';
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '年' + (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日';
+  }
+  function periodDays(a, b) { return Math.round((b - a) / 86400000); }
+  function periodTodayMs() { return periodParseDate(todayStr()); }
+  function periodSortedAsc() {
+    return periodRows.slice().sort(function (a, b) {
+      return String(a.start_date).localeCompare(String(b.start_date));
+    });
+  }
+  function periodAverage(values) {
+    if (!values.length) return null;
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    return sum / values.length;
+  }
+  function periodStats() {
+    var asc = periodSortedAsc();
+    var intervals = [];
+    for (var i = 1; i < asc.length; i++) {
+      var gap = periodDays(periodParseDate(asc[i - 1].start_date), periodParseDate(asc[i].start_date));
+      if (gap >= 15 && gap <= 60) intervals.push(gap);
+    }
+    intervals = intervals.slice(-6);
+    var durations = asc.filter(function (r) { return r.end_date; }).map(function (r) {
+      return periodDays(periodParseDate(r.start_date), periodParseDate(r.end_date)) + 1;
+    }).filter(function (n) { return n >= 1 && n <= 15; }).slice(-6);
+    var avgCycle = periodAverage(intervals);
+    var avgDays = periodAverage(durations);
+    var latest = asc.length ? asc[asc.length - 1] : null;
+    var nextMs = latest && avgCycle ? periodParseDate(latest.start_date) + Math.round(avgCycle) * 86400000 : null;
+    return { asc: asc, intervals: intervals, avgCycle: avgCycle, avgDays: avgDays, latest: latest, nextMs: nextMs };
+  }
+  function periodSyncChoices() {
+    document.querySelectorAll('[data-period-flow]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-period-flow') === periodFlow ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-period-pain]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-period-pain') === periodPain ? 'true' : 'false');
+    });
+  }
+  function renderPeriods() {
+    var state = $('period-state'), care = $('period-care'), list = $('period-list');
+    var endBtn = $('period-today-end');
+    if (!periodLoaded) {
+      if (state) state.textContent = '登录后读取周期记录';
+      if (care) care.textContent = '记录两次开始日期后，就能自动预测下一次。';
+      if (list) list.innerHTML = '<p class="fineprint">登录后从云端读取记录。</p>';
+      if (endBtn) endBtn.disabled = true;
+      return;
+    }
+    var st = periodStats();
+    var todayMs = periodTodayMs();
+    var latest = st.latest;
+    var latestStart = latest ? periodParseDate(latest.start_date) : null;
+    var latestEnd = latest && latest.end_date ? periodParseDate(latest.end_date) : null;
+    var ongoing = !!(latest && !latest.end_date && latestStart <= todayMs);
+    if ($('period-avg-cycle')) $('period-avg-cycle').textContent = st.avgCycle ? (Math.round(st.avgCycle * 10) / 10) + ' 天' : '记录不足';
+    if ($('period-avg-days')) $('period-avg-days').textContent = st.avgDays ? (Math.round(st.avgDays * 10) / 10) + ' 天' : '记录不足';
+    if ($('period-last-start')) $('period-last-start').textContent = latest ? periodFmt(latest.start_date) : '还没有';
+    if ($('period-next-start')) $('period-next-start').textContent = st.nextMs ? periodFmt(periodDateStr(st.nextMs)) : '记录不足';
+    if (endBtn) endBtn.disabled = !ongoing;
+    if (state && care) {
+      if (!latest) {
+        state.textContent = '还没有记录';
+        care.textContent = '来了就点「今天来了」；以前的日期可以在下面补记。';
+      } else if (ongoing) {
+        var dayNo = periodDays(latestStart, todayMs) + 1;
+        state.textContent = '经期中 · 第 ' + dayNo + ' 天';
+        care.textContent = dayNo > 7 ? '已经超过 7 天，记得补上结束日期；如果一直没结束或明显不舒服，及时就医看看。' : '这几天少熬夜，注意保暖，肚子不舒服可以热敷，任务排宽松些。';
+      } else if (st.nextMs) {
+        var diff = periodDays(todayMs, st.nextMs);
+        if (diff > 3) {
+          state.textContent = '距离预计下次还有 ' + diff + ' 天';
+          care.textContent = '状态正常。预计 ' + periodFmt(periodDateStr(st.nextMs)) + ' 开始，提前备好用品就行。';
+        } else if (diff >= 0) {
+          state.textContent = diff === 0 ? '预计今天来' : '预计 ' + diff + ' 天内来';
+          care.textContent = '可以提前备好用品，这几天少熬夜、注意保暖。';
+        } else {
+          state.textContent = '比预计推迟 ' + Math.abs(diff) + ' 天';
+          care.textContent = '周期本来就会波动，先不用紧张；如果推迟明显或身体不舒服，及时就医看看。';
+        }
+      } else {
+        state.textContent = '已记录 ' + st.asc.length + ' 次';
+        care.textContent = '再记一次开始日期，就能算平均周期和预计下次日期。';
+      }
+    }
+    if (!list) return;
+    if (!st.asc.length) {
+      list.innerHTML = '<p class="fineprint">还没有历史记录。点「今天来了」，或在上面补记以前的周期。</p>';
+      return;
+    }
+    var desc = st.asc.slice().reverse();
+    list.innerHTML = desc.map(function (r) {
+      var idx = st.asc.indexOf(r);
+      var startMs = periodParseDate(r.start_date);
+      var endMs = r.end_date ? periodParseDate(r.end_date) : null;
+      var duration = endMs ? (periodDays(startMs, endMs) + 1) + ' 天' : (startMs <= todayMs ? '进行中 · 第 ' + (periodDays(startMs, todayMs) + 1) + ' 天' : '未开始');
+      var cycle = idx > 0 ? periodDays(periodParseDate(st.asc[idx - 1].start_date), startMs) + ' 天周期' : '第一次记录';
+      var details = [];
+      if (r.flow) details.push('流量 ' + r.flow);
+      if (r.pain) details.push('痛经 ' + r.pain);
+      if (r.symptoms) details.push('症状：' + r.symptoms);
+      if (r.note) details.push('备注：' + r.note);
+      if (r.created_by) details.push(r.created_by + '记录');
+      return '<div class="period-item">' +
+        '<div class="period-item-head"><span class="period-date">' + esc(periodFmt(r.start_date)) + (r.end_date ? ' — ' + esc(periodFmt(r.end_date)) : ' — 尚未结束') + '</span>' +
+        '<span class="period-badge">经期 ' + esc(duration) + '</span><span class="period-badge">' + esc(cycle) + '</span></div>' +
+        (details.length ? '<div class="period-meta">' + esc(details.join(' · ')) + '</div>' : '') +
+        '<div class="period-item-actions"><button type="button" class="btn ghost" data-period-edit="' + esc(r.id) + '">编辑</button>' +
+        '<button type="button" class="btn ghost period-del" data-period-del="' + esc(r.id) + '">删除</button></div></div>';
+    }).join('');
+    list.querySelectorAll('[data-period-edit]').forEach(function (b) {
+      b.addEventListener('click', function () { editPeriod(b.getAttribute('data-period-edit')); });
+    });
+    list.querySelectorAll('[data-period-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!b.classList.contains('armed')) {
+          b.classList.add('armed'); b.textContent = '确认删除';
+          setTimeout(function () { if (b.isConnected) { b.classList.remove('armed'); b.textContent = '删除'; } }, 4000);
+          return;
+        }
+        deletePeriod(b.getAttribute('data-period-del'), b);
+      });
+    });
+  }
+  function loadPeriods(force) {
+    var c = window.__moziSB;
+    if (!c || periodLoading) return;
+    if (periodLoaded && !force) return;
+    periodLoading = true;
+    c.auth.getSession().then(function (r) {
+      if (!r.data || !r.data.session) {
+        periodLoading = false; periodLoaded = false; periodRows = [];
+        renderPeriods();
+        periodStatus('登录后从云端读取，两个人都能看到。');
+        return;
+      }
+      return c.from('period_logs')
+        .select('id,start_date,end_date,flow,pain,symptoms,note,created_by,created_at,updated_at')
+        .order('start_date', { ascending: false })
+        .limit(1000)
+        .then(function (res) {
+          periodLoading = false;
+          if (res.error) { periodStatus('月经记录没读出来，稍后再试。'); return; }
+          periodRows = res.data || [];
+          periodLoaded = true;
+          renderPeriods();
+          periodStatus('已同步到云端，两个人都能看到。');
+        });
+    }).catch(function () {
+      periodLoading = false;
+      periodStatus('月经记录没读出来，稍后再试。');
+    });
+  }
+  function queuePeriodReload() {
+    if (periodReloadTimer) clearTimeout(periodReloadTimer);
+    periodReloadTimer = setTimeout(function () { loadPeriods(true); }, 350);
+  }
+  function subscribePeriods(force) {
+    var c = window.__moziSB;
+    if (!c || !c.channel) return;
+    if (periodChannel && !force) return;
+    try {
+      if (periodChannel && c.removeChannel) c.removeChannel(periodChannel);
+      periodChannel = c.channel('mozi-period-logs')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'period_logs' }, queuePeriodReload)
+        .subscribe();
+    } catch (e) { periodChannel = null; }
+  }
+  function resetPeriodForm() {
+    periodEditingId = ''; periodFlow = ''; periodPain = '';
+    if ($('period-start')) $('period-start').value = todayStr();
+    if ($('period-end')) $('period-end').value = '';
+    if ($('period-symptoms')) $('period-symptoms').value = '';
+    if ($('period-note')) $('period-note').value = '';
+    if ($('period-submit')) $('period-submit').textContent = '保存记录';
+    if ($('period-cancel')) $('period-cancel').hidden = true;
+    periodSyncChoices();
+  }
+  function editPeriod(id) {
+    var r = periodRows.filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!r) return;
+    periodEditingId = String(r.id);
+    periodFlow = r.flow || ''; periodPain = r.pain || '';
+    if ($('period-start')) $('period-start').value = r.start_date || '';
+    if ($('period-end')) $('period-end').value = r.end_date || '';
+    if ($('period-symptoms')) $('period-symptoms').value = r.symptoms || '';
+    if ($('period-note')) $('period-note').value = r.note || '';
+    if ($('period-submit')) $('period-submit').textContent = '保存修改';
+    if ($('period-cancel')) $('period-cancel').hidden = false;
+    periodSyncChoices();
+    periodStatus('正在修改 ' + periodFmt(r.start_date) + ' 这次记录。');
+    var form = $('period-form');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function deletePeriod(id, btn) {
+    var c = window.__moziSB;
+    if (!c || !id) return;
+    btn.disabled = true; btn.textContent = '删除中…';
+    c.from('period_logs').delete().eq('id', id).then(function (res) {
+      if (res.error) {
+        btn.disabled = false; btn.classList.remove('armed'); btn.textContent = '删除';
+        periodStatus('没删掉，稍后再试。'); return;
+      }
+      periodRows = periodRows.filter(function (r) { return String(r.id) !== String(id); });
+      if (periodEditingId === String(id)) resetPeriodForm();
+      renderPeriods();
+      periodStatus('已删除。');
+    }).catch(function () {
+      btn.disabled = false; btn.classList.remove('armed'); btn.textContent = '删除';
+      periodStatus('没删掉，稍后再试。');
+    });
+  }
+  function savePeriodRow(row, btn, doneText) {
+    var c = window.__moziSB;
+    var creator = periodCreator();
+    if (!c || !creator) { periodStatus('请先登录，再记月经记录。'); return; }
+    var duplicate = periodRows.some(function (r) {
+      return r.start_date === row.start_date && String(r.id) !== String(periodEditingId);
+    });
+    if (duplicate) { periodStatus('这一天已经有一条开始记录了，请直接编辑那一条。'); return; }
+    if (btn) btn.disabled = true;
+    var query = periodEditingId
+      ? c.from('period_logs').update(row).eq('id', periodEditingId)
+      : c.from('period_logs').insert(Object.assign({ created_by: creator }, row));
+    query.select('id,start_date,end_date,flow,pain,symptoms,note,created_by,created_at,updated_at').single()
+      .then(function (res) {
+        if (btn) btn.disabled = false;
+        if (res.error || !res.data) { periodStatus('没记上，稍后再试。'); return; }
+        periodRows = periodRows.filter(function (r) { return String(r.id) !== String(res.data.id); });
+        periodRows.push(res.data);
+        periodLoaded = true;
+        resetPeriodForm();
+        renderPeriods();
+        periodStatus(doneText || '已保存。');
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        periodStatus('没记上，稍后再试。');
+      });
+  }
+  document.querySelectorAll('[data-period-flow]').forEach(function (b) {
+    b.addEventListener('click', function () { periodFlow = b.getAttribute('data-period-flow'); periodSyncChoices(); });
+  });
+  document.querySelectorAll('[data-period-pain]').forEach(function (b) {
+    b.addEventListener('click', function () { periodPain = b.getAttribute('data-period-pain'); periodSyncChoices(); });
+  });
+  var periodForm = $('period-form');
+  if (periodForm) periodForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var start = $('period-start') ? $('period-start').value : '';
+    var end = $('period-end') ? $('period-end').value : '';
+    if (!start) { periodStatus('请选开始日期。'); return; }
+    if (periodParseDate(start) > periodTodayMs()) { periodStatus('开始日期不能是未来日期。'); return; }
+    if (end && periodParseDate(end) < periodParseDate(start)) { periodStatus('结束日期不能早于开始日期。'); return; }
+    if (end && periodParseDate(end) > periodTodayMs()) { periodStatus('结束日期不能是未来日期。'); return; }
+    savePeriodRow({
+      start_date: start,
+      end_date: end || null,
+      flow: periodFlow || null,
+      pain: periodPain || null,
+      symptoms: $('period-symptoms') ? $('period-symptoms').value.trim() : '',
+      note: $('period-note') ? $('period-note').value.trim() : ''
+    }, $('period-submit'), periodEditingId ? '修改已保存。' : '已记下这次月经。');
+  });
+  if ($('period-cancel')) $('period-cancel').addEventListener('click', function () {
+    resetPeriodForm(); periodStatus('已取消修改。');
+  });
+  if ($('period-today-start')) $('period-today-start').addEventListener('click', function () {
+    var today = todayStr();
+    var st = periodStats();
+    if (periodRows.some(function (r) { return r.start_date === today; })) {
+      periodStatus('今天已经记过开始日期了。'); return;
+    }
+    if (st.latest && !st.latest.end_date) {
+      periodStatus('上一次还没记结束日期，请先点「今天结束」或编辑那一条。'); return;
+    }
+    periodEditingId = '';
+    savePeriodRow({ start_date: today, end_date: null, flow: null, pain: null, symptoms: '', note: '' },
+      $('period-today-start'), '已记下：今天来了。注意保暖，少熬夜。');
+  });
+  if ($('period-today-end')) $('period-today-end').addEventListener('click', function () {
+    var st = periodStats();
+    if (!st.latest || st.latest.end_date) { periodStatus('没有正在进行、待结束的记录。'); return; }
+    periodEditingId = String(st.latest.id);
+    savePeriodRow({
+      start_date: st.latest.start_date,
+      end_date: todayStr(),
+      flow: st.latest.flow || null,
+      pain: st.latest.pain || null,
+      symptoms: st.latest.symptoms || '',
+      note: st.latest.note || ''
+    }, $('period-today-end'), '已记下：今天结束。');
+  });
+  resetPeriodForm();
+  renderPeriods();
+  window.addEventListener('mozi-auth-changed', function () {
+    subscribePeriods(true);
+    loadPeriods(true);
+  });
+  subscribePeriods(false);
+  loadPeriods(false);
 
   /* ---------- 每日一课 ---------- */
   var LESSONS = [
@@ -17430,6 +17847,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <button type="button" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg>小工具箱</button>
         <button type="button" data-tab="family"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg>家人亲友</button>
         <button type="button" data-tab="symptom"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg>小问题记录</button>
+        <button type="button" data-tab="period"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>月经记录</button>
         <button type="button" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>统计分析</button>
         <button type="button" data-tab="care"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>就诊工具</button>
         <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>健康日历</button>
@@ -17466,6 +17884,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         function handle(name) {
           if (name === 'symptom') gotoSection('symptom-logs');
+          else if (name === 'period') gotoSection('period-logs');
           else if (name === 'praise') gotoSection('praise-wall');
           else if (name === 'gratitude') gotoSection('gratitude-wall');
           else gotoView(name);
