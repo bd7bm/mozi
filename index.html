@@ -283,6 +283,30 @@
       .tag.bad { background: var(--bad-tint); color: var(--bad); }
       .tag.info { background: var(--surface-2); color: var(--ink-2); }
       .tag.pine { background: var(--pine-tint); color: var(--pine-text); }
+      /* 智能健康洞察：两人分卡 + 分组标签 */
+      .diff-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
+      @media (max-width: 760px) { .diff-wrap { grid-template-columns: 1fr; } }
+      .diff-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-soft); min-width: 0; }
+      .diff-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .diff-card .diff-sum { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+      .diff-group { margin-top: 12px; }
+      .diff-group:first-of-type { margin-top: 0; }
+      .diff-ghead { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; }
+      .diff-ghead .cnt { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; line-height: 1.5; }
+      .diff-ghead.bad { color: var(--bad); } .diff-ghead.bad .cnt { background: var(--bad-tint); color: var(--bad); }
+      .diff-ghead.good { color: var(--good); } .diff-ghead.good .cnt { background: var(--good-tint); color: var(--good); }
+      .diff-ghead.warn { color: var(--warn); } .diff-ghead.warn .cnt { background: var(--gold-tint); color: var(--warn); }
+      .diff-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .diff-chip { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 5px 11px; border-radius: 999px; border: 1px solid transparent; overflow-wrap: anywhere; }
+      .diff-chip small { font-size: 11.5px; font-weight: 500; opacity: .82; white-space: nowrap; }
+      .diff-chip.bad { background: var(--bad-tint); color: var(--bad); border-color: var(--bad); }
+      .diff-chip.good { background: var(--good-tint); color: var(--good); border-color: var(--good); }
+      .diff-chip.warn { background: var(--gold-tint); color: var(--warn); border-color: var(--warn); }
+      .diff-chip.diff-extra { display: none; }
+      .diff-card.expanded .diff-chip.diff-extra { display: inline-flex; }
+      .diff-empty { font-size: 13.5px; color: var(--ink-3); margin: 0; }
+      .diff-more { appearance: none; margin-top: 14px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 18px; min-height: 44px; border-radius: 999px; cursor: pointer; }
+      .diff-foot { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-2-on-bg); line-height: 1.6; }
       .bignum { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 36px; line-height: 1.2; margin: 2px 0 10px; color: var(--ink); }
       .bignum small { font-size: 13px; font-weight: 600; color: var(--ink-2); font-family: "Noto Sans SC", sans-serif; margin-left: 4px; }
       .delta { font-weight: 700; font-size: 14px; }
@@ -3579,24 +3603,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <span class="fineprint" id="ds-done-note"></span>
   </div>
 </section>
-        <section class="block" id="weekly-review" aria-labelledby="h-weekly" style="margin-top:36px">
-  <div class="sec-head"><h2 id="h-weekly">每周复盘 · 一起往前走</h2><span class="en">Weekly Review</span>
-    
-  </div>
-  <div class="card">
-    <form class="tform" id="weekly-form">
-      <div class="row2">
-        <select class="tinput" id="weekly-from" aria-label="复盘的人"><option value="李红军">李红军 的复盘</option><option value="胡琨耀">胡琨耀 的复盘</option></select>
-        <p class="fineprint" id="weekly-week" style="margin:0"></p>
-      </div>
-      <div><label for="weekly-happy">本周最开心的事</label><textarea class="tinput" id="weekly-happy" rows="2" maxlength="300" placeholder="哪怕很小：吃到一顿好吃的、接到一个好消息"></textarea></div>
-      <div><label for="weekly-learned">本周学到的一件事</label><textarea class="tinput" id="weekly-learned" rows="2" maxlength="300" placeholder="新知识、新本事、新发现都可以"></textarea></div>
-      <div><label for="weekly-improve">下周想改进的一件事</label><textarea class="tinput" id="weekly-improve" rows="2" maxlength="300" placeholder="只写一件，做得到的那种"></textarea></div>
-      <div class="gen-row" style="margin:0"><button class="btn" type="submit">交上这周的复盘</button></div>
-    </form>
-    <div id="weekly-list" style="margin-top:14px"></div>
-  </div>
-</section>
         <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第四区</span><span class="zone-name">健康数据 · 不急，放后面慢慢看</span></div>
         <section class="block" id="corr-mutual" aria-labelledby="h-cm">
           <div class="sec-head"><h2 id="h-cm">习惯关联与双人互提醒</h2><span class="en">Correlation · Mutual Reminders</span></div>
@@ -3672,7 +3678,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         </section>
         <section class="block" id="smart-insights" aria-labelledby="h-insight">
           <div class="sec-head"><h2 id="h-insight">智能健康洞察</h2><span class="en">Smart Insights</span>
-            <p id="diff-summary">正在根据两人历次检查结果计算与上次的差异……</p>
+            <div id="diff-summary"><p>正在根据两人历次检查结果计算与上次的差异……</p></div>
           </div>
           <div class="grid c3" id="insight-grid"></div>
         </section>
@@ -6384,10 +6390,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             if (diff === 0) { trendTxt = '与上次（' + prev[0] + '）持平。'; }
             else if (better) {
               trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff < 0 ? '下降' : '上升') + '约 ' + pct + '%，趋势向好。';
-              improve.push(m.who + '·' + m.name);
+              improve.push({ who: m.who, name: m.name, chg: dispPrev + ' → ' + dispLast, pct: pct, abn: abn });
             } else {
               trendTxt = '较上次（' + prev[0] + '）' + dispPrev + ' → ' + dispLast + '，' + (diff > 0 ? '上升' : '下降') + ' ' + (Math.round(Math.abs(diff) * 100) / 100) + '（约 ' + pct + '%），趋势变差。';
-              worsen.push(m.who + '·' + m.name);
+              worsen.push({ who: m.who, name: m.name, chg: dispPrev + ' → ' + dispLast, pct: pct, abn: abn });
             }
             if (abn && better) { sev = 2; tag = ['仍超标 · 向好', 'warn']; }
             else if (abn && !better) { sev = 3; tag = ['异常 · 变差', 'bad']; }
@@ -6395,7 +6401,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           } else if (abn) {
             sev = 2; tag = ['偏高 · 待复查', 'warn'];
             trendTxt = '仅有 ' + last[0] + ' 一次记录，暂无对比。';
-            stillAbn.push(m.who + '·' + m.name);
+            stillAbn.push({ who: m.who, name: m.name, chg: (m.disp ? m.disp[m.disp.length - 1] : last[1]) + (m.unit ? ' ' + m.unit : ''), pct: 0, abn: true });
           }
           cards.push({ sev: sev, who: m.who, name: m.name, tag: tag,
             big: (m.disp ? m.disp[m.disp.length - 1] : last[1]) + ' <small>' + m.unit + '</small>',
@@ -6415,11 +6421,43 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         var ds = $('diff-summary');
         if (ds) {
-          var parts = [];
-          if (worsen.length) parts.push('变差：' + worsen.join('、'));
-          if (improve.length) parts.push('向好：' + improve.join('、'));
-          if (stillAbn.length) parts.push('单次记录待复查：' + stillAbn.join('、'));
-          ds.textContent = '与上次检查差异摘要 —— ' + parts.join('；') + '。异常项已自动置顶，新数据录入后会重新计算。';
+          // 展示层：两人分卡、分组标签；计算口径与上面完全一致，只做排序与截断展示
+          var byImportance = function (a, b) { return (b.abn - a.abn) || (b.pct - a.pct); };
+          var chipHtml = function (list, cls, limit) {
+            return list.slice().sort(byImportance).map(function (it, i) {
+              return '<span class="diff-chip ' + cls + (i >= limit ? ' diff-extra' : '') + '">' + esc(it.name) +
+                (it.chg ? '<small>' + esc(it.chg) + '</small>' : '') + '</span>';
+            }).join('');
+          };
+          var groupHtml = function (label, cls, list, limit) {
+            if (!list.length) return '';
+            return '<div class="diff-group"><div class="diff-ghead ' + cls + '">' + label +
+              '<span class="cnt">' + list.length + ' 项</span></div>' +
+              '<div class="diff-chips">' + chipHtml(list, cls, limit) + '</div></div>';
+          };
+          var people = [];
+          [worsen, improve, stillAbn].forEach(function (list) {
+            list.forEach(function (it) { if (people.indexOf(it.who) < 0) people.push(it.who); });
+          });
+          ['李红军', '胡琨耀'].forEach(function (p) { if (people.indexOf(p) < 0) people.push(p); });
+          people.sort(function (a, b) { return (a === '李红军' ? 0 : 1) - (b === '李红军' ? 0 : 1); });
+          var cardsHtml = people.map(function (who) {
+            var w = worsen.filter(function (it) { return it.who === who; });
+            var im = improve.filter(function (it) { return it.who === who; });
+            var st = stillAbn.filter(function (it) { return it.who === who; });
+            var extra = Math.max(0, w.length - 8) + Math.max(0, im.length - 6) + Math.max(0, st.length - 6);
+            var sum = (w.length || im.length || st.length)
+              ? '与上次检查比：变差 ' + w.length + ' 项 · 向好 ' + im.length + ' 项' + (st.length ? ' · 待复查 ' + st.length + ' 项' : '')
+              : '与上次检查比暂无变化记录。';
+            return '<div class="diff-card"><h3>' + esc(who) + '</h3><p class="diff-sum">' + sum + '</p>' +
+              groupHtml('▲ 变差', 'bad', w, 8) +
+              groupHtml('● 向好', 'good', im, 6) +
+              groupHtml('◐ 单次记录待复查', 'warn', st, 6) +
+              (extra ? '<button type="button" class="diff-more" aria-expanded="false" onclick="var c=this.closest(\'.diff-card\');var on=c.classList.toggle(\'expanded\');this.setAttribute(\'aria-expanded\',on);this.textContent=on?\'收起\':\'展开全部（还有 ' + extra + ' 项）\'">展开全部（还有 ' + extra + ' 项）</button>' : '') +
+              '</div>';
+          }).join('');
+          ds.innerHTML = '<div class="diff-wrap">' + cardsHtml + '</div>' +
+            '<p class="diff-foot">异常项已自动置顶到下方卡片，新数据录入后会重新计算。</p>';
         }
 
         /* ================= 智能提醒 + 行动清单 ================= */
@@ -13512,13 +13550,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           toRow: function (it) { return { id: String(it.id), person: it.person, report_date: it.date, org: it.org || null, file_name: it.file || null, items: it.items || [] }; },
           fromRow: function (r) { return { id: r.id, person: r.person, date: r.report_date, org: r.org || '', file: r.file_name || '', items: r.items || [] }; }
         }, []));
-        /* 每周复盘 */
-        tasks.push(regList('mozi4-weekly', {
-          table: 'weekly_reviews',
-          cid: function (it) { return String(it.id != null ? it.id : (it._cid || (it._cid = newCid('wk')))); },
-          toRow: function (it) { return { person: it.person, week: it.week, happy: it.happy || null, learned: it.learned || null, improve: it.improve || null, comments: it.comments || [], client_id: String(it.id != null ? it.id : it._cid) }; },
-          fromRow: function (r) { return { id: numId(r.client_id), person: r.person, week: r.week, happy: r.happy || '', learned: r.learned || '', improve: r.improve || '', comments: r.comments || [] }; }
-        }, []));
         /* 阳光积分消费账本 */
         tasks.push(regList('mozi4-spent', {
           table: 'garden_spent',
@@ -14001,9 +14032,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
 
         /* ---------- 实时联动：主要共享表一有变动就拉新数据并通知全站重算 ----------
-           原则：所有显示都以云端为唯一来源。对方打卡 / 写日记 / 复盘 /
+           原则：所有显示都以云端为唯一来源。对方打卡 / 写日记 /
            施肥兑换等一落云端，这边 1.2 秒内合并进本机缓存并广播
-           mozi-cloud-pull，首页花园、未读角标、夸夸/感恩墙、周复盘、
+           mozi-cloud-pull，首页花园、未读角标、夸夸/感恩墙、
            习惯与统计、云端健康值都跟着重算，不再各算各的本地账。
            列表类走 pullRun（只拉不推，防回推触发事件成环）；daily_logs /
            garden_events 的任务本身只补插云端缺失行，回推不会成环；
@@ -14031,7 +14062,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }).catch(function () { return false; });
         }
         var LIVE_TABLE_KEYS = {
-          weekly_reviews: 'mozi4-weekly',
           wishes: 'mozi2-wishes', mutual_notes: 'mozi2-mutual', capsules: 'mozi2-capsules',
           forpartner_notes: 'mozi3-forpartner',
           report_entries: 'mozi3-reports', garden_spent: 'mozi4-spent'
@@ -15957,7 +15987,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       })();
     </script>
   <script>
-/* ===== 2026-12 改版新模块：夸夸墙 / 感恩墙 / 小问题记录 / 每日一课 / 每日一句 / 每周复盘 / 健康折叠 ===== */
+/* ===== 2026-12 改版新模块：夸夸墙 / 感恩墙 / 小问题记录 / 每日一课 / 每日一句 / 健康折叠 ===== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -15968,33 +15998,16 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   var TODAY = todayStr();
   var LI = '李红军', HU = '胡琨耀';
   function other(n) { return n === LI ? HU : LI; }
-  function weekKey(d) {
-    d = d || new Date();
-    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    var day = (t.getUTCDay() + 6) % 7;
-    t.setUTCDate(t.getUTCDate() - day + 3);
-    var first = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
-    var fday = (first.getUTCDay() + 6) % 7;
-    first.setUTCDate(first.getUTCDate() - fday + 3);
-    var wk = 1 + Math.round((t - first) / (7 * 24 * 3600 * 1000));
-    return t.getUTCFullYear() + '-W' + (wk < 10 ? '0' : '') + wk;
-  }
   function earnFlag(kind, person) {
     var e = store('mozi4-earn', { d: {}, w: {} });
     if (!e.d) e.d = {}; if (!e.w) e.w = {};
-    if (kind === 'weekly') {
-      var wk = weekKey();
-      if (!e.w[wk]) e.w[wk] = {};
-      e.w[wk][person] = 1;
-    } else {
-      if (!e.d[TODAY]) e.d[TODAY] = {};
-      if (!e.d[TODAY][person]) e.d[TODAY][person] = {};
-      e.d[TODAY][person][kind] = 1;
-    }
+    if (!e.d[TODAY]) e.d[TODAY] = {};
+    if (!e.d[TODAY][person]) e.d[TODAY][person] = {};
+    e.d[TODAY][person][kind] = 1;
     save('mozi4-earn', e);
   }
   /* 我是谁：各表单的人选保持一致，登录后自动带入 */
-  var WHO_IDS = ['gratitude-from', 'weekly-from'];
+  var WHO_IDS = ['gratitude-from'];
   var me = store('mozi4-me', '');
   try { var w = window.moziWhoami && window.moziWhoami(); if (w && (w.name === LI || w.name === HU)) me = w.name; } catch (e) {}
   if (me !== LI && me !== HU) me = LI;
@@ -16395,7 +16408,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   refreshKind();
 
   window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); refreshKind(); });
-  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderWeekly(); loadSymptoms(true); loadPeriods(true); loadDiet(true); refreshKind(); } catch (e) {} });
+  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); loadSymptoms(true); loadPeriods(true); loadDiet(true); refreshKind(); } catch (e) {} });
 
   /* ---------- 小问题记录（云端 symptom_logs，两人分开显示与统计） ---------- */
   var symptomRows = [];
@@ -18276,53 +18289,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     var n = $('ds-done-note'); if (n) n.textContent = '已打卡，阳光积分 +1（每天一次）。';
     dsBtn.disabled = true; dsBtn.textContent = '今天读过了 ✓';
   });
-
-  /* ---------- 每周复盘 ---------- */
-  var WK = weekKey();
-  if ($('weekly-week')) $('weekly-week').textContent = '本周：' + WK;
-  function renderWeekly() {
-    var host = $('weekly-list'); if (!host) return;
-    var list = store('mozi4-weekly', []);
-    host.innerHTML = list.length ? list.slice().reverse().map(function (it) {
-      var cs = (it.comments || []).map(function (c) { return '<p style="margin:4px 0 0"><b>' + esc(c.by) + '：</b>' + esc(c.text) + '</p>'; }).join('');
-      return '<div class="record-item"><span class="record-title">' + esc(it.person) + ' 的复盘</span><span class="record-meta">' + esc(it.week) + '</span>' +
-        '<p class="record-msg"><b>最开心的事：</b>' + esc(it.happy) + '</p>' +
-        '<p class="record-msg"><b>学到的一件事：</b>' + esc(it.learned) + '</p>' +
-        '<p class="record-msg"><b>下周想改进：</b>' + esc(it.improve) + '</p>' +
-        '<div style="width:100%">' + cs + '<form class="tform" data-wc="' + it.id + '" style="margin-top:8px"><div class="row2"><input class="tinput" type="text" maxlength="120" placeholder="给 TA 留一句话" /><button class="btn ghost" type="submit">留言</button></div></form></div>' +
-        '<button type="button" class="wn-del" data-wdel="' + it.id + '" style="margin-left:auto">删除</button></div>';
-    }).join('') : '<p style="margin:0">还没有复盘——这周的第一份，由你来写。</p>';
-    host.querySelectorAll('[data-wdel]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        save('mozi4-weekly', store('mozi4-weekly', []).filter(function (x) { return String(x.id) !== String(b.getAttribute('data-wdel')); }));
-        renderWeekly();
-      });
-    });
-    host.querySelectorAll('[data-wc]').forEach(function (f) {
-      f.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var inp = f.querySelector('input'), t = inp.value.trim(); if (!t) return;
-        var list = store('mozi4-weekly', []);
-        list.forEach(function (x) { if (String(x.id) === String(f.getAttribute('data-wc'))) { if (!x.comments) x.comments = []; x.comments.push({ by: myName(), text: t }); } });
-        save('mozi4-weekly', list);
-        renderWeekly();
-      });
-    });
-  }
-  var wf = $('weekly-form');
-  if (wf) wf.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var happy = $('weekly-happy').value.trim(), learned = $('weekly-learned').value.trim(), improve = $('weekly-improve').value.trim();
-    if (!happy && !learned && !improve) { $('weekly-happy').focus(); return; }
-    var person = $('weekly-from').value;
-    var list = store('mozi4-weekly', []);
-    list.push({ id: Date.now(), week: WK, person: person, happy: happy || '（没写）', learned: learned || '（没写）', improve: improve || '（没写）', comments: [] });
-    save('mozi4-weekly', list);
-    earnFlag('weekly', person);
-    $('weekly-happy').value = ''; $('weekly-learned').value = ''; $('weekly-improve').value = '';
-    renderWeekly();
-  });
-  renderWeekly();
 
   /* ---------- 首页「更多」折叠：静态栏目 + 健康数据都在里面，默认收起 ---------- */
   var foldBtn = $('home-more-btn'), foldBody = $('home-more-body');
