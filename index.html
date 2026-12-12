@@ -67,6 +67,8 @@
         --pine-deep: #0B4D3A;
         --pine-text: #0B4D3A;
         --pine-tint: #BEE6DB;
+        --base-band: rgba(120,140,255,0.14);
+        --base-band-line: #5b6ee1;
         --gold: #D4AF7C;
         --gold-text: #6E5216;
         --gold-tint: #F6ECD6;
@@ -100,6 +102,8 @@
           --pine-deep: #0B4D3A;
           --pine-text: #8FE3CB;
           --pine-tint: #0E3D2E;
+          --base-band: rgba(120,140,255,0.22);
+          --base-band-line: #9db1ff;
           --gold: #D4AF7C;
           --gold-text: #EAD3A8;
           --gold-tint: #2E2A18;
@@ -927,7 +931,7 @@
       }
 
 
-      /* ---------- v12 sync: deep-green hero / clocks / heatmap / together ---------- */
+      /* ---------- v12 sync: deep-green hero / clocks / together ---------- */
       .deep-hero {
         position: relative; overflow: hidden; border-radius: 20px; padding: 34px 36px 60px;
         color: #241d4f; box-shadow: var(--shadow);
@@ -989,16 +993,6 @@
       .risk-item h4 .rn { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-tint); color: var(--warn); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; }
       .risk-item p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
       .risk-item p b { color: var(--ink); }
-      .heat-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-      .heat-nav { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
-      .heat-nav .hm-label { font-weight: 800; min-width: 92px; text-align: center; font-size: 15px; }
-      .heat-nav button { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 40px; height: 40px; min-height: 40px; border-radius: 10px; font-size: 18px; cursor: pointer; }
-      .heat-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 12px; color: var(--ink-2); margin-bottom: 5px; }
-      .heat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-      .heat-cell { appearance: none; border: 0; border-radius: 9px; aspect-ratio: 1 / 1; min-height: 38px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; display: grid; place-items: center; background: var(--surface-2); color: var(--ink); padding: 0; }
-      .heat-cell.today { outline: 2px solid var(--plum); outline-offset: 1px; }
-      .heat-cell.sel { outline: 2px solid var(--pine-deep); outline-offset: 1px; }
-      .heat-cell.future { opacity: .45; cursor: default; }
       .anniv-row { display: flex; gap: 13px; align-items: center; padding: 13px 0; border-bottom: 1px dashed var(--line); }
       .anniv-row:last-child { border-bottom: 0; }
       .anniv-ic { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--surface-2); display: grid; place-items: center; }
@@ -1018,6 +1012,38 @@
       .tform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       @media (max-width: 620px) { .tform .row2 { grid-template-columns: 1fr; } }
       .tform label { font-size: 13px; font-weight: 700; color: var(--ink-2); display: block; margin-bottom: 4px; }
+
+      /* ---------- 小问题记录 ---------- */
+      .symptom-form { margin-top: 0; }
+      .symptom-label { font-size: 13px; font-weight: 700; color: var(--ink-2); display: block; margin-bottom: 6px; }
+      .symptom-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+      .symptom-choice { appearance: none; font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+      .symptom-choice[aria-pressed="true"] { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+      .symptom-choice.person-li[aria-pressed="true"] { background: var(--plum-deep); border-color: var(--plum-deep); }
+      .symptom-choice.sev-mid[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
+      .symptom-choice.sev-heavy[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); }
+      .symptom-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .symptom-stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); }
+      .symptom-stat h3 { margin: 0 0 8px; }
+      .symptom-counts { display: flex; flex-wrap: wrap; gap: 7px; }
+      .symptom-count { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+      .symptom-count b { color: var(--pine-text); }
+      .symptom-filter { margin-top: 18px; }
+      .symptom-day { margin-top: 18px; }
+      .symptom-day h3 { margin: 0 0 9px; font-size: 16px; }
+      .symptom-item { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; border: 1px solid var(--line); border-left: 5px solid var(--pine); border-radius: 12px; padding: 12px 14px; margin-bottom: 9px; background: var(--surface); }
+      .symptom-item.person-li { border-left-color: var(--plum); }
+      .symptom-person { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--pine-tint); color: var(--pine-text); }
+      .symptom-person.person-li { background: var(--plum-tint); color: var(--plum-text); }
+      .symptom-name { font-size: 18px; font-weight: 800; }
+      .symptom-sev { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--good-tint); color: var(--good); }
+      .symptom-sev.sev-mid { background: var(--gold-tint); color: var(--warn); }
+      .symptom-sev.sev-heavy { background: var(--bad-tint); color: var(--bad); }
+      .symptom-meta { color: var(--ink-2); font-size: 13.5px; }
+      .symptom-note { width: 100%; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .symptom-del { margin-left: auto; }
+      .symptom-del.armed { background: var(--bad); border-color: var(--bad); color: #fff; }
+      @media (max-width: 620px) { .symptom-stats { grid-template-columns: 1fr; } .symptom-del { margin-left: 0; } }
       .ls-note { font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 9px; padding: 8px 12px; line-height: 1.6; margin-top: 12px; }
       .qa-box { border: 1px dashed var(--line-strong); border-radius: 14px; padding: 15px 17px; }
       .qa-box.done { border-style: solid; border-color: var(--line); background: var(--surface-2); }
@@ -1232,8 +1258,6 @@
       .stat-row { display: grid; grid-template-columns: 86px 1fr 52px; gap: 10px; align-items: center; font-size: 14.5px; }
       .stat-track { height: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; display: flex; }
       .stat-track i { display: block; height: 100%; }
-      .heat28 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 420px; }
-      .heat28 .hc { aspect-ratio: 1; border-radius: 5px; background: var(--surface-2); display: grid; place-items: center; font-size: 10.5px; color: var(--ink-3); }
       .advice-list { display: grid; gap: 10px; }
       .advice-item { display: flex; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15.5px; box-shadow: var(--shadow-soft); }
       .advice-item .dot { margin-top: 7px; }
@@ -1285,10 +1309,9 @@
       .gate-form label { font-size: 13.5px; font-weight: 600; }
       #pwa-install-tip .tip-sub { font-size: 13px; color: var(--ink-2); }
       .sresults .where { font-size: 13px; }
-      /* 残余弱对比补强：登录按钮、热力图与拓扑小字 */
+      /* 残余弱对比补强：登录按钮与拓扑小字 */
       .gate-form button { background: var(--plum-deep); }
       @media (prefers-color-scheme: dark) { .gate-form button { background: var(--plum); color: #22103f; } }
-      .heat28 .hc { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
       .tnode .tval { font-size: 12.5px; }
       .plan-day .pd-who { font-size: 12.5px; font-weight: 600; }
     </style>
@@ -1690,28 +1713,10 @@
 @keyframes ptsFloat{0%{opacity:0;transform:translate(-50%,14px) scale(.92)}14%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.pts-float{animation-duration:.01s}}
 .ds-big{font-size:26px;font-weight:800;line-height:1.4;margin:0 0 10px}
-.song-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
-.song-item .sg-title{font-size:18px;font-weight:800}
-.song-item .sg-msg{width:100%;margin:0;font-size:15.5px}
-.song-item .sg-meta{font-size:13px;color:var(--ink-2)}
-.song-today-card{border:2px solid var(--rose);border-radius:14px;padding:18px;background:var(--surface);box-shadow:var(--shadow-soft)}
-.np-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);box-shadow:var(--shadow-soft);margin-bottom:16px}
-.np-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:12px}
-.np-eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px;flex:none}
-.np-eq i{width:4px;border-radius:2px;background:var(--rose);height:6px}
-.np-eq.on i{animation:npEq 1s ease-in-out infinite}
-.np-eq.on i:nth-child(2){animation-delay:.25s}
-.np-eq.on i:nth-child(3){animation-delay:.5s}
-@keyframes npEq{0%,100%{height:5px}50%{height:16px}}
-@media (prefers-reduced-motion:reduce){.np-eq.on i{animation:none;height:10px}}
-.np-body{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.np-cover{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface-2)}
-.np-info{flex:1;min-width:180px}
-.np-track{margin:0;font-size:19px;font-weight:800;line-height:1.35}
-.np-artist{margin:2px 0 10px;color:var(--ink-2);font-size:15px}
-.np-prog{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
-.np-bar{height:100%;border-radius:999px;background:var(--rose);width:0%}
-.np-times{display:flex;justify-content:space-between;margin:4px 0 0;font-size:12.5px;color:var(--ink-2)}
+.record-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.record-item .record-title{font-size:18px;font-weight:800}
+.record-item .record-msg{width:100%;margin:0;font-size:15.5px}
+.record-item .record-meta{font-size:13px;color:var(--ink-2)}
 .health-entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pts-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface-2);margin-top:14px}
 .pts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -1932,7 +1937,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         :root { --glass: rgba(7, 36, 26, .90); --glass-soft: rgba(7, 36, 26, .78); --glass-line: rgba(143, 227, 203, .26); }
       }
       .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
-      .sum-box, .plan-day, .arch-item, .prio, .song-item, .song-today-card, .np-card,
+      .sum-box, .plan-day, .arch-item, .prio, .record-item,
       .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
       .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
       .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
@@ -1967,7 +1972,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       }
       /* 强调边框保留各自的强调色，只换底与字 */
       .ecard { border: 2px solid var(--plum); }
-      .song-today-card { border: 2px solid var(--rose); }
       .celebrate { border: 2px solid var(--gold); }
       .alert-banner { border-left: 4px solid var(--bad); }
       .wall-note { border-left: 5px solid var(--rose); }
@@ -2154,7 +2158,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       /* 打印时回到白底深字，不打深色块 */
       @media print {
         .card, .dash-card, .tile, .fact, .tablewrap, .chart-box, .rep-card, .bodymap, .rng,
-        .sum-box, .plan-day, .arch-item, .prio, .song-item, .song-today-card, .np-card,
+        .sum-box, .plan-day, .arch-item, .prio, .record-item,
         .city-strip, .quick-btn, .habit-cat, .confirm-card, .search-panel-in, .ecard,
         .alert-banner, .note-box, .switcher, .pts-box, .wall-note, .dx-box, .pin-card,
         .watch-num, .risk-item, .clock-panel, #plant-stage, .celebrate {
@@ -2237,7 +2241,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         .sheet-backdrop, .gate, .lightbox, #diary-lightbox, #boot-splash, #bg-plant, #petal-drift { max-width: 100vw; }
         #pwa-install-tip { max-width: calc(100vw - 24px); }
         /* 网格 / 弹性子项允许收缩，长内容不再把页面撑宽 */
-        .grid > *, .tiles > *, .dash-grid > *, .facts > *, .plan-grid > *, .bz-palms > *, .bz-people > *, .quick-grid > *, .more-grid > *, .heat28 > *, .topo-wrap > *, .habit-grid > *, .tools-grid > *, .trend-alerts > * { min-width: 0; }
+        .grid > *, .tiles > *, .dash-grid > *, .facts > *, .plan-grid > *, .bz-palms > *, .bz-people > *, .quick-grid > *, .more-grid > *, .topo-wrap > *, .habit-grid > *, .tools-grid > *, .trend-alerts > * { min-width: 0; }
         .dash-top > *, .rep-top > *, .chat-form > *, .push-compact > *, .city-strip > *, .topbar-in > *, .dday-head > *, .bar-row > * { min-width: 0; }
         .brand, .whoami { min-width: 0; }
         .whoami { flex-wrap: wrap; }
@@ -2294,7 +2298,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       @media (prefers-color-scheme: dark) { :root { --focus-c: var(--plum); } }
       /* 深绿玻璃面板内部统一改用薄荷绿焦点色（在深绿底上对比达标） */
       .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box, .plan-day,
-      .np-card, .city-strip, .search-panel-in, .ecard, .note-box, .pts-box, .wall-note,
+      .city-strip, .search-panel-in, .ecard, .note-box, .pts-box, .wall-note,
       .watch-num, .risk-item, .more-sheet, .gate-card, #pwa-install-tip { --focus-c: #8FF0C0; }
       :focus-visible { outline: 3px solid var(--focus-c); outline-offset: 2px; }
       #main-content:focus { outline: none; }
@@ -2336,7 +2340,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       /* Windows 强制色彩（高对比）模式：关掉玻璃模糊，避免文字被系统底色吞掉 */
       @media (forced-colors: active) {
         .card, .dash-card, .tile, .tablewrap, .chart-box, .rep-card, .sum-box, .plan-day,
-        .np-card, .city-strip, .quick-btn, .topbar, .navwrap, .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .city-strip, .quick-btn, .topbar, .navwrap, .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
       }
       /* 打印：只留正文，收起导航、标签栏、浮层与安装提示 */
       @media print {
@@ -3014,7 +3018,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           <div class="quick-grid">
             <button type="button" class="quick-btn" data-quick="chat"><span class="qic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>双人聊天</button>
             <button type="button" class="quick-btn" data-quick="diary"><span class="qic"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg></span>日记互动</button>
-            <button type="button" class="quick-btn" data-quick="music"><span class="qic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>每日点歌</button>
+            <button type="button" class="quick-btn" data-quick="symptom"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg></span>小问题记录</button>
             <button type="button" class="quick-btn" data-quick="health"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>健康档案</button>
             <button type="button" class="quick-btn" data-quick="garden"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 1-10 5-14M12 21c0-5-1-8-5-11M12 12c2-1 4-3 4-6-3 0-5 1-6 3M12 15c-2-1-4-3-4-6 3 0 5 1 6 3"/></svg></span>三角梅花园</button>
             <button type="button" class="quick-btn" data-quick="tools"><span class="qic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg></span>小工具箱</button>
@@ -3112,34 +3116,71 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             </div>
           </div>
         </section>
-        <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第二区</span><span class="zone-name">音乐 · 每日点歌</span></div>
-        <section class="block" id="music-daily" aria-labelledby="h-music" style="margin-top:28px">
-  <div class="sec-head"><h2 id="h-music">每日点歌 · 今天这首唱给 TA</h2><span class="en">A Song For You</span>
-    
-  </div>
-  <div id="now-playing" hidden></div>
-  <div id="song-today"></div>
-  <div class="card" style="margin-top:16px">
-    <h3>给对方点一首</h3>
-    <form class="tform" id="song-form">
-      <div class="row2">
-        <div><label for="song-title">歌名</label><input class="tinput" id="song-title" type="text" maxlength="60" placeholder="如 月亮代表我的心" /></div>
-        <div><label for="song-artist">歌手</label><input class="tinput" id="song-artist" type="text" maxlength="40" placeholder="如 邓丽君" /></div>
-      </div>
-      <div><label for="song-msg">带一句话给 TA</label><input class="tinput" id="song-msg" type="text" maxlength="100" placeholder="如 今天深圳下雨，听着这首歌就想起你" /></div>
-      <div><label for="song-url">酷狗链接（可留空，留空时点开按歌名在酷狗里搜）</label><input class="tinput" id="song-url" type="url" maxlength="300" placeholder="在酷狗里分享这首歌，把链接粘到这里更准" /></div>
-      <div class="row2">
-        <select class="tinput" id="song-from" aria-label="点歌的人"><option value="李红军">李红军 点给 胡琨耀</option><option value="胡琨耀">胡琨耀 点给 李红军</option></select>
-        <button class="btn" type="submit">点这首歌</button>
-      </div>
-    </form>
-  </div>
-  <div style="margin-top:20px">
-    <h3 style="margin:0 0 4px">双人歌单 · 两个人一起攒的歌</h3>
-    <p class="fineprint" style="margin:0 0 12px">每一首点过的歌都在这里，按时间从新到旧。散步听、睡前听、想对方的时候听。</p>
-    <div id="song-list"></div>
-  </div>
-</section>
+        <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第二区</span><span class="zone-name">身体小问题 · 随手记</span></div>
+        <section class="block" id="symptom-logs" aria-labelledby="h-symptom" style="margin-top:28px">
+          <div class="sec-head"><h2 id="h-symptom">小问题记录 · 不舒服随手记</h2><span class="en">Small Symptoms</span>
+            <p>拉肚子、胃痛、过敏这些生活里的小问题，发生时顺手记一笔。可以给自己记，也可以给对方记；两个人分开统计，之后回头看就知道哪种问题常出现。</p>
+          </div>
+          <div class="card">
+            <form class="tform symptom-form" id="symptom-form">
+              <div>
+                <span class="symptom-label" id="symptom-person-label">记给谁</span>
+                <div class="symptom-choices" role="group" aria-labelledby="symptom-person-label">
+                  <button type="button" class="symptom-choice person-hu" data-symptom-person="胡琨耀" aria-pressed="false">胡琨耀</button>
+                  <button type="button" class="symptom-choice person-li" data-symptom-person="李红军" aria-pressed="false">李红军</button>
+                </div>
+              </div>
+              <div>
+                <span class="symptom-label" id="symptom-kind-label">什么问题</span>
+                <div class="symptom-choices" role="group" aria-labelledby="symptom-kind-label">
+                  <button type="button" class="symptom-choice" data-symptom-kind="拉肚子" aria-pressed="false">拉肚子</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="胃痛" aria-pressed="false">胃痛</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="过敏" aria-pressed="false">过敏</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="头痛" aria-pressed="false">头痛</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="失眠" aria-pressed="false">失眠</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="腰疼" aria-pressed="false">腰疼</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="胸闷" aria-pressed="false">胸闷</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="咳嗽" aria-pressed="false">咳嗽</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="发烧" aria-pressed="false">发烧</button>
+                  <button type="button" class="symptom-choice" data-symptom-kind="其他" aria-pressed="false">其他</button>
+                </div>
+              </div>
+              <div id="symptom-custom-wrap" hidden>
+                <label for="symptom-custom">其他问题，写清楚</label>
+                <input class="tinput" id="symptom-custom" type="text" maxlength="80" placeholder="如 眼睛痒、牙疼、脚抽筋" />
+              </div>
+              <div>
+                <span class="symptom-label" id="symptom-severity-label">程度</span>
+                <div class="symptom-choices" role="group" aria-labelledby="symptom-severity-label">
+                  <button type="button" class="symptom-choice" data-symptom-severity="轻" aria-pressed="true">轻</button>
+                  <button type="button" class="symptom-choice sev-mid" data-symptom-severity="中" aria-pressed="false">中</button>
+                  <button type="button" class="symptom-choice sev-heavy" data-symptom-severity="重" aria-pressed="false">重</button>
+                </div>
+              </div>
+              <div class="row2">
+                <div><label for="symptom-time">发生时间</label><input class="tinput" id="symptom-time" type="datetime-local" /></div>
+                <div><label for="symptom-note">备注（可留空）</label><input class="tinput" id="symptom-note" type="text" maxlength="300" placeholder="如 喝牛奶后、吃了海鲜、睡前开始" /></div>
+              </div>
+              <div class="gen-row" style="margin:0">
+                <button class="btn" type="submit" id="symptom-submit">记下来</button>
+                <span class="fineprint" id="symptom-status" aria-live="polite">登录后从云端读取，两个人都能看到。</span>
+              </div>
+            </form>
+            <div class="symptom-stats" aria-label="近30天小问题统计">
+              <div class="symptom-stat"><h3>胡琨耀 · 近 30 天</h3><div id="symptom-stats-hu"><p class="fineprint" style="margin:0">登录后统计。</p></div></div>
+              <div class="symptom-stat"><h3>李红军 · 近 30 天</h3><div id="symptom-stats-li"><p class="fineprint" style="margin:0">登录后统计。</p></div></div>
+            </div>
+            <div class="symptom-filter">
+              <span class="symptom-label" id="symptom-filter-label">看谁的记录</span>
+              <div class="symptom-choices" role="group" aria-labelledby="symptom-filter-label">
+                <button type="button" class="symptom-choice" data-symptom-filter="全部" aria-pressed="true">全部</button>
+                <button type="button" class="symptom-choice person-hu" data-symptom-filter="胡琨耀" aria-pressed="false">胡琨耀</button>
+                <button type="button" class="symptom-choice person-li" data-symptom-filter="李红军" aria-pressed="false">李红军</button>
+              </div>
+            </div>
+            <div id="symptom-list"><p class="fineprint">登录后从云端读取记录。</p></div>
+          </div>
+        </section>
         <div class="zone-head" role="heading" aria-level="2"><span class="zone-no">第三区</span><span class="zone-name">知识共享 · 每天长一点见识</span></div>
         <section class="block" id="home-more" aria-labelledby="h-more" style="margin-top:36px">
           <div class="sec-head"><h2 id="h-more">更多 · 不急着看的都在这儿</h2><span class="en">More</span>
@@ -3203,26 +3244,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     <span class="fineprint" id="ds-done-note"></span>
   </div>
 </section>
-        <section class="block" id="kitchen-share" aria-labelledby="h-kitchen" style="margin-top:36px">
-  <div class="sec-head"><h2 id="h-kitchen">厨房共享 · 食谱互发</h2><span class="en">Shared Kitchen</span>
-    <div class="ha-slot" data-ha-key="kitchen_allergy_note" data-ha-blocks="2"></div>
-  </div>
-  <div class="card" style="margin-bottom:16px">
-    <div class="ha-slot" data-ha-key="kitchen_allergy_note" data-ha-blocks="3"></div>
-  </div>
-  <div class="card">
-    <form class="tform" id="recipe-form">
-      <div class="row2">
-        <div><label for="recipe-name">菜名</label><input class="tinput" id="recipe-name" type="text" maxlength="40" placeholder="如 清蒸鲈鱼（红军版）" /></div>
-        <select class="tinput" id="recipe-from" aria-label="分享人"><option value="李红军">李红军 分享</option><option value="胡琨耀">胡琨耀 分享</option></select>
-      </div>
-      <div><label for="recipe-body">做法（简单几步就行）</label><textarea class="tinput" id="recipe-body" rows="3" maxlength="500" placeholder="食材和步骤，如 1. 鱼洗净抹盐；2. 水开上锅蒸 8 分钟；3. 淋热油和蒸鱼豉油"></textarea></div>
-      <div><label for="recipe-note">适合谁 · 忌口提醒</label><input class="tinput" id="recipe-note" type="text" maxlength="80" placeholder="如 低盐少油，适合琨耀降血脂；不放牛肉" /></div>
-      <div class="gen-row" style="margin:0"><button class="btn" type="submit">发给对方</button></div>
-    </form>
-    <div id="recipe-list" style="margin-top:14px"></div>
-  </div>
-</section>
         <section class="block" id="weekly-review" aria-labelledby="h-weekly" style="margin-top:36px">
   <div class="sec-head"><h2 id="h-weekly">每周复盘 · 一起往前走</h2><span class="en">Weekly Review</span>
     
@@ -3279,33 +3300,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <div id="mutual-list" style="margin-top:10px"></div>
               
             </div>
-          </div>
-        </section>
-        <section class="block" id="heatmap" aria-labelledby="h-heat">
-          <div class="sec-head"><h2 id="h-heat">习惯热力月历</h2><span class="en">Habit Heatmap</span>
-            
-          </div>
-          <div class="card">
-            <div class="heat-head">
-              <div class="switcher" style="margin:0" role="tablist" aria-label="热力图成员">
-                <button role="tab" data-heat-person="li" aria-selected="true">李红军</button>
-                <button role="tab" data-heat-person="hu" aria-selected="false">胡琨耀</button>
-              </div>
-              <div class="switcher" style="margin:0" role="tablist" aria-label="热力图类型">
-                <button role="tab" data-heat-kind="sleep" aria-selected="true">睡眠</button>
-                <button role="tab" data-heat-kind="exercise" aria-selected="false">运动</button>
-                <button role="tab" data-heat-kind="mood" aria-selected="false">情绪</button>
-                <button role="tab" data-heat-kind="diet" aria-selected="false">饮食记录</button>
-              </div>
-              <div class="heat-nav">
-                <button type="button" id="heat-prev" aria-label="上个月">‹</button>
-                <span class="hm-label" id="heat-label">—</span>
-                <button type="button" id="heat-next" aria-label="下个月">›</button>
-              </div>
-            </div>
-            <div class="heat-week" aria-hidden="true"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
-            <div class="heat-grid" id="heat-grid"></div>
-            <p class="fineprint" id="heat-detail" style="margin-top:12px"></p>
           </div>
         </section>
         <section class="block" id="smart-reminders" aria-labelledby="h-rem">
@@ -3709,8 +3703,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     </div>
     <div class="card">
       <div id="flower-diary"><p style="margin:0">还没有开花记录——今天两个人一起打卡，第一朵双生花就会开。</p></div>
-      <h3 style="margin:18px 0 6px">点歌纪念花</h3>
-      <div id="music-flowers"><p style="margin:0">还没有点歌纪念花。在「每日点歌」里点一首歌，花园里就会留下一朵带歌名的花。</p></div>
       <h3 style="margin:18px 0 6px">纪念金花</h3>
       <div id="gold-flowers"><p style="margin:0">相识纪念日（5 月 1 日）、琨耀生日（12 月 12 日）这些日子，只要当天在花园留下过记录，就会开一朵金花，永久留存。</p></div>
     </div>
@@ -4134,31 +4126,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           </section>
 
           <section class="easy-sec" id="li-story" aria-label="李红军身体故事线">
-            <div class="easy-head"><div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="136,137"></div></div>
+            <div class="easy-head"><h3>身体故事线 · 按年份看变化</h3></div>
             <div class="card">
-              <div class="story">
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="138,139"></div>
-                  
-                </div>
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="140,141"></div>
-                  
-                </div>
-                <div class="story-item bad">
-                  <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="142,143"></div>
-                  
-                </div>
-                <div class="story-item good">
-                  <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="144,145"></div>
-                  
-                </div>
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="146,147"></div>
-                  
-                </div>
-              </div>
-              <div class="ha-slot" data-ha-key="report_tables_li" data-ha-blocks="148"></div>
+              <div class="story" id="story-li"></div>
+              <p class="fineprint">提醒：故事线是把历年报告串起来帮助理解，病情判断和治疗安排以医生意见为准。</p>
             </div>
           </section>
 
@@ -4198,7 +4169,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <svg viewBox="0 0 340 190" width="100%" role="img" aria-label="抗TPO抗体趋势图">
                 <rect x="44" y="153" width="286" height="7" fill="var(--pine)" opacity="0.25"/>
                 <line x1="44" y1="153" x2="330" y2="153" stroke="var(--pine)" stroke-width="1.2" stroke-dasharray="5 4"/>
-                <text x="46" y="145" font-size="11" fill="var(--pine-text)">参考区 &lt;60</text>
+                <text x="46" y="145" font-size="11" fill="var(--pine-text)">参考区 ≤9</text>
                 <line x1="44" y1="160" x2="330" y2="160" stroke="var(--line)"/>
                 <polyline points="70,134 187,42 304,133" fill="none" stroke="var(--plum)" stroke-width="2.6" stroke-linecap="round"/>
                 <circle cx="70" cy="134" r="5" fill="var(--bad)"/><circle cx="187" cy="42" r="5" fill="var(--bad)"/><circle cx="304" cy="133" r="5" fill="var(--bad)"/>
@@ -4220,7 +4191,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               <svg viewBox="0 0 340 190" width="100%" role="img" aria-label="李红军血脂多年对比图">
                 <rect x="44" y="47" width="286" height="113" fill="var(--pine)" opacity="0.10"/>
                 <line x1="44" y1="47" x2="330" y2="47" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="5 4"/>
-                <text x="46" y="39" font-size="11" fill="var(--bad)">总胆固醇上限 5.2</text>
+                <text x="46" y="39" font-size="11" fill="var(--bad)">总胆固醇上限 5.18</text>
                 <line x1="44" y1="123" x2="330" y2="123" stroke="var(--pine)" stroke-width="1.3" stroke-dasharray="5 4"/>
                 <text x="238" y="115" font-size="11" fill="var(--pine-text)">甘油三酯上限 1.7</text>
                 <line x1="44" y1="160" x2="330" y2="160" stroke="var(--line)"/>
@@ -4528,31 +4499,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           </section>
 
           <section class="easy-sec" id="hu-story" aria-label="胡琨耀身体故事线">
-            <div class="easy-head"><div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="84,85"></div></div>
+            <div class="easy-head"><h3>身体故事线 · 按年份看变化</h3></div>
             <div class="card">
-              <div class="story">
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="86,87"></div>
-                  
-                </div>
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="88,89"></div>
-                  
-                </div>
-                <div class="story-item bad">
-                  <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="90,91"></div>
-                  
-                </div>
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="92,93"></div>
-                  
-                </div>
-                <div class="story-item">
-                  <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="94,95"></div>
-                  
-                </div>
-              </div>
-              <div class="ha-slot" data-ha-key="report_tables_hu" data-ha-blocks="96"></div>
+              <div class="story" id="story-hu"></div>
+              <p class="fineprint">提醒：故事线是把历年报告串起来帮助理解，病情判断和治疗安排以医生意见为准。</p>
             </div>
           </section>
 
@@ -5790,11 +5740,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div id="stat-start-latest" style="margin-top:10px"><p class="fineprint" style="margin:0">登录后自动计算起点 → 最新。</p></div>
           </div>
           <div class="card">
-            <h3>习惯热力 · 近 28 天</h3>
-            <div class="heat28" id="stat-heat"></div>
-            <p class="fineprint" style="margin-top:8px">颜色越深，那天点的习惯越多（满格 = 四类都齐）。数据来自「习惯记录」。</p>
-          </div>
-          <div class="card">
             <h3>睡眠周报</h3>
             <div id="stat-sleep"></div>
           </div>
@@ -5812,6 +5757,18 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             <div id="dstat-food"><p class="fineprint">日记里记下的三餐会汇总到这里（对方的私密日记不出现）。</p></div>
           </div>
         </div>
+        <section class="block" style="margin-top:26px">
+          <div class="sec-head"><h2 style="font-size:22px">指标全表 · 个人基线与趋势预测</h2>
+            <span class="en">All Metrics</span>
+          </div>
+          <div class="tform2" id="metrics-full-filter" style="grid-template-columns:2fr 1fr 1fr">
+            <div><label for="mf-q">搜索指标</label><input type="search" id="mf-q" placeholder="输入指标名，如 尿酸 / 血糖" maxlength="40" /></div>
+            <div><label for="mf-status">状态</label><select id="mf-status"><option value="">全部状态</option><option value="bad">异常</option><option value="ok">正常</option><option value="na">未测 / 数据太少</option></select></div>
+            <div><label for="mf-sys">系统</label><select id="mf-sys"><option value="">全部系统</option></select></div>
+          </div>
+          <div id="metrics-full-table" style="margin-top:10px"><p class="fineprint" style="margin:0">登录后自动计算。</p></div>
+          <p class="fineprint" style="margin:8px 0 0">个人基线 = 本人历史均值 ±1 个标准差（至少 3 次才算，波动太大不画带）；趋势预测 = 最近 3 点线性外推到碰参考限的时间，只作参考、不作诊断、不进评分、不生成提醒。基线与预测只用已核实的数据点算，未核实点不进判定（表中会注明个数）；参考限取当条指标自己的最新口径。超过 365 天没更新的数目标“旧数据”，先复查再预测。</p>
+        </section>
         <section class="block" style="margin-top:26px">
           <div class="sec-head"><h2 style="font-size:22px">亚健康提示与建议</h2>
             
@@ -6169,6 +6126,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         fill('act-month', buckets.month, '本月暂无跟进项');
         renderHealthScore();
         renderHealthSummary();
+        renderStory('li');
+        renderStory('hu');
         }
         /* ===== 健康智能化升级 2026-12-09：评分自动算 + 一句话总结 + 体检报告 OCR 导入 · 开始 =====
            说明：这一段只加新功能，不改已有的 renderHealthCore 趋势/分级、
@@ -6458,6 +6417,348 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
         window.buildStatsAnalysis = buildStatsAnalysis;
         window.collectStatSeries = collectStatSeries;
+
+        /* ================= 身体故事线 · 全自动生成 2026-12-09 =================
+           故事线不再读云端 report_tables 里的手写段落，改由当年数据现算：
+           数值序列（collectStatSeries：METRICS + CMP）+ 带日期的情况卡
+           （NOTE_CARDS：名字或正文里的日期）。每年一条，标题取当年变化
+           最大的那件事（不写死年份与标题的对应表），正文只写数据里有的
+           事实，不编数字、不写诊断；跟进建议仍在 REMIND 里，不进故事。
+           数据口径（2026-12-09 零容忍，Kenny 定）：每个值必须有原始来源
+           （报告 PDF 原文 / 工作簿对应单元格）；无来源的点（见
+           STORY_UNVERIFIED）不进判定，只留计数，整年的点都未核实时该年
+           只显示“数据未核实”占位。2019/2021 年的事实来自旧报告 PDF
+           （2019-11-02 爱康国宾、2021-11-14 美年大健康），已按报告原文
+           补成带日期的情况卡与体重数据点；2024-01-28 行 4 个值与 2024
+           报告不符的已按报告值修正（LDL 2.99、TG 0.72、血糖 4.54、
+           尿酸 273）；TPO-Ab 218.4 的日期应为 2024-01-28、1000 的日期
+           应为 2025-02-16；TSH/FT4 的 2025-02-16 值应为 0.97/14.87。
+           云端旧值尚未改，生成器以本地修正后的 full JSON 为准；上站前
+           须 Kenny 点头把同样的修正写进云端。 */
+        var STORY_LIPID = ['总胆固醇', '甘油三酯', '低密度脂蛋白', '高密度脂蛋白', '载脂蛋白A1', '载脂蛋白B'];
+        var STORY_FIND_WORDS = ['囊肿', '未显示', '突出', '返流', '阴性', '未见异常'];
+        var STORY_GUIDE_WORDS = /复查|就诊|建议|注意|避免|适量|控制饮食|低脂|戒酒|增加运动|多喝水|低嘌呤|定期|随诊|随访|保暖|枕头|低头|复诊/;
+        function storyRefText(e) {
+          if (e.hi != null && e.lo != null) return e.lo + '~' + e.hi;
+          if (e.hi != null) return '≤' + e.hi;
+          if (e.lo != null) return '≥' + e.lo;
+          return '';
+        }
+        function storyStripTags(s) { return String(s == null ? '' : s).replace(/<[^>]*>/g, '').trim(); }
+        function storyPct(a, b) { if (!a) return null; return Math.round(Math.abs(b - a) / Math.abs(a) * 100); }
+        function storyWorse(e, a, b) {
+          if (e.dir != null) return e.dir < 0 ? b > a : b < a;
+          if (e.hi != null && e.lo == null) return b > a;
+          if (e.lo != null && e.hi == null) return b < a;
+          if (e.hi != null && e.lo != null) { var m = (e.hi + e.lo) / 2; return Math.abs(b - m) > Math.abs(a - m); }
+          return b > a;
+        }
+        function storyCardDate(c) {
+          var m = /(\d{4}-\d{2}-\d{2})/.exec((c.name || '') + ' ' + (c.body || ''));
+          return m ? m[1] : null;
+        }
+        function storyCardClause(c) {
+          var body = String(c.body || '').replace(/^\s*\d{4}-\d{2}-\d{2}\s*[：:]?/, '');
+          var kept = [];
+          body.split('；').forEach(function (seg) {
+            if (kept.length >= 2) return;
+            seg.split('。').forEach(function (s) {
+              s = s.replace(/^\s+|\s+$/g, '');
+              if (!s || STORY_GUIDE_WORDS.test(s)) return;
+              if (kept.length < 2) kept.push(s);
+            });
+          });
+          if (!kept.length) return null;
+          var name = String(c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, '');
+          return name + '：' + kept.join('；');
+        }
+        function storyCardNoteworthy(c) {
+          if (c.sev >= 2) return true;
+          var n = c.name || '';
+          for (var i = 0; i < STORY_FIND_WORDS.length; i++) if (n.indexOf(STORY_FIND_WORDS[i]) >= 0) return true;
+          return false;
+        }
+        /* 未核实点：旧报告 PDF、工作簿、压缩包里的表格都找不到来源的日期
+           （2026-12-09 按人核实）。用到这些点的句子必须标“未核实”，
+           不能当成已确认事实写进故事。2024-08-26 只剩 TSH/FT4 两个值，
+           来源不明，同样标未核实。 */
+        var STORY_UNVERIFIED = { '李红军|2022-01-26': 1, '李红军|2023-01-28': 1, '李红军|2024-08-26': 1, '胡琨耀|2024-04-16': 1, '胡琨耀|2025-01-28': 1 };
+        function storyUnverified(who, date) { return !!STORY_UNVERIFIED[who + '|' + date]; }
+        /* 报告里写“>1000”“<2.40”这种带不等号的值：METRICS 的 vals 第三位存
+           原文（disp），显示时用原文，计算仍用数字。 */
+        function storyDisp(who, name, date) {
+          for (var i = 0; i < METRICS.length; i++) {
+            var m = METRICS[i];
+            if (m.who !== who || m.name !== name) continue;
+            for (var j = 0; j < (m.vals || []).length; j++) if (m.vals[j][0] === date && m.vals[j].length > 2) return m.vals[j][2];
+          }
+          return null;
+        }
+        function buildStory(person) {
+          var cmp = (window.__haMap && window.__haMap.CMP) || { li: [], hu: [] };
+          var S = collectStatSeries(METRICS, cmp);
+          var who = person === 'li' ? '李红军' : '胡琨耀';
+          var series = [];
+          Object.keys(S).forEach(function (k) { if (S[k].person === who && S[k].pts.length) series.push(S[k]); });
+          var years = {};
+          function Y(d) { return d.slice(0, 4); }
+          function yobj(y) { if (!years[y]) years[y] = { year: y, evs: [], cards: [], standing: [], first: false, count: 0, totalPts: 0, unverifiedPts: 0 }; return years[y]; }
+          var yearSet = {};
+          series.forEach(function (e) {
+            var seenYears = {}, firstVerified = null, unvBefore = false;
+            e.pts.forEach(function (p) {
+              var y = Y(p[0]);
+              yearSet[y] = true;
+              var yo = yobj(y);
+              yo.totalPts++;
+              if (storyUnverified(who, p[0])) yo.unverifiedPts++;
+              if (!seenYears[y]) { seenYears[y] = true; yo.count++; }
+              if (firstVerified == null && !storyUnverified(who, p[0])) firstVerified = p[0];
+            });
+            e.pts.forEach(function (p) { if (firstVerified != null && p[0] < firstVerified && storyUnverified(who, p[0])) unvBefore = true; });
+            e._unvBefore = unvBefore;
+            /* 零容忍：无来源的点不进判定（标题、语气、正文事件一律只用已核实点），
+               只留计数，供整年的点都未核实时显示“数据未核实”占位。 */
+            e.pts = e.pts.filter(function (p) { return !storyUnverified(who, p[0]); });
+          });
+          series = series.filter(function (e) { return e.pts.length; });
+          var yearList = Object.keys(yearSet).sort();
+          if (!yearList.length) return [];
+          yobj(yearList[0]).first = true;
+          series.forEach(function (e) {
+            var byYear = {};
+            e.pts.forEach(function (p) { var y = Y(p[0]); (byYear[y] = byYear[y] || []).push(p); });
+            var prev = null;
+            yearList.forEach(function (y) {
+              var yPts = byYear[y];
+              if (!yPts) return;
+              var yEnd = yPts[yPts.length - 1];
+              var yAbn = statAbn(e, yEnd[1]);
+              var prevAbn = prev ? statAbn(e, prev[1]) : null;
+              var yo = yobj(y);
+              var pct = prev ? storyPct(prev[1], yEnd[1]) : null;
+              var ref = storyRefText(e);
+              var isWt = (e.name === '体重');
+              if (yPts.length >= 2) {
+                var mx = yPts[0];
+                yPts.forEach(function (p) { if (p[1] > mx[1]) mx = p; });
+                if (statAbn(e, mx[1]) && mx[1] >= 2 * Math.abs(yEnd[1]) && mx[0] !== yEnd[0]) {
+                  yo.evs.push({ kind: 'swing', e: e, max: mx, end: yEnd, pct: storyPct(mx[1], yEnd[1]), sal: 100 });
+                }
+              }
+              if (isWt) {
+                if (!prev) yo.evs.push({ kind: 'weight', e: e, end: yEnd, sal: 20 });
+                else if (pct != null && pct >= 5) yo.evs.push({ kind: 'weight', e: e, prev: prev, end: yEnd, pct: pct, sal: 25 });
+              } else if (!prev) {
+                if (e._unvBefore) {
+                  /* 之前只有未核实的点：这是第一个已核实点。超标只写“查出”，不写“第一次/新”。 */
+                  if (yAbn) yo.evs.push({ kind: 'first-verified', e: e, end: yEnd, ref: ref, sal: 75 });
+                } else if (yAbn) yo.evs.push({ kind: 'first-abn', e: e, end: yEnd, ref: ref, sal: 80 });
+                else yo.evs.push({ kind: 'first-ok', e: e, end: yEnd, sal: 10 });
+              } else if (!prevAbn && yAbn) {
+                yo.evs.push({ kind: 'new-abn', e: e, prev: prev, end: yEnd, pct: pct, ref: ref, sal: 70 + (pct || 0) / 10 });
+              } else if (prevAbn && !yAbn) {
+                yo.evs.push({ kind: 'back-ok', e: e, prev: prev, end: yEnd, pct: pct, ref: ref, sal: 60 });
+              } else if (prevAbn && yAbn) {
+                yo.evs.push({ kind: 'still-abn', e: e, prev: prev, end: yEnd, pct: pct, ref: ref, sal: (pct != null && pct >= 10) ? 50 : 40 });
+              } else if (pct != null && pct >= 25) {
+                yo.evs.push({ kind: 'drift', e: e, prev: prev, end: yEnd, pct: pct, ref: ref, sal: 30 });
+              }
+              prev = yEnd;
+            });
+          });
+          var latestYear = yearList[yearList.length - 1];
+          NOTE_CARDS.forEach(function (c) {
+            if (c.who !== who && c.who !== '两人') return;
+            if (!storyCardNoteworthy(c)) return;
+            var clause = storyCardClause(c);
+            if (!clause) return;
+            var d = storyCardDate(c);
+            if (d) yobj(Y(d)).cards.push({ c: c, clause: clause });
+            else if (c.sev >= 2) yobj(latestYear).standing.push({ c: c, clause: clause });
+          });
+          var out = [];
+          Object.keys(years).sort().forEach(function (y) {
+            var yo = years[y];
+            /* 去重：卡片已写明的指标，不再单列数值句（只针对单独展示的卡片） */
+            var allCards = yo.cards.concat(yo.standing);
+            allCards.sort(function (a, b) {
+              var d = (b.c.sev || 0) - (a.c.sev || 0);
+              if (d) return d;
+              var da = storyCardDate(a.c) ? 0 : 1, db = storyCardDate(b.c) ? 0 : 1;
+              return da - db;
+            });
+            var shownCards = allCards.slice(0, 3);
+            var restCards = allCards.slice(3);
+            var covered = {};
+            shownCards.forEach(function (cc) {
+              var txt = cc.clause.replace(/\s+/g, '');
+              yo.evs.forEach(function (ev) {
+                var nm = ev.e.name.replace(/\s+/g, '');
+                if (txt.indexOf(nm) >= 0) covered[ev.e.name] = true;
+              });
+            });
+            var allEvs = yo.evs;
+            var evs = yo.evs.filter(function (ev) { return !covered[ev.e.name]; });
+            /* 标题与语气：按全部事件算（卡片盖住的数值句只影响正文，不影响标题与语气） */
+            var title = '', swingEv = null, firstAbnSev = null, firstVerSev = null, newAbns = [], backOks = [], stillWorse = null;
+            allEvs.forEach(function (ev) {
+              if (ev.kind === 'swing') swingEv = ev;
+              else if (ev.kind === 'first-abn') {
+                var e = ev.e;
+                if ((e.hi != null && ev.end[1] >= 1.5 * e.hi) || (e.lo != null && ev.end[1] <= 0.67 * e.lo)) firstAbnSev = firstAbnSev || ev;
+              }
+              else if (ev.kind === 'first-verified') {
+                var e2 = ev.e;
+                if ((e2.hi != null && ev.end[1] >= 1.5 * e2.hi) || (e2.lo != null && ev.end[1] <= 0.67 * e2.lo)) firstVerSev = firstVerSev || ev;
+              }
+              else if (ev.kind === 'new-abn') newAbns.push(ev);
+              else if (ev.kind === 'back-ok') backOks.push(ev);
+              else if (ev.kind === 'still-abn' && ev.pct != null && ev.pct >= 30 && storyWorse(ev.e, ev.prev[1], ev.end[1])) stillWorse = stillWorse || ev;
+            });
+            newAbns.sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); });
+            backOks.sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); });
+            var sev3card = null, goodCards = 0, posCard = null;
+            allCards.forEach(function (cc) {
+              if (!sev3card && cc.c.sev === 3 && storyCardDate(cc.c) && storyCardDate(cc.c).slice(0, 4) === y) sev3card = cc;
+              var cn = (cc.c.name || '') + ' ' + (cc.c.body || '');
+              var d = storyCardDate(cc.c);
+              if (d && d.slice(0, 4) === y && (cn.indexOf('阴性') >= 0 || cn.indexOf('未见异常') >= 0)) goodCards++;
+              if (!posCard && d && d.slice(0, 4) === y && cn.indexOf('阳性') >= 0) posCard = cc;
+            });
+            var firstAbnCount = 0, firstOkCount = 0;
+            allEvs.forEach(function (ev) { if (ev.kind === 'first-abn' || ev.kind === 'first-verified') firstAbnCount++; });
+            evs.forEach(function (ev) { if (ev.kind === 'first-ok') firstOkCount++; });
+            if (yo.totalPts > 0 && yo.unverifiedPts === yo.totalPts) {
+              title = '数据未核实';
+            } else if (yo.first) {
+              title = firstAbnCount ? '第一次体检，' + firstAbnCount + '项偏高' : '第一次体检，各项正常';
+            } else if (swingEv) {
+              title = swingEv.e.name + '先冲高后回落';
+            } else if (sev3card) {
+              title = '新发现' + String(sev3card.c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, '');
+            } else if (goodCards >= 2) {
+              title = goodCards + '个好消息';
+            } else if (posCard) {
+              title = '新发现' + String(posCard.c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, '');
+            } else if (firstVerSev) {
+              title = firstVerSev.e.name + '查出偏高';
+            } else if (firstAbnSev) {
+              title = firstAbnSev.e.name + '新发现偏高';
+            } else if (newAbns.length) {
+              title = newAbns.slice(0, 2).map(function (ev) { return ev.e.name; }).join('、') + '新超标';
+            } else if (backOks.length >= 2 && backOks.slice(0, 2).every(function (ev) { return STORY_LIPID.indexOf(ev.e.name) >= 0; })) {
+              title = '血脂回到正常';
+            } else if (backOks.length) {
+              title = backOks[0].e.name + '回到正常';
+            } else if (stillWorse) {
+              title = stillWorse.e.name + '还在高位';
+            } else {
+              var topDrift = null;
+              evs.forEach(function (ev) { if (ev.kind === 'drift' && (!topDrift || (ev.pct || 0) > (topDrift.pct || 0))) topDrift = ev; });
+              title = topDrift ? '大多正常，' + topDrift.e.name + (storyWorse(topDrift.e, topDrift.prev[1], topDrift.end[1]) ? '升' : '降') + '了约' + topDrift.pct + '%' : '大多正常';
+            }
+            /* 语气：好事件与坏事件净数 */
+            var good = 0, bad = 0;
+            allEvs.forEach(function (ev) {
+              if (ev.kind === 'back-ok') good++;
+              else if (ev.kind === 'new-abn' || ev.kind === 'first-abn' || ev.kind === 'first-verified') bad++;
+              else if (ev.kind === 'still-abn' && ev.pct != null && ev.pct >= 10 && storyWorse(ev.e, ev.prev[1], ev.end[1])) bad++;
+            });
+            allCards.forEach(function (cc) {
+              if (cc.c.sev === 3 && storyCardDate(cc.c) && storyCardDate(cc.c).slice(0, 4) === y) bad++;
+              if ((cc.c.name || '').indexOf('阴性') >= 0 || (cc.c.name || '').indexOf('未见异常') >= 0) good++;
+            });
+            var cls = 'neutral';
+            if (yo.totalPts > 0 && yo.unverifiedPts === yo.totalPts) cls = 'neutral';
+            else if (swingEv) { if (good - bad >= 3) cls = 'good'; else if (bad - good >= 3) cls = 'bad'; }
+            else if (yo.first) { if (bad >= 4) cls = 'bad'; }
+            else if (good - bad >= 2) cls = 'good';
+            else if (bad - good >= 2) cls = 'bad';
+            /* 正文：按事件拼句，同类血脂事件合并，不超过 8 句 */
+            if (yo.totalPts > 0 && yo.unverifiedPts === yo.totalPts) {
+              out.push({ year: y, cls: 'neutral', title: '数据未核实', body: '这一年有 ' + yo.count + ' 项数据，但都没找到原始来源（旧报告、工作簿里都没有这一年），暂不写入故事。' });
+              return;
+            }
+            var clauses = [];
+            function evClause(ev) {
+              var e = ev.e, u = e.unit ? ' ' + e.unit : '', ref = ev.ref ? '（参考' + ev.ref + '）' : '';
+              var hi = e.hi != null && ev.end[1] > e.hi, lo = e.lo != null && ev.end[1] < e.lo;
+              function dv(pt) { var d = storyDisp(who, e.name, pt[0]); return d != null ? d : pt[1]; }
+              if (ev.kind === 'swing') {
+                var mm = Number(String(ev.max[0]).slice(5, 7));
+                var allMax = true;
+                e.pts.forEach(function (p) { if (p[1] > ev.max[1]) allMax = false; });
+                return e.name + '年内从 ' + dv(ev.max) + '（' + mm + '月）降到 ' + dv(ev.end) + '，降了约 ' + ev.pct + '%' + (allMax ? '，是历年最高' : '');
+              }
+              if (ev.kind === 'first-abn') return e.name + ' ' + dv(ev.end) + u + '，第一次查就' + (lo ? '偏低' : '偏高') + ref;
+              if (ev.kind === 'first-verified') return e.name + ' ' + dv(ev.end) + u + '，查出' + (lo ? '偏低' : '偏高') + ref + '（此前没有已核实的数据可比）';
+              if (ev.kind === 'new-abn') return e.name + '从 ' + dv(ev.prev) + (ev.end[1] > ev.prev[1] ? '升到 ' : '降到 ') + dv(ev.end) + u + '，新超标' + ref;
+              if (ev.kind === 'back-ok') return e.name + '从 ' + dv(ev.prev) + '回到 ' + dv(ev.end) + u + '，已回正常' + ((ev.pct != null && ev.pct >= 20) ? '，' + (ev.end[1] < ev.prev[1] ? '降' : '升') + '了约 ' + ev.pct + '%' : '');
+              if (ev.kind === 'still-abn') return e.name + ' ' + dv(ev.end) + u + '，仍' + (lo ? '低于' : '高于') + '参考' + ref + ((ev.pct != null && ev.pct >= 10) ? '，比 ' + String(ev.prev[0]).slice(0, 4) + ' 年' + (storyWorse(e, ev.prev[1], ev.end[1]) ? '升' : '降') + '了约 ' + ev.pct + '%' : '');
+              if (ev.kind === 'drift') return e.name + '从 ' + dv(ev.prev) + (ev.end[1] > ev.prev[1] ? '升到 ' : '降到 ') + dv(ev.end) + u + '，仍在正常内';
+              if (ev.kind === 'weight') {
+                if (!ev.prev) return '体重 ' + ev.end[1] + ' 公斤';
+                var mn = true, mx = true;
+                e.pts.forEach(function (p) { if (p[0] > ev.end[0]) return; if (p[1] < ev.end[1]) mn = false; if (p[1] > ev.end[1]) mx = false; });
+                return '体重 ' + ev.end[1] + ' 公斤，比 ' + String(ev.prev[0]).slice(0, 4) + ' 年' + (ev.end[1] > ev.prev[1] ? '重' : '轻') + '了 ' + (Math.round(Math.abs(ev.end[1] - ev.prev[1]) * 10) / 10) + ' 公斤' + (mn ? '，是这几年最轻的一年' : mx ? '，是这几年最重的一年' : '');
+              }
+              return null;
+            }
+            var ordered = evs.slice().sort(function (a, b) { return b.sal - a.sal; });
+            var merged = [], used = {};
+            ordered.forEach(function (ev) {
+              if (used[ev.e.name]) return;
+              if ((ev.kind === 'new-abn' || ev.kind === 'back-ok' || ev.kind === 'first-abn' || ev.kind === 'first-verified') && STORY_LIPID.indexOf(ev.e.name) >= 0) {
+                var grp = ordered.filter(function (x) { return x.kind === ev.kind && STORY_LIPID.indexOf(x.e.name) >= 0 && !used[x.e.name]; });
+                if (grp.length >= 2) {
+                  grp.forEach(function (x) { used[x.e.name] = true; });
+                  var label = ev.kind === 'new-abn' ? '新超标' : ev.kind === 'back-ok' ? '已回正常' : ev.kind === 'first-verified' ? '查出偏高（此前没有已核实的数据可比）' : '第一次查就偏高';
+                  merged.push({ sal: ev.sal, text: grp.map(function (x) { var d = storyDisp(who, x.e.name, x.end[0]); return x.e.name + ' ' + (d != null ? d : x.end[1]); }).join('、') + ' ' + (ev.e.unit || '') + '，' + label });
+                  return;
+                }
+              }
+              used[ev.e.name] = true;
+              var t = evClause(ev);
+              if (t) merged.push({ sal: ev.sal, text: t });
+            });
+            if (yo.first && firstOkCount >= 2) merged.push({ sal: 15, text: '其余 ' + firstOkCount + ' 项在正常内' + ((yo.totalPts > 0 && yo.unverifiedPts === yo.totalPts) ? '（该年数据未核实）' : '') });
+            var cardNameCount = {};
+            allCards.forEach(function (cc) { var nm0 = String(cc.c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, ''); cardNameCount[nm0] = (cardNameCount[nm0] || 0) + 1; });
+            function disambigName(cc) {
+              var nm = String(cc.c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, '');
+              if (cardNameCount[nm] > 1) { var d = storyCardDate(cc.c); if (d) nm += '（' + Number(d.slice(5, 7)) + '月）'; }
+              return nm;
+            }
+            shownCards.forEach(function (cc) {
+              var txt = cc.clause;
+              var nm = String(cc.c.name || '').replace(/\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*/, '');
+              if (cardNameCount[nm] > 1) { var d = storyCardDate(cc.c); if (d) txt = txt.replace(nm + '：', disambigName(cc) + '：'); }
+              merged.push({ sal: 55, text: txt });
+            });
+            if (restCards.length) merged.push({ sal: 45, text: '另外还有：' + restCards.map(function (cc) { return disambigName(cc); }).join('、') });
+            merged.sort(function (a, b) { return b.sal - a.sal; });
+            var body = merged.slice(0, 8).map(function (m) { return m.text; }).join('；');
+            if (!body) body = '这一年查了 ' + yo.count + ' 项，都在参考内。' + ((yo.totalPts > 0 && yo.unverifiedPts === yo.totalPts) ? '（该年数据未核实）' : '');
+            out.push({ year: y, cls: cls, title: title, body: body });
+          });
+          return out;
+        }
+        function renderStory(person) {
+          var box = $(person === 'li' ? 'story-li' : 'story-hu');
+          if (!box) return;
+          var cmp = (window.__haMap && window.__haMap.CMP) || { li: [], hu: [] };
+          if (!METRICS.length || !cmp[person] || !cmp[person].length) {
+            box.innerHTML = '<div class="story-item"><p style="margin:0">' + esc(window.__haMsg || '健康档案加载中…') + '</p></div>';
+            return;
+          }
+          var items = buildStory(person);
+          if (!items.length) { box.innerHTML = '<div class="story-item"><p style="margin:0">暂无历年数据。</p></div>'; return; }
+          box.innerHTML = items.map(function (it) {
+            return '<div class="story-item' + (it.cls === 'bad' ? ' bad' : it.cls === 'good' ? ' good' : '') + '"><div class="story-yr">' + esc(it.year) + ' · ' + esc(it.title) + '</div><p>' + esc(it.body) + '</p></div>';
+          }).join('');
+        }
+        window.__renderStory = renderStory;
 
         /* ================= 体检报告 OCR 导入 =================
            流程：选照片或 PDF → 逐页识别（中文 chi_sim+eng）→ 正则抽指标
@@ -7228,9 +7529,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           staple: ['糙米饭', '燕麦饭', '杂粮饭（二米饭）', '藜麦饭']
         };
         var MODES = {
-          li: { ban: ['loquat'], banText: '已按忌口避开相关食材（清单见厨房页过敏提示）', why: '搭配逻辑：碘不多不少、优质蛋白足、健脾祛湿、疏肝养血。' },
-          hu: { ban: ['seafood', 'beef', 'purine'], banText: '已按忌口避开相关食材（清单见厨房页过敏提示）', why: '搭配逻辑：低嘌呤、利水、少油少糖；全天饮水记得 2000 mL 以上。' },
-          both: { ban: ['seafood', 'beef', 'purine', 'loquat'], banText: '已按两人忌口避开相关食材（清单见厨房页过敏提示）', why: '搭配逻辑：取两人忌口的交集，一张桌子吃得安心；蛋白从鸡、蛋、豆制品补足。' }
+          li: { ban: ['loquat'], banText: '已按忌口避开相关食材（过敏与忌口见健康档案「家庭药箱与过敏总表」）', why: '搭配逻辑：碘不多不少、优质蛋白足、健脾祛湿、疏肝养血。' },
+          hu: { ban: ['seafood', 'beef', 'purine'], banText: '已按忌口避开相关食材（过敏与忌口见健康档案「家庭药箱与过敏总表」）', why: '搭配逻辑：低嘌呤、利水、少油少糖；全天饮水记得 2000 mL 以上。' },
+          both: { ban: ['seafood', 'beef', 'purine', 'loquat'], banText: '已按两人忌口避开相关食材（过敏与忌口见健康档案「家庭药箱与过敏总表」）', why: '搭配逻辑：取两人忌口的交集，一张桌子吃得安心；蛋白从鸡、蛋、豆制品补足。' }
         };
         var menuMode = 'li';
         function allowed(pool, mode) {
@@ -7399,7 +7700,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { t: '一图看懂 · 每份报告红黄绿灯', w: '健康档案', view: 'health', person: 'li', anchor: 'li-onelook', k: '一图看懂 红黄绿灯 绿灯 黄灯 红灯 大白话 报告 易懂 老人 交通灯' },
           { t: '指标正常范围条 · 圆点看高低', w: '健康档案', view: 'health', person: 'li', anchor: 'li-ranges', k: '正常范围 范围条 尺子 圆点 偏高 偏低 血脂 血糖 尿酸 抗体 血沉 bmi 血压' },
           { t: '人体部位图 · 点部位看历年结论', w: '健康档案', view: 'health', person: 'li', anchor: 'li-bodymap', k: '部位图 人体 甲状腺 乳腺 肝 肾 颈椎 器官 点一点' },
-          { t: '身体故事线 · 按年份看变化', w: '健康档案', view: 'health', person: 'li', anchor: 'li-story', k: '故事线 年份 变化 变好 变差 时间线 2018 2019 2021 2024 2025' },
+          { t: '身体故事线 · 按年份看变化', w: '健康档案', view: 'health', person: 'li', anchor: 'li-story', k: '故事线 年份 变化 变好 变差 时间线 2018 2022 2023 2024 2025 2026' },
           { t: '智能总结 · 要注意 / 要复查 / 变好了', w: '健康档案', view: 'health', person: 'li', anchor: 'li-summary', k: '总结 大字 要注意 复查 变好了 结论' },
           { t: '胡琨耀 · 一图看懂与正常范围条', w: '健康档案', view: 'health', person: 'hu', anchor: 'hu-onelook', k: '一图看懂 红黄绿灯 尿酸 血脂 范围条 颈动脉 肠道 部位图 故事线' },
           { t: '家庭药箱与过敏总表', w: '健康档案', view: 'health', anchor: 'h-med', k: '药箱 过敏 常备药' },
@@ -7428,7 +7729,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           { t: '置顶关注指标 · 复查倒计时', w: '首页', view: 'home', anchor: 'pinned', k: '置顶 指标 倒计时 复查 迷你趋势 尿酸 抗体' },
           { t: '亚健康风险清单 · 透明版', w: '首页', view: 'home', anchor: 'risk-list', k: '风险 清单 亚健康 因素 证据 怎么降' },
           { t: '习惯关联与双人互提醒', w: '首页', view: 'home', anchor: 'corr-mutual', k: '关联 习惯 互提醒 互相盯着 体重 脂肪肝' },
-          { t: '习惯热力月历', w: '首页', view: 'home', anchor: 'heatmap', k: '热力 月历 习惯 睡眠 运动 情绪 饮食 日历' },
+          { t: '小问题记录 · 拉肚子胃痛过敏随手记', w: '首页', view: 'home', anchor: 'symptom-logs', k: '小问题 症状 拉肚子 胃痛 过敏 头痛 失眠 腰疼 胸闷 咳嗽 发烧 身体不舒服 xiaowenti' },
           { t: '体检对比表 2.0 · 中美标准', w: '健康档案', view: 'health', anchor: 'cmp20', k: '对比表 中国标准 美国标准 中美 历年 并排 红黄绿' },
           { t: '今日健康文章 · 每日一读', w: '健康日历', view: 'calendar', anchor: 'daily-article', k: '今日文章 每日一读 打卡 连读 轮换' },
           { t: '双人时光 · 相识天数与纪念日', w: '双人时光', view: 'together', k: '双人时光 相识 天数 纪念日 双城 时钟 深圳 洛杉矶 时差' },
@@ -7672,6 +7973,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           $('cmp-note').textContent = cmpStd === 'cn'
             ? '当前：中国标准。美国标准下个别指标判定不同（如舒张压、BMI 的上限更严），点上方切换看看。'
             : '当前：美国标准（数值已换算到与国内报告相同的单位）。与中国标准判定不一致的指标，以接诊医生采用的标准为准。';
+        if (window.__renderStory) { window.__renderStory('li'); window.__renderStory('hu'); }
         }
         document.querySelectorAll('[data-cmp-person]').forEach(function (b) {
           b.addEventListener('click', function () {
@@ -7691,82 +7993,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         window.__haSetCmp = function (d) { if (d) CMP = d; renderCmp(); };
         renderCmp();
 
-        /* ---------- 热力月历 ---------- */
+        /* ---------- 手表睡眠数据（供当前状态推测使用） ---------- */
         var WATCH_SLEEP = {}; /* 手表睡眠记录登录后由云端 watch_js_data 注入 */
         var WATCH_DATA = null;
-        var heatPerson = 'li', heatKind = 'sleep', heatSel = null;
-        var hc = new Date(); var heatY = hc.getFullYear(), heatM = hc.getMonth();
         function diaryAll() { return store('mozi2-diary', {}); }
-        function heatVal(person, date, kind) {
-          var name = person === 'li' ? '李红军' : '胡琨耀';
-          var entry = (diaryAll()[date] || {})[name];
-          if (kind === 'sleep') {
-            if (person === 'hu' && WATCH_SLEEP[date] != null) return { v: Math.min(1, WATCH_SLEEP[date] / 8), label: '手表实测睡 ' + Math.floor(WATCH_SLEEP[date]) + ' 小时 ' + Math.round((WATCH_SLEEP[date] % 1) * 60) + ' 分' };
-            return { v: null, label: '没记录（睡眠时长未写进日记）' };
-          }
-          if (!entry) return { v: null, label: '没记录' };
-          if (kind === 'mood') return entry.mood ? { v: entry.mood / 5, label: '心情 ' + entry.mood + '/5（本机日记）' } : { v: null, label: '日记没评心情' };
-          if (kind === 'exercise') {
-            var moved = /散步|运动|跑步|游泳|骑行|瑜伽|锻炼|爬山/.test(entry.text || '');
-            return moved ? { v: 0.75, label: '日记里提到了运动' } : { v: null, label: '日记没提到运动' };
-          }
-          return entry.text ? { v: 0.4, label: '日记里写了这一天' } : { v: null, label: '没记录' };
-        }
-        function heatColor(v) {
-          if (v == null) return 'var(--surface-2)';
-          if (v >= 0.85) return 'var(--pine)';
-          if (v >= 0.6) return '#7ba273';
-          if (v >= 0.35) return '#b9cf9f';
-          return 'var(--gold-tint)';
-        }
-        function renderHeat() {
-          var grid = $('heat-grid'); if (!grid) return;
-          $('heat-label').textContent = heatY + '年' + (heatM + 1) + '月';
-          var first = new Date(heatY, heatM, 1);
-          var lead = (first.getDay() + 6) % 7;
-          var dim = new Date(heatY, heatM + 1, 0).getDate();
-          var cells = [], i, recorded = 0;
-          for (i = 0; i < lead; i++) cells.push(null);
-          for (i = 1; i <= dim; i++) cells.push(dstr(new Date(heatY, heatM, i)));
-          while (cells.length % 7 !== 0) cells.push(null);
-          grid.innerHTML = cells.map(function (c) {
-            if (!c) return '<span></span>';
-            var hv = heatVal(heatPerson, c, heatKind);
-            if (hv.v != null) recorded++;
-            var day = Number(c.slice(8));
-            var future = c > TODAY;
-            return '<button type="button" class="heat-cell' + (c === TODAY ? ' today' : '') + (heatSel === c ? ' sel' : '') + (future ? ' future' : '') + '" data-heat-day="' + c + '" style="background:' + heatColor(future ? null : hv.v) + ';color:' + (hv.v != null && hv.v >= 0.6 && !future ? '#fff' : 'var(--ink)') + '" aria-label="' + c + '">' + day + '</button>';
-          }).join('');
-          grid.querySelectorAll('[data-heat-day]').forEach(function (b) {
-            b.addEventListener('click', function () { heatSel = b.getAttribute('data-heat-day'); renderHeat(); });
-          });
-          var detail = $('heat-detail');
-          if (heatSel) {
-            var hv2 = heatVal(heatPerson, heatSel, heatKind);
-            var dd = parseD(heatSel);
-            detail.textContent = heatSel + ' · ' + WD[dd.getDay()] + '：' + hv2.label + '。';
-          } else {
-            detail.textContent = '本月已记录 ' + recorded + ' 天。灰格是没记录，不代表没做到；点任意一天看明细。';
-          }
-        }
-        document.querySelectorAll('[data-heat-person]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            heatPerson = b.getAttribute('data-heat-person');
-            document.querySelectorAll('[data-heat-person]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-            renderHeat();
-          });
-        });
-        document.querySelectorAll('[data-heat-kind]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            heatKind = b.getAttribute('data-heat-kind');
-            document.querySelectorAll('[data-heat-kind]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-            renderHeat();
-          });
-        });
-        var hp = $('heat-prev'), hn = $('heat-next');
-        if (hp) hp.addEventListener('click', function () { var d = new Date(heatY, heatM - 1, 1); heatY = d.getFullYear(); heatM = d.getMonth(); heatSel = null; renderHeat(); });
-        if (hn) hn.addEventListener('click', function () { var d = new Date(heatY, heatM + 1, 1); heatY = d.getFullYear(); heatM = d.getMonth(); heatSel = null; renderHeat(); });
-        renderHeat();
 
         /* ---------- 每日健康文章（内容登录后由云端 health_articles_personal 注入） ---------- */
         var ARTICLES = [];
@@ -7894,7 +8124,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           WATCH_DATA = w;
           if (w.watch_sleep_hours_by_date) WATCH_SLEEP = w.watch_sleep_hours_by_date;
           renderWatchStatus();
-          try { renderHeat(); } catch (e) {}
         };
         renderWatchStatus();
         setInterval(renderWatchStatus, 60000);
@@ -8074,7 +8303,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               text: ta.value.trim()
             };
             save('mozi2-diary', all); markActivity(person);
-            renderDiary(); renderHeat(); renderGarden();
+            renderDiary(); renderGarden();
           });
         });
         document.querySelectorAll('#diary-tags [data-tag]').forEach(function (chip) {
@@ -8657,13 +8886,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             }).join('');
             if (rows) fd.innerHTML = rows;
           }
-          /* 点歌纪念花 */
-          var mf = $('music-flowers'), mlist = store('mozi4-musicflowers', []);
-          if (mf && mlist.length) {
-            mf.innerHTML = mlist.slice().reverse().slice(0, 8).map(function (m) {
-              return '<p style="margin:0 0 6px"><span style="display:inline-block;width:15px;height:15px;border-radius:50%;background:#9b4d96;border:1px solid var(--line);vertical-align:-2px;margin-right:6px"></span><b>' + esc(m.date) + '</b> · 点歌《' + esc(m.title) + '》留下的纪念花。</p>';
-            }).join('');
-          }
           renderDecor();
           renderAlbum(G);
           applySettings();
@@ -8756,20 +8978,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             } catch (e) {}
           }
         });
-        window.moziMusicFlower = function (title) {
-          var list = store('mozi4-musicflowers', []);
-          if (!list.some(function (m) { return m.date === TODAY && m.title === title; })) {
-            list.push({ date: TODAY, title: title });
-            save('mozi4-musicflowers', list);
-          }
-          ['plant-stage', 'garden-stage-big'].forEach(function (id) {
-            var el = $(id); if (!el) return;
-            el.classList.remove('swaying'); void el.offsetWidth; el.classList.add('swaying');
-            setTimeout(function () { el.classList.remove('swaying'); }, 6200);
-          });
-          renderPlant();
-        };
-
         var gLink = $('plant-garden-link');
         if (gLink) gLink.addEventListener('click', function () { var t = document.querySelector('[data-view="garden"]'); if (t) t.click(); });
         function playWatering() {
@@ -10961,12 +11169,14 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           ded.sort(function (a, b) { return String(a[0]) < String(b[0]) ? -1 : String(a[0]) > String(b[0]) ? 1 : 0; });
           return ded;
         }
-        function sparkSVG(vals, ref, w, h) {
+        function sparkSVG(vals, ref, w, h, base) {
           w = w || 260; h = h || 84;
           if (!vals || vals.length < 2) return '';
           var vs = vals.map(function (v) { return v[1]; });
           var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
           if (ref) { if (ref.lo != null) lo = Math.min(lo, ref.lo); if (ref.hi != null) hi = Math.max(hi, ref.hi); }
+          /* Phase 1：基线带也要放进纵轴范围，否则带会被裁掉；无 base 时行为完全不变 */
+          if (base && base.stable) { if (base.lo != null) lo = Math.min(lo, base.lo); if (base.hi != null) hi = Math.max(hi, base.hi); }
           var pad = (hi - lo) * 0.18 || 1; lo -= pad; hi += pad;
           function X(i) { return 14 + (w - 28) * (vals.length === 1 ? 0.5 : i / (vals.length - 1)); }
           function Y(v) { return h - 16 - (h - 30) * (v - lo) / (hi - lo); }
@@ -10976,6 +11186,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             s += '<rect x="0" y="' + Math.min(y1, y2) + '" width="' + w + '" height="' + Math.abs(y2 - y1) + '" fill="var(--pine)" opacity="0.13"/>';
             if (ref.hi != null) s += '<line x1="0" y1="' + Y(ref.hi) + '" x2="' + w + '" y2="' + Y(ref.hi) + '" stroke="var(--pine)" stroke-width="1" stroke-dasharray="4 3"/>';
           }
+          /* Phase 1：个人基线带（浅蓝带）+ 均值虚线；只在 n≥3 且 CV≤0.5 时画 */
+          if (base && base.stable) {
+            var bY1 = Y(base.hi), bY2 = Y(base.lo);
+            s += '<rect x="0" y="' + Math.min(bY1, bY2) + '" width="' + w + '" height="' + Math.abs(bY2 - bY1) + '" fill="var(--base-band)"/>';
+            s += '<line x1="0" y1="' + Y(base.mean) + '" x2="' + w + '" y2="' + Y(base.mean) + '" stroke="var(--base-band-line)" stroke-width="1" stroke-dasharray="3 3"/>';
+          }
           s += '<polyline points="' + vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="var(--rose)" stroke-width="2.4" stroke-linecap="round"/>';
           vals.forEach(function (v, i) {
             var st = statusOfVal(v[1], ref);
@@ -10984,6 +11200,357 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           });
           return s + '</svg>';
         }
+
+        /* ================= Phase 1 · 个人基线 + 趋势预测 2026-12-09 =================
+           设计文档：~/workspace/goals/mozi/hidden_files/智能健康管理系统-设计-2026-12-09.md
+           “个人基线 + 趋势预测”一节。公式写死，不留自由发挥：
+           基线 = 本人历史均值 ±1 个总体标准差（除以 n），n≥3 才算，CV>0.5 不画带；
+           预测 = 最近 3 点最小二乘外推到碰参考限的时间，只作参考不作诊断。
+           硬约束（Kenny 定，零容忍）：
+           ① 全部现算：基线、预测、文案、数字、日期都从云端 METRICS/CMP/BZ 数据
+              运行时算，代码里不写死任何健康数值、结论、日期；参考限取当条指标
+              自己的 limit / refHigh / refLow；
+           ② 无来源的点不进计算：BASE_UNVERIFIED 里的（人，日期）一律排除在基线
+              与预测之外，不进判定；只留“另有 N 个未核实点未计入”的计数；
+           ③ 两人分开：一切按人分开算、分开展示；
+           ④ 预测永远带“估算，仅供参考”，只建议提前复查；不进评分、不触发红旗、
+              不生成或修改 REMIND；不改 renderTrendAlerts 判定、不改评分公式、
+              不改一句话总结、不写诊断；计算全在页面本地，不新增云端键、不写库。
+           与故事线生成器共用同一份未核实口径（STORY_UNVERIFIED），另加一条：
+           李红军 2025-02-19 是已知错记的日期（2025-02-16 那次甲状腺检查被错写
+           成 2025-02-19，TSH/FT4 值也是错的，云端写库正在修正），在修正落地
+           前先排除，落地后这条自然失效，不影响任何正确数据。 */
+        var BASE_UNVERIFIED = { '李红军|2022-01-26': 1, '李红军|2023-01-28': 1, '李红军|2024-08-26': 1, '李红军|2025-02-19': 1, '胡琨耀|2024-04-16': 1, '胡琨耀|2025-01-28': 1 };
+        function baseUnverified(who, date) { return !!BASE_UNVERIFIED[who + '|' + String(date).slice(0, 10)]; }
+        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        function parseDay(s) {
+          var p = String(s).split('-');
+          if (p.length === 2) return new Date(Number(p[0]), Number(p[1]) - 1, 1, 12, 0, 0);
+          return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2] || 1), 12, 0, 0);
+        }
+        function fmtYM(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+        function daysBetween(a, b) {
+          var da = (a instanceof Date) ? a : parseDay(a), db = (b instanceof Date) ? b : parseDay(b);
+          return Math.floor((db - da) / 86400000);
+        }
+        function decimalsOf(v) {
+          var s = String(v);
+          var i = s.indexOf('.');
+          return i < 0 ? 0 : s.length - i - 1;
+        }
+        function fmtVal(v, dec) {
+          var f = Math.pow(10, dec == null ? 2 : dec);
+          var r = Math.round(v * f) / f;
+          return String(r);
+        }
+        /* 同日多值取当日最后一条（设计文档口径），并按日期升序 */
+        function collapseSameDay(pts) {
+          var map = {}, out = [];
+          (pts || []).forEach(function (p) {
+            var d = String(p[0]);
+            if (map[d] == null) { map[d] = out.length; out.push([d, p[1]]); }
+            else out[map[d]][1] = p[1];
+          });
+          out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+          return out;
+        }
+        /* 只留已核实点；excluded 是被排除的未核实点数（展示用，不进计算） */
+        function verifiedPts(who, pts) {
+          var kept = [], excluded = 0;
+          (pts || []).forEach(function (p) { if (baseUnverified(who, p[0])) excluded++; else kept.push(p); });
+          return { pts: kept, excluded: excluded };
+        }
+        /* 与图表同源（mergedVals），再滤掉未核实点 */
+        function verifiedVals(person, m) {
+          return verifiedPts(NAMES[person], mergedVals(person, m)).pts;
+        }
+        /* 个人基线：均值 μ，总体标准差 σ（除以 n），带 [μ−σ, μ+σ]，CV = σ/|μ|。
+           n<3 返回 {n, reason:'few'}；CV>0.5 返回 {n, mean, sd, lo, hi, cv, stable:false, reason:'volatile'}。 */
+        function personalBaseline(vals) {
+          var pts = collapseSameDay(vals || []);
+          var n = pts.length, i;
+          if (n < 3) return { n: n, reason: 'few' };
+          var vs = pts.map(function (p) { return p[1]; });
+          var mu = 0;
+          for (i = 0; i < n; i++) mu += vs[i];
+          mu /= n;
+          var sq = 0;
+          for (i = 0; i < n; i++) sq += (vs[i] - mu) * (vs[i] - mu);
+          var sd = Math.sqrt(sq / n);
+          var cv = mu !== 0 ? sd / Math.abs(mu) : 0;
+          var out = { n: n, mean: mu, sd: sd, lo: mu - sd, hi: mu + sd, cv: cv, stable: cv <= 0.5 };
+          if (cv > 0.5) out.reason = 'volatile';
+          return out;
+        }
+        /* 基线文案：只看最新值与基线带的位置。dir<0 越低越好，dir>0 越高越好；
+           dir 未知时不写方向词。X = |最新值−均值|/均值×100%，四舍五入取整。 */
+        function baselineNoteFor(base, latest, dir) {
+          if (!base) return '暂无已核实的数据点。';
+          if (base.n === 0) return '暂无已核实的数据点。';
+          if (base.reason === 'few') return '数据太少（仅 ' + base.n + ' 次），暂不算个人基线，只看化验单范围。';
+          if (base.reason === 'volatile') return '波动太大，个人基线不稳定（变异系数 ' + base.cv.toFixed(2) + '）。';
+          if (latest == null) return '暂无已核实的数据点。';
+          if (latest > base.hi || latest < base.lo) {
+            var pct = base.mean !== 0 ? Math.round(Math.abs(latest - base.mean) / Math.abs(base.mean) * 100) : null;
+            var high = latest > base.hi;
+            var good = dir == null ? null : (dir < 0 ? !high : high);
+            var word = high ? '高' : '低';
+            var tail = good == null ? '' : good ? '（好方向）' : '（要注意）';
+            return pct == null ? '比你平时' + word + '了' + tail : '比你平时' + word + '了 ' + pct + '%' + tail;
+          }
+          return '在你平时范围内。';
+        }
+        /* 设计文档签名：baselineNote(metric)，metric = {vals（已核实）, dir} */
+        function baselineNote(metric) {
+          var base = personalBaseline(metric.vals || []);
+          var pts = collapseSameDay(metric.vals || []);
+          var latest = pts.length ? pts[pts.length - 1][1] : null;
+          return baselineNoteFor(base, latest, metric.dir);
+        }
+        /* 趋势预测：最近 3 点最小二乘外推，算约多久碰到参考限。
+           五道门按顺序过，任一不过即不预测（返回 {reason}）：
+           ① 点数门 <2 点；② 单调门（相邻差值须同号）；③ 方向门（只朝变差方向）；
+           ④ 限值门（须有明确参考限）；⑤ 过期门（最新点距今天 >365 天）。
+           目标值：最新值未达参考限 → 目标 = 参考限；已超限 → 目标 = 最新值×1.1
+           （dir<0）或 ×0.9（dir>0）。月数 = 天数/30.44，四舍五入；<1 个月写“约 1 个月内”。
+           置信度：点数≥4 且单调且跨度≥180 天 → 高；3 点 → 中；2 点 → 低；
+           最长间隔 >3×最短间隔 → 降一档。
+           补充 guard（设计文档未覆盖的情形）：算出的月数 >60 个月（五年）时不给
+           假精确的日期，只说五年内不会碰到——参考限本身不是临床限（如体重 200kg）
+           或斜率极小时，百年量级的“预测”没有意义，写出来是误导。 */
+        function forecastHit(vals, limit, dir, today) {
+          var pts = collapseSameDay(vals || []);
+          var t = (today instanceof Date) ? today : parseDay(today || new Date());
+          if (pts.length < 2) return { reason: 'few', n: pts.length };
+          var use = pts.slice(-3);
+          var xs = use.map(function (p) { return Math.round((parseDay(p[0]) - parseDay(use[0][0])) / 86400000); });
+          var ys = use.map(function (p) { return p[1]; });
+          var diffs = [], i;
+          for (i = 0; i < ys.length - 1; i++) diffs.push(ys[i + 1] - ys[i]);
+          var up = diffs.every(function (d) { return d > 0; }), down = diffs.every(function (d) { return d < 0; });
+          if (!up && !down) return { reason: 'volatile', n: pts.length };
+          var rising = up;
+          var bad = (dir < 0 && rising) || (dir > 0 && !rising);
+          if (!bad) return { reason: 'good', n: pts.length };
+          if (limit == null || dir == null) return { reason: 'nolimit', n: pts.length };
+          var lastDate = parseDay(pts[pts.length - 1][0]);
+          var ageDays = Math.floor((t - lastDate) / 86400000);
+          if (ageDays > 365) return { reason: 'expired', n: pts.length, lastDate: pts[pts.length - 1][0], ageDays: ageDays };
+          var n = xs.length, xm = 0, ym = 0;
+          for (i = 0; i < n; i++) { xm += xs[i]; ym += ys[i]; }
+          xm /= n; ym /= n;
+          var num = 0, den = 0;
+          for (i = 0; i < n; i++) { num += (xs[i] - xm) * (ys[i] - ym); den += (xs[i] - xm) * (xs[i] - xm); }
+          if (!den) return { reason: 'volatile', n: pts.length };
+          var b = num / den;
+          var latest = ys[ys.length - 1];
+          if (!b || (dir < 0 && b <= 0) || (dir > 0 && b >= 0)) return { reason: 'volatile', n: pts.length };
+          var over = (dir < 0 && latest > limit) || (dir > 0 && latest < limit);
+          var target = over ? latest * (dir < 0 ? 1.1 : 0.9) : limit;
+          target = Math.round(target * 1000) / 1000; /* 去浮点尾巴：1.82×1.1 应显示 2.002，不是 2.0020000000000002 */
+          var days = (target - latest) / b;
+          if (!(days > 0)) return { reason: 'volatile', n: pts.length };
+          var monthsExact = days / 30.44;
+          if (monthsExact > 60) return { reason: 'far', n: pts.length, months: Math.round(monthsExact) };
+          var months = Math.round(monthsExact);
+          var hitDate = new Date(lastDate.getTime() + Math.round(days) * 86400000);
+          var span = xs[xs.length - 1] - xs[0];
+          var conf = 'low', confNote = '数据太少，估算仅供参考';
+          if (pts.length >= 4 && span >= 180) { conf = 'high'; confNote = '趋势较稳，估算仅供参考'; }
+          else if (n === 3) { conf = 'medium'; confNote = '估算，仅供参考'; }
+          if (n === 3) {
+            var iv1 = xs[1] - xs[0], iv2 = xs[2] - xs[1];
+            if (iv1 > 0 && iv2 > 0 && Math.max(iv1, iv2) / Math.min(iv1, iv2) > 3) {
+              if (conf === 'high') { conf = 'medium'; confNote = '间隔不均匀，估算仅供参考'; }
+              else if (conf === 'medium') { conf = 'low'; confNote = '间隔不均匀，估算仅供参考'; }
+              else confNote = '数据太少、间隔不均匀，估算仅供参考';
+            }
+          }
+          return { months: months, dateStr: fmtYM(hitDate), target: target, limit: limit, dir: dir, conf: conf, confNote: confNote, days: Math.round(days), slope: b, n: pts.length };
+        }
+        /* 预测句：永远带“估算，仅供参考”；只建议提前复查，不写诊断 */
+        function forecastSentence(fc) {
+          if (!fc) return '';
+          if (fc.reason === 'few') return '数据太少，暂不预测。';
+          if (fc.reason === 'volatile') return '波动大，暂不预测。';
+          if (fc.reason === 'good') return '趋势向好，暂无超标风险。';
+          if (fc.reason === 'nolimit') return '';
+          if (fc.reason === 'expired') return '上次数据是 ' + fc.lastDate + '（' + fc.ageDays + ' 天前），先复查再预测。';
+          if (fc.reason === 'far') return '按目前趋势，五年内不会碰到参考限（估算，仅供参考）。';
+          var monthsText = fc.months < 1 ? '约 1 个月内' : '约 ' + fc.months + ' 个月后';
+          var limWord = fc.dir < 0 ? '上限 ' : '下限 ';
+          return '照最近趋势，' + monthsText + '（' + fc.dateStr + ' 左右）可能到 ' + fmtVal(fc.target, decimalsOf(fc.target)) + '（参考' + limWord + fmtVal(fc.limit, decimalsOf(fc.limit)) + '），建议提前复查（' + fc.confNote + '）。';
+        }
+        /* 参考限/方向解析：{dir, limit, lo, hi} 四种来源统一成 {limit, dir}。
+           METRICS 的 dir/limit 优先；只有单侧限时按单侧定方向；双侧时按 METRICS
+           的惯例取上限、dir=-1（与空腹血糖、TSH 的存量口径一致）。 */
+        function limitDirOf(o) {
+          if (!o) return null;
+          if (o.dir != null && o.limit != null) return { limit: o.limit, dir: o.dir };
+          if (o.hi != null && o.lo == null) return { limit: o.hi, dir: -1 };
+          if (o.lo != null && o.hi == null) return { limit: o.lo, dir: 1 };
+          if (o.hi != null && o.lo != null) return { limit: o.hi, dir: -1 };
+          return null;
+        }
+        function metricEntryFor(person, name) {
+          var map = window.__haMap || {};
+          var names = [name].concat(TOPO_ALIAS[name] || []);
+          var hit = null;
+          (map.METRICS || []).forEach(function (e) { if (!hit && e.who === NAMES[person] && names.indexOf(e.name) >= 0) hit = e; });
+          return hit;
+        }
+        function metricDirFor(person, m) {
+          var e = metricEntryFor(person, m.n);
+          if (e && e.dir != null) return e.dir;
+          var ref = m.cn || m.us || topoRef(person, m.n);
+          if (ref) { if (ref.lo != null && ref.hi == null) return 1; if (ref.hi != null) return -1; }
+          return null;
+        }
+        function forecastHitFor(person, m, vVals) {
+          var e = metricEntryFor(person, m.n);
+          var ld = null;
+          if (e && e.dir != null && e.limit != null) ld = { limit: e.limit, dir: e.dir };
+          else { var ref = m.cn || m.us || topoRef(person, m.n); if (ref) ld = limitDirOf({ dir: null, limit: null, lo: ref.lo, hi: ref.hi }); }
+          if (!ld) return { reason: 'nolimit' };
+          return forecastHit(vVals, ld.limit, ld.dir, new Date());
+        }
+        /* 参考限展示口径（2026 报告口径优先，METRICS 是数值真相）：
+           BZ_METRICS 只有在与 METRICS 的 limit 同侧一致时才用来补另一侧
+           （如 TSH：BZ 双侧范围与 METRICS 上限一致 → 显示双侧）；
+           不一致时以 METRICS 为准（如胡琨耀尿酸 BZ 上限与 METRICS 不一致 → 显示 METRICS 的值）；
+           没有 METRICS 条目时用 CMP 的 cn 范围。 */
+        var BZ_ALIAS = { '抗过氧化物酶抗体': '抗TPO抗体', '游离甲状腺素': 'FT4' };
+        function refTextOf(lo, hi) {
+          if (lo != null && hi != null) return fmtVal(lo, decimalsOf(lo)) + '~' + fmtVal(hi, decimalsOf(hi));
+          if (hi != null) return '≤' + fmtVal(hi, decimalsOf(hi));
+          if (lo != null) return '≥' + fmtVal(lo, decimalsOf(lo));
+          return '—';
+        }
+        function resolveRef(person, e) {
+          var map = window.__haMap || {};
+          var bz = null;
+          (map.BZ_METRICS || []).forEach(function (b) {
+            if (bz || b.person !== NAMES[person]) return;
+            var nm = BZ_ALIAS[b.name] || b.name;
+            if (nm === e.name) bz = b;
+          });
+          if (bz && e.dir != null && e.limit != null) {
+            if (e.dir < 0 && bz.refHigh != null && bz.refHigh === e.limit) return { lo: bz.refLow, hi: bz.refHigh, text: refTextOf(bz.refLow, bz.refHigh) };
+            if (e.dir > 0 && bz.refLow != null && bz.refLow === e.limit) return { lo: bz.refLow, hi: bz.refHigh, text: refTextOf(bz.refLow, bz.refHigh) };
+          }
+          if (e.dir != null && e.limit != null) return { lo: e.dir < 0 ? null : e.limit, hi: e.dir < 0 ? e.limit : null, text: e.dir < 0 ? '≤' + fmtVal(e.limit, decimalsOf(e.limit)) : '≥' + fmtVal(e.limit, decimalsOf(e.limit)) };
+          if (e.lo != null || e.hi != null) return { lo: e.lo, hi: e.hi, text: refTextOf(e.lo, e.hi) };
+          return { lo: null, hi: null, text: '—' };
+        }
+        function metricSystem(name) {
+          var i, j;
+          for (i = 0; i < DICT.length; i++) {
+            var d = DICT[i];
+            if (d.n === name) return d.sys;
+            for (j = 0; j < d.a.length; j++) if (d.a[j] === name) return d.sys;
+          }
+          if (TOPO_SYS[name]) return TOPO_SYS[name];
+          return '其他';
+        }
+        /* P0-2 指标全表：按人分开。数据源与起点→最新表同源
+           （collectStatSeries：METRICS + CMP 合并、去重、按日期排好），
+           每行再滤掉未核实点现算基线与预测；最新值只判最新已核实点，
+           历史点不拿当前参考限逐个判——例如 2024 年总胆固醇那一点按 2024 报告
+           自身口径是正常，不误判为超标。 */
+        var mfQ = '', mfStatus = '', mfSys = '', mfBound = false;
+        function computeMetricsFullRows(person) {
+          var map = window.__haMap || {};
+          if (!map.METRICS || !window.collectStatSeries) return null;
+          var S = window.collectStatSeries(map.METRICS, map.CMP || {});
+          var rows = [];
+          Object.keys(S).forEach(function (k) {
+            var e = S[k];
+            if (e.person !== NAMES[person]) return;
+            var ver = verifiedPts(e.person, e.pts);
+            var pts = collapseSameDay(ver.pts);
+            var latest = pts.length ? pts[pts.length - 1] : null;
+            var ref = resolveRef(person, e);
+            var st = 'na';
+            if (latest && (ref.lo != null || ref.hi != null)) st = statusOfVal(latest[1], { lo: ref.lo, hi: ref.hi });
+            var base = personalBaseline(pts);
+            var ld = limitDirOf(e);
+            var fc = ld ? forecastHit(pts, ld.limit, ld.dir, new Date()) : { reason: 'nolimit' };
+            rows.push({ name: e.name, unit: e.unit || '', sys: metricSystem(e.name), latest: latest, ageDays: latest ? daysBetween(latest[0], new Date()) : null, refText: ref.text, status: st, base: base, fc: fc, excluded: ver.excluded, n: pts.length, dir: ld ? ld.dir : null });
+          });
+          var rank = { bad: 0, ok: 1, na: 2 };
+          rows.sort(function (a, b) { return (rank[a.status] - rank[b.status]) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+          return rows;
+        }
+        function metricsFullRowHTML(r) {
+          var latestCell = '—';
+          if (r.latest) {
+            latestCell = r.latest[1] + (r.unit ? ' ' + esc(r.unit) : '') + '<br><span class="fineprint">' + esc(r.latest[0]) + (r.ageDays != null && r.ageDays > 365 ? '（' + r.ageDays + ' 天前，旧数据）' : '') + '</span>';
+          }
+          var baseCell = '';
+          if (r.base.n === 0) baseCell = '暂无已核实的数据点';
+          else if (r.base.reason === 'few') baseCell = '数据太少（仅 ' + r.base.n + ' 次），暂不算个人基线';
+          else if (r.base.reason === 'volatile') baseCell = '波动太大，个人基线不稳定（变异系数 ' + r.base.cv.toFixed(2) + '）';
+          else baseCell = '均值 ' + fmtVal(r.base.mean, 2) + ' ± ' + fmtVal(r.base.sd, 2) + '<br><span class="fineprint">平时范围 ' + fmtVal(r.base.lo, 2) + '~' + fmtVal(r.base.hi, 2) + ' · ' + r.base.n + ' 次 · 变异系数 ' + r.base.cv.toFixed(2) + '</span>';
+          var note = '';
+          if (!r.base.reason) {
+            var lastV = r.latest ? r.latest[1] : null;
+            note = '<br>' + esc(baselineNoteFor(r.base, lastV, r.dir));
+          } else if (r.base.reason === 'volatile') {
+            note = '';
+          }
+          if (r.excluded) baseCell += '<br><span class="fineprint">另有 ' + r.excluded + ' 个未核实点未计入</span>';
+          baseCell += note;
+          var fcText = forecastSentence(r.fc);
+          var fcCell = fcText ? esc(fcText) : '无明确参考限，暂不预测';
+          if (r.fc && !r.fc.reason) fcCell += '<br><span class="fineprint">置信度：' + ({ high: '高', medium: '中', low: '低' })[r.fc.conf] + '</span>';
+          var stCell = r.status === 'bad' ? chip('bad') : r.status === 'ok' ? chip('ok') : chip('na');
+          var h = '<tr><td class="head-cell">' + esc(r.name) + '</td><td data-k="最新值">' + latestCell + '</td><td data-k="参考限">' + esc(r.refText) + '</td><td data-k="个人基线">' + baseCell + '</td><td data-k="趋势预测">' + fcCell + '</td><td data-k="状态">' + stCell + '</td></tr>';
+          return h;
+        }
+        function bindMetricsFullFilter() {
+          if (mfBound) return;
+          var q = $('mf-q'), st = $('mf-status'), sy = $('mf-sys');
+          if (!q || !st || !sy) return;
+          mfBound = true;
+          q.addEventListener('input', function () { mfQ = q.value; renderMetricsFullTable(); });
+          st.addEventListener('change', function () { mfStatus = st.value; renderMetricsFullTable(); });
+          sy.addEventListener('change', function () { mfSys = sy.value; renderMetricsFullTable(); });
+        }
+        function renderMetricsFullTable() {
+          var box = $('metrics-full-table'); if (!box) return;
+          bindMetricsFullFilter();
+          var rows = computeMetricsFullRows(statPerson);
+          if (!rows) { box.innerHTML = '<p class="fineprint" style="margin:0">登录后自动计算。</p>'; return; }
+          var sysSet = {};
+          rows.forEach(function (r) { sysSet[r.sys] = 1; });
+          var sysSel = $('mf-sys');
+          if (sysSel) {
+            var opts = [''].concat(Object.keys(sysSet).sort());
+            var sig = opts.join('|');
+            if (sysSel.getAttribute('data-opts') !== sig) {
+              var cur = sysSel.value;
+              sysSel.setAttribute('data-opts', sig);
+              sysSel.innerHTML = '<option value="">全部系统</option>' + opts.slice(1).map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+              if (opts.indexOf(cur) >= 0) { sysSel.value = cur; mfSys = cur; }
+            }
+          }
+          if (mfSys && !sysSet[mfSys]) { mfSys = ''; if (sysSel) sysSel.value = ''; }
+          var q = (mfQ || '').trim().toLowerCase();
+          var fr = rows.filter(function (r) {
+            if (q && r.name.toLowerCase().indexOf(q) < 0) return false;
+            if (mfStatus && r.status !== mfStatus) return false;
+            if (mfSys && r.sys !== mfSys) return false;
+            return true;
+          });
+          var nBase = rows.filter(function (r) { return r.base && r.base.stable; }).length;
+          var nFc = rows.filter(function (r) { return r.fc && !r.fc.reason; }).length;
+          var nBad = rows.filter(function (r) { return r.status === 'bad'; }).length;
+          var head = '<p style="margin:0 0 6px;font-weight:700;font-size:14px">' + esc(NAMES[statPerson]) + ' · 共 ' + rows.length + ' 项：异常 ' + nBad + ' 项 · ' + nBase + ' 项有个人基线 · ' + nFc + ' 项有趋势预测</p>';
+          box.innerHTML = head + (fr.length
+            ? '<div class="tablewrap" style="max-height:480px;overflow:auto"><table class="stack-table"><thead><tr><th>指标</th><th>最新值</th><th>参考限</th><th>个人基线</th><th>趋势预测</th><th>状态</th></tr></thead><tbody>' + fr.map(metricsFullRowHTML).join('') + '</tbody></table></div>'
+            : '<p class="fineprint">没有符合条件的指标，换个关键词或筛选试试。</p>');
+        }
+        /* ================= /Phase 1 ================= */
 
         /* ---------- 拓扑图渲染 ---------- */
         var topoPerson = 'li';
@@ -11129,7 +11696,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var h = '';
           if (vals.length) {
             h += '<ul class="td-rows">' + vals.map(function (v) { return '<li><span>' + esc(v[0]) + '</span><b>' + v[1] + (mUnit ? ' ' + esc(mUnit) : '') + '</b></li>'; }).join('') + '</ul>';
-            h += sparkSVG(vals, m.cn || m.us || topoRef(topoPerson, m.n), 280, 92);
+            /* Phase 1：基线带画在图上（只用已核实点算），基线文案 + 预测句写进详情行 */
+            var _tdVV = verifiedVals(topoPerson, m), _tdBase = personalBaseline(_tdVV), _tdFc = forecastHitFor(topoPerson, m, _tdVV);
+            h += sparkSVG(vals, m.cn || m.us || topoRef(topoPerson, m.n), 280, 92, _tdBase);
+            h += '<p class="fineprint" style="margin:8px 0 0">' + (_tdBase && _tdBase.stable ? '浅蓝带 = 你平时范围（均值 ±1 标准差）。' : '') + esc(baselineNoteFor(_tdBase, _tdVV.length ? _tdVV[_tdVV.length - 1][1] : null, metricDirFor(topoPerson, m))) + ' ' + esc(forecastSentence(_tdFc)) + '</p>';
             var last = vals[vals.length - 1][1];
             h += '<p style="margin:6px 0 0">最新判定：中国标准 ' + chip(statusOfVal(last, m.cn || topoRef(topoPerson, m.n))) + ' · 美国标准 ' + chip(statusOfVal(last, m.us || topoRef(topoPerson, m.n))) + '</p>';
           } else {
@@ -11556,9 +12126,16 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var m = withVals.filter(function (x) { return x.n === sel.value; })[0] || withVals[0];
           if (m) {
             var vals = mergedVals(statPerson, m);
-            $('stat-chart').innerHTML = sparkSVG(vals, m.cn || m.us, 520, 170);
+            /* Phase 1：单指标趋势图画基线带（只用已核实点算），图注追加图例 + 基线文案 + 预测句 */
+            var _sv = verifiedVals(statPerson, m), _sBase = personalBaseline(_sv), _sFc = forecastHitFor(statPerson, m, _sv);
+            $('stat-chart').innerHTML = sparkSVG(vals, m.cn || m.us, 520, 170, _sBase);
             var last = vals[vals.length - 1], prev = vals[vals.length - 2];
-            $('stat-chart-note').textContent = '最新 ' + last[0] + '：' + last[1] + (m.unit ? ' ' + m.unit : '') + (prev ? '，上次 ' + prev[1] + '，变化 ' + (Math.round((last[1] - prev[1]) * 100) / 100) : '') + '。浅绿带 = 中国标准参考区。';
+            var _noteParts = ['最新 ' + last[0] + '：' + last[1] + (m.unit ? ' ' + m.unit : '') + (prev ? '，上次 ' + prev[1] + '，变化 ' + (Math.round((last[1] - prev[1]) * 100) / 100) : '') + '。浅绿带 = 中国标准参考区。'];
+            if (_sBase && _sBase.stable) _noteParts.push('浅蓝带 = 你平时范围（均值 ±1 标准差）。');
+            _noteParts.push(baselineNoteFor(_sBase, _sv.length ? _sv[_sv.length - 1][1] : null, metricDirFor(statPerson, m)));
+            var _fText = forecastSentence(_sFc);
+            if (_fText) _noteParts.push(_fText);
+            $('stat-chart-note').textContent = _noteParts.join('');
           }
           /* 起点 → 最新：每个有 ≥2 个点的指标一行，METRICS + CMP 去重后现算（buildStatsAnalysis），
              放在单指标趋势图下面；≥3 点的以后还能算个人基线，点数不够的这里也看得见。 */
@@ -11591,14 +12168,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
               }
             }
           }
-          var all = habitsAll(), mine = all[statPerson] || {}, cells = '';
-          for (var i = 27; i >= 0; i--) {
-            var d = new Date(); d.setDate(d.getDate() - i);
-            var key = todayStr(d), n = (mine[key] || []).length;
-            var op = n === 0 ? 0 : n <= 3 ? 0.3 : n <= 6 ? 0.55 : n <= 10 ? 0.8 : 1;
-            cells += '<div class="hc" style="' + (n ? 'background:color-mix(in srgb, var(--pine) ' + Math.round(op * 100) + '%, var(--surface-2));color:' + (op > 0.6 ? '#fff' : 'var(--ink-2)') : '') + '" title="' + key + '：' + n + ' 项">' + d.getDate() + '</div>';
-          }
-          $('stat-heat').innerHTML = cells;
           var tools = store('mozi3-tools', { sleep: { li: [], hu: [] }, steps: { li: {}, hu: {} } });
           var sl = (tools.sleep[statPerson] || []).slice(-7);
           $('stat-sleep').innerHTML = sl.length ? barChartSVG(sl.map(function (e) { return [e.date.slice(5), e.hrs]; }), 'var(--rose)') +
@@ -11609,6 +12178,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
             '<p class="fineprint" style="margin-top:6px">近 ' + stKeys.length + ' 天日均 ' + Math.round(stKeys.reduce(function (a, k) { return a + stObj[k]; }, 0) / stKeys.length) + ' 步。数据来自小工具箱的步数记录。</p>'
             : '<p class="fineprint">还没有步数记录，去小工具箱「步数记录」记几天，这里自动出周报。</p>';
           renderAdvice(counts, tools);
+          /* Phase 1 + P0-2/P0-3：指标全表（个人基线 + 趋势预测）+ 搜索筛选，按人分开 */
+          renderMetricsFullTable();
         }
         function renderAdvice(counts, tools) {
           var box = $('advice-list'); if (!box) return;
@@ -12604,20 +13175,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           toRow: function (it) { return { id: String(it.id), person: it.person, report_date: it.date, org: it.org || null, file_name: it.file || null, items: it.items || [] }; },
           fromRow: function (r) { return { id: r.id, person: r.person, date: r.report_date, org: r.org || '', file: r.file_name || '', items: r.items || [] }; }
         }, []));
-        /* 每日点歌 */
-        tasks.push(regList('mozi4-songs', {
-          table: 'song_dedications',
-          cid: function (it) { return String(it.id != null ? it.id : (it._cid || (it._cid = newCid('song')))); },
-          toRow: function (it) { return { title: it.title, artist: it.artist || null, msg: it.msg || null, url: it.url || null, from_person: it.from, song_date: it.date, client_id: String(it.id != null ? it.id : it._cid) }; },
-          fromRow: function (r) { return { id: numId(r.client_id), title: r.title, artist: r.artist || '', msg: r.msg || '', url: r.url || '', from: r.from_person, date: r.song_date }; }
-        }, []));
-        /* 厨房食谱 */
-        tasks.push(regList('mozi4-recipes', {
-          table: 'recipes',
-          cid: function (it) { return String(it.id != null ? it.id : (it._cid || (it._cid = newCid('rcp')))); },
-          toRow: function (it) { return { name: it.name, body: it.body, note: it.note || null, from_person: it.from, recipe_date: it.date, client_id: String(it.id != null ? it.id : it._cid) }; },
-          fromRow: function (r) { return { id: numId(r.client_id), name: r.name, body: r.body, note: r.note || '', from: r.from_person, date: r.recipe_date }; }
-        }, []));
         /* 每周复盘 */
         tasks.push(regList('mozi4-weekly', {
           table: 'weekly_reviews',
@@ -12631,13 +13188,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           cid: function (it) { return it._cid || (it._cid = newCid('sp')); },
           toRow: function (it) { return { spend_date: it.date, item: it.item, cost: it.cost, blooms: it.blooms || 0, by_person: it.by || null, client_id: it._cid }; },
           fromRow: function (r) { return { _cid: r.client_id, date: r.spend_date, item: r.item, cost: r.cost, blooms: r.blooms || 0, by: r.by_person || '' }; }
-        }, []));
-        /* 点歌纪念花 */
-        tasks.push(regList('mozi4-musicflowers', {
-          table: 'music_flowers',
-          cid: function (it) { return it._cid || (it._cid = newCid('mf')); },
-          toRow: function (it) { return { flower_date: it.date, title: it.title, client_id: it._cid }; },
-          fromRow: function (r) { return { _cid: r.client_id, date: r.flower_date, title: r.title }; }
         }, []));
 
         /* 每日问答（自然键 upsert，无删除） */
@@ -13114,9 +13664,9 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         }
 
         /* ---------- 实时联动：主要共享表一有变动就拉新数据并通知全站重算 ----------
-           原则：所有显示都以云端为唯一来源。对方打卡 / 写日记 / 点歌 / 复盘 /
+           原则：所有显示都以云端为唯一来源。对方打卡 / 写日记 / 复盘 /
            施肥兑换等一落云端，这边 1.2 秒内合并进本机缓存并广播
-           mozi-cloud-pull，首页花园、未读角标、夸夸/感恩墙、点歌、周复盘、
+           mozi-cloud-pull，首页花园、未读角标、夸夸/感恩墙、周复盘、
            习惯与统计、云端健康值都跟着重算，不再各算各的本地账。
            列表类走 pullRun（只拉不推，防回推触发事件成环）；daily_logs /
            garden_events 的任务本身只补插云端缺失行，回推不会成环；
@@ -13144,11 +13694,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }).catch(function () { return false; });
         }
         var LIVE_TABLE_KEYS = {
-          song_dedications: 'mozi4-songs', weekly_reviews: 'mozi4-weekly',
+          weekly_reviews: 'mozi4-weekly',
           wishes: 'mozi2-wishes', mutual_notes: 'mozi2-mutual', capsules: 'mozi2-capsules',
-          recipes: 'mozi4-recipes', forpartner_notes: 'mozi3-forpartner',
-          report_entries: 'mozi3-reports', garden_spent: 'mozi4-spent',
-          music_flowers: 'mozi4-musicflowers'
+          forpartner_notes: 'mozi3-forpartner',
+          report_entries: 'mozi3-reports', garden_spent: 'mozi4-spent'
         };
         var liveCh = null, liveTimer = null, livePending = {};
         function flushLive() {
@@ -15071,7 +15620,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       })();
     </script>
   <script>
-/* ===== 2026-12 改版新模块：夸夸墙 / 感恩墙 / 点歌歌单 / 每日一课 / 每日一句 / 厨房 / 每周复盘 / 健康折叠 ===== */
+/* ===== 2026-12 改版新模块：夸夸墙 / 感恩墙 / 小问题记录 / 每日一课 / 每日一句 / 每周复盘 / 健康折叠 ===== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -15108,7 +15657,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     save('mozi4-earn', e);
   }
   /* 我是谁：各表单的人选保持一致，登录后自动带入 */
-  var WHO_IDS = ['gratitude-from', 'song-from', 'recipe-from', 'weekly-from'];
+  var WHO_IDS = ['gratitude-from', 'weekly-from'];
   var me = store('mozi4-me', '');
   try { var w = window.moziWhoami && window.moziWhoami(); if (w && (w.name === LI || w.name === HU)) me = w.name; } catch (e) {}
   if (me !== LI && me !== HU) me = LI;
@@ -15509,156 +16058,300 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   refreshKind();
 
   window.addEventListener('mozi-auth-changed', function () { renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); refreshKind(); });
-  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderSongs(); renderRecipes(); renderWeekly(); refreshKind(); } catch (e) {} });
+  window.addEventListener('mozi-cloud-pull', function () { try { renderWall('praise-list', 'mozi4-praise', 'praise'); renderWall('gratitude-list', 'mozi4-gratitude', 'gratitude'); renderGratitudeCount(); renderWeekly(); loadSymptoms(true); refreshKind(); } catch (e) {} });
 
-  /* ---------- 每日点歌 + 双人歌单 ---------- */
-  function kugouLink(it) {
-    if (it.url) return it.url;
-    return 'https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord=' + encodeURIComponent(it.title + ' ' + it.artist);
+  /* ---------- 小问题记录（云端 symptom_logs，两人分开显示与统计） ---------- */
+  var symptomRows = [];
+  var symptomPerson = wallMe();
+  var symptomPersonTouched = false;
+  var symptomKind = '';
+  var symptomSeverity = '轻';
+  var symptomFilter = '全部';
+  var symptomLoaded = false;
+  var symptomLoading = false;
+  var symptomChannel = null;
+  var symptomReloadTimer = null;
+
+  function symptomStatus(text) {
+    var el = $('symptom-status');
+    if (el) el.textContent = text || '';
   }
-  function songItem(it, big) {
-    return '<div class="' + (big ? 'song-today-card' : 'song-item') + '">' +
-      (big ? '<p class="fineprint" style="margin:0 0 6px">今日点歌 · ' + esc(it.from) + ' 点给 ' + esc(other(it.from)) + '</p>' : '') +
-      '<span class="sg-title">《' + esc(it.title) + '》</span><span>' + esc(it.artist) + '</span>' +
-      '<a class="btn" href="' + esc(kugouLink(it)) + '" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">去酷狗听</a>' +
-      (it.msg ? '<p class="sg-msg">「' + esc(it.msg) + '」</p>' : '') +
-      '<span class="sg-meta">' + esc(it.from) + ' 点给 ' + esc(other(it.from)) + ' · ' + esc(it.date) + '</span>' +
-      (big ? '' : '<button type="button" class="wn-del" data-sdel="' + it.id + '" style="margin-left:auto">删除</button>') +
-      '</div>';
+  function symptomCreator() {
+    try {
+      var w = window.moziWhoami && window.moziWhoami();
+      if (w && (w.name === LI || w.name === HU)) return w.name;
+    } catch (e) {}
+    return '';
   }
-  /* 每日点歌推荐池：页面内置只作兜底与首次上云的种子，登录后以云端
-     DAILY_SONGS 为准（见本模块末尾「每日内容上云」）。今天没人点歌时，
-     按日期轮换从池里推一首；有人点了歌，点歌优先。 */
-  var SONG_POOL = [
-    { title: '月亮代表我的心', artist: '邓丽君' },
-    { title: '朋友', artist: '周华健' },
-    { title: '光阴的故事', artist: '罗大佑' },
-    { title: '一生有你', artist: '水木年华' },
-    { title: '后来', artist: '刘若英' },
-    { title: '小幸运', artist: '田馥甄' },
-    { title: '稻香', artist: '周杰伦' },
-    { title: '平凡之路', artist: '朴树' },
-    { title: '城里的月光', artist: '许美静' },
-    { title: '至少还有你', artist: '林忆莲' },
-    { title: '红豆', artist: '王菲' },
-    { title: '传奇', artist: '王菲' },
-    { title: '遇见', artist: '孙燕姿' },
-    { title: '一路上有你', artist: '张学友' }
-  ];
-  var ACTIVE_SONGS = SONG_POOL;
-  function poolItem(it) {
-    return '<div class="song-today-card">' +
-      '<p class="fineprint" style="margin:0 0 6px">今日推荐</p>' +
-      '<span class="sg-title">《' + esc(it.title) + '》</span><span>' + esc(it.artist || '') + '</span>' +
-      '<a class="btn" href="' + esc(kugouLink(it)) + '" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">去酷狗听</a>' +
-      (it.msg ? '<p class="sg-msg">「' + esc(it.msg) + '」</p>' : '') +
-      '<span class="sg-meta">今天还没人点歌，先听这首；想点给 TA 的歌，用下面的表单点。</span>' +
-      '</div>';
+  function symptomPad(n) { return (n < 10 ? '0' : '') + n; }
+  function symptomLocalInputValue(d) {
+    return d.getFullYear() + '-' + symptomPad(d.getMonth() + 1) + '-' + symptomPad(d.getDate()) +
+      'T' + symptomPad(d.getHours()) + ':' + symptomPad(d.getMinutes());
   }
-  function renderSongs() {
-    var list = store('mozi4-songs', []);
-    var todayHost = $('song-today'), listHost = $('song-list');
-    if (todayHost) {
-      var t = list.filter(function (x) { return x.date === TODAY; });
-      var show = t.length ? t[t.length - 1] : null;
-      if (show) todayHost.innerHTML = songItem(show, true);
-      else if (ACTIVE_SONGS.length) todayHost.innerHTML = poolItem(ACTIVE_SONGS[dayIdx() % ACTIVE_SONGS.length]);
-      else if (list.length) todayHost.innerHTML = songItem(list[list.length - 1], true);
-      else todayHost.innerHTML = '<div class="card"><p style="margin:0">今天还没人点歌——第一首，由你来点给对方。</p></div>';
+  function symptomDateKey(d) {
+    return d.getFullYear() + '-' + symptomPad(d.getMonth() + 1) + '-' + symptomPad(d.getDate());
+  }
+  function symptomSyncChoices() {
+    document.querySelectorAll('[data-symptom-person]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-symptom-person') === symptomPerson ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-symptom-kind]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-symptom-kind') === symptomKind ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-symptom-severity]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-symptom-severity') === symptomSeverity ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-symptom-filter]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-symptom-filter') === symptomFilter ? 'true' : 'false');
+    });
+    var customWrap = $('symptom-custom-wrap');
+    if (customWrap) customWrap.hidden = symptomKind !== '其他';
+  }
+  function symptomStatsFor(person) {
+    var since = Date.now() - 30 * 24 * 3600 * 1000;
+    var now = Date.now();
+    var counts = {}, total = 0;
+    symptomRows.forEach(function (r) {
+      if (r.person !== person) return;
+      var t = new Date(r.occurred_at).getTime();
+      if (isNaN(t) || t < since || t > now) return;
+      counts[r.symptom] = (counts[r.symptom] || 0) + 1;
+      total++;
+    });
+    var names = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || (a < b ? -1 : 1);
+    });
+    if (!total) return '<p class="fineprint" style="margin:0">近 30 天还没有记录。</p>';
+    return '<p class="fineprint" style="margin:0 0 8px">共 ' + total + ' 次</p><div class="symptom-counts">' +
+      names.map(function (name) {
+        return '<span class="symptom-count">' + esc(name) + ' <b>× ' + counts[name] + '</b></span>';
+      }).join('') + '</div>';
+  }
+  function renderSymptoms() {
+    var huStats = $('symptom-stats-hu'), liStats = $('symptom-stats-li'), host = $('symptom-list');
+    if (huStats) huStats.innerHTML = symptomLoaded ? symptomStatsFor(HU) : '<p class="fineprint" style="margin:0">登录后统计。</p>';
+    if (liStats) liStats.innerHTML = symptomLoaded ? symptomStatsFor(LI) : '<p class="fineprint" style="margin:0">登录后统计。</p>';
+    if (!host) return;
+    if (!symptomLoaded) {
+      host.innerHTML = '<p class="fineprint">登录后从云端读取记录。</p>';
+      return;
     }
-    if (listHost) {
-      listHost.innerHTML = list.length ? list.slice().reverse().map(function (it) { return songItem(it, false); }).join('') : '<p>歌单还空着，点下第一首歌就开始攒了。</p>';
-      listHost.querySelectorAll('[data-sdel]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          save('mozi4-songs', store('mozi4-songs', []).filter(function (x) { return String(x.id) !== String(b.getAttribute('data-sdel')); }));
-          renderSongs();
-        });
+    var rows = symptomRows.filter(function (r) {
+      return symptomFilter === '全部' || r.person === symptomFilter;
+    });
+    if (!rows.length) {
+      host.innerHTML = '<p class="fineprint">' + (symptomFilter === '全部' ? '还没有记录。身体哪里不舒服，就在上面顺手记第一笔。' : symptomFilter + ' 还没有记录。') + '</p>';
+      return;
+    }
+    var groups = [], byDay = {};
+    rows.forEach(function (r) {
+      var d = new Date(r.occurred_at);
+      if (isNaN(d.getTime())) return;
+      var key = symptomDateKey(d);
+      if (!byDay[key]) { byDay[key] = { date: d, rows: [] }; groups.push(byDay[key]); }
+      byDay[key].rows.push(r);
+    });
+    var weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    var todayKey = symptomDateKey(new Date());
+    var yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    var yesterdayKey = symptomDateKey(yesterday);
+    host.innerHTML = groups.map(function (g) {
+      var key = symptomDateKey(g.date);
+      var label = key === todayKey ? '今天' : key === yesterdayKey ? '昨天' :
+        g.date.getFullYear() + '年' + (g.date.getMonth() + 1) + '月' + g.date.getDate() + '日';
+      var items = g.rows.map(function (r) {
+        var d = new Date(r.occurred_at);
+        var personClass = r.person === LI ? ' person-li' : ' person-hu';
+        var sevClass = r.severity === '中' ? ' sev-mid' : r.severity === '重' ? ' sev-heavy' : '';
+        var meta = symptomPad(d.getHours()) + ':' + symptomPad(d.getMinutes());
+        if (r.created_by && r.created_by !== r.person) meta += ' · ' + r.created_by + '代记';
+        return '<div class="symptom-item' + personClass + '">' +
+          '<span class="symptom-person' + personClass + '">' + esc(r.person) + '</span>' +
+          '<span class="symptom-name">' + esc(r.symptom) + '</span>' +
+          '<span class="symptom-sev' + sevClass + '">' + esc(r.severity) + '</span>' +
+          '<span class="symptom-meta">' + esc(meta) + '</span>' +
+          '<button type="button" class="btn ghost symptom-del" data-symptom-del="' + esc(r.id) + '">删除</button>' +
+          (r.note ? '<p class="symptom-note">' + esc(r.note) + '</p>' : '') +
+          '</div>';
+      }).join('');
+      return '<div class="symptom-day"><h3>' + esc(label) + ' · ' + weekdays[g.date.getDay()] + '</h3>' + items + '</div>';
+    }).join('');
+    host.querySelectorAll('[data-symptom-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!b.classList.contains('armed')) {
+          b.classList.add('armed');
+          b.textContent = '确认删除';
+          setTimeout(function () {
+            if (b.isConnected) { b.classList.remove('armed'); b.textContent = '删除'; }
+          }, 4000);
+          return;
+        }
+        deleteSymptom(b.getAttribute('data-symptom-del'), b);
       });
-    }
+    });
   }
-  var sf = $('song-form');
-  if (sf) sf.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var title = $('song-title').value.trim(), artist = $('song-artist').value.trim();
-    if (!title) { $('song-title').focus(); return; }
-    var list = store('mozi4-songs', []);
-    list.push({ id: Date.now(), title: title, artist: artist || '原唱', msg: $('song-msg').value.trim(), url: $('song-url').value.trim(), from: $('song-from').value, date: TODAY });
-    save('mozi4-songs', list);
-    $('song-title').value = ''; $('song-artist').value = ''; $('song-msg').value = ''; $('song-url').value = '';
-    renderSongs();
-    if (window.moziMusicFlower) window.moziMusicFlower(title);
+  function loadSymptoms(force) {
+    var c = window.__moziSB;
+    if (!c || symptomLoading) return;
+    if (symptomLoaded && !force) return;
+    symptomLoading = true;
+    c.auth.getSession().then(function (r) {
+      if (!r.data || !r.data.session) {
+        symptomLoading = false;
+        symptomLoaded = false;
+        symptomRows = [];
+        renderSymptoms();
+        symptomStatus('登录后从云端读取，两个人都能看到。');
+        return;
+      }
+      return c.from('symptom_logs')
+        .select('id,person,symptom,severity,note,occurred_at,created_by,created_at')
+        .order('occurred_at', { ascending: false })
+        .limit(1000)
+        .then(function (res) {
+          symptomLoading = false;
+          if (res.error) {
+            symptomStatus('记录没读出来，稍后再试。');
+            return;
+          }
+          symptomRows = res.data || [];
+          symptomLoaded = true;
+          renderSymptoms();
+          symptomStatus('已同步到云端，对方也能看到。');
+        });
+    }).catch(function () {
+      symptomLoading = false;
+      symptomStatus('记录没读出来，稍后再试。');
+    });
+  }
+  function queueSymptomReload() {
+    if (symptomReloadTimer) clearTimeout(symptomReloadTimer);
+    symptomReloadTimer = setTimeout(function () { loadSymptoms(true); }, 350);
+  }
+  function subscribeSymptoms(force) {
+    var c = window.__moziSB;
+    if (!c || !c.channel) return;
+    if (symptomChannel && !force) return;
+    try {
+      if (symptomChannel && c.removeChannel) c.removeChannel(symptomChannel);
+      symptomChannel = c.channel('mozi-symptom-logs')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'symptom_logs' }, queueSymptomReload)
+        .subscribe();
+    } catch (e) { symptomChannel = null; }
+  }
+  function deleteSymptom(id, btn) {
+    var c = window.__moziSB;
+    if (!c || !id) return;
+    btn.disabled = true;
+    btn.textContent = '删除中…';
+    c.from('symptom_logs').delete().eq('id', id).then(function (res) {
+      if (res.error) {
+        btn.disabled = false;
+        btn.classList.remove('armed');
+        btn.textContent = '删除';
+        symptomStatus('没删掉，稍后再试。');
+        return;
+      }
+      symptomRows = symptomRows.filter(function (r) { return String(r.id) !== String(id); });
+      renderSymptoms();
+      symptomStatus('已删除。');
+    }).catch(function () {
+      btn.disabled = false;
+      btn.classList.remove('armed');
+      btn.textContent = '删除';
+      symptomStatus('没删掉，稍后再试。');
+    });
+  }
+  document.querySelectorAll('[data-symptom-person]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      symptomPerson = b.getAttribute('data-symptom-person');
+      symptomPersonTouched = true;
+      symptomSyncChoices();
+    });
   });
-  renderSongs();
-
-  /* ---------- Spotify 正在听（只读 Supabase now_playing 表，数据由外部脚本写入） ---------- */
-  var npHost = $('now-playing');
-  if (npHost) {
-    var NP_URL = 'https://ffhqqcsqffisrbbphqdr.supabase.co';
-    var NP_KEY = 'sb_publishable_3PrBE3o1e4Ka1eHjyUgEFQ_jc9OzN-T';
-    var npClient = null, npRow = null, npAt = 0;
-    function npSb() {
-      if (npClient) return npClient;
-      try {
-        if (window.__moziSB) npClient = window.__moziSB;
-        else if (window.supabase && window.supabase.createClient) npClient = window.supabase.createClient(NP_URL, NP_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-      } catch (e) { npClient = null; }
-      return npClient;
+  document.querySelectorAll('[data-symptom-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      symptomKind = b.getAttribute('data-symptom-kind');
+      symptomSyncChoices();
+      if (symptomKind === '其他' && $('symptom-custom')) $('symptom-custom').focus();
+    });
+  });
+  document.querySelectorAll('[data-symptom-severity]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      symptomSeverity = b.getAttribute('data-symptom-severity');
+      symptomSyncChoices();
+    });
+  });
+  document.querySelectorAll('[data-symptom-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      symptomFilter = b.getAttribute('data-symptom-filter');
+      symptomSyncChoices();
+      renderSymptoms();
+    });
+  });
+  var symptomForm = $('symptom-form');
+  if (symptomForm) symptomForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var c = window.__moziSB;
+    var creator = symptomCreator();
+    if (!c || !creator) { symptomStatus('请先登录，再记小问题。'); return; }
+    var symptom = symptomKind === '其他'
+      ? (($('symptom-custom') && $('symptom-custom').value.trim()) || '')
+      : symptomKind;
+    if (!symptom) {
+      symptomStatus(symptomKind === '其他' ? '请把其他问题写清楚。' : '先选一个问题。');
+      if (symptomKind === '其他' && $('symptom-custom')) $('symptom-custom').focus();
+      return;
     }
-    function npLive() {
-      if (!npRow || !npRow.is_playing || !npRow.updated_at) return false;
-      var t = new Date(npRow.updated_at).getTime();
-      return !isNaN(t) && (Date.now() - t) < 10 * 60 * 1000;
+    var timeValue = $('symptom-time') ? $('symptom-time').value : '';
+    var occurred = timeValue ? new Date(timeValue) : new Date();
+    if (isNaN(occurred.getTime())) { symptomStatus('发生时间不对，请重新选。'); return; }
+    var row = {
+      person: symptomPerson,
+      symptom: symptom,
+      severity: symptomSeverity,
+      note: $('symptom-note') ? $('symptom-note').value.trim() : '',
+      occurred_at: occurred.toISOString(),
+      created_by: creator
+    };
+    var submit = $('symptom-submit');
+    if (submit) { submit.disabled = true; submit.textContent = '记录中…'; }
+    c.from('symptom_logs').insert(row)
+      .select('id,person,symptom,severity,note,occurred_at,created_by,created_at')
+      .single()
+      .then(function (res) {
+        if (submit) { submit.disabled = false; submit.textContent = '记下来'; }
+        if (res.error || !res.data) { symptomStatus('没记上，稍后再试。'); return; }
+        symptomRows.unshift(res.data);
+        symptomRows.sort(function (a, b) {
+          return new Date(b.occurred_at).getTime() - new Date(a.occurred_at).getTime();
+        });
+        symptomLoaded = true;
+        renderSymptoms();
+        if ($('symptom-note')) $('symptom-note').value = '';
+        if ($('symptom-custom')) $('symptom-custom').value = '';
+        if ($('symptom-time')) $('symptom-time').value = symptomLocalInputValue(new Date());
+        symptomStatus('已记下：' + row.person + ' · ' + row.symptom + '（' + row.severity + '）。');
+      })
+      .catch(function () {
+        if (submit) { submit.disabled = false; submit.textContent = '记下来'; }
+        symptomStatus('没记上，稍后再试。');
+      });
+  });
+  if ($('symptom-time')) $('symptom-time').value = symptomLocalInputValue(new Date());
+  symptomSyncChoices();
+  renderSymptoms();
+  window.addEventListener('mozi-auth-changed', function () {
+    var creator = symptomCreator();
+    if (creator && !symptomPersonTouched) {
+      symptomPerson = creator;
+      symptomSyncChoices();
     }
-    function npFmt(ms) {
-      var sec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
-      var m = Math.floor(sec / 60), s = sec % 60;
-      return m + ':' + (s < 10 ? '0' : '') + s;
-    }
-    function npProgress() {
-      if (!npRow) return 0;
-      var p = Number(npRow.progress_ms) || 0;
-      if (npLive()) p += Date.now() - npAt;
-      var d = Number(npRow.duration_ms) || 0;
-      if (d > 0 && p > d) p = d;
-      return p;
-    }
-    function npPaintBar() {
-      var bar = $('np-bar'), cur = $('np-cur');
-      if (!npRow || !bar) return;
-      var d = Number(npRow.duration_ms) || 0, p = npProgress();
-      bar.style.width = d > 0 ? Math.min(100, p / d * 100) + '%' : '0%';
-      if (cur) cur.textContent = npFmt(p);
-    }
-    function renderNp() {
-      if (!npRow || !npRow.track) { npHost.hidden = true; npHost.innerHTML = ''; return; }
-      var live = npLive(), d = Number(npRow.duration_ms) || 0;
-      npHost.innerHTML =
-        '<div class="np-card">' +
-        '<div class="np-head"><span class="np-eq' + (live ? ' on' : '') + '" aria-hidden="true"><i></i><i></i><i></i></span><span>' + (live ? '琨耀正在听' : '最近听过') + '</span></div>' +
-        '<div class="np-body">' +
-        (npRow.cover_url ? '<img class="np-cover" src="' + esc(npRow.cover_url) + '" alt="《' + esc(npRow.track) + '》专辑封面" loading="lazy" />' : '') +
-        '<div class="np-info"><p class="np-track">《' + esc(npRow.track) + '》</p>' +
-        '<p class="np-artist">' + esc(npRow.artist || '') + (npRow.album ? ' · ' + esc(npRow.album) : '') + '</p>' +
-        '<div class="np-prog"><div class="np-bar" id="np-bar"></div></div>' +
-        '<p class="np-times"><span id="np-cur">' + npFmt(npProgress()) + '</span><span>' + npFmt(d) + '</span></p></div>' +
-        (npRow.spotify_url ? '<a class="btn" href="' + esc(npRow.spotify_url) + '" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">在 Spotify 打开</a>' : '') +
-        '</div></div>';
-      npHost.hidden = false;
-      npPaintBar();
-    }
-    function fetchNp() {
-      var c = npSb(); if (!c) return;
-      try {
-        c.from('now_playing').select('track,artist,album,cover_url,spotify_url,is_playing,progress_ms,duration_ms,updated_at').eq('id', 1).maybeSingle().then(function (res) {
-          if (res.error || !res.data) { npRow = null; renderNp(); return; }
-          npRow = res.data; npAt = Date.now(); renderNp();
-        }).catch(function () {});
-      } catch (e) {}
-    }
-    fetchNp();
-    setInterval(fetchNp, 30000);
-    setInterval(function () { if (npRow && npLive()) npPaintBar(); }, 1000);
-  }
+    subscribeSymptoms(true);
+    loadSymptoms(true);
+  });
+  subscribeSymptoms(false);
+  loadSymptoms(false);
 
   /* ---------- 每日一课 ---------- */
   var LESSONS = [
@@ -16215,34 +16908,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     dsBtn.disabled = true; dsBtn.textContent = '今天读过了 ✓';
   });
 
-  /* ---------- 厨房共享 ---------- */
-  function renderRecipes() {
-    var host = $('recipe-list'); if (!host) return;
-    var list = store('mozi4-recipes', []);
-    host.innerHTML = list.length ? list.slice().reverse().map(function (it) {
-      return '<div class="song-item"><span class="sg-title">' + esc(it.name) + '</span><span class="sg-meta">' + esc(it.from) + ' 分享 · ' + esc(it.date) + '</span><p class="sg-msg">' + esc(it.body) + '</p>' + (it.note ? '<p class="sg-msg"><b>适合与忌口：</b>' + esc(it.note) + '</p>' : '') + '<button type="button" class="wn-del" data-rdel="' + it.id + '" style="margin-left:auto">删除</button></div>';
-    }).join('') : '<p style="margin:0">还没有食谱——谁先做了一道好菜，就发到这里。</p>';
-    host.querySelectorAll('[data-rdel]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        save('mozi4-recipes', store('mozi4-recipes', []).filter(function (x) { return String(x.id) !== String(b.getAttribute('data-rdel')); }));
-        renderRecipes();
-      });
-    });
-  }
-  var rf = $('recipe-form');
-  if (rf) rf.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var name = $('recipe-name').value.trim(), body = $('recipe-body').value.trim();
-    if (!name) { $('recipe-name').focus(); return; }
-    if (!body) { $('recipe-body').focus(); return; }
-    var list = store('mozi4-recipes', []);
-    list.push({ id: Date.now(), name: name, body: body, note: $('recipe-note').value.trim(), from: $('recipe-from').value, date: TODAY });
-    save('mozi4-recipes', list);
-    $('recipe-name').value = ''; $('recipe-body').value = ''; $('recipe-note').value = '';
-    renderRecipes();
-  });
-  renderRecipes();
-
   /* ---------- 每周复盘 ---------- */
   var WK = weekKey();
   if ($('weekly-week')) $('weekly-week').textContent = '本周：' + WK;
@@ -16251,10 +16916,10 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     var list = store('mozi4-weekly', []);
     host.innerHTML = list.length ? list.slice().reverse().map(function (it) {
       var cs = (it.comments || []).map(function (c) { return '<p style="margin:4px 0 0"><b>' + esc(c.by) + '：</b>' + esc(c.text) + '</p>'; }).join('');
-      return '<div class="song-item"><span class="sg-title">' + esc(it.person) + ' 的复盘</span><span class="sg-meta">' + esc(it.week) + '</span>' +
-        '<p class="sg-msg"><b>最开心的事：</b>' + esc(it.happy) + '</p>' +
-        '<p class="sg-msg"><b>学到的一件事：</b>' + esc(it.learned) + '</p>' +
-        '<p class="sg-msg"><b>下周想改进：</b>' + esc(it.improve) + '</p>' +
+      return '<div class="record-item"><span class="record-title">' + esc(it.person) + ' 的复盘</span><span class="record-meta">' + esc(it.week) + '</span>' +
+        '<p class="record-msg"><b>最开心的事：</b>' + esc(it.happy) + '</p>' +
+        '<p class="record-msg"><b>学到的一件事：</b>' + esc(it.learned) + '</p>' +
+        '<p class="record-msg"><b>下周想改进：</b>' + esc(it.improve) + '</p>' +
         '<div style="width:100%">' + cs + '<form class="tform" data-wc="' + it.id + '" style="margin-top:8px"><div class="row2"><input class="tinput" type="text" maxlength="120" placeholder="给 TA 留一句话" /><button class="btn ghost" type="submit">留言</button></div></form></div>' +
         '<button type="button" class="wn-del" data-wdel="' + it.id + '" style="margin-left:auto">删除</button></div>';
     }).join('') : '<p style="margin:0">还没有复盘——这周的第一份，由你来写。</p>';
@@ -16299,7 +16964,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
     foldBtn.textContent = open ? '收起更多 ▴' : '展开更多 ▾';
   });
 
-  /* ---------- 每日内容上云：DAILY_LESSONS / DAILY_QUOTES / DAILY_SONGS ----------
+  /* ---------- 每日内容上云：DAILY_LESSONS / DAILY_QUOTES ----------
      存 Supabase 表 health_archive_objects（与健康档案同一张表、同样的
      select / upsert 读写方式，RLS 只允许登录的两人读写）。登录后优先读
      云端：云端有内容就替换正在用的数组并重渲染，云端内容改了以后页面
@@ -16308,14 +16973,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
      未登录 / 读取失败时不做任何替换，继续用页面内置内容兜底显示，
      按日期轮换的算法（dayIdx 取模）完全不变。
      DAILY_QUOTES 的数据形状：{ motto: [365 句], yue: [粤语], en: [英语] }，
-     也兼容直接存 motto 数组。DAILY_SONGS 是推荐池 [{title, artist, msg?, url?}]，
-     只影响「今日点歌」没人点歌时的今日推荐，双人歌单本身不变。 */
-  var DAILY_KEYS = ['DAILY_LESSONS', 'DAILY_QUOTES', 'DAILY_SONGS'];
+     也兼容直接存 motto 数组。 */
+  var DAILY_KEYS = ['DAILY_LESSONS', 'DAILY_QUOTES'];
   var dailyState = 'idle'; /* idle | loading | ready */
   var dailyLastOk = 0;
   var dailySeedTried = {};
   function validLessons(v) { return !!(v && v.length && v[0] && typeof v[0].t === 'string' && typeof v[0].b === 'string'); }
-  function validSongs(v) { return !!(v && v.length && v[0] && typeof v[0].title === 'string'); }
   function applyDailyQuotes(v) {
     var motto = null, yue = null, en = null, changed = false;
     if (v && v.length && typeof v[0] === 'string') motto = v;
@@ -16329,7 +16992,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   function dailySeed(key) {
     if (key === 'DAILY_LESSONS') return LESSONS;
     if (key === 'DAILY_QUOTES') return { motto: MOTTO365, yue: YUE, en: EN };
-    return SONG_POOL;
+    return null;
   }
   function loadDailyCloud(force) {
     if (dailyState === 'loading') return;
@@ -16348,7 +17011,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         res.data.forEach(function (row) { map[row.key] = row.data; });
         if (validLessons(map.DAILY_LESSONS)) { ACTIVE_LESSONS = map.DAILY_LESSONS; renderLesson(); }
         if (map.DAILY_QUOTES) applyDailyQuotes(map.DAILY_QUOTES);
-        if (validSongs(map.DAILY_SONGS)) { ACTIVE_SONGS = map.DAILY_SONGS; renderSongs(); }
         /* 云端缺哪个键就补哪个：内置内容一次性上云，之后以云端为准 */
         DAILY_KEYS.forEach(function (key) {
           if ((key in map) || dailySeedTried[key]) return;
@@ -16368,13 +17030,12 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   }, 1500);
   loadDailyCloud(false);
 
-  /* ---------- 每日内容实时抓取：一句 / 一课 / 点歌 ----------
+  /* ---------- 每日内容实时抓取：一句 / 一课 ----------
      打开页面时现拉公开接口，拉到就用实时的，优先级高于上面的云端
      DAILY_* 轮换；拉不到（超时 / 断网 / 接口报错）什么都不做，云端
      轮换兜底照常显示。当天抓到的结果存本地缓存（mozi-live-daily，
-     按日期），同一天刷新不换内容，第二天重新抓。每日点歌：有人
-     点了歌仍然点歌优先，实时热歌只替换「今日推荐」。 */
-  var liveQuote = null, liveLesson = null, liveSong = null;
+     按日期），同一天刷新不换内容，第二天重新抓。 */
+  var liveQuote = null, liveLesson = null;
   function liveFetch(url, ms) {
     return new Promise(function (resolve, reject) {
       var settled = false;
@@ -16395,12 +17056,11 @@ body.night-soft .plant-stage{filter:brightness(.93)}
   if (liveCache && liveCache.date === TODAY) {
     liveQuote = liveCache.quote || null;
     liveLesson = liveCache.lesson || null;
-    liveSong = liveCache.song || null;
   }
   function saveLiveCache() {
-    save('mozi-live-daily', { date: TODAY, quote: liveQuote, lesson: liveLesson, song: liveSong });
+    save('mozi-live-daily', { date: TODAY, quote: liveQuote, lesson: liveLesson });
   }
-  /* 包装三个渲染函数：有当天实时内容时用实时的，否则走原逻辑
+  /* 包装两个渲染函数：有当天实时内容时用实时的，否则走原逻辑
      （内置 / 云端轮换）。云端加载器之后再重渲染也不会盖掉实时内容。 */
   var renderMotto0 = renderMotto;
   renderMotto = function () {
@@ -16420,25 +17080,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
       ? '来源：维基百科 · <a href="' + esc(liveLesson.url) + '" target="_blank" rel="noopener">读原文</a>'
       : '来源：维基百科每日精选条目。';
   };
-  function liveSongCard(it) {
-    return '<div class="song-today-card">' +
-      '<p class="fineprint" style="margin:0 0 6px">今日推荐 · 实时热歌榜</p>' +
-      (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" style="width:72px;height:72px;border-radius:10px;object-fit:cover;float:right;margin:0 0 8px 12px">' : '') +
-      '<span class="sg-title">《' + esc(it.title) + '》</span><span>' + esc(it.artist || '') + '</span>' +
-      '<a class="btn" href="' + esc(kugouLink(it)) + '" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">去酷狗听</a>' +
-      '<span class="sg-meta">今天还没人点歌，先听这首；想点给 TA 的歌，用下面的表单点。</span>' +
-      '</div>';
-  }
-  var renderSongs0 = renderSongs;
-  renderSongs = function () {
-    renderSongs0();
-    if (!liveSong) return;
-    var list = store('mozi4-songs', []);
-    for (var i = 0; i < list.length; i++) { if (list[i].date === TODAY) return; } /* 有人点歌，点歌优先 */
-    var host = $('song-today');
-    if (host) host.innerHTML = liveSongCard(liveSong);
-  };
-  if (liveQuote || liveLesson || liveSong) { renderMotto(); renderLesson(); renderSongs(); }
+  if (liveQuote || liveLesson) { renderMotto(); renderLesson(); }
   function fetchLiveQuote() {
     return liveFetch('https://v1.hitokoto.cn/?c=k&c=d&c=i&encode=json', 7000)
       .then(function (r) { return r.json(); })
@@ -16472,26 +17114,8 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           .then(function (r) { return r.json(); }).then(parseWikiFeed);
       });
   }
-  function fetchLiveSong() {
-    var rss = 'https://itunes.apple.com/cn/rss/topsongs/limit=25/json';
-    return liveFetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(rss), 9000)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        var es = j && j.feed && j.feed.entry;
-        if (!es || !es.length) throw new Error('bad');
-        var e = es[dayIdx() % es.length];
-        var imgs = e['im:image'] || [];
-        liveSong = {
-          title: String(e['im:name'].label),
-          artist: e['im:artist'] ? String(e['im:artist'].label) : '',
-          img: imgs.length ? String(imgs[imgs.length - 1].label) : ''
-        };
-        saveLiveCache(); renderSongs();
-      });
-  }
   if (!liveQuote) fetchLiveQuote().catch(function () {});
   if (!liveLesson) fetchLiveLesson().catch(function () {});
-  if (!liveSong) fetchLiveSong().catch(function () {});
 })();
 </script>
 
@@ -16503,7 +17127,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
          sleep_start, sleep_end, sleep_minutes, deep_minutes,
          rem_minutes } }）。登录后读到就刷新手表卡的三个数字、心率趋势
          图、今日状态分仪表盘，并把各日睡眠时长与最新睡眠时段并入健康
-         模块的「当前状态（推测）」与热力月历；云端没有这个键 / 读取
+         模块的「当前状态（推测）」；云端没有这个键 / 读取
          失败时什么都不动，页面内置的 11-29 / 11-30 数据继续兜底。
          页面只读不写。
          ===================================================================== */
@@ -16805,7 +17429,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
         <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>健康档案</button>
         <button type="button" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.3 1.3 3.1-3.1a4 4 0 0 1-5.3 5.3L7 18.3a2.1 2.1 0 0 1-3-3l9.1-9.1a4 4 0 0 0 1.4.3z"/></svg>小工具箱</button>
         <button type="button" data-tab="family"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.2 1.8 4.9 4.4"/></svg>家人亲友</button>
-        <button type="button" data-tab="music"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>每日点歌</button>
+        <button type="button" data-tab="symptom"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg>小问题记录</button>
         <button type="button" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>统计分析</button>
         <button type="button" data-tab="care"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.9 1.1 5 2.7C13.1 6.1 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>就诊工具</button>
         <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>健康日历</button>
@@ -16833,13 +17457,6 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           var t = document.querySelector('.nav [data-view="' + name + '"]');
           if (t) t.click();
         }
-        function gotoMusic() {
-          gotoView('home');
-          setTimeout(function () {
-            var el = document.getElementById('music-daily');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 60);
-        }
         function gotoSection(id) {
           gotoView('home');
           setTimeout(function () {
@@ -16848,7 +17465,7 @@ body.night-soft .plant-stage{filter:brightness(.93)}
           }, 60);
         }
         function handle(name) {
-          if (name === 'music') gotoMusic();
+          if (name === 'symptom') gotoSection('symptom-logs');
           else if (name === 'praise') gotoSection('praise-wall');
           else if (name === 'gratitude') gotoSection('gratitude-wall');
           else gotoView(name);
