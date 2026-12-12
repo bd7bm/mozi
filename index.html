@@ -19155,5 +19155,98 @@ footer{margin-top:24px;padding-top:10px}
   new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){schedule();return;}}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="mozi-grid">
+/* ===== 排版分层：整行 / 2排 / 3排 / 抽屉（2026-12-12） ===== */
+.view.active{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:start}
+.view.active>*{grid-column:1/-1;min-width:0;margin-top:0!important}
+.view.active>.mz-pair{grid-column:span 6}
+@media(max-width:760px){
+  .view.active>.mz-pair{grid-column:1/-1}
+  .view.active>.mz-pair.mz-pair-sm{grid-column:span 6}
+  .view.active{gap:8px}
+}
+/* 内层 2排：成对功能手机也并排 */
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.city-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* 内层 3排：小卡指标 */
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#album-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.arch-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.wall-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
+@media(max-width:760px){
+  .grid.c3,.arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .tiles,.facts,#album-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* 抽屉型：默认摘要，点开详情 */
+.mz-drawer-btn{appearance:none;font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(167,243,208,.35);background:rgba(15,81,56,.55);color:#d1fae5;cursor:pointer;margin-left:auto;flex:none}
+.mz-drawer-btn:active{transform:scale(.97)}
+.mz-drawer{display:none}
+.mz-drawer.open{display:block;animation:viewIn .25s ease both}
+section.mz-has-drawer>.sec-head{align-items:center}
+/* 可读性底线 + 防溢出 */
+.view p,.view li,.view td{font-size:14px}
+.view .fineprint,.view .sub,.view small{font-size:13px}
+.view button,.view .btn,.view .chip{min-height:40px}
+.quick5 button{font-size:14px;min-height:44px}
+.view img,.view table{max-width:100%}
+.view table{display:block;overflow-x:auto}
+.view *{min-width:0}
+html,body{overflow-x:hidden}
+</style>
+<script id="mozi-grid-js">
+(function(){
+  /* 2排并排：成对功能（桌面/平板并排，手机摘要型保持并排、内容型单列） */
+  var PAIR=['period-logs','medication-logs',          /* 周期 + 用药 */
+            'special-days','blessing-wall',          /* 生日纪念日 + 祝福墙 */
+            'praise-wall','gratitude-wall',          /* 我们的话：夸夸 + 感恩 */
+            'symptom-logs','watch-data',             /* 小问题 + 手表状态 */
+            'pinned','risk-list',                    /* 置顶指标 + 风险清单 */
+            'visit-summary','report-archive',        /* 就诊一页纸 + 报告存档 */
+            'home-sun','kind-alerts',                /* 花园积分摘要 + 关心提示 */
+            'smart-actions','home-more'];            /* 行动清单 + 更多 */
+  var PAIR_SM=['home-sun','kind-alerts'];            /* 手机也并排的摘要卡 */
+  /* 抽屉型：默认只显标题+摘要，详情点开（keep=保留首个内容块作摘要/主操作） */
+  var DRAWER={'health-import':1,'topo':0,'cmp20':0,'report-archive':0,'risk-list':0,
+              'pinned':0,'smart-actions':0,'home-more':0,'cityalerts':1,
+              'li-ranges':0,'li-bodymap':0,'li-story':0,
+              'hu-ranges':0,'hu-bodymap':0,'hu-story':0};
+  function drawer(sec,keepFirst){
+    if(!sec||sec.querySelector(':scope > .mz-drawer'))return;
+    var head=sec.querySelector(':scope > .sec-head')||sec.querySelector(':scope > h2,:scope > h3');
+    if(!head)return;
+    var kids=[].slice.call(sec.children).filter(function(c){return c!==head;});
+    if(keepFirst&&kids.length)kids=kids.slice(1);
+    if(!kids.length)return;
+    var box=document.createElement('div');box.className='mz-drawer';
+    sec.insertBefore(box,kids[0]);
+    kids.forEach(function(k){box.appendChild(k);});
+    var b=document.createElement('button');b.type='button';b.className='mz-drawer-btn';b.textContent='展开详情';
+    b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(){
+      var open=box.classList.toggle('open');
+      b.textContent=open?'收起':'展开详情';
+      b.setAttribute('aria-expanded',open?'true':'false');
+    });
+    if(head.classList&&head.classList.contains('sec-head'))head.appendChild(b);
+    else{var wrap=document.createElement('div');wrap.className='sec-head';sec.insertBefore(wrap,head);wrap.appendChild(head);wrap.appendChild(b);}
+    sec.classList.add('mz-has-drawer');
+  }
+  function run(){
+    PAIR.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('mz-pair');});
+    PAIR_SM.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('mz-pair-sm');});
+    Object.keys(DRAWER).forEach(function(id){drawer(document.getElementById(id),DRAWER[id]);});
+  }
+  var t=null;
+  function schedule(){clearTimeout(t);t=setTimeout(run,350);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  new MutationObserver(function(m){
+    for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){schedule();return;}}
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
