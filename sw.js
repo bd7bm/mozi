@@ -1,6 +1,6 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面缓存优先秒开。
    缓存名带版本号，部署新版后后台更新缓存，下次打开即新版（SWR）。 */
-const CACHE = "muzi-8.8";
+const CACHE = "muzi-8.9";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html"])).catch(() => {}).then(() => self.skipWaiting()));
 });
@@ -13,13 +13,10 @@ self.addEventListener("fetch", (e) => {
   const isPage = e.request.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
   if (!isPage) return;
   // 缓存优先秒开 + 后台拉新版更新缓存
-  e.respondWith(caches.match("index.html", { ignoreSearch: true }).then((hit) => {
-    const net = fetch(e.request).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
-      return res;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+  e.respondWith(fetch(e.request).then((res) => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
+    return res;
+  }).catch(() => caches.match("index.html", { ignoreSearch: true })));
 });
 
 self.addEventListener("push", (e) => {
