@@ -1,6 +1,6 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面缓存优先秒开。
    缓存名带版本号，部署新版后后台更新缓存，下次打开即新版（SWR）。 */
-const CACHE = "muzi-10.68";
+const CACHE = "muzi-10.69";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html"])).catch(() => {}).then(() => self.skipWaiting()));
 });
