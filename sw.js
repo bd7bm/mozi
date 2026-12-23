@@ -1,15 +1,24 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面缓存优先秒开。
    缓存名带版本号，部署新版后后台更新缓存，下次打开即新版（SWR）。 */
-const CACHE = "muzi-10.85";
+const CACHE = "muzi-10.86";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html"])).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => e.waitUntil(
-  caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE).map((k) => caches.delete(k))))
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE && k !== "muzi-media-v1" && k !== "muzi-data-v1").map((k) => caches.delete(k))))
     .then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  const mediaInfo = mediaStableKey(e.request.url);
+  if (mediaInfo) { e.respondWith(handleMediaFetch(e, mediaInfo)); return; }
+  try {
+    const du = new URL(e.request.url);
+    if (du.hostname.endsWith(".supabase.co") && du.pathname.startsWith("/rest/v1/")) {
+      e.respondWith(handleDataFetch(e)); return;
+    }
+  } catch (err) { /* ignore */ }
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) return;
   const isPage = e.request.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
   if (!isPage) return;
   // 缓存优先秒开 + 后台拉新版更新缓存
@@ -59,3 +68,188 @@ self.addEventListener("notificationclick", (e) => {
     }),
   );
 });
+
+/* ---------- 媒体本地缓存（Kenny 2026-12-23：打开一次后缓存到手机，以后不走流量）----------
+   照片/缩略图/封面 cache-first；缓存键用稳定文件 key（剥离签名参数），
+   R2/七牛/Supabase 任一来源取到的同一 key 进同一缓存。
+   只管媒体请求，绝不缓存页面/JS/CSS（页面仍走上面的网络优先，防旧版）。
+   上限 400MB，LRU 清理（索引存媒体缓存内 __media_index__）。
+   视频：整文件已缓存时支持 Range 分段回放（206 切片）；未缓存时 Range 请求
+   直通网络不缓存分段（iOS Safari 对 SW 媒体流支持有限，封面保证缓存，
+   视频整文件在完整下载后经 cache-media 消息入缓存，再播走本地）。 */
+const MEDIA_CACHE = "muzi-media-v1";
+const MEDIA_CAP = 400 * 1024 * 1024;
+const MEDIA_MAX_FILE = 60 * 1024 * 1024;
+const mediaIsVideo = (k) => /\.(mp4|webm|mov|m4v)$/i.test(k);
+function mediaStableKey(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname === "photo-r2-gateway.kunyao-hu.workers.dev" && u.pathname === "/get") {
+      const k = u.searchParams.get("key");
+      return k ? { key: k, video: mediaIsVideo(k) } : null;
+    }
+    const m = u.pathname.match(/\/storage\/v1\/(?:object|render\/image)\/sign\/mozi-photos\/(.+)$/);
+    if (m) {
+      const k = decodeURIComponent(m[1]);
+      const variant = u.pathname.includes("/render/") ? "?w=" + (u.searchParams.get("width") || "480") : "";
+      return { key: k + variant, video: mediaIsVideo(k) };
+    }
+    // 七牛私有签名：/<key>?e=<exp>&token=<ak:sign>（下载域名可换，认签名参数+key 形状）
+    if (u.searchParams.has("e") && u.searchParams.has("token")) {
+      const k = decodeURIComponent(u.pathname.replace(/^\//, ""));
+      if (/^(thumb\/)?(moments|memory|snaps|diet|reports|diary)\//.test(k)) return { key: k, video: mediaIsVideo(k) };
+    }
+  } catch (err) { /* 非媒体 URL */ }
+  return null;
+}
+const mediaCacheReq = (key) => new Request(self.registration.scope + "__media__/" + encodeURIComponent(key));
+const mediaIndexReq = () => new Request(self.registration.scope + "__media_index__");
+async function mediaReadIndex(cache) {
+  try {
+    const hit = await cache.match(mediaIndexReq());
+    if (!hit) return {};
+    const j = await hit.json();
+    return j && typeof j === "object" ? j : {};
+  } catch (err) { return {}; }
+}
+async function mediaWriteIndex(cache, idx) {
+  try {
+    await cache.put(mediaIndexReq(), new Response(JSON.stringify(idx), { headers: { "Content-Type": "application/json" } }));
+  } catch (err) { /* 索引写失败不挡看图 */ }
+}
+async function mediaPut(cache, key, response) {
+  try {
+    const blob = await response.blob();
+    if (!blob.size || blob.size > MEDIA_MAX_FILE) return;
+    const type = response.headers.get("Content-Type") || blob.type || "application/octet-stream";
+    await cache.put(mediaCacheReq(key), new Response(blob, { headers: { "Content-Type": type, "Content-Length": String(blob.size) } }));
+    const idx = await mediaReadIndex(cache);
+    idx[key] = { size: blob.size, ts: Date.now() };
+    let total = Object.values(idx).reduce((a, x) => a + (x.size || 0), 0);
+    if (total > MEDIA_CAP) {
+      const oldest = Object.entries(idx).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+      for (const [k, v] of oldest) {
+        if (total <= MEDIA_CAP || k === key) continue;
+        await cache.delete(mediaCacheReq(k));
+        total -= v.size || 0;
+        delete idx[k];
+      }
+    }
+    await mediaWriteIndex(cache, idx);
+  } catch (err) { /* 缓存失败不挡看图 */ }
+}
+async function mediaTouch(cache, key) {
+  try {
+    const idx = await mediaReadIndex(cache);
+    if (idx[key] && Date.now() - (idx[key].ts || 0) > 3600000) {
+      idx[key].ts = Date.now();
+      await mediaWriteIndex(cache, idx);
+    }
+  } catch (err) { /* ignore */ }
+}
+async function mediaRangeResponse(hit, range) {
+  const blob = await hit.blob();
+  const m = /bytes=(\d*)-(\d*)/.exec(range || "");
+  if (!m) return new Response(blob, { headers: { "Content-Type": hit.headers.get("Content-Type") || "video/mp4", "Accept-Ranges": "bytes" } });
+  let start = m[1] ? Number(m[1]) : 0;
+  let end = m[2] ? Number(m[2]) : blob.size - 1;
+  if (Number.isNaN(start) || start < 0) start = 0;
+  if (Number.isNaN(end) || end >= blob.size) end = blob.size - 1;
+  if (start > end) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + blob.size } });
+  return new Response(blob.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      "Content-Type": hit.headers.get("Content-Type") || "video/mp4",
+      "Content-Range": "bytes " + start + "-" + end + "/" + blob.size,
+      "Content-Length": String(end - start + 1),
+      "Accept-Ranges": "bytes",
+    },
+  });
+}
+async function handleMediaFetch(e, info) {
+  const cache = await caches.open(MEDIA_CACHE);
+  const hit = await cache.match(mediaCacheReq(info.key));
+  const range = e.request.headers.get("range");
+  if (hit) {
+    e.waitUntil(mediaTouch(cache, info.key));
+    if (range) return mediaRangeResponse(hit, range);
+    return hit;
+  }
+  if (info.video && range) return fetch(e.request); // 未缓存视频分段直通，不缓存 206
+  let res;
+  try {
+    res = await fetch(e.request.url, { mode: "cors", credentials: "omit" });
+  } catch (err) {
+    return fetch(e.request); // 无 CORS 的来源（如七牛域名未配 CORS）直通不缓存
+  }
+  if (res.ok) e.waitUntil(mediaPut(cache, info.key, res.clone()));
+  return res;
+}
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type === "SKIP_WAITING") { self.skipWaiting(); return; }
+  if (d.type === "clear-media-cache") {
+    e.waitUntil(Promise.all([caches.delete(MEDIA_CACHE), caches.delete(DATA_CACHE)]));
+    return;
+  }
+  if (d.type === "delete-media" && Array.isArray(d.keys)) {
+    e.waitUntil((async () => {
+      const cache = await caches.open(MEDIA_CACHE);
+      const idx = await mediaReadIndex(cache);
+      for (const ref of d.keys) {
+        const key = String(ref).replace(/^r2:/, "");
+        for (const k of [key, "thumb/" + key, key.replace(/\.(mp4|webm|mov|m4v)$/i, ".poster.jpg")]) {
+          await cache.delete(mediaCacheReq(k));
+          delete idx[k];
+        }
+      }
+      await mediaWriteIndex(cache, idx);
+    })());
+    return;
+  }
+  if (d.type === "cache-media" && d.url) {
+    const info = mediaStableKey(d.url);
+    if (!info) return;
+    e.waitUntil((async () => {
+      const cache = await caches.open(MEDIA_CACHE);
+      if (await cache.match(mediaCacheReq(info.key))) return;
+      try {
+        const res = await fetch(d.url, { mode: "cors", credentials: "omit" });
+        if (res.ok) await mediaPut(cache, info.key, res);
+      } catch (err) { /* 缓存失败下次再说 */ }
+    })());
+  }
+});
+
+/* ---------- 离线数据缓存：Supabase REST GET 最近响应 network-first ----------
+   在线拿新数据并存一份，离线回退最近一份不白屏。只缓存 GET 数据接口，
+   不缓存页面/JS/CSS。按账号隔离（Authorization 哈希进键），退出登录全清。 */
+const DATA_CACHE = "muzi-data-v1";
+function dataCacheKey(req) {
+  const auth = req.headers.get("Authorization") || "";
+  let h = 0;
+  const s = auth + "|" + req.url;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return new Request(self.registration.scope + "__data__/" + (h >>> 0).toString(36) + "/" + encodeURIComponent(req.url));
+}
+async function handleDataFetch(e) {
+  const cache = await caches.open(DATA_CACHE);
+  const key = dataCacheKey(e.request);
+  try {
+    const res = await fetch(e.request);
+    if (res.ok) {
+      const copy = res.clone();
+      e.waitUntil((async () => {
+        await cache.delete(key);
+        await cache.put(key, copy);
+        const keys = await cache.keys();
+        for (let i = 0; i < keys.length - 120; i++) await cache.delete(keys[i]);
+      })());
+    }
+    return res;
+  } catch (err) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+    throw err;
+  }
+}
