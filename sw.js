@@ -1,11 +1,11 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面缓存优先秒开。
    缓存名带版本号，部署新版后后台更新缓存，下次打开即新版（SWR）。 */
-const CACHE = "muzi-10.93";
+const CACHE = "muzi-10.94";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html"])).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => e.waitUntil(
-  caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE && k !== "muzi-media-v1" && k !== "muzi-data-v1").map((k) => caches.delete(k))))
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE && !k.startsWith("muzi-media-v1") && k !== "muzi-media-meta" && k !== "muzi-data-v1").map((k) => caches.delete(k))))
     .then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
@@ -77,7 +77,30 @@ self.addEventListener("notificationclick", (e) => {
    视频：整文件已缓存时支持 Range 分段回放（206 切片）；未缓存时 Range 请求
    直通网络不缓存分段（iOS Safari 对 SW 媒体流支持有限，封面保证缓存，
    视频整文件在完整下载后经 cache-media 消息入缓存，再播走本地）。 */
-const MEDIA_CACHE = "muzi-media-v1";
+/* 按账号隔离（Kenny 2026-12-24）：cache 名 muzi-media-v1-<账号哈希>，
+   退出登录不清媒体、只清数据缓存；换账号只读自己那份。
+   当前账号指针存 meta 缓存，SW 重启后仍知道是谁；退出时清指针。 */
+const MEDIA_META = "muzi-media-meta";
+let mediaAccount = null; // null=未读 meta，""=未登录
+const mediaCacheName = (acct) => (acct ? "muzi-media-v1-" + acct : null);
+async function currentMediaAccount() {
+  if (mediaAccount !== null) return mediaAccount;
+  try {
+    const meta = await caches.open(MEDIA_META);
+    const hit = await meta.match(new Request(self.registration.scope + "__media_account__"));
+    mediaAccount = hit ? (await hit.text()).trim() : "";
+  } catch (err) { mediaAccount = ""; }
+  return mediaAccount;
+}
+async function setMediaAccount(acct) {
+  mediaAccount = acct || "";
+  try {
+    const meta = await caches.open(MEDIA_META);
+    const req = new Request(self.registration.scope + "__media_account__");
+    if (mediaAccount) await meta.put(req, new Response(mediaAccount));
+    else await meta.delete(req);
+  } catch (err) { /* ignore */ }
+}
 const MEDIA_CAP = 400 * 1024 * 1024;
 const MEDIA_MAX_FILE = 60 * 1024 * 1024;
 const mediaIsVideo = (k) => /\.(mp4|webm|mov|m4v)$/i.test(k);
@@ -117,7 +140,13 @@ async function mediaWriteIndex(cache, idx) {
     await cache.put(mediaIndexReq(), new Response(JSON.stringify(idx), { headers: { "Content-Type": "application/json" } }));
   } catch (err) { /* 索引写失败不挡看图 */ }
 }
-async function mediaPut(cache, key, response) {
+let mediaPutChain = Promise.resolve();
+function mediaPut(cache, key, response) {
+  // 串行写索引，防多图并发入缓存时索引互相覆盖丢条目
+  mediaPutChain = mediaPutChain.then(() => mediaPutInner(cache, key, response)).catch(() => {});
+  return mediaPutChain;
+}
+async function mediaPutInner(cache, key, response) {
   try {
     const blob = await response.blob();
     if (!blob.size || blob.size > MEDIA_MAX_FILE) return;
@@ -166,9 +195,38 @@ async function mediaRangeResponse(hit, range) {
     },
   });
 }
+/* 只留当天（Kenny 2026-12-24）：按写入日期，跨天自动清旧条目。
+   登录定账号时清一次，当天首次媒体请求再兜底清一次。 */
+let lastPruneDay = "";
+const dayOf = (ts) => { const d = new Date(ts); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+async function pruneStaleMedia(acct) {
+  if (!acct) return;
+  const today = dayOf(Date.now());
+  if (lastPruneDay === acct + "@" + today) return;
+  lastPruneDay = acct + "@" + today;
+  try {
+    const cache = await caches.open(mediaCacheName(acct));
+    const idx = await mediaReadIndex(cache);
+    let changed = false;
+    for (const [k, v] of Object.entries(idx)) {
+      if (dayOf(v.ts || 0) !== today) { await cache.delete(mediaCacheReq(k)); delete idx[k]; changed = true; }
+    }
+    if (changed) await mediaWriteIndex(cache, idx);
+  } catch (err) { /* 清理失败不挡看图 */ }
+}
 async function handleMediaFetch(e, info) {
-  const cache = await caches.open(MEDIA_CACHE);
-  const hit = await cache.match(mediaCacheReq(info.key));
+  const acct = await currentMediaAccount();
+  if (!acct) return fetch(e.request); // 未登录不读不写媒体缓存
+  await pruneStaleMedia(acct);
+  const cache = await caches.open(mediaCacheName(acct));
+  let hit = await cache.match(mediaCacheReq(info.key));
+  if (hit) {
+    const idx = await mediaReadIndex(cache);
+    if (dayOf(idx[info.key]?.ts || 0) !== dayOf(Date.now())) {
+      await cache.delete(mediaCacheReq(info.key)); // 跨天旧条目不 serve，重新下载
+      hit = null;
+    }
+  }
   const range = e.request.headers.get("range");
   if (hit) {
     e.waitUntil(mediaTouch(cache, info.key));
@@ -188,13 +246,29 @@ async function handleMediaFetch(e, info) {
 self.addEventListener("message", (e) => {
   const d = e.data || {};
   if (d.type === "SKIP_WAITING") { self.skipWaiting(); return; }
+  if (d.type === "set-media-account") {
+    e.waitUntil((async () => { await setMediaAccount(d.account || ""); await pruneStaleMedia(d.account || ""); })());
+    return;
+  }
+  if (d.type === "clear-data-cache") {
+    // 退出登录：只清数据缓存 + 账号指针，媒体缓存保留
+    e.waitUntil(Promise.all([caches.delete(DATA_CACHE), setMediaAccount("")]));
+    return;
+  }
   if (d.type === "clear-media-cache") {
-    e.waitUntil(Promise.all([caches.delete(MEDIA_CACHE), caches.delete(DATA_CACHE)]));
+    // 设置里手动清：只清当前账号媒体 + 数据
+    e.waitUntil((async () => {
+      const acct = d.account || (await currentMediaAccount());
+      if (acct) await caches.delete(mediaCacheName(acct));
+      await caches.delete(DATA_CACHE);
+    })());
     return;
   }
   if (d.type === "delete-media" && Array.isArray(d.keys)) {
     e.waitUntil((async () => {
-      const cache = await caches.open(MEDIA_CACHE);
+      const acct = d.account || (await currentMediaAccount());
+      if (!acct) return;
+      const cache = await caches.open(mediaCacheName(acct));
       const idx = await mediaReadIndex(cache);
       for (const ref of d.keys) {
         const key = String(ref).replace(/^r2:/, "");
@@ -211,7 +285,9 @@ self.addEventListener("message", (e) => {
     const info = mediaStableKey(d.url);
     if (!info) return;
     e.waitUntil((async () => {
-      const cache = await caches.open(MEDIA_CACHE);
+      const acct = d.account || (await currentMediaAccount());
+      if (!acct) return;
+      const cache = await caches.open(mediaCacheName(acct));
       if (await cache.match(mediaCacheReq(info.key))) return;
       try {
         const res = await fetch(d.url, { mode: "cors", credentials: "omit" });
@@ -223,7 +299,7 @@ self.addEventListener("message", (e) => {
 
 /* ---------- 离线数据缓存：Supabase REST GET 最近响应 network-first ----------
    在线拿新数据并存一份，离线回退最近一份不白屏。只缓存 GET 数据接口，
-   不缓存页面/JS/CSS。按账号隔离（Authorization 哈希进键），退出登录全清。 */
+   不缓存页面/JS/CSS。按账号隔离（Authorization 哈希进键），退出登录全清（媒体缓存按账号保留不清）。 */
 const DATA_CACHE = "muzi-data-v1";
 function dataCacheKey(req) {
   const auth = req.headers.get("Authorization") || "";
