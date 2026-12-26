@@ -1,7 +1,7 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面本地缓存优先。
    省流量（Kenny 2026-12-26）：打开只读手机/电脑本地缓存，零下载整包；
    页面内只查 sw.js 小文件（约5KB）探新版，有新版才下载一次新包并提示更新。 */
-const CACHE = "muzi-11.37";
+const CACHE = "muzi-11.38";
 self.addEventListener("install", (e) => {
   // 只预缓存一份 index.html（旧版 ./ 与 index.html 同文件下两遍，白费一倍流量）
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["index.html", "manifest.webmanifest"])).catch(() => {}).then(() => self.skipWaiting()));
