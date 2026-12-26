@@ -1,10 +1,36 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面本地缓存优先。
    省流量（Kenny 2026-12-26）：打开只读手机/电脑本地缓存，零下载整包；
    页面内只查 sw.js 小文件（约5KB）探新版，有新版才下载一次新包并提示更新。 */
-const CACHE = "muzi-11.46";
+const CACHE = "muzi-11.47";
+const VER = "11.47";
+/* 拉新版 index：强制绕 HTTP 缓存（GitHub Pages max-age=600，普通 addAll 会把
+   旧包存进新缓存，之后缓存优先永远旧版、点更新没效果——Kenny 2026-12-26）。
+   校验包内版本号对上才入缓存；CDN 还没跟上就重试，实在不对宁可不缓存
+   （打开时走网络），绝不把旧包毒进新缓存。 */
+async function fetchFreshIndex() {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(new Request("index.html?muzi_v=" + VER + "&ts=" + Date.now(), { cache: "no-store" }));
+      if (res && res.ok) {
+        const text = await res.clone().text();
+        if (text.includes("v" + VER)) return res;
+      }
+    } catch (err) { /* 网络抖动重试 */ }
+    if (i < 2) await new Promise((r) => setTimeout(r, 2000));
+  }
+  return null;
+}
 self.addEventListener("install", (e) => {
-  // 只预缓存一份 index.html（旧版 ./ 与 index.html 同文件下两遍，白费一倍流量）
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["index.html", "manifest.webmanifest"])).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    try {
+      const c = await caches.open(CACHE);
+      const fresh = await fetchFreshIndex();
+      if (fresh) await c.put("index.html", fresh);
+      const mf = await fetch(new Request("manifest.webmanifest", { cache: "no-store" })).catch(() => null);
+      if (mf && mf.ok) await c.put("manifest.webmanifest", mf);
+    } catch (err) { /* 预缓存失败不挡激活，打开时走网络 */ }
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE && !k.startsWith("muzi-media-v1") && k !== "muzi-media-meta" && k !== "muzi-data-v1").map((k) => caches.delete(k))))
@@ -26,14 +52,33 @@ self.addEventListener("fetch", (e) => {
   if (!isPage && !isStatic) return;
   // 本地缓存优先：命中零流量秒开（离线也能开）；未命中才下载并存本地。
   // 新版探测走页面内 sw.js 小文件检查，不再每次打开后台重下整包。
+  // 例外（点更新没效果修复）：带 muzi_update 参数或浏览器强制刷新(reload/no-cache)
+  // 一律走网络拉新并回写缓存，点一次更新必到新版，不被旧缓存挡回。
+  const forceFresh = isPage && (url.searchParams.has("muzi_update") || e.request.cache === "reload" || e.request.cache === "no-cache" || e.request.cache === "no-store");
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = isPage ? "index.html" : e.request;
-    const hit = await cache.match(key, { ignoreSearch: true });
-    if (hit) return hit;
-    const res = await fetch(e.request);
-    if (res && res.ok) cache.put(key, res.clone()).catch(() => {});
-    return res;
+    if (!forceFresh) {
+      const hit = await cache.match(key, { ignoreSearch: true });
+      if (hit) return hit;
+    }
+    try {
+      const res = isPage
+        ? await fetch(new Request(url.pathname + "?muzi_v=" + VER + "&ts=" + Date.now(), { cache: "no-store" }))
+        : await fetch(e.request);
+      if (res && res.ok) {
+        if (isPage) {
+          const text = await res.clone().text().catch(() => "");
+          if (text.includes("v" + VER)) cache.put(key, res.clone()).catch(() => {});
+          else if (forceFresh) return res; // CDN 未跟上：先给网络版，不毒缓存，下次再拉
+        } else cache.put(key, res.clone()).catch(() => {});
+      }
+      return res;
+    } catch (err) {
+      const hit = await cache.match(key, { ignoreSearch: true });
+      if (hit) return hit;
+      throw err;
+    }
   })());
 });
 
