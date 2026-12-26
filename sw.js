@@ -1,8 +1,10 @@
-/* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面缓存优先秒开。
-   缓存名带版本号，部署新版后后台更新缓存，下次打开即新版（SWR）。 */
-const CACHE = "muzi-11.25";
+/* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面本地缓存优先。
+   省流量（Kenny 2026-12-26）：打开只读手机/电脑本地缓存，零下载整包；
+   页面内只查 sw.js 小文件（约5KB）探新版，有新版才下载一次新包并提示更新。 */
+const CACHE = "muzi-11.26";
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "index.html"])).catch(() => {}).then(() => self.skipWaiting()));
+  // 只预缓存一份 index.html（旧版 ./ 与 index.html 同文件下两遍，白费一倍流量）
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["index.html", "manifest.webmanifest"])).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("muzi-") && k !== CACHE && !k.startsWith("muzi-media-v1") && k !== "muzi-media-meta" && k !== "muzi-data-v1").map((k) => caches.delete(k))))
@@ -20,12 +22,19 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   const isPage = e.request.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
-  if (!isPage) return;
-  // 缓存优先秒开 + 后台拉新版更新缓存
-  e.respondWith(fetch(e.request).then((res) => {
-    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
+  const isStatic = /\/(manifest\.webmanifest|icon-\d+\.png)$/.test(url.pathname);
+  if (!isPage && !isStatic) return;
+  // 本地缓存优先：命中零流量秒开（离线也能开）；未命中才下载并存本地。
+  // 新版探测走页面内 sw.js 小文件检查，不再每次打开后台重下整包。
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const key = isPage ? "index.html" : e.request;
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+    const res = await fetch(e.request);
+    if (res && res.ok) cache.put(key, res.clone()).catch(() => {});
     return res;
-  }).catch(() => caches.match("index.html", { ignoreSearch: true })));
+  })());
 });
 
 self.addEventListener("push", (e) => {
