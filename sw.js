@@ -1,8 +1,8 @@
 /* 木子时光 Service Worker（单文件版）：Web Push 通知 + 页面本地缓存优先。
    省流量（Kenny 2026-12-26）：打开只读手机/电脑本地缓存，零下载整包；
    页面内只查 sw.js 小文件（约5KB）探新版，有新版才下载一次新包并提示更新。 */
-const CACHE = "muzi-11.48";
-const VER = "11.48";
+const CACHE = "muzi-11.49";
+const VER = "11.49";
 /* 拉新版 index：强制绕 HTTP 缓存（GitHub Pages max-age=600，普通 addAll 会把
    旧包存进新缓存，之后缓存优先永远旧版、点更新没效果——Kenny 2026-12-26）。
    校验包内版本号对上才入缓存；CDN 还没跟上就重试，实在不对宁可不缓存
@@ -171,10 +171,15 @@ function mediaStableKey(rawUrl) {
       const variant = u.pathname.includes("/render/") ? "?w=" + (u.searchParams.get("width") || "480") : "";
       return { key: k + variant, video: mediaIsVideo(k) };
     }
-    // 七牛私有签名：/<key>?e=<exp>&token=<ak:sign>（下载域名可换，认签名参数+key 形状）
-    if (u.searchParams.has("e") && u.searchParams.has("token")) {
+    // 七牛私有签名：/<key>?e=<exp>&token=<ak:sign>。省流量（v11.49）：
+    // 认域名（新加坡 img.mozitime.dynv6.net / 华南 clouddn.com）+ 媒体扩展名，
+    // 不再限定文件夹白名单——chat/diary 等旧前缀的图此前进不了本地缓存，
+    // 每次打开都重新下载。
+    if (u.searchParams.has("e") && u.searchParams.has("token") &&
+        (u.hostname === "img.mozitime.dynv6.net" || u.hostname.endsWith(".clouddn.com"))) {
       const k = decodeURIComponent(u.pathname.replace(/^\//, ""));
-      if (/^(thumb\/)?(moments|memory|snaps|diet|reports|diary)\//.test(k)) return { key: k, video: mediaIsVideo(k) };
+      if (/^[\w-]+\/[\w.\/-]+\.(jpg|jpeg|png|webp|gif|mp4|webm|mov|m4v|pdf)$/i.test(k))
+        return { key: k, video: mediaIsVideo(k) };
     }
   } catch (err) { /* 非媒体 URL */ }
   return null;
